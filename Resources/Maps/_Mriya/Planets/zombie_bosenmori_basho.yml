@@ -5,7 +5,7 @@ meta:
   forkId: rmc14
   forkVersion: 411bffbd0e444bdca64d9ab518e28006dd1595fa
   time: 10/27/2026 17:57:45
-  entityCount: 21210
+  entityCount: 21228
 maps:
 - 1
 grids:
@@ -117056,11 +117056,6 @@ entities:
       parent: 1
 - proto: MRZombieSpawner
   entities:
-  - uid: 200002
-    components:
-    - type: Transform
-      pos: -116.5,-84.5
-      parent: 1
   - uid: 200015
     components:
     - type: Transform
@@ -117402,11 +117397,6 @@ entities:
     - type: Transform
       pos: -136.5,-46.5
       parent: 1
-  - uid: 200256
-    components:
-    - type: Transform
-      pos: -136.5,-47.5
-      parent: 1
   - uid: 200257
     components:
     - type: Transform
@@ -117421,11 +117411,6 @@ entities:
     components:
     - type: Transform
       pos: -132.5,-49.5
-      parent: 1
-  - uid: 200260
-    components:
-    - type: Transform
-      pos: -132.5,-48.5
       parent: 1
   - uid: 200261
     components:
@@ -117624,5 +117609,122 @@ entities:
     components:
     - type: Transform
       pos: -71.5,-87.5
+      parent: 1
+- proto: MRZombieHeavyGunner
+  entities:
+  - uid: 200440
+    components:
+    - type: Transform
+      pos: -135.5,-52.5
+      parent: 1
+  - uid: 200441
+    components:
+    - type: Transform
+      pos: -134.5,-53.5
+      parent: 1
+  - uid: 200442
+    components:
+    - type: Transform
+      pos: -134.5,-54.5
+      parent: 1
+  - uid: 200444
+    components:
+    - type: Transform
+      pos: -132.5,-48.5
+      parent: 1
+  - uid: 200445
+    components:
+    - type: Transform
+      pos: -136.5,-47.5
+      parent: 1
+  - uid: 200462
+    components:
+    - type: Transform
+      pos: -136.5,-53.5
+      parent: 1
+- proto: MRZombieDoctor
+  entities:
+  - uid: 200446
+    components:
+    - type: Transform
+      pos: -118.5,-29.5
+      parent: 1
+  - uid: 200447
+    components:
+    - type: Transform
+      pos: -113.5,-29.5
+      parent: 1
+  - uid: 200448
+    components:
+    - type: Transform
+      pos: -114.5,-25.5
+      parent: 1
+  - uid: 200450
+    components:
+    - type: Transform
+      pos: -115.5,-21.5
+      parent: 1
+- proto: MRZombieChaplain
+  entities:
+  - uid: 200451
+    components:
+    - type: Transform
+      pos: -40.5,-55.5
+      parent: 1
+- proto: MRZombieSniper
+  entities:
+  - uid: 200452
+    components:
+    - type: Transform
+      pos: -133.5,-52.5
+      parent: 1
+  - uid: 200453
+    components:
+    - type: Transform
+      pos: -134.5,-52.5
+      parent: 1
+  - uid: 200454
+    components:
+    - type: Transform
+      pos: -132.5,-54.5
+      parent: 1
+  - uid: 200455
+    components:
+    - type: Transform
+      pos: -132.5,-53.5
+      parent: 1
+- proto: MRZombieSpecialAgent
+  entities:
+  - uid: 200456
+    components:
+    - type: Transform
+      pos: -60.5,94.5
+      parent: 1
+  - uid: 200457
+    components:
+    - type: Transform
+      pos: -55.5,94.5
+      parent: 1
+- proto: MRZombiePoliceOfficer
+  entities:
+  - uid: 200458
+    components:
+    - type: Transform
+      pos: -83.5,-89.5
+      parent: 1
+  - uid: 200459
+    components:
+    - type: Transform
+      pos: -84.5,-84.5
+      parent: 1
+  - uid: 200460
+    components:
+    - type: Transform
+      pos: -82.5,-86.5
+      parent: 1
+  - uid: 200461
+    components:
+    - type: Transform
+      pos: -84.5,-92.5
       parent: 1
 ...

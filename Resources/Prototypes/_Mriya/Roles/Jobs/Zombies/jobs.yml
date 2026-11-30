@@ -670,3 +670,56 @@
     job_id: MRZombieHeavyGunner
   - type: Sprite
     state: marine_spawn
+
+- type: job
+  parent: CMSurvivor
+  id: MRZombieChaplain
+  name: Капелан
+  description: Бог приймає усіх. Але іноді потрібно зробити повернення.
+  playTimeTracker: MRJobZombieChaplain
+  startingGear: MRGearZombieChaplain
+  icon: "RMCJobIconGenericColonist"
+  joinNotifyCrew: false
+  requirements: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Skills
+      skills:
+        RMCSkillEndurance: 1
+        RMCSkillFirearms: 1
+        RMCSkillMedical: 1
+    - type: NpcFactionMember
+      factions:
+      - Civilian
+    - type: RMCSurvivor
+    - type: RMCAllowSuitStorage
+
+- type: startingGear
+  id: MRGearZombieChaplain
+  equipment:
+    jumpsuit: RMCJumpsuitChaplain
+    outerClothing: RMCClothingPriestRobes
+    shoes: RMCShoesLaceup
+    pocket1: RMCHelmetGarbRosary
+    id: CMIDCardColonist
+    belt: CMBeltMarineBuckshot
+    back: CMSatchel
+  inhand:
+  - WeaponShotgunCustomBuilt
+  storage:
+    back:
+    - RMCBible
+
+- type: playTimeTracker
+  id: MRJobZombieChaplain
+
+- type: entity
+  parent: CMSpawnPointJobBase
+  id: MRZombieSpawnChaplain
+  name: капелан
+  components:
+  - type: SpawnPoint
+    job_id: MRZombieChaplain
+  - type: Sprite
+    state: marine_spawn
