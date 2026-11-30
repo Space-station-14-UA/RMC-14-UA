@@ -1,0 +1,15 @@
+- type: entity
+  parent: MarkerBase
+  id: MRDayNightCycle
+  name: цикл день-ніч
+  description: Автоматичний зациклювач дня та ночі. На кожну фазу 20 хвилин. 
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Markers/landmarks.rsi
+    layers:
+    - state: corpse_spawner
+  - type: MriyaDayNightCycle
+    period: 1200
+    dayColor: "#FFE3B3"
+    nightColor: "#101736"

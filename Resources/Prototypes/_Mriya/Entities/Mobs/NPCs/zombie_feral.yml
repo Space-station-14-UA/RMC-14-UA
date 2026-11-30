@@ -1,0 +1,80 @@
+- type: entity
+  parent: RMCBaseMobSpeciesOrganic
+  id: MRZombieFeral
+  name: мрець
+  description: Мутоване понівенчене створіння.
+  components:
+  - type: HTN
+    rootTask:
+      task: MRZombieHostileCompound
+    blackboard:
+      NavClimb: !type:Bool
+        true
+      NavInteract: !type:Bool
+        true
+  - type: MriyaZombieDoorAccess
+  - type: NpcFactionMember
+    factions:
+    - RMCDumb
+  - type: InputMover
+  - type: MobMover
+  - type: RemoveComponents
+    components:
+    - type: ActiveInputMover
+    - type: SSDIndicator
+    - type: RMCPickupDroppedItems
+    - type: DropItemsOnRest
+    - type: RMCRevivable
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+  - type: Climbing
+  - type: MriyaZombieNPC
+    damagePerLimbLoss: 50
+  - type: MriyaZombieHearing
+    closeStepsRadius: 8
+    mediumStepsRadius: 16
+    structureBreakRadius: 25
+    gunshotRadius: 35
+    hearMemory: 20
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      10000: Critical
+      10001: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.7
+    baseSprintSpeed: 5
+  - type: MeleeWeapon
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    angle: 0
+    animation: WeaponArcBite
+    attackRate: 1.2
+    damage:
+      types:
+        Piercing: 14
+  - type: NightVision
+  - type: ZombieImmune
+  - type: Insulated
+  - type: AutoEmote
+    emotes: [ZombieGroan]
+  - type: EmoteOnDamage
+    emotes: [Scream]
+  - type: Tag
+    tags:
+    - FootstepSound
+    - DoorBumpOpener
+
+- type: entity
+  parent: MarkerBase
+  id: MRZombieSpawner
+  name: зомбі
+  components:
+  - type: Sprite
+    sprite: _RMC14/Markers/landmarks.rsi
+    layers:
+    - state: corpse_spawner
+  - type: MriyaZombieSpawner
+    prototypes:
+    - MRZombieFeral
+    spawnRadius: 2

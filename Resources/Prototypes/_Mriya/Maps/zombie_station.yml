@@ -1,0 +1,8 @@
+- type: entity
+  id: MRZombieOutbreakStation
+  parent:
+  - BaseStation
+  - BaseStationJobsSpawning
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
