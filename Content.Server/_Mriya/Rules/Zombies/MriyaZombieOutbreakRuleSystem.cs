@@ -39,7 +39,7 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
 
         if (!_mapLoader.TryLoadMap(OutbreakMap, out var map, out var grids) || grids.Count == 0)
         {
-            Log.Error("Zombie outbreak failed to load the planet map, ending round");
+            Log.Error("При завантаженні мапи спалаху відбулася помилка. Завершення раунду.");
             _roundEnd.EndRound();
             return;
         }
@@ -52,7 +52,7 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
         var station = _station.InitializeNewStation(
             new StationConfig { StationPrototype = "MRZombieOutbreakStation" },
             new[] { planetGrid },
-            "Bosenmori Basho Colony");
+            "Колонія Бошенморі Башо");
         component.Station = station;
 
         var jobs = EnsureComp<StationJobsComponent>(station);

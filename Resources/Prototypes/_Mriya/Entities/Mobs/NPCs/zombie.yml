@@ -1,6 +1,6 @@
 - type: entity
   parent: RMCBaseMobSpeciesOrganic
-  id: MRZombieFeral
+  id: MRZombie
   name: мрець
   description: Мутоване понівенчене створіння.
   components:
@@ -31,9 +31,9 @@
   - type: MriyaZombieNPC
     damagePerLimbLoss: 50
   - type: MriyaZombieHearing
-    closeStepsRadius: 8
-    mediumStepsRadius: 16
-    structureBreakRadius: 25
+    closeStepsRadius: 5
+    mediumStepsRadius: 6
+    structureBreakRadius: 20
     gunshotRadius: 35
     hearMemory: 20
   - type: MobThresholds
@@ -43,7 +43,7 @@
       10001: Dead
   - type: MovementSpeedModifier
     baseWalkSpeed: 2.7
-    baseSprintSpeed: 5
+    baseSprintSpeed: 4.5
   - type: MeleeWeapon
     soundHit:
       path: /Audio/Effects/bite.ogg
@@ -76,5 +76,5 @@
     - state: corpse_spawner
   - type: MriyaZombieSpawner
     prototypes:
-    - MRZombieFeral
+    - MRZombie
     spawnRadius: 2

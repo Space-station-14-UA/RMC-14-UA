@@ -12,6 +12,7 @@ using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Zombies;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Player;
@@ -42,6 +43,13 @@ public sealed class MriyaZombieHearingSystem : EntitySystem
         SubscribeLocalEvent<ActorComponent, SelfBeforeGunShotEvent>(OnGunShotAttempt);
         SubscribeLocalEvent<DestructibleComponent, DestructionEventArgs>(OnDestroyed);
         SubscribeLocalEvent<DestructibleComponent, BreakageEventArgs>(OnBroken);
+
+        SubscribeLocalEvent<InputMoverComponent, EntityTerminatingEvent>(OnMoverTerminating);
+    }
+
+    private void OnMoverTerminating(Entity<InputMoverComponent> ent, ref EntityTerminatingEvent args)
+    {
+        _nextStepNoise.Remove(ent.Owner);
     }
 
     private void OnGunShotAttempt(Entity<ActorComponent> ent, ref SelfBeforeGunShotEvent args)
@@ -81,15 +89,16 @@ public sealed class MriyaZombieHearingSystem : EntitySystem
         base.Update(frameTime);
 
         _stepPollAcc += frameTime;
-        if (_stepPollAcc < 0.35f)
-            return;
-
-        _stepPollAcc = 0f;
-        PollFootsteps();
-        ExpireHearing();
-        DriftHome();
-
         _scentPollAcc += frameTime;
+
+        if (_stepPollAcc >= 0.35f)
+        {
+            _stepPollAcc = 0f;
+            PollFootsteps();
+            ExpireHearing();
+            DriftHome();
+        }
+
         if (_scentPollAcc >= 1f)
         {
             _scentPollAcc = 0f;
@@ -323,7 +332,8 @@ public sealed class MriyaZombieHearingSystem : EntitySystem
                 continue;
 
             var now = _timing.CurTime;
-            if (hearing.HeardEntity != null && now < hearing.HearUntil && priority > hearing.CurrentPriority)
+
+            if (hearing.HeardEntity != null && now < hearing.HearUntil && priority < hearing.CurrentPriority)
                 continue;
 
             hearing.CurrentPriority = priority;

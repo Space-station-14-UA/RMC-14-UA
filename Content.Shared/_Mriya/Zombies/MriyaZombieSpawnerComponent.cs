@@ -54,4 +54,7 @@ public sealed partial class MriyaZombieSpawnerComponent : Component
 
     [DataField]
     public TimeSpan BonusDelay = TimeSpan.FromSeconds(15);
+
+    [DataField]
+    public float VisibilityRange = 20f;
 }

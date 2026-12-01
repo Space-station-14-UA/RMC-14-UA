@@ -117317,7 +117317,7 @@ entities:
     - type: Transform
       pos: -98.5,-25.5
       parent: 1
-- proto: MRZombieSpawnMedic
+- proto: MRSpawnMedic
   entities:
   - uid: 200236
     components:
@@ -117359,7 +117359,7 @@ entities:
     - type: Transform
       pos: -120.5,-25.5
       parent: 1
-- proto: MRZombieSpawnChef
+- proto: MRSpawnChef
   entities:
   - uid: 200244
     components:
@@ -117376,7 +117376,7 @@ entities:
     - type: Transform
       pos: -68.5,-89.5
       parent: 1
-- proto: MRZombieSpawnEngineer
+- proto: MRSpawnEngineer
   entities:
   - uid: 200249
     components:
@@ -117403,7 +117403,7 @@ entities:
     - type: Transform
       pos: -104.5,-107.5
       parent: 1
-- proto: MRZombieSpawnRifleman
+- proto: MRSpawnRifleman
   entities:
   - uid: 200255
     components:
@@ -117450,7 +117450,7 @@ entities:
     - type: Transform
       pos: -135.5,-54.5
       parent: 1
-- proto: MRZombieSpawnCourier
+- proto: MRSpawnCourier
   entities:
   - uid: 200266
     components:
@@ -117623,7 +117623,7 @@ entities:
     - type: Transform
       pos: -71.5,-87.5
       parent: 1
-- proto: MRZombieHeavyGunner
+- proto: MRSpawnHeavyGunner
   entities:
   - uid: 200440
     components:
@@ -117655,7 +117655,7 @@ entities:
     - type: Transform
       pos: -136.5,-53.5
       parent: 1
-- proto: MRZombieDoctor
+- proto: MRSpawnDoctor
   entities:
   - uid: 200446
     components:
@@ -117677,14 +117677,14 @@ entities:
     - type: Transform
       pos: -115.5,-21.5
       parent: 1
-- proto: MRZombieChaplain
+- proto: MRSpawnChaplain
   entities:
   - uid: 200451
     components:
     - type: Transform
       pos: -40.5,-55.5
       parent: 1
-- proto: MRZombieSniper
+- proto: MRSpawnSniper
   entities:
   - uid: 200452
     components:
@@ -117706,7 +117706,7 @@ entities:
     - type: Transform
       pos: -132.5,-53.5
       parent: 1
-- proto: MRZombieSpecialAgent
+- proto: MRSpawnSpecialAgent
   entities:
   - uid: 200456
     components:
@@ -117718,7 +117718,7 @@ entities:
     - type: Transform
       pos: -55.5,94.5
       parent: 1
-- proto: MRZombiePoliceOfficer
+- proto: MRSpawnPoliceOfficer
   entities:
   - uid: 200458
     components:
