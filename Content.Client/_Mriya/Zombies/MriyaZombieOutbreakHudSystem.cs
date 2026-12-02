@@ -19,6 +19,8 @@ public sealed class MriyaZombieOutbreakHudSystem : EntitySystem
     public TimeSpan PhaseEndsAt { get; private set; }
     public TimeSpan PhaseDuration { get; private set; }
 
+    public NetEntity? EvacuationTarget { get; private set; }
+
     private MriyaZombieOutbreakHudControl? _control;
 
     public override void Initialize()
@@ -53,6 +55,7 @@ public sealed class MriyaZombieOutbreakHudSystem : EntitySystem
         PhaseCount = ev.PhaseCount;
         PhaseEndsAt = ev.PhaseEndsAt;
         PhaseDuration = ev.PhaseDuration;
+        EvacuationTarget = ev.EvacuationTarget;
 
         if (Phase != MriyaZombieOutbreakPhase.None)
             ShowHud();
@@ -67,6 +70,7 @@ public sealed class MriyaZombieOutbreakHudSystem : EntitySystem
         PhaseCount = 0;
         PhaseEndsAt = TimeSpan.Zero;
         PhaseDuration = TimeSpan.Zero;
+        EvacuationTarget = null;
         HideHud();
     }
 

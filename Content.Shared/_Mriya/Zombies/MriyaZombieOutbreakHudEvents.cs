@@ -1,4 +1,5 @@
 using Robust.Shared.GameObjects;
+using Robust.Shared.Network;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._Mriya.Zombies;
@@ -19,11 +20,14 @@ public sealed class MriyaZombieOutbreakHudEvent(
     int phaseNumber,
     int phaseCount,
     TimeSpan phaseEndsAt,
-    TimeSpan phaseDuration) : EntityEventArgs
+    TimeSpan phaseDuration,
+    NetEntity? evacuationTarget) : EntityEventArgs
 {
     public readonly MriyaZombieOutbreakPhase Phase = phase;
     public readonly int PhaseNumber = phaseNumber;
     public readonly int PhaseCount = phaseCount;
     public readonly TimeSpan PhaseEndsAt = phaseEndsAt;
     public readonly TimeSpan PhaseDuration = phaseDuration;
+
+    public readonly NetEntity? EvacuationTarget = evacuationTarget;
 }

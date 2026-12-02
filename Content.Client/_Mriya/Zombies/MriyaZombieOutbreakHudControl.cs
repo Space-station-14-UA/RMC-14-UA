@@ -2,9 +2,11 @@ using System.Numerics;
 using Content.Client.Resources;
 using Content.Shared._Mriya.Zombies;
 using Robust.Client.Graphics;
+using Robust.Client.Player;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.GameObjects;
 using Robust.Shared.IoC;
 using Robust.Shared.Input;
 using Robust.Shared.Timing;
@@ -16,6 +18,7 @@ public sealed class MriyaZombieOutbreakHudControl : Control
     private static readonly Color Mint = Color.FromHex("#6FBF93");
     private static readonly Color White = Color.FromHex("#FFFFFF");
     private static readonly Color Alert = Color.FromHex("#FF4040");
+    private static readonly Color Yellow = Color.FromHex("#FFD84D");
 
     private const string FontPath = "/Fonts/RobotoMono/RobotoMono-Regular.ttf";
 
@@ -32,12 +35,21 @@ public sealed class MriyaZombieOutbreakHudControl : Control
     private const float IconPadding = 4f;
     private const float IconScale = 0.75f;
 
+    private const float EvacZoneSize = 6f;
+    private const float EvacZoneHalf = EvacZoneSize / 2f;
+    private const float ArrowSize = 10f;
+    private const float ArrowGap = 18f;
+
     private static readonly TimeSpan TimeWarning = TimeSpan.FromSeconds(10);
 
     private readonly MriyaZombieOutbreakHudSystem _hud;
     private readonly IGameTiming _timing;
     private readonly Font _font;
     private readonly Font _fontTimer;
+    private readonly IEntityManager _ents;
+    private readonly IPlayerManager _player;
+    private readonly IEyeManager _eye;
+    private readonly SharedTransformSystem _transform;
 
     private bool _hovered;
 
@@ -54,6 +66,11 @@ public sealed class MriyaZombieOutbreakHudControl : Control
         var cache = IoCManager.Resolve<IResourceCache>();
         _font = cache.GetFont(FontPath, PhaseFontSize);
         _fontTimer = cache.GetFont(FontPath, TimerFontSize);
+
+        _ents = IoCManager.Resolve<IEntityManager>();
+        _player = IoCManager.Resolve<IPlayerManager>();
+        _eye = IoCManager.Resolve<IEyeManager>();
+        _transform = _ents.System<SharedTransformSystem>();
 
         MouseFilter = MouseFilterMode.Stop;
     }
@@ -77,6 +94,13 @@ public sealed class MriyaZombieOutbreakHudControl : Control
         var now = _timing.CurTime;
 
         var phaseLine = $"ФАЗА {_hud.PhaseNumber} // {PhaseName(_hud.Phase)}";
+
+        Vector2? evacArrow = null;
+        var inEvacZone = false;
+        var showEvac = TryGetEvacInfo(out var evacDist, out evacArrow, out inEvacZone);
+        if (showEvac)
+            phaseLine += $" // {evacDist}";
+
         var timer = FormatTime(PhaseLeft(now));
 
         var phaseSize = handle.GetDimensions(_font, phaseLine, s);
@@ -91,7 +115,15 @@ public sealed class MriyaZombieOutbreakHudControl : Control
         var phaseY = 0f;
         var timerY = LineHeightPhase * s;
 
-        handle.DrawString(_font, new Vector2(left, phaseY), phaseLine, s, Mint.WithAlpha(alpha));
+        var phaseColor = (showEvac && inEvacZone ? Yellow : Mint).WithAlpha(alpha);
+
+        handle.DrawString(_font, new Vector2(left, phaseY), phaseLine, s, phaseColor);
+
+        if (evacArrow is { } arrow)
+        {
+            var arrowX = left + phaseSize.X + ArrowGap * s;
+            DrawArrow(handle, new Vector2(arrowX, phaseY + phaseSize.Y / 2f), arrow, ArrowSize * s, phaseColor);
+        }
 
         var timerColor = (PhaseLeft(now) > TimeWarning ? White : (now.TotalSeconds % 1 < 0.5 ? Alert : White)).WithAlpha(alpha);
         handle.DrawString(_fontTimer, new Vector2(left + (textW - timerSize.X) / 2f, timerY), timer, s, timerColor);
@@ -120,6 +152,54 @@ public sealed class MriyaZombieOutbreakHudControl : Control
     {
         var left = _hud.PhaseEndsAt - now;
         return left < TimeSpan.Zero ? TimeSpan.Zero : left;
+    }
+
+    private bool TryGetEvacInfo(out int distTiles, out Vector2? arrow, out bool inZone)
+    {
+        distTiles = 0;
+        arrow = null;
+        inZone = false;
+
+        if (_hud.Phase != MriyaZombieOutbreakPhase.Evacuation ||
+            _hud.EvacuationTarget is not { } net ||
+            _player.LocalEntity is not { } local)
+            return false;
+
+        if (!_ents.TryGetEntity(net, out var target) ||
+            !_ents.TryGetComponent<TransformComponent>(local, out var localXform) ||
+            !_ents.TryGetComponent<TransformComponent>(target.Value, out var targetXform) ||
+            localXform.MapID != targetXform.MapID)
+            return false;
+
+        var localPos = _transform.GetWorldPosition(localXform);
+        var targetPos = _transform.GetWorldPosition(targetXform);
+        var delta = targetPos - localPos;
+        var len = delta.Length();
+
+        distTiles = (int) MathF.Round(len);
+
+        inZone = MathF.Abs(delta.X) <= EvacZoneHalf && MathF.Abs(delta.Y) <= EvacZoneHalf;
+
+        if (len > 0.5f && !inZone)
+        {
+            var rotated = _eye.CurrentEye.Rotation.RotateVec(delta);
+            arrow = Vector2.Normalize(new Vector2(rotated.X, -rotated.Y));
+        }
+
+        return true;
+    }
+
+    private static void DrawArrow(DrawingHandleScreen handle, Vector2 center, Vector2 dir, float size, Color color)
+    {
+        var perp = new Vector2(-dir.Y, dir.X);
+        var verts = new[]
+        {
+            center + dir * size,
+            center - dir * size * 0.6f + perp * size * 0.6f,
+            center - dir * size * 0.6f - perp * size * 0.6f,
+        };
+
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, verts, color);
     }
 
     protected override bool HasPoint(Vector2 point) => _interactRect.Contains(point);

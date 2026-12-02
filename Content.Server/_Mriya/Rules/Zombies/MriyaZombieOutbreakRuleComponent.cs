@@ -30,4 +30,9 @@ public sealed partial class MriyaZombieOutbreakRuleComponent : Component
     public int PhaseIndex;
     public TimeSpan PhaseEndsAt;
     public TimeSpan NextHudUpdate;
+
+    public EntityUid? EvacuationTarget;
+
+    [DataField]
+    public float EvacNearRadius = 8f;
 }
