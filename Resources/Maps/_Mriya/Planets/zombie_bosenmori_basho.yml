@@ -5,7 +5,7 @@ meta:
   forkId: rmc14
   forkVersion: 411bffbd0e444bdca64d9ab518e28006dd1595fa
   time: 10/27/2026 17:57:45
-  entityCount: 22278
+  entityCount: 22279
 maps:
 - 1
 grids:
@@ -13038,17 +13038,17 @@ entities:
         -157,-29: RMCAreaBosenmoriBashoSouthWestSector
         -157,-28: RMCAreaBosenmoriBashoSouthWestSector
         -157,-27: RMCAreaBosenmoriBashoSouthWestSector
-        -157,-26: RMCAreaBosenmoriBashoDrowningCrow
-        -157,-25: RMCAreaBosenmoriBashoDrowningCrow
-        -157,-24: RMCAreaBosenmoriBashoDrowningCrow
-        -157,-23: RMCAreaBosenmoriBashoDrowningCrow
-        -157,-22: RMCAreaBosenmoriBashoDrowningCrow
-        -157,-21: RMCAreaBosenmoriBashoDrowningCrow
-        -157,-20: RMCAreaBosenmoriBashoDrowningCrow
-        -157,-19: RMCAreaBosenmoriBashoDrowningCrow
-        -157,-18: RMCAreaBosenmoriBashoDrowningCrow
-        -157,-17: RMCAreaBosenmoriBashoDrowningCrow
-        -157,-16: RMCAreaBosenmoriBashoDrowningCrow
+        -157,-26: RMCAreaBosenmoriBashoSouthWestSector
+        -157,-25: RMCAreaBosenmoriBashoSouthWestSector
+        -157,-24: RMCAreaBosenmoriBashoSouthWestSector
+        -157,-23: RMCAreaBosenmoriBashoSouthWestSector
+        -157,-22: RMCAreaBosenmoriBashoSouthWestSector
+        -157,-21: RMCAreaBosenmoriBashoSouthWestSector
+        -157,-20: RMCAreaBosenmoriBashoSouthWestSector
+        -157,-19: RMCAreaBosenmoriBashoSouthWestSector
+        -157,-18: RMCAreaBosenmoriBashoSouthWestSector
+        -157,-17: RMCAreaBosenmoriBashoSouthWestSector
+        -157,-16: RMCAreaBosenmoriBashoSouthWestSector
         -157,-15: RMCAreaBosenmoriBashoSouthWestSector
         -157,-14: RMCAreaBosenmoriBashoSouthWestSector
         -157,-13: RMCAreaBosenmoriBashoSouthWestSector
@@ -152057,6 +152057,11 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -87.5,109.5
+  - uid: 201831
+    components:
+    - type: Transform
+      pos: -118.5,19.5
+      parent: 1
 - proto: RMCMarkerAreaLabel
   entities:
   - uid: 160807
