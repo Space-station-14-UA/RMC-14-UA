@@ -3,11 +3,14 @@ using Content.Server.NPC.HTN;
 using Content.Shared._Mriya.Zombies;
 using Content.Shared.GameTicking;
 using Content.Shared.Interaction;
+using Content.Shared.Maps;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Tag;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
@@ -22,8 +25,14 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
     [Dependency] private readonly SharedInteractionSystem _interaction = default!;
     [Dependency] private readonly MriyaZombieHearingSystem _hearing = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] private readonly TagSystem _tag = default!;
 
     private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(1);
+
+    private static readonly ProtoId<TagPrototype> WallTag = "Wall";
+
+    private const int MaxSpawnAttempts = 10;
 
     private readonly Dictionary<EntityUid, EntityUid> _minions = new();
 
@@ -194,12 +203,44 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
         for (var i = 0; i < count; i++)
         {
             var proto = _random.Pick(ent.Comp.Prototypes);
-            var offset = _random.NextVector2(ent.Comp.SpawnRadius);
-            var at = coords.Offset(offset);
+
+            if (!TryFindSpawnTile(coords, ent.Comp.SpawnRadius, out var at))
+                continue;
+
             var zombie = Spawn(proto, at);
             _minions[zombie] = ent.Owner;
             RallyNewborn(zombie);
         }
+    }
+
+    private bool TryFindSpawnTile(EntityCoordinates origin, float radius, out EntityCoordinates at)
+    {
+        at = origin;
+
+        for (var attempt = 0; attempt < MaxSpawnAttempts; attempt++)
+        {
+            var offset = _random.NextVector2(radius);
+            var candidate = origin.Offset(offset);
+
+            if (TileHasWall(candidate))
+                continue;
+
+            at = candidate;
+            return true;
+        }
+
+        return false;
+    }
+
+    private bool TileHasWall(EntityCoordinates coords)
+    {
+        foreach (var uid in _turf.GetEntitiesInTile(coords, LookupFlags.Static))
+        {
+            if (_tag.HasTag(uid, WallTag))
+                return true;
+        }
+
+        return false;
     }
 
     public void OnZombieDied(EntityUid zombie)
