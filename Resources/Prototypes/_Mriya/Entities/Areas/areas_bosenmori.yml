@@ -1,0 +1,61 @@
+- type: entity
+  parent: RMCAreaBosenmoriBasho
+  id: MRAreaBosenmoriBashoCemetery
+  name: Цвинтар
+  components:
+  - type: Sprite
+    state: chapel
+  - type: Area
+    CAS: true
+    fulton: true
+    mortarPlacement: true
+    mortarFire: true
+    lasing: true
+    medevac: true
+    paradropping: true
+    OB: true
+    supplyDrop: true
+
+- type: entity
+  parent: RMCAreaBosenmoriBasho
+  id: MRAreaBosenmoriBashoMarshalsHouse
+  name: Дім Маршала
+  components:
+  - type: Sprite
+    state: houseground
+  - type: Area
+    CAS: true
+    fulton: true
+    mortarPlacement: false
+    mortarFire: true
+    lasing: true
+    medevac: false
+    paradropping: false
+    OB: true
+    supplyDrop: true
+
+- type: entity
+  parent: RMCAreaBosenmoriBasho
+  id: MRAreaBosenmoriBashoMinersBar
+  name: Бар Шахтар
+  components:
+  - type: Sprite
+    state: bar
+  - type: Area
+    CAS: true
+    fulton: true
+    mortarPlacement: false
+    mortarFire: true
+    lasing: true
+    medevac: false
+    paradropping: false
+    OB: true
+    supplyDrop: true
+
+- type: entity
+  parent: RMCAreaBosenmoriBashoDrowningCrow
+  id: MRAreaBosenmoriBashoReportersOffice
+  name: Офіс Репортерів
+  components:
+  - type: Sprite
+    state: conference
