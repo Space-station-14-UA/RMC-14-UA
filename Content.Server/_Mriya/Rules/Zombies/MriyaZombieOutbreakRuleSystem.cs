@@ -8,6 +8,8 @@ using Content.Server.Station;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Shared._Mriya.Zombies;
+using Content.Shared._RMC14.Rules;
+using Content.Shared._RMC14.TacticalMap;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -43,6 +45,9 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
             _roundEnd.EndRound();
             return;
         }
+
+        EnsureComp<RMCPlanetComponent>(map.Value);
+        EnsureComp<TacticalMapComponent>(map.Value);
 
         _mapSystem.InitializeMap(map.Value.Comp.MapId);
 
