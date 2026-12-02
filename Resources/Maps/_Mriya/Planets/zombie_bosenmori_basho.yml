@@ -1019,6 +1019,8 @@ entities:
     - type: SpreaderGrid
     - type: GridPathfinding
     - type: Gravity
+      enabled: true
+      inherent: true
       gravityShakeSound: !type:SoundPathSpecifier
         path: /Audio/Effects/alert.ogg
     - type: DecalGrid
@@ -9653,12 +9655,12 @@ entities:
         -171,-52: RMCAreaBosenmoriBashoSouthWestSector
         -171,-51: RMCAreaBosenmoriBashoSouthWestSector
         -171,-50: RMCAreaBosenmoriBashoDrowningCrow
-        -171,-49: RMCAreaBosenmoriBashoDrowningCrow
-        -171,-48: RMCAreaBosenmoriBashoDrowningCrow
-        -171,-47: RMCAreaBosenmoriBashoDrowningCrow
-        -171,-46: RMCAreaBosenmoriBashoDrowningCrow
-        -171,-45: RMCAreaBosenmoriBashoDrowningCrow
-        -171,-44: RMCAreaBosenmoriBashoDrowningCrow
+        -171,-49: RMCAreaBosenmoriBashoSouthWestSector
+        -171,-48: RMCAreaBosenmoriBashoSouthWestSector
+        -171,-47: RMCAreaBosenmoriBashoSouthWestSector
+        -171,-46: RMCAreaBosenmoriBashoSouthWestSector
+        -171,-45: RMCAreaBosenmoriBashoSouthWestSector
+        -171,-44: RMCAreaBosenmoriBashoSouthWestSector
         -171,-43: RMCAreaBosenmoriBashoSouthWestSector
         -171,-42: RMCAreaBosenmoriBashoSouthWestSector
         -171,-41: RMCAreaBosenmoriBashoSouthWestSector
@@ -9893,7 +9895,7 @@ entities:
         -170,-52: RMCAreaBosenmoriBashoSouthWestSector
         -170,-51: RMCAreaBosenmoriBashoSouthWestSector
         -170,-50: RMCAreaBosenmoriBashoDrowningCrow
-        -170,-49: RMCAreaBosenmoriBashoDrowningCrow
+        -170,-49: RMCAreaBosenmoriBashoSouthWestSector
         -170,-48: RMCAreaBosenmoriBashoSouthWestSector
         -170,-47: RMCAreaBosenmoriBashoSouthWestSector
         -170,-46: RMCAreaBosenmoriBashoSouthWestSector
@@ -14898,32 +14900,32 @@ entities:
         -149,-87: RMCAreaBosenmoriBashoSouthWestSector
         -149,-86: RMCAreaBosenmoriBashoSouthWestSector
         -149,-85: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-84: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-83: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-82: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-81: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-80: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-79: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-78: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-77: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-76: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-75: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-74: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-73: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-72: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-71: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-70: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-69: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-68: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-67: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-66: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-65: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-64: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-63: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-62: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-61: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-60: RMCAreaBosenmoriBashoSouthWestSector
-        -149,-59: RMCAreaBosenmoriBashoSouthWestSector
+        -149,-84: RMCAreaBosenmoriBashoLZ2
+        -149,-83: RMCAreaBosenmoriBashoLZ2
+        -149,-82: RMCAreaBosenmoriBashoLZ2
+        -149,-81: RMCAreaBosenmoriBashoLZ2
+        -149,-80: RMCAreaBosenmoriBashoLZ2
+        -149,-79: RMCAreaBosenmoriBashoLZ2
+        -149,-78: RMCAreaBosenmoriBashoLZ2
+        -149,-77: RMCAreaBosenmoriBashoLZ2
+        -149,-76: RMCAreaBosenmoriBashoLZ2
+        -149,-75: RMCAreaBosenmoriBashoLZ2
+        -149,-74: RMCAreaBosenmoriBashoLZ2
+        -149,-73: RMCAreaBosenmoriBashoLZ2
+        -149,-72: RMCAreaBosenmoriBashoLZ2
+        -149,-71: RMCAreaBosenmoriBashoLZ2
+        -149,-70: RMCAreaBosenmoriBashoLZ2
+        -149,-69: RMCAreaBosenmoriBashoLZ2
+        -149,-68: RMCAreaBosenmoriBashoLZ2
+        -149,-67: RMCAreaBosenmoriBashoLZ2
+        -149,-66: RMCAreaBosenmoriBashoLZ2
+        -149,-65: RMCAreaBosenmoriBashoLZ2
+        -149,-64: RMCAreaBosenmoriBashoLZ2
+        -149,-63: RMCAreaBosenmoriBashoLZ2
+        -149,-62: RMCAreaBosenmoriBashoLZ2
+        -149,-61: RMCAreaBosenmoriBashoLZ2
+        -149,-60: RMCAreaBosenmoriBashoLZ2
+        -149,-59: RMCAreaBosenmoriBashoLZ2
         -149,-58: RMCAreaBosenmoriBashoSouthWestSector
         -149,-57: RMCAreaBosenmoriBashoSouthWestSector
         -149,-56: RMCAreaBosenmoriBashoSouthWestSector
