@@ -109,7 +109,7 @@
   parent: RMCWeaponRevolverMateba
   id: RMCWeaponRevolverMatebaGold
   name: золотий кастомний револьвер Матеба
-  description: Це модифікація револьверу Матеба, що може похвалитися позолоченою рамою та рукоятками, виготовленою з палісандра, що знаходиться під загрозою зникнення. Також має значно перероблений дизайн, який може зрівнятися лише з його власником. Він гідний короля або генерала, або хтось вже нагадує Януковича за бажаннями...
+  description: Це модифікація револьверу Матеба, що може похвалитися позолоченою рамою та руків'ями, виготовленою з палісандра, що знаходиться під загрозою зникнення. Також має значно перероблений дизайн, який може зрівнятися лише з його власником. Він гідний короля або генерала, або хтось вже нагадує Януковича за бажаннями...
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Pistols/mateba_gold.rsi
@@ -148,7 +148,7 @@
   parent: RMCWeaponRevolverMateba
   id: RMCWeaponRevolverMatebaSpecial
   name: спеціальний револьвер Матеба
-  description: Стара, сильно модифікована версія револьвера Матеба. Він має гладку дерев'яну рукоятку та набагато більший ствол порівняно з немодифікованим аналогом. Очевидно, що за цією зброєю доглядали протягом тривалого часу.
+  description: Стара, сильно модифікована версія револьвера Матеба. Він має гладке дерев'яне руків'я та набагато більший ствол порівняно з немодифікованим аналогом. Очевидно, що за цією зброєю доглядали протягом тривалого часу.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Pistols/mateba_special.rsi
@@ -351,7 +351,7 @@
 - type: entity
   parent: CMBulletBase #Base bullet
   id: RMCBulletMateba
-#  name: куля (.454) – MR
+#  name: куля (.454) – Mriya
   categories: [ HideSpawnMenu ]
   components:
   - type: Projectile
@@ -366,7 +366,7 @@
 - type: entity
   parent: CMBulletBase
   id: RMCBulletMatebaHighImpact #High impact
-#  name: ПУД куля (.454) – MR
+#  name: ПУД куля (.454) – Mriya
   categories: [ HideSpawnMenu ]
   components:
   - type: Projectile
@@ -395,7 +395,7 @@
 - type: entity
   parent: RMCBulletMatebaHighImpact
   id: RMCBulletMatebaHighImpactArmorPiercing #HIAP
-#  name: бронебійна ПУД куля (.454) – MR
+#  name: бронебійна ПУД куля (.454) – Mriya
   categories: [ HideSpawnMenu ]
   components:
   - type: Projectile
@@ -408,7 +408,7 @@
 - type: entity
   parent: CMBulletBase
   id: RMCBulletMatebaHighExplosive #Explosive
-#  name: вибухова куля (.454) – MR
+#  name: вибухова куля (.454) – Mriya
   categories: [ HideSpawnMenu ]
   components:
   - type: Projectile

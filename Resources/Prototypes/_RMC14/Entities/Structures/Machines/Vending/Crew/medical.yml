@@ -54,6 +54,7 @@
       - id: CMMRE
       - id: RMCBinoculars
       - id: RMCMotionDetectorCompact
+      - id: MRMonitoringDevice # Mriya. Моніторинг
       - id: CMBootsBlackFilled
     - name: Окуляри
       choices: { CMEyewear: 1 }
@@ -302,6 +303,9 @@
       entries:
       - id: CMMiniTank
         points: 3
+      - id: RMCDefibrillatorCompact
+        points: 10
+        recommended: true
       - id: RMCWhistle
         points: 5
       - id: RMCPouchMacheteFilled

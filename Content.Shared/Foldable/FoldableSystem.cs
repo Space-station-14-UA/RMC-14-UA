@@ -120,8 +120,9 @@ public sealed class FoldableSystem : EntitySystem
         if (_container.IsEntityInContainer(uid) && !fold.CanFoldInsideContainer)
             return false;
 
-        if (!TryComp(uid, out PhysicsComponent? body) ||
-            !_anchorable.TileFree(Transform(uid).Coordinates, body, uid)) //RMC14
+        if (!_container.IsEntityInContainer(uid) && // Mriya. Додано цю умову, щоб можна було взаємодіяти з одягом на тілі
+            (!TryComp(uid, out PhysicsComponent? body) ||
+             !_anchorable.TileFree(Transform(uid).Coordinates, body, uid))) //RMC14
             return false;
 
         // RMC14

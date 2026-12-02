@@ -1,0 +1,8 @@
+# Для приватності ксестер на Саванні
+- type: entity
+  parent: CMWindowUltraDirectional
+  id: MMCWindowUltraDirectionalUnmeltable
+  suffix: Мрія. Неплавибильне
+  components:
+  - type: Corrodible
+    isCorrodible: false
