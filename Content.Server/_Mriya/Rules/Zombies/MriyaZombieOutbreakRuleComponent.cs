@@ -1,3 +1,5 @@
+using Content.Shared._Mriya.Zombies;
+
 namespace Content.Server._Mriya.Rules.Zombies;
 
 [RegisterComponent]
@@ -14,4 +16,18 @@ public sealed partial class MriyaZombieOutbreakRuleComponent : Component
 
     [DataField]
     public bool SurvivorsWon;
+
+    [DataField]
+    public List<TimeSpan> PhaseDurations = new()
+    {
+        TimeSpan.FromMinutes(10),
+        TimeSpan.FromMinutes(20),
+        TimeSpan.FromMinutes(20),
+        TimeSpan.FromMinutes(10),
+    };
+
+    public MriyaZombieOutbreakPhase Phase = MriyaZombieOutbreakPhase.None;
+    public int PhaseIndex;
+    public TimeSpan PhaseEndsAt;
+    public TimeSpan NextHudUpdate;
 }

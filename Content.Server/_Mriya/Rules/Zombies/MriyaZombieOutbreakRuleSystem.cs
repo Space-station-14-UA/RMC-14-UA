@@ -17,6 +17,7 @@ using Content.Shared.Zombies;
 using Robust.Shared.Localization;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Robust.Shared.EntitySerialization.Systems;
 
@@ -32,6 +33,9 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
     [Dependency] private readonly StationJobsSystem _stationJobs = default!;
     [Dependency] private readonly StationSystem _station = default!;
     [Dependency] private readonly MriyaDayNightCycleSystem _dayNight = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+
+    private static readonly TimeSpan HudUpdateInterval = TimeSpan.FromSeconds(1);
 
     private static readonly ResPath OutbreakMap = new("/Maps/_Mriya/Planets/zombie_bosenmori_basho.yml");
 
@@ -75,11 +79,66 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
 
             _dayNight.StartWithDay(marker);
         }
+
+        StartPhase(component, 0, _timing.CurTime);
+    }
+
+    private void StartPhase(MriyaZombieOutbreakRuleComponent component, int index, TimeSpan now)
+    {
+        component.PhaseIndex = index;
+
+        if (index >= component.PhaseDurations.Count)
+        {
+            component.Phase = MriyaZombieOutbreakPhase.None;
+            component.PhaseEndsAt = TimeSpan.Zero;
+            BroadcastHud(component);
+            return;
+        }
+
+        component.Phase = (MriyaZombieOutbreakPhase) (index + 1);
+        component.PhaseEndsAt = now + component.PhaseDurations[index];
+        BroadcastHud(component);
+    }
+
+    private void AdvancePhase(MriyaZombieOutbreakRuleComponent component, TimeSpan now)
+    {
+        StartPhase(component, component.PhaseIndex + 1, now);
+    }
+
+    private void BroadcastHud(MriyaZombieOutbreakRuleComponent component)
+    {
+        var active = component.Phase != MriyaZombieOutbreakPhase.None;
+        var phaseNumber = active ? component.PhaseIndex + 1 : component.PhaseDurations.Count;
+        var phaseDuration = active && component.PhaseIndex < component.PhaseDurations.Count
+            ? component.PhaseDurations[component.PhaseIndex]
+            : TimeSpan.Zero;
+
+        RaiseNetworkEvent(new MriyaZombieOutbreakHudEvent(
+            component.Phase,
+            phaseNumber,
+            component.PhaseDurations.Count,
+            component.PhaseEndsAt,
+            phaseDuration));
     }
 
     protected override void ActiveTick(EntityUid uid, MriyaZombieOutbreakRuleComponent component, GameRuleComponent gameRule, float frameTime)
     {
         base.ActiveTick(uid, component, gameRule, frameTime);
+
+        var now = _timing.CurTime;
+
+        if (component.Phase != MriyaZombieOutbreakPhase.None &&
+            component.PhaseIndex < component.PhaseDurations.Count &&
+            now >= component.PhaseEndsAt)
+        {
+            AdvancePhase(component, now);
+        }
+
+        if (component.Phase != MriyaZombieOutbreakPhase.None && now >= component.NextHudUpdate)
+        {
+            component.NextHudUpdate = now + HudUpdateInterval;
+            BroadcastHud(component);
+        }
 
         var anyAlive = false;
         var query = EntityQueryEnumerator<ActorComponent, MobStateComponent>();
