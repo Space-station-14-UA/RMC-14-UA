@@ -10125,12 +10125,12 @@ entities:
         -169,-62: RMCAreaBosenmoriBashoLZ2
         -169,-61: RMCAreaBosenmoriBashoLZ2
         -169,-60: RMCAreaBosenmoriBashoLZ2
-        -169,-59: RMCAreaBosenmoriBashoDrowningCrow
-        -169,-58: RMCAreaBosenmoriBashoDrowningCrow
-        -169,-57: RMCAreaBosenmoriBashoDrowningCrow
-        -169,-56: RMCAreaBosenmoriBashoDrowningCrow
-        -169,-55: RMCAreaBosenmoriBashoDrowningCrow
-        -169,-54: RMCAreaBosenmoriBashoDrowningCrow
+        -169,-59: RMCAreaBosenmoriBashoLZ2
+        -169,-58: RMCAreaBosenmoriBashoLZ2
+        -169,-57: RMCAreaBosenmoriBashoLZ2
+        -169,-56: RMCAreaBosenmoriBashoLZ2
+        -169,-55: RMCAreaBosenmoriBashoLZ2
+        -169,-54: RMCAreaBosenmoriBashoLZ2
         -169,-53: RMCAreaBosenmoriBashoSouthWestSector
         -169,-52: RMCAreaBosenmoriBashoSouthWestSector
         -169,-51: RMCAreaBosenmoriBashoSouthWestSector
@@ -12566,13 +12566,13 @@ entities:
         -159,-21: RMCAreaBosenmoriBashoSouthWestSector
         -159,-20: RMCAreaBosenmoriBashoSouthWestSector
         -159,-19: RMCAreaBosenmoriBashoSouthWestSector
-        -159,-18: RMCAreaBosenmoriBashoDrowningCrow
-        -159,-17: RMCAreaBosenmoriBashoDrowningCrow
-        -159,-16: RMCAreaBosenmoriBashoDrowningCrow
-        -159,-15: RMCAreaBosenmoriBashoDrowningCrow
-        -159,-14: RMCAreaBosenmoriBashoDrowningCrow
-        -159,-13: RMCAreaBosenmoriBashoDrowningCrow
-        -159,-12: RMCAreaBosenmoriBashoDrowningCrow
+        -159,-18: RMCAreaBosenmoriBashoSouthWestSector
+        -159,-17: RMCAreaBosenmoriBashoSouthWestSector
+        -159,-16: RMCAreaBosenmoriBashoSouthWestSector
+        -159,-15: RMCAreaBosenmoriBashoSouthWestSector
+        -159,-14: RMCAreaBosenmoriBashoSouthWestSector
+        -159,-13: RMCAreaBosenmoriBashoSouthWestSector
+        -159,-12: RMCAreaBosenmoriBashoSouthWestSector
         -159,-11: RMCAreaBosenmoriBashoSouthWestSector
         -159,-10: RMCAreaBosenmoriBashoSouthWestSector
         -159,-9: RMCAreaBosenmoriBashoSouthWestSector
@@ -13278,17 +13278,17 @@ entities:
         -156,-29: RMCAreaBosenmoriBashoSouthWestSector
         -156,-28: RMCAreaBosenmoriBashoSouthWestSector
         -156,-27: RMCAreaBosenmoriBashoSouthWestSector
-        -156,-26: RMCAreaBosenmoriBashoDrowningCrow
-        -156,-25: RMCAreaBosenmoriBashoDrowningCrow
-        -156,-24: RMCAreaBosenmoriBashoDrowningCrow
-        -156,-23: RMCAreaBosenmoriBashoDrowningCrow
-        -156,-22: RMCAreaBosenmoriBashoDrowningCrow
-        -156,-21: RMCAreaBosenmoriBashoDrowningCrow
-        -156,-20: RMCAreaBosenmoriBashoDrowningCrow
-        -156,-19: RMCAreaBosenmoriBashoDrowningCrow
-        -156,-18: RMCAreaBosenmoriBashoDrowningCrow
-        -156,-17: RMCAreaBosenmoriBashoDrowningCrow
-        -156,-16: RMCAreaBosenmoriBashoDrowningCrow
+        -156,-26: RMCAreaBosenmoriBashoSouthWestSector
+        -156,-25: RMCAreaBosenmoriBashoSouthWestSector
+        -156,-24: RMCAreaBosenmoriBashoSouthWestSector
+        -156,-23: RMCAreaBosenmoriBashoSouthWestSector
+        -156,-22: RMCAreaBosenmoriBashoSouthWestSector
+        -156,-21: RMCAreaBosenmoriBashoSouthWestSector
+        -156,-20: RMCAreaBosenmoriBashoSouthWestSector
+        -156,-19: RMCAreaBosenmoriBashoSouthWestSector
+        -156,-18: RMCAreaBosenmoriBashoSouthWestSector
+        -156,-17: RMCAreaBosenmoriBashoSouthWestSector
+        -156,-16: RMCAreaBosenmoriBashoSouthWestSector
         -156,-15: RMCAreaBosenmoriBashoSouthWestSector
         -156,-14: RMCAreaBosenmoriBashoSouthWestSector
         -156,-13: RMCAreaBosenmoriBashoSouthWestSector
@@ -14659,32 +14659,32 @@ entities:
         -150,-88: RMCAreaBosenmoriBashoSouthWestSector
         -150,-87: RMCAreaBosenmoriBashoSouthWestSector
         -150,-86: RMCAreaBosenmoriBashoSouthWestSector
-        -150,-85: RMCAreaBosenmoriBashoCorporateDome
-        -150,-84: RMCAreaBosenmoriBashoCorporateDome
-        -150,-83: RMCAreaBosenmoriBashoCorporateDome
-        -150,-82: RMCAreaBosenmoriBashoCorporateDome
-        -150,-81: RMCAreaBosenmoriBashoCorporateDome
-        -150,-80: RMCAreaBosenmoriBashoCorporateDome
-        -150,-79: RMCAreaBosenmoriBashoCorporateDome
-        -150,-78: RMCAreaBosenmoriBashoCorporateDome
-        -150,-77: RMCAreaBosenmoriBashoCorporateDome
-        -150,-76: RMCAreaBosenmoriBashoCorporateDome
-        -150,-75: RMCAreaBosenmoriBashoCorporateDome
-        -150,-74: RMCAreaBosenmoriBashoCorporateDome
-        -150,-73: RMCAreaBosenmoriBashoCorporateDome
-        -150,-72: RMCAreaBosenmoriBashoCorporateDome
-        -150,-71: RMCAreaBosenmoriBashoCorporateDome
-        -150,-70: RMCAreaBosenmoriBashoCorporateDome
-        -150,-69: RMCAreaBosenmoriBashoCorporateDome
-        -150,-68: RMCAreaBosenmoriBashoDrowningCrow
-        -150,-67: RMCAreaBosenmoriBashoDrowningCrow
-        -150,-66: RMCAreaBosenmoriBashoDrowningCrow
-        -150,-65: RMCAreaBosenmoriBashoDrowningCrow
-        -150,-64: RMCAreaBosenmoriBashoLivingSector
-        -150,-63: RMCAreaBosenmoriBashoLivingSector
-        -150,-62: RMCAreaBosenmoriBashoLivingSector
-        -150,-61: RMCAreaBosenmoriBashoLivingSector
-        -150,-60: RMCAreaBosenmoriBashoLivingSector
+        -150,-85: RMCAreaBosenmoriBashoLZ2
+        -150,-84: RMCAreaBosenmoriBashoLZ2
+        -150,-83: RMCAreaBosenmoriBashoLZ2
+        -150,-82: RMCAreaBosenmoriBashoLZ2
+        -150,-81: RMCAreaBosenmoriBashoLZ2
+        -150,-80: RMCAreaBosenmoriBashoLZ2
+        -150,-79: RMCAreaBosenmoriBashoLZ2
+        -150,-78: RMCAreaBosenmoriBashoLZ2
+        -150,-77: RMCAreaBosenmoriBashoLZ2
+        -150,-76: RMCAreaBosenmoriBashoLZ2
+        -150,-75: RMCAreaBosenmoriBashoLZ2
+        -150,-74: RMCAreaBosenmoriBashoLZ2
+        -150,-73: RMCAreaBosenmoriBashoLZ2
+        -150,-72: RMCAreaBosenmoriBashoLZ2
+        -150,-71: RMCAreaBosenmoriBashoLZ2
+        -150,-70: RMCAreaBosenmoriBashoLZ2
+        -150,-69: RMCAreaBosenmoriBashoLZ2
+        -150,-68: RMCAreaBosenmoriBashoLZ2
+        -150,-67: RMCAreaBosenmoriBashoLZ2
+        -150,-66: RMCAreaBosenmoriBashoLZ2
+        -150,-65: RMCAreaBosenmoriBashoLZ2
+        -150,-64: RMCAreaBosenmoriBashoLZ2
+        -150,-63: RMCAreaBosenmoriBashoLZ2
+        -150,-62: RMCAreaBosenmoriBashoLZ2
+        -150,-61: RMCAreaBosenmoriBashoLZ2
+        -150,-60: RMCAreaBosenmoriBashoLZ2
         -150,-59: RMCAreaBosenmoriBashoSouthWestSector
         -150,-58: RMCAreaBosenmoriBashoSouthWestSector
         -150,-57: RMCAreaBosenmoriBashoSouthWestSector
