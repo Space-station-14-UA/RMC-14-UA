@@ -1,9 +1,17 @@
 ﻿- type: entity
-  parent: RMCBaseTurret
+  parent: RMCSentryPremade # Mriya. RMCBaseTurret в оригіналі
   id: RMCTurretAlmayer
-  name: UN-635C static gauss turret
-  description: A fully-automated defence turret with mid-range targeting capabilities. Armed with a modified M32-S Autocannon and an internal belt feed and modified for UN warship use.
+  name: ОН 635С статична вартова турель
+  description: Повністю автономна оборонна турель, що здатна вкрай ефективно знищувати ворогів на близько-середній дистанції. Оснащена модифікованою автогарматою М32-С та внутрішнім майже нескінченим запасом амуніції.
   components:
+  # Mriya start. Бо змінили перент
+  - type: Sprite
+    sprite: _RMC14/Objects/Weapons/Sentries/sentry.rsi
+    drawdepth: Mobs
+    noRot: false
+    layers:
+    - state: normal_uac_sentry_on
+  # Mriya end
   - type: InteractionPopup
     interactDelay: 0.2
     successChance: 0.8
@@ -14,7 +22,7 @@
   - type: Corrodible
     isCorrodible: false
   - type: Gun
-    fireRate: 1.5 # Mriya. 2.5 в оригіналі, нерф, поки їм хоча б не повернуть дамаг від плювків
+    fireRate: 2.5
   - type: BallisticAmmoProvider
     cycleable: false
     proto: RMCCartridgeSentry
@@ -55,8 +63,8 @@
 - type: entity
   parent: BaseStructure
   id: RMCDeployerSentry
-  name: sentry deployment system
-  description: A box that deploys a sentry turret.
+  name: система розгортання турелі
+  description: Бокс, який дозволяє розгорнути вартову турель за потреби.
   components:
   - type: Transform
     anchored: true

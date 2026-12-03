@@ -7,7 +7,7 @@
   id: MRMobMothroach
   name: тарганоміль
   description: Це чарівно-пустотливий побічний продукт численних спроб генетично змішати молей з тарганами. Бззз!
-  suffix: Мрія, Ніаножук
+  suffix: Мрія. Ніаножук
   components:
   - type: GhostRole
     prob: 0
@@ -33,18 +33,26 @@
   - type: UserIFF
     factions:
     - FactionMarine
+  - type: RemoveComponents # ТОДО. Дай їм що їсти
+    components:
+    - type: Hunger
+    - type: Thirst
 
 - type: entity
   parent: MRMobMothroach
   id: MRMobMothroachSynth
   name: синтетична тарганоміль
   description: "Це чарівно-пустотливий побічний продукт розробки синтетиків у вигляді ніан. Роботичне бззз!\nМає ледь помітний напис \"Прототип Люнет\" на лівому крилі."
-  suffix: Мрія, Ніаножук, Адмеме
+  suffix: Мрія. Ніаножук, Адмеме
   components:
   - type: Sprite
     sprite: _Mriya/Mobs/Pets/synth_mothroach.rsi
   - type: Clothing
     sprite: _Mriya/Mobs/Pets/synth_mothroach.rsi
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      500: Dead
   - type: Synth
   - type: CMArmor # Так, її не знищити
     immuneToAP: true
@@ -61,16 +69,14 @@
       - Marine
   - type: StaminaDamageOnHit
     damage: 100
-  - type: MeleeRequiresSkill # Щоб не могли бити нею
-    skills:
-      RMCSkillPolice: 3
-  - type: Skills
+  - type: MeleeRequiresSkill # Нею можуть бити лише синти 3-го покоління. ТОДО: зробити якось окреме приховане покоління для цієї істоти
     skills:
       RMCSkillPolice: 3
   - type: TacticalMapIcon
     icon:
       sprite: /Textures/_RMC14/Interface/map_blips.rsi
       state: synth
+  - type: Hands
   - type: Puller
     needsHands: false
   - type: VentCrawler
@@ -81,6 +87,7 @@
     - English
     - French
     - Japanese
+    - Scandinavian
     - German
     - Chinese
     - Spanish
@@ -91,6 +98,7 @@
     - English
     - French
     - Japanese
+    - Scandinavian
     - German
     - Chinese
     - Spanish
@@ -183,7 +191,7 @@
     - Synth
   - type: WarpPoint
     follow: true
-    location: Люнет
+    location: Тварина – Люнет
   - type: RemoveComponents
     components:
     - type: Destructible # Щоб не розривало на шмаття
@@ -221,7 +229,7 @@
       45: Critical
       50: Dead
   - type: WarpPoint
-    location: Нокс
+    location: Тварина – Нокс
   - type: UserIFF # Кішка мусить жити
     factions:
     - FactionMarine
@@ -249,7 +257,7 @@
   - type: Clothing
     equippedPrefix: item-cat2
   - type: WarpPoint
-    location: Люкс
+    location: Тварина – Люкс
 
 # Спавнера
 - type: entity

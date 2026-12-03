@@ -1,0 +1,143 @@
+- type: contactStoreEntry
+  id: MRContactStoreEngineeringUpgrade
+  proto: RMCEngineeringUpgrade
+  category: MRContactStoreEngineering
+  price: 50
+
+- type: contactStoreEntry
+  id: MRContactStoreSentryConstruct
+  proto: RMCSentry
+  category: MRContactStoreEngineering
+  price: 100
+
+- type: contactStoreEntry
+  id: MRContactStoreSentryFire
+  proto: RMCSentryFire
+  category: MRContactStoreEngineering
+  price: 100
+
+- type: contactStoreEntry
+  id: MRContactStoreSentryTesla
+  proto: RMCTesla
+  category: MRContactStoreEngineering
+  price: 100
+
+- type: contactStoreEntry
+  id: MRContactStoreSteel
+  proto: CMSheetMetal50
+  category: MRContactStoreEngineering
+  price: 25
+
+- type: contactStoreEntry
+  id: MRContactStorePlasteel
+  proto: CMSheetPlasteel50
+  category: MRContactStoreEngineering
+  price: 25
+
+- type: contactStoreEntry
+  id: MRContactStoreBarbedWire
+  proto: BarbedWire15
+  category: MRContactStoreEngineering
+  price: 25
+
+- type: contactStoreEntry
+  id: MRContactStoreToolboxMechanical
+  proto: RMCToolboxMechanicalGreenFilled
+  category: MRContactStoreEngineering
+  price: 15 
+
+- type: contactStoreEntry
+  id: MRContactStorePamphletEngineer
+  proto: CMPamphletEngineer
+  category: MRContactStoreEngineering
+  price: 100
+
+- type: contactStoreEntry
+  id: MRContactStoreMagazineSentry
+  proto: RMCMagazineSentry
+  category: MRContactStoreEngineering
+  price: 20
+
+- type: contactStoreEntry
+  id: MRContactStoreMagazineSentryShotgun
+  proto: RMCMagazineSentryShotgun
+  category: MRContactStoreEngineering
+  price: 20
+
+- type: contactStoreEntry
+  id: MRContactStoreMagazineSentryFire
+  proto: RMCMagazineSentryFire
+  category: MRContactStoreEngineering
+  price: 20
+
+- type: contactStoreEntry
+  id: MRContactStoreMagazineSentryFireBlue
+  proto: RMCMagazineSentryFireBlue
+  category: MRContactStoreEngineering
+  price: 20
+
+- type: contactStoreEntry
+  id: MRContactStoreMagazineSentryFireSmoke
+  proto: RMCMagazineSentryFireSmoke
+  category: MRContactStoreEngineering
+  price: 20
+
+- type: contactStoreEntry
+  id: MRContactStoreM2CCase
+  proto: RMCM2CCase
+  category: MRContactStoreEngineering
+  price: 90
+
+- type: contactStoreEntry
+  id: MRContactStoreML66DCase
+  proto: RMCML66DCase
+  category: MRContactStoreEngineering
+  price: 90
+
+- type: contactStoreEntry
+  id: MRContactStorePowerCellCrap
+  proto: RMCPowerCellCrap
+  category: MRContactStoreEngineering
+  price: 5
+
+- type: contactStoreEntry
+  id: MRContactStorePowerCell
+  proto: RMCPowerCell
+  category: MRContactStoreEngineering
+  price: 10
+
+- type: contactStoreEntry
+  id: MRContactStorePowerCellHigh
+  proto: RMCPowerCellHigh
+  category: MRContactStoreEngineering
+  price: 15
+
+- type: contactStoreEntry
+  id: MRContactStoreFulton
+  proto: RMCFulton20
+  category: MRContactStoreEngineering
+  price: 50
+
+- type: contactStoreEntry
+  id: MRContactStoreIntelDetector
+  proto: RMCIntelDetector
+  category: MRContactStoreEngineering
+  price: 50
+
+- type: contactStoreEntry
+  id: MRContactStoreFoldingBarricadesMB6x3
+  proto: CMFoldingBarricadesMB6x3
+  category: MRContactStoreEngineering
+  price: 50
+
+- type: contactStoreEntry
+  id: MRContactStoreBoxPackFlare
+  proto: RMCBoxPackFlare
+  category: MRContactStoreEngineering
+  price: 27
+
+- type: contactStoreEntry
+  id: MRContactStoreBoxPackFlareCAS
+  proto: RMCBoxPackFlareCAS
+  category: MRContactStoreEngineering
+  price: 27

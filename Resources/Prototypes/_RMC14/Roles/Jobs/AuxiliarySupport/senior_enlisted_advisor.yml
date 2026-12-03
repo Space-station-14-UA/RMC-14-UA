@@ -4,7 +4,7 @@
   name: cm-job-name-senior-enlisted-advisor
   description: cm-job-description-senior-enlisted-advisor
   playTimeTracker: CMJobSeniorEnlistedAdvisor
-#  requirements: – MR. Якщо ми даємо людині вайтліст, то вона вже достатньо награла
+#  requirements: – Mriya. Якщо ми даємо людині вайтліст, то вона вже достатньо награла
 #  - !type:DepartmentTimeRequirement
 #    department: CMSquad
 #    time: 54000 # 15 hours
@@ -62,9 +62,9 @@
         RMCSkillEndurance: 2
         RMCSkillEngineer: 2
         RMCSkillFirearms: 2
-        RMCSkillFireman: 2
+        RMCSkillFireman: 3 # Mriya. 2 в оригіналі
         RMCSkillIntel: 2
-        RMCSkillJtac: 3
+        RMCSkillJtac: 4 # Mriya. 3 в оригіналі
         RMCSkillLeadership: 2
         RMCSkillMedical: 3
         RMCSkillOverwatch: 1

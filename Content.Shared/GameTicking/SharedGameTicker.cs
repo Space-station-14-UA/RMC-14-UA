@@ -80,9 +80,13 @@ namespace Content.Shared.GameTicking
     public sealed class TickerConnectionStatusEvent : EntityEventArgs
     {
         public TimeSpan RoundStartTimeSpan { get; }
-        public TickerConnectionStatusEvent(TimeSpan roundStartTimeSpan)
+        // Mriya start. Для інфо панелі
+        public bool IsRoundStarted { get; } 
+        public TickerConnectionStatusEvent(TimeSpan roundStartTimeSpan, bool isRoundStarted)
+        // Mriya end
         {
             RoundStartTimeSpan = roundStartTimeSpan;
+            IsRoundStarted = isRoundStarted; // Mriya. Для інфо панелі
         }
     }
 
@@ -113,9 +117,34 @@ namespace Content.Shared.GameTicking
     {
         public string TextBlob { get; }
 
-        public TickerLobbyInfoEvent(string textBlob)
+    // Mriya start. Раунд, кількість гравців, карта, планета, режим гри - для інфо панелі.
+        public int RoundId { get; }
+
+        public int PlayerCount { get; }
+
+        public string MapName { get; }
+
+        public string PlanetName { get; }
+
+        public string GamemodeTitle { get; }
+
+        public TickerLobbyInfoEvent(
+            string textBlob,
+            int roundId,
+            int playerCount,
+            string mapName,
+            string planetName,
+            string gamemodeTitle)
+    // Mriya end
         {
             TextBlob = textBlob;
+            // Mriya start
+            RoundId = roundId;
+            PlayerCount = playerCount;
+            MapName = mapName;
+            PlanetName = planetName;
+            GamemodeTitle = gamemodeTitle;
+            // Mriya end
         }
     }
 
@@ -193,6 +222,7 @@ namespace Content.Shared.GameTicking
         public int RoundId { get; }
         public int PlayerCount { get; }
         public RoundEndPlayerInfo[] AllPlayersEndInfo { get; }
+        public RoundEndAwardInfo[] Awards { get; } // Mriya. Нагороди раунду
 
         /// <summary>
         /// Sound gets networked due to how entity lifecycle works between client / server and to avoid clipping.
@@ -206,7 +236,8 @@ namespace Content.Shared.GameTicking
             int roundId,
             int playerCount,
             RoundEndPlayerInfo[] allPlayersEndInfo,
-            ResolvedSoundSpecifier? restartSound)
+            ResolvedSoundSpecifier? restartSound,
+            RoundEndAwardInfo[]? awards = null) // Mriya. Додано нагороди раунду
         {
             GamemodeTitle = gamemodeTitle;
             RoundEndText = roundEndText;
@@ -215,8 +246,35 @@ namespace Content.Shared.GameTicking
             PlayerCount = playerCount;
             AllPlayersEndInfo = allPlayersEndInfo;
             RestartSound = restartSound;
+    // Mriya start. Інформація про нагороду раунду
+            Awards = awards ?? Array.Empty<RoundEndAwardInfo>();
+        }
+
+        [Serializable, NetSerializable, DataDefinition]
+        public partial struct RoundEndAwardInfo
+        {
+            public string Title;
+
+            [DataField]
+            public string Description;
+
+            [DataField]
+            public NetEntity? PlayerNetEntity;
         }
     }
+
+    public sealed class RoundEndAwardsEvent : EntityEventArgs
+    {
+        public RoundEndMessageEvent.RoundEndPlayerInfo[] Players { get; }
+
+        public List<RoundEndMessageEvent.RoundEndAwardInfo> Awards { get; } = new();
+
+        public RoundEndAwardsEvent(RoundEndMessageEvent.RoundEndPlayerInfo[] players)
+        {
+            Players = players;
+        }
+    }
+    // Mriya end
 
     [Serializable, NetSerializable]
     public enum PlayerGameStatus : sbyte

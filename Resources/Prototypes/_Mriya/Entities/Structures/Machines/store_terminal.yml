@@ -1,0 +1,41 @@
+# Store terminal
+- type: entity
+  id: MRContactStoreTerminal
+  parent: BaseStructure
+  name: термінал постачання
+  description: Обмінює є-бали на спорядження.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 60
+        layer:
+        - MobMask
+  - type: Sprite
+    sprite: _RMC14/Structures/Machines/computer.rsi
+    state: retro
+  - type: Clickable
+  - type: InteractionOutline
+  - type: ContactStore
+  - type: ActivatableUI
+    key: enum.ContactStoreUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.ContactStoreUiKey.Key:
+        type: ContactStoreBoundUserInterface
+  - type: MarineMapTracked
+  - type: TacticalMapTracked
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      state: asrs
+  - type: ContactCasino

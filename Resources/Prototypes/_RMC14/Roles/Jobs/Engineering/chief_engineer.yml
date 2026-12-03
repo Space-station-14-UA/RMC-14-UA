@@ -33,7 +33,7 @@
         RMCSkillEndurance: 1
         RMCSkillEngineer: 3
         RMCSkillFirearms: 1
-        RMCSkillFireman: 1
+        RMCSkillFireman: 2 # Mriya. 1 в оригіналі
         RMCSkillIntel: 1
         RMCSkillJtac: 4
         RMCSkillLeadership: 3
@@ -42,7 +42,7 @@
         RMCSkillOverwatch: 1
         RMCSkillPolice: 1
         RMCSkillPowerLoader: 2
-        RMCSkillVehicles: 1
+        RMCSkillVehicles: 2 # Mriya. 1 в оригіналі
     - type: CMVendorUser
       id: CMChiefEngineer
       points: 45
