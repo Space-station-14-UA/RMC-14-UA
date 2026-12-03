@@ -181,6 +181,9 @@ public sealed class RMCFoldingBarricadeSystem : EntitySystem
 
         Dirty(ent);
 
+        // Mriya start. Трекер ремонту
+        RaiseLocalEvent(new PlayerRepairedBarricadeEvent(args.User));
+        // Mriya end
         var selfMsg = Loc.GetString("rmc-repairable-finish-self", ("target", ent));
         var othersMsg = Loc.GetString("rmc-repairable-finish-others", ("user", args.User), ("target", ent));
         _popup.PopupPredicted(selfMsg, othersMsg, args.User, args.User);

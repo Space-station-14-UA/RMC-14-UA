@@ -171,6 +171,15 @@ public sealed class ContactEconomySystem : EntitySystem
         return _terminalsActivated.GetValueOrDefault(user);
     }
 
+    // Фо Потейтоїд фром Гусь: рядки далі - для гібридизації досягнення казначея, аби працювало на два режима
+    public void RecordEarned(NetUserId user, int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        _earned[user] = _earned.GetValueOrDefault(user) + amount;
+    }
+
     public int GetBalance(EntityUid player)
     {
         return TryGetUser(player, out var user) ? GetBalance(user) : 0;

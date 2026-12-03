@@ -21,9 +21,12 @@ using Content.Shared.Doors.Components;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
+using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Projectiles;
+using Content.Shared.Throwing;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Standing;
@@ -56,12 +59,14 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
     [Dependency] private readonly AutoEmoteSystem _autoEmote = default!;
     [Dependency] private readonly EmoteOnDamageSystem _emoteOnDamage = default!;
     [Dependency] private readonly MriyaZombieSpawnerSystem _spawner = default!;
+    [Dependency] private readonly MriyaZombieEconomySystem _economy = default!;
     [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
     [Dependency] private readonly SharedCombatModeSystem _combat = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly DoorSystem _doors = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private readonly SharedMindSystem _mind = default!;
 
     private static readonly ProtoId<SoundCollectionPrototype> ZombieSounds = "ZombieScreams";
 
@@ -140,6 +145,9 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
         EnsureComp<TimedDespawnComponent>(ent).Lifetime = 5 * 60f;
 
         _spawner.OnZombieDied(ent);
+
+        var killer = ResolvePlayerAttacker(args.Origin) ?? ent.Comp.LastAttacker;
+        _economy.OnZombieKilled(ent.Owner, killer);
     }
 
     public override void Update(float frameTime)
@@ -336,6 +344,9 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
         if (!args.DamageIncreased || args.DamageDelta == null)
             return;
 
+        if (ResolvePlayerAttacker(args.Origin) is { } attacker)
+            comp.LastAttacker = attacker;
+
         if (HasComp<MobStateComponent>(uid) && _mobState.IsDead(uid))
             return;
 
@@ -413,6 +424,19 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
         }
 
         return false;
+    }
+
+    private EntityUid? ResolvePlayerAttacker(EntityUid? origin)
+    {
+        if (origin is not { } source)
+            return null;
+
+        if (TryComp<ProjectileComponent>(source, out var projectile) && projectile.Shooter is { } shooter)
+            source = shooter;
+        else if (TryComp<ThrownItemComponent>(source, out var thrown) && thrown.Thrower is { } thrower)
+            source = thrower;
+
+        return _mind.TryGetMind(source, out _, out _) ? source : null;
     }
 
     private bool TrySeverRandomLimb(Entity<MriyaZombieNPCComponent> ent)

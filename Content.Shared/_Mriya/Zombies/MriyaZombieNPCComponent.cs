@@ -10,4 +10,6 @@ public sealed partial class MriyaZombieNPCComponent : Component
 
     [DataField, AutoNetworkedField]
     public float AccumulatedDamage;
+
+    public EntityUid? LastAttacker;
 }
