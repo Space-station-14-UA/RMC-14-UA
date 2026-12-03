@@ -31,6 +31,7 @@
             <BoxContainer Name="CategoryTabs" Orientation="Horizontal" Margin="0 12 0 0"/>
             <BoxContainer Orientation="Horizontal" Margin="0 18 0 0" HorizontalExpand="True">
                 <Label Name="ItemNameLabel" HorizontalExpand="True" VerticalAlignment="Center" ClipText="True"/>
+                <LineEdit Name="SearchBox" PlaceHolder="Пошук" MinWidth="140" VerticalAlignment="Center" Margin="0 0 8 0"/>
                 <Label Name="ItemPriceLabel" VerticalAlignment="Center" Margin="0 0 8 0"/>
                 <Button Name="BuyButton" Text="+ КУПИТИ"/>
             </BoxContainer>

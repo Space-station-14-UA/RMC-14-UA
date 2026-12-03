@@ -92,6 +92,7 @@ public sealed partial class ATMWindow : DefaultWindow
         StyleButton(PrevButton, _buttonBox, Mint);
         StyleButton(NextButton, _buttonBox, Mint);
         WithdrawAmount.StyleBoxOverride = _lineEditBox;
+        SearchBox.StyleBoxOverride = _lineEditBox;
 
         Logo.Texture = cache.GetResource<TextureResource>("/Textures/_Mriya/Interface/Logo/weyland-yamada.png").Texture;
         Logo.TextureScale = new Vector2(0.32f, 0.32f);
@@ -101,6 +102,11 @@ public sealed partial class ATMWindow : DefaultWindow
         BuyButton.OnPressed += _ => Buy();
         PrevButton.OnPressed += _ => Cycle(-1);
         NextButton.OnPressed += _ => Cycle(1);
+        SearchBox.OnTextChanged += _ =>
+        {
+            _entry = 0;
+            RefreshEntry();
+        };
     }
 
     private static StyleBoxFlat MakeBox(Color background, Color border, float horizontal, float vertical)
@@ -128,14 +134,11 @@ public sealed partial class ATMWindow : DefaultWindow
 
     private void Buy()
     {
-        if (_state == null || _category < 0 || _category >= _state.Categories.Count)
+        var filtered = GetFilteredEntries();
+        if (_entry < 0 || _entry >= filtered.Count)
             return;
 
-        var entries = _state.Categories[_category].Entries;
-        if (_entry < 0 || _entry >= entries.Count)
-            return;
-
-        OnBuy?.Invoke(_category, _entry);
+        OnBuy?.Invoke(_category, filtered[_entry].Original);
     }
 
     private void Withdraw()
@@ -148,15 +151,30 @@ public sealed partial class ATMWindow : DefaultWindow
 
     private void Cycle(int direction)
     {
-        if (_state == null || _category < 0 || _category >= _state.Categories.Count)
-            return;
-
-        var count = _state.Categories[_category].Entries.Count;
+        var count = GetFilteredEntries().Count;
         if (count == 0)
             return;
 
         _entry = ((_entry + direction) % count + count) % count;
         RefreshEntry();
+    }
+
+    private List<(int Original, ATMBuiEntry Entry)> GetFilteredEntries()
+    {
+        var result = new List<(int Original, ATMBuiEntry Entry)>();
+        if (_state == null || _category < 0 || _category >= _state.Categories.Count)
+            return result;
+
+        var entries = _state.Categories[_category].Entries;
+        var query = SearchBox?.Text?.Trim() ?? string.Empty;
+
+        for (var i = 0; i < entries.Count; i++)
+        {
+            if (query.Length == 0 || entries[i].Name.Contains(query, StringComparison.OrdinalIgnoreCase))
+                result.Add((i, entries[i]));
+        }
+
+        return result;
     }
 
     public void SetState(ATMBuiState state)
@@ -172,8 +190,7 @@ public sealed partial class ATMWindow : DefaultWindow
         if (_category >= state.Categories.Count)
             _category = 0;
 
-        var entryCount = state.Categories.Count > 0 ? state.Categories[_category].Entries.Count : 0;
-        if (_entry >= entryCount)
+        if (_entry >= GetFilteredEntries().Count)
             _entry = 0;
 
         RefreshTabs();
@@ -225,8 +242,8 @@ public sealed partial class ATMWindow : DefaultWindow
         if (_state == null || _category < 0 || _category >= _state.Categories.Count)
             return;
 
-        var entries = _state.Categories[_category].Entries;
-        if (entries.Count == 0)
+        var filtered = GetFilteredEntries();
+        if (filtered.Count == 0)
         {
             ItemNameLabel.Text = "// НЕМАЄ ТОВАРІВ //";
             ItemPriceLabel.Text = string.Empty;
@@ -236,10 +253,13 @@ public sealed partial class ATMWindow : DefaultWindow
             return;
         }
 
-        var entry = entries[_entry];
+        if (_entry >= filtered.Count)
+            _entry = filtered.Count - 1;
+
+        var entry = filtered[_entry].Entry;
         ItemNameLabel.Text = entry.Name.ToUpperInvariant();
         ItemPriceLabel.Text = $"${entry.Cost}";
-        StatusLabel.Text = $"[ {_entry + 1} / {entries.Count} ]";
+        StatusLabel.Text = $"[ {_entry + 1} / {filtered.Count} ]";
 
         Preview.Textures = PreviewResolver?.Invoke(entry.Preview) ?? new List<Texture>();
 
