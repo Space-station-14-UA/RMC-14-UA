@@ -441,7 +441,10 @@
   - WeaponNailgun
   storage:
     back:
-    - RMCBoxMagazineSMGNailgun
+    - RMCMagazineSMGNailgun
+    - RMCMagazineSMGNailgun
+    - RMCMagazineSMGNailgun
+    - RMCMagazineSMGNailgun
     - RMCSentry
     - RMCSentryLaptop
 
@@ -479,8 +482,8 @@
   storage:
     back:
     - RMCTankFlamer
-    - FoodBoxPizzaFilled
-    - FoodBoxPizzaFilled
+    - RMCFoodPizzaMargheritaFull
+    - RMCFoodPizzaMeatFull
 
 - type: startingGear
   id: MRGearZombieSpecialAgent
