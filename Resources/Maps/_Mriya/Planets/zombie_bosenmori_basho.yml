@@ -5,7 +5,7 @@ meta:
   forkId: rmc14
   forkVersion: 411bffbd0e444bdca64d9ab518e28006dd1595fa
   time: 10/27/2026 17:57:45
-  entityCount: 22350
+  entityCount: 22376
 maps:
 - 1
 grids:
@@ -354,7 +354,7 @@ entities:
           version: 7
         -10,-7:
           ind: -10,-7
-          tiles: AgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAACAAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAsAAAAAAAANAAAAAAAADQAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAMAAAAAAAADQAAAAAAAA0AAAAAAAANAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAOAAAAAAAADgAAAAAAAA0AAAAAAAANAAAAAAAADQAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAANAAAAAAAADQAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAABQAAAAAAAAUAAAAAAAAFAAAAAAAABUAAAAAAAAUAAAAAAAAFAAAAAAAABQAAAAAAAAUAAAAAAAAIAAAAAAAAA0AAAAAAAANAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAUAAAAAAAAFAAAAAAAABQAAAAAAAAVAAAAAAAAFAAAAAAAABQAAAAAAAAUAAAAAAAAFAAAAAAAACAAAAAAAAAgAAAAAAAADQAAAAAAAA0AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAAFAAAAAAAABQAAAAAAAAUAAAAAAAAFQAAAAAAABQAAAAAAAAUAAAAAAAAFAAAAAAAABQAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAANAAAAAAAADQAAAAAAAA0AAAAAAAANAAAAAAAADQAAAAAAABQAAAAAAAAUAAAAAAAAFAAAAAAAABUAAAAAAAAUAAAAAAAAFAAAAAAAABQAAAAAAAAUAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAADQAAAAAAAA0AAAAAAAANAAAAAAAADQAAAAAAAA0AAAAAAAAXAAAAAAAAFwAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAABcAAAAAAAAXAAAAAAAAFQAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAA0AAAAAAAANAAAAAAAADQAAAAAAAA0AAAAAAAANAAAAAAAAGAAAAAAAABgAAAAAAAAZAAAAAAAAGQAAAAAAABkAAAAAAAAYAAAAAAAAGAAAAAAAABoAAAAAAAAXAAAAAAAAFwAAAAAAABcAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAABsAAAAAAAAcAAAAAAAAHQAAAAAAAB0AAAAAAAAdAAAAAAAAGwAAAAAAAA8AAAAAAAAaAAAAAAAAFwAAAAAAABcAAAAAAAAXAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAEAAAAAAAABAAAAAAAAAeAAAAAAAAHwAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAB4AAAAAAAAPAAAAAAAAGgAAAAAAABcAAAAAAAAXAAAAAAAAFwAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHgAAAAAAAB8AAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAeAAAAAAAAHwAAAAAAABcAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAANAAAAAAAADQAAAAAAAA0AAAAAAAAMAAAAAAAADAAAAAAAAA==
+          tiles: AgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAsAAAAAAAANAAAAAAAADQAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAMAAAAAAAADQAAAAAAAA0AAAAAAAANAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAOAAAAAAAADgAAAAAAAA0AAAAAAAANAAAAAAAADQAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAANAAAAAAAADQAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAABQAAAAAAAAUAAAAAAAAFAAAAAAAABUAAAAAAAAUAAAAAAAAFAAAAAAAABQAAAAAAAAUAAAAAAAAIAAAAAAAAA0AAAAAAAANAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAUAAAAAAAAFAAAAAAAABQAAAAAAAAVAAAAAAAAFAAAAAAAABQAAAAAAAAUAAAAAAAAFAAAAAAAACAAAAAAAAAgAAAAAAAADQAAAAAAAA0AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAAFAAAAAAAABQAAAAAAAAUAAAAAAAAFQAAAAAAABQAAAAAAAAUAAAAAAAAFAAAAAAAABQAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAANAAAAAAAADQAAAAAAAA0AAAAAAAANAAAAAAAADQAAAAAAABQAAAAAAAAUAAAAAAAAFAAAAAAAABUAAAAAAAAUAAAAAAAAFAAAAAAAABQAAAAAAAAUAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAADQAAAAAAAA0AAAAAAAANAAAAAAAADQAAAAAAAA0AAAAAAAAXAAAAAAAAFwAAAAAAABUAAAAAAAAVAAAAAAAAFQAAAAAAABcAAAAAAAAXAAAAAAAAFQAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAA0AAAAAAAANAAAAAAAADQAAAAAAAA0AAAAAAAANAAAAAAAAGAAAAAAAABgAAAAAAAAZAAAAAAAAGQAAAAAAABkAAAAAAAAYAAAAAAAAGAAAAAAAABoAAAAAAAAXAAAAAAAAFwAAAAAAABcAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAABsAAAAAAAAcAAAAAAAAHQAAAAAAAB0AAAAAAAAdAAAAAAAAGwAAAAAAAA8AAAAAAAAaAAAAAAAAFwAAAAAAABcAAAAAAAAXAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAEAAAAAAAABAAAAAAAAAeAAAAAAAAHwAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAB4AAAAAAAAPAAAAAAAAGgAAAAAAABcAAAAAAAAXAAAAAAAAFwAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAHgAAAAAAAB8AAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAeAAAAAAAAHwAAAAAAABcAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAANAAAAAAAADQAAAAAAAA0AAAAAAAAMAAAAAAAADAAAAAAAAA==
           version: 7
         -9,-7:
           ind: -9,-7
@@ -702,7 +702,7 @@ entities:
           version: 7
         -11,1:
           ind: -11,1
-          tiles: EgAAAAAAABIAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAEgAAAAAAABIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAABIAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAADAAAAAAAAAwAAAAAAAASAAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAAwAAAAAAAASAAAAAAAAEgAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAAMAAAAAAAAEgAAAAAAABIAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAADAAAAAAAAAwAAAAAAAASAAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAASAAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAB5AAAAAAAAEgAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAABIAAAAAAAASAAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAEgAAAAAAABIAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAB5AAAAAAAAAgAAAAAAAAIAAAAAAAASAAAAAAAAEgAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAABIAAAAAAAASAAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAEgAAAAAAABIAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAASAAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAA==
+          tiles: EgAAAAAAABIAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAEgAAAAAAABIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAABIAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAADAAAAAAAAAwAAAAAAAASAAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAAwAAAAAAAASAAAAAAAAEgAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAAMAAAAAAAAEgAAAAAAABIAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAADAAAAAAAAAwAAAAAAAASAAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAASAAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAB5AAAAAAAAEgAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAADwAAAAAAAD1AAAAAAAA9QAAAAAAAPUAAAAAAAA8AAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAABIAAAAAAAASAAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAA8AAAAAAAA9QAAAAAAAPUAAAAAAAD1AAAAAAAAPAAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAEgAAAAAAABIAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAB5AAAAAAAAAgAAAAAAAAIAAAAAAAASAAAAAAAAEgAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAABIAAAAAAAASAAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAEgAAAAAAABIAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAASAAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAHkAAAAAAAB5AAAAAAAAeQAAAAAAAA==
           version: 7
         -10,1:
           ind: -10,1
@@ -1095,6 +1095,7 @@ entities:
             49: -108,-64
             92: -100,-41
             93: -99,-41
+            123: -167,26
         - node:
             color: '#FFFFFFFF'
             id: RMCDecalSiding10
@@ -1102,6 +1103,7 @@ entities:
             9: -87,-71
             26: -109,-62
             87: -101,-44
+            119: -168,25
         - node:
             color: '#FFFFFFFF'
             id: RMCDecalSiding13
@@ -1130,6 +1132,12 @@ entities:
             81: -170,-47
             94: -100,-44
             95: -99,-44
+            108: -138,-88
+            109: -136,-87
+            110: -135,-87
+            111: -134,-87
+            112: -133,-87
+            121: -167,25
         - node:
             color: '#FFFFFFFF'
             id: RMCDecalSiding4
@@ -1155,6 +1163,7 @@ entities:
             12: -86,-67
             29: -106,-64
             85: -98,-41
+            124: -166,26
         - node:
             color: '#FFFFFFFF'
             id: RMCDecalSiding6
@@ -1162,6 +1171,8 @@ entities:
             8: -84,-71
             27: -106,-62
             86: -98,-44
+            107: -137,-88
+            120: -166,25
         - node:
             color: '#FFFFFFFF'
             id: RMCDecalSiding8
@@ -1184,6 +1195,7 @@ entities:
             10: -87,-67
             50: -109,-64
             82: -101,-41
+            122: -168,26
         - node:
             color: '#FFFFFFFF'
             id: RMCDecalWeYaTile1
@@ -9414,13 +9426,13 @@ entities:
         -172,-53: RMCAreaBosenmoriBashoSouthWestSector
         -172,-52: RMCAreaBosenmoriBashoSouthWestSector
         -172,-51: RMCAreaBosenmoriBashoSouthWestSector
-        -172,-50: RMCAreaBosenmoriBashoDrowningCrow
-        -172,-49: RMCAreaBosenmoriBashoDrowningCrow
-        -172,-48: RMCAreaBosenmoriBashoDrowningCrow
-        -172,-47: RMCAreaBosenmoriBashoDrowningCrow
-        -172,-46: RMCAreaBosenmoriBashoDrowningCrow
-        -172,-45: RMCAreaBosenmoriBashoDrowningCrow
-        -172,-44: RMCAreaBosenmoriBashoDrowningCrow
+        -172,-50: RMCAreaBosenmoriBashoSouthWestSector
+        -172,-49: RMCAreaBosenmoriBashoSouthWestSector
+        -172,-48: RMCAreaBosenmoriBashoSouthWestSector
+        -172,-47: RMCAreaBosenmoriBashoSouthWestSector
+        -172,-46: RMCAreaBosenmoriBashoSouthWestSector
+        -172,-45: RMCAreaBosenmoriBashoSouthWestSector
+        -172,-44: RMCAreaBosenmoriBashoSouthWestSector
         -172,-43: RMCAreaBosenmoriBashoSouthWestSector
         -172,-42: RMCAreaBosenmoriBashoSouthWestSector
         -172,-41: RMCAreaBosenmoriBashoSouthWestSector
@@ -12806,13 +12818,13 @@ entities:
         -158,-21: RMCAreaBosenmoriBashoSouthWestSector
         -158,-20: RMCAreaBosenmoriBashoSouthWestSector
         -158,-19: RMCAreaBosenmoriBashoSouthWestSector
-        -158,-18: RMCAreaBosenmoriBashoDrowningCrow
-        -158,-17: RMCAreaBosenmoriBashoDrowningCrow
-        -158,-16: RMCAreaBosenmoriBashoDrowningCrow
-        -158,-15: RMCAreaBosenmoriBashoDrowningCrow
-        -158,-14: RMCAreaBosenmoriBashoDrowningCrow
-        -158,-13: RMCAreaBosenmoriBashoDrowningCrow
-        -158,-12: RMCAreaBosenmoriBashoDrowningCrow
+        -158,-18: RMCAreaBosenmoriBashoSouthWestSector
+        -158,-17: RMCAreaBosenmoriBashoSouthWestSector
+        -158,-16: RMCAreaBosenmoriBashoSouthWestSector
+        -158,-15: RMCAreaBosenmoriBashoSouthWestSector
+        -158,-14: RMCAreaBosenmoriBashoSouthWestSector
+        -158,-13: RMCAreaBosenmoriBashoSouthWestSector
+        -158,-12: RMCAreaBosenmoriBashoSouthWestSector
         -158,-11: RMCAreaBosenmoriBashoSouthWestSector
         -158,-10: RMCAreaBosenmoriBashoSouthWestSector
         -158,-9: RMCAreaBosenmoriBashoSouthWestSector
@@ -15619,15 +15631,15 @@ entities:
         -146,-88: RMCAreaBosenmoriBashoSouthWestSector
         -146,-87: RMCAreaBosenmoriBashoSouthWestSector
         -146,-86: RMCAreaBosenmoriBashoSouthWestSector
-        -146,-85: RMCAreaBosenmoriBashoCorporateDome
-        -146,-84: RMCAreaBosenmoriBashoCorporateDome
-        -146,-83: RMCAreaBosenmoriBashoCorporateDome
-        -146,-82: RMCAreaBosenmoriBashoCorporateDome
-        -146,-81: RMCAreaBosenmoriBashoCorporateDome
-        -146,-80: RMCAreaBosenmoriBashoCorporateDome
-        -146,-79: RMCAreaBosenmoriBashoCorporateDome
-        -146,-78: RMCAreaBosenmoriBashoCorporateDome
-        -146,-77: RMCAreaBosenmoriBashoCorporateDome
+        -146,-85: RMCAreaBosenmoriBashoSouthWestSector
+        -146,-84: RMCAreaBosenmoriBashoSouthWestSector
+        -146,-83: RMCAreaBosenmoriBashoSouthWestSector
+        -146,-82: RMCAreaBosenmoriBashoSouthWestSector
+        -146,-81: RMCAreaBosenmoriBashoSouthWestSector
+        -146,-80: RMCAreaBosenmoriBashoSouthWestSector
+        -146,-79: RMCAreaBosenmoriBashoSouthWestSector
+        -146,-78: RMCAreaBosenmoriBashoSouthWestSector
+        -146,-77: RMCAreaBosenmoriBashoSouthWestSector
         -146,-76: RMCAreaBosenmoriBashoSouthWestSector
         -146,-75: RMCAreaBosenmoriBashoSouthWestSector
         -146,-74: RMCAreaBosenmoriBashoSouthWestSector
@@ -16362,8 +16374,8 @@ entities:
         -143,-65: RMCAreaBosenmoriBashoSouthWestSector
         -143,-64: RMCAreaBosenmoriBashoSouthWestSector
         -143,-63: RMCAreaBosenmoriBashoSouthWestSector
-        -143,-62: RMCAreaBosenmoriBashoSouthWestSector
-        -143,-61: RMCAreaBosenmoriBashoSouthWestSector
+        -143,-62: RMCAreaBosenmoriBashoLivingSector
+        -143,-61: RMCAreaBosenmoriBashoLivingSector
         -143,-60: RMCAreaBosenmoriBashoSouthWestSector
         -143,-59: RMCAreaBosenmoriBashoLivingSector
         -143,-58: RMCAreaBosenmoriBashoLivingSector
@@ -16601,7 +16613,7 @@ entities:
         -142,-66: RMCAreaBosenmoriBashoSouthWestSector
         -142,-65: RMCAreaBosenmoriBashoSouthWestSector
         -142,-64: RMCAreaBosenmoriBashoSouthWestSector
-        -142,-63: RMCAreaBosenmoriBashoSouthWestSector
+        -142,-63: RMCAreaBosenmoriBashoLivingSector
         -142,-62: RMCAreaBosenmoriBashoLivingSector
         -142,-61: RMCAreaBosenmoriBashoLivingSector
         -142,-60: RMCAreaBosenmoriBashoLivingSector
@@ -16841,7 +16853,7 @@ entities:
         -141,-66: RMCAreaBosenmoriBashoSouthWestSector
         -141,-65: RMCAreaBosenmoriBashoSouthWestSector
         -141,-64: RMCAreaBosenmoriBashoSouthWestSector
-        -141,-63: RMCAreaBosenmoriBashoSouthWestSector
+        -141,-63: RMCAreaBosenmoriBashoLivingSector
         -141,-62: RMCAreaBosenmoriBashoLivingSector
         -141,-61: RMCAreaBosenmoriBashoLivingSector
         -141,-60: RMCAreaBosenmoriBashoLivingSector
@@ -38647,7 +38659,7 @@ entities:
         -50,-100: RMCAreaBosenmoriBashoSouthEastSector
         -50,-99: RMCAreaBosenmoriBashoSouthEastSector
         -50,-98: RMCAreaBosenmoriBashoSouthEastSector
-        -50,-97: RMCAreaBosenmoriBashoCargo
+        -50,-97: RMCAreaBosenmoriBashoSouthEastSector
         -50,-96: RMCAreaBosenmoriBashoSouthEastSector
         -50,-95: RMCAreaBosenmoriBashoSouthEastSector
         -50,-94: RMCAreaBosenmoriBashoSouthEastSector
@@ -38657,7 +38669,7 @@ entities:
         -50,-90: RMCAreaBosenmoriBashoSouthEastSector
         -50,-89: RMCAreaBosenmoriBashoSouthEastSector
         -50,-88: RMCAreaBosenmoriBashoSouthEastSector
-        -50,-87: RMCAreaBosenmoriBashoCargo
+        -50,-87: RMCAreaBosenmoriBashoSouthEastSector
         -50,-86: RMCAreaBosenmoriBashoSouthEastSector
         -50,-85: RMCAreaBosenmoriBashoSouthEastSector
         -50,-84: RMCAreaBosenmoriBashoSouthEastSector
@@ -38682,8 +38694,8 @@ entities:
         -50,-65: RMCAreaBosenmoriBashoSouthEastSector
         -50,-64: RMCAreaBosenmoriBashoSouthEastSector
         -50,-63: RMCAreaBosenmoriBashoSouthEastSector
-        -50,-62: RMCAreaBosenmoriBashoCargo
-        -50,-61: RMCAreaBosenmoriBashoCargo
+        -50,-62: RMCAreaBosenmoriBashoSouthEastSector
+        -50,-61: RMCAreaBosenmoriBashoSouthEastSector
         -50,-60: RMCAreaBosenmoriBashoDrowningCrow
         -50,-59: RMCAreaBosenmoriBashoDrowningCrow
         -50,-58: RMCAreaBosenmoriBashoDrowningCrow
@@ -38883,9 +38895,9 @@ entities:
         -49,-104: RMCAreaBosenmoriBashoSouthEastSector
         -49,-103: RMCAreaBosenmoriBashoSouthEastSector
         -49,-102: RMCAreaBosenmoriBashoSouthEastSector
-        -49,-101: RMCAreaBosenmoriBashoDrowningCrow
-        -49,-100: RMCAreaBosenmoriBashoDrowningCrow
-        -49,-99: RMCAreaBosenmoriBashoDrowningCrow
+        -49,-101: RMCAreaBosenmoriBashoSouthEastSector
+        -49,-100: RMCAreaBosenmoriBashoSouthEastSector
+        -49,-99: RMCAreaBosenmoriBashoSouthEastSector
         -49,-98: RMCAreaBosenmoriBashoSouthEastSector
         -49,-97: RMCAreaBosenmoriBashoCargo
         -49,-96: RMCAreaBosenmoriBashoSouthEastSector
@@ -39107,9 +39119,9 @@ entities:
         -48,-104: RMCAreaBosenmoriBashoSouthEastSector
         -48,-103: RMCAreaBosenmoriBashoSouthEastSector
         -48,-102: RMCAreaBosenmoriBashoSouthEastSector
-        -48,-101: RMCAreaBosenmoriBashoDrowningCrow
-        -48,-100: RMCAreaBosenmoriBashoDrowningCrow
-        -48,-99: RMCAreaBosenmoriBashoDrowningCrow
+        -48,-101: RMCAreaBosenmoriBashoSouthEastSector
+        -48,-100: RMCAreaBosenmoriBashoSouthEastSector
+        -48,-99: RMCAreaBosenmoriBashoSouthEastSector
         -48,-98: RMCAreaBosenmoriBashoSouthEastSector
         -48,-97: RMCAreaBosenmoriBashoCargo
         -48,-96: RMCAreaBosenmoriBashoSouthEastSector
@@ -39331,9 +39343,9 @@ entities:
         -47,-104: RMCAreaBosenmoriBashoSouthEastSector
         -47,-103: RMCAreaBosenmoriBashoSouthEastSector
         -47,-102: RMCAreaBosenmoriBashoSouthEastSector
-        -47,-101: RMCAreaBosenmoriBashoDrowningCrow
-        -47,-100: RMCAreaBosenmoriBashoDrowningCrow
-        -47,-99: RMCAreaBosenmoriBashoDrowningCrow
+        -47,-101: RMCAreaBosenmoriBashoSouthEastSector
+        -47,-100: RMCAreaBosenmoriBashoSouthEastSector
+        -47,-99: RMCAreaBosenmoriBashoSouthEastSector
         -47,-98: RMCAreaBosenmoriBashoSouthEastSector
         -47,-97: RMCAreaBosenmoriBashoCargo
         -47,-96: RMCAreaBosenmoriBashoSouthEastSector
@@ -39555,11 +39567,11 @@ entities:
         -46,-104: RMCAreaBosenmoriBashoSouthEastSector
         -46,-103: RMCAreaBosenmoriBashoSouthEastSector
         -46,-102: RMCAreaBosenmoriBashoSouthEastSector
-        -46,-101: RMCAreaBosenmoriBashoDrowningCrow
-        -46,-100: RMCAreaBosenmoriBashoDrowningCrow
-        -46,-99: RMCAreaBosenmoriBashoDrowningCrow
+        -46,-101: RMCAreaBosenmoriBashoSouthEastSector
+        -46,-100: RMCAreaBosenmoriBashoSouthEastSector
+        -46,-99: RMCAreaBosenmoriBashoSouthEastSector
         -46,-98: RMCAreaBosenmoriBashoSouthEastSector
-        -46,-97: RMCAreaBosenmoriBashoDrowningCrow
+        -46,-97: RMCAreaBosenmoriBashoSouthEastSector
         -46,-96: RMCAreaBosenmoriBashoSouthEastSector
         -46,-95: RMCAreaBosenmoriBashoSouthEastSector
         -46,-94: RMCAreaBosenmoriBashoSouthEastSector
@@ -39779,11 +39791,11 @@ entities:
         -45,-104: RMCAreaBosenmoriBashoSouthEastSector
         -45,-103: RMCAreaBosenmoriBashoSouthEastSector
         -45,-102: RMCAreaBosenmoriBashoSouthEastSector
-        -45,-101: RMCAreaBosenmoriBashoDrowningCrow
-        -45,-100: RMCAreaBosenmoriBashoDrowningCrow
-        -45,-99: RMCAreaBosenmoriBashoDrowningCrow
+        -45,-101: RMCAreaBosenmoriBashoSouthEastSector
+        -45,-100: RMCAreaBosenmoriBashoSouthEastSector
+        -45,-99: RMCAreaBosenmoriBashoSouthEastSector
         -45,-98: RMCAreaBosenmoriBashoSouthEastSector
-        -45,-97: RMCAreaBosenmoriBashoDrowningCrow
+        -45,-97: RMCAreaBosenmoriBashoSouthEastSector
         -45,-96: RMCAreaBosenmoriBashoSouthEastSector
         -45,-95: RMCAreaBosenmoriBashoSouthEastSector
         -45,-94: RMCAreaBosenmoriBashoSouthEastSector
@@ -40051,21 +40063,21 @@ entities:
         -44,-56: RMCAreaBosenmoriBashoSouthEastSector
         -44,-55: RMCAreaBosenmoriBashoSouthEastSector
         -44,-54: RMCAreaBosenmoriBashoSouthEastSector
-        -44,-53: RMCAreaBosenmoriBashoSouthEastSector
-        -44,-52: RMCAreaBosenmoriBashoSouthEastSector
-        -44,-51: RMCAreaBosenmoriBashoSouthEastSector
-        -44,-50: RMCAreaBosenmoriBashoSouthEastSector
-        -44,-49: RMCAreaBosenmoriBashoSouthEastSector
-        -44,-48: RMCAreaBosenmoriBashoSouthEastSector
-        -44,-47: RMCAreaBosenmoriBashoSouthEastSector
-        -44,-46: RMCAreaBosenmoriBashoSouthEastSector
-        -44,-45: RMCAreaBosenmoriBashoSouthEastSector
-        -44,-44: RMCAreaBosenmoriBashoSouthEastSector
-        -44,-43: RMCAreaBosenmoriBashoSouthEastSector
-        -44,-42: RMCAreaBosenmoriBashoSouthEastSector
-        -44,-41: RMCAreaBosenmoriBashoSouthEastSector
-        -44,-40: RMCAreaBosenmoriBashoSouthEastSector
-        -44,-39: RMCAreaBosenmoriBashoSouthEastSector
+        -44,-53: RMCAreaBosenmoriBashoDrowningCrow
+        -44,-52: RMCAreaBosenmoriBashoDrowningCrow
+        -44,-51: RMCAreaBosenmoriBashoDrowningCrow
+        -44,-50: RMCAreaBosenmoriBashoDrowningCrow
+        -44,-49: RMCAreaBosenmoriBashoDrowningCrow
+        -44,-48: RMCAreaBosenmoriBashoDrowningCrow
+        -44,-47: RMCAreaBosenmoriBashoDrowningCrow
+        -44,-46: RMCAreaBosenmoriBashoDrowningCrow
+        -44,-45: RMCAreaBosenmoriBashoDrowningCrow
+        -44,-44: RMCAreaBosenmoriBashoDrowningCrow
+        -44,-43: RMCAreaBosenmoriBashoDrowningCrow
+        -44,-42: RMCAreaBosenmoriBashoDrowningCrow
+        -44,-41: RMCAreaBosenmoriBashoDrowningCrow
+        -44,-40: RMCAreaBosenmoriBashoDrowningCrow
+        -44,-39: RMCAreaBosenmoriBashoDrowningCrow
         -44,-38: RMCAreaBosenmoriBashoSouthEastSector
         -44,-37: RMCAreaBosenmoriBashoSouthEastSector
         -44,-36: RMCAreaBosenmoriBashoSouthEastSector
@@ -40272,24 +40284,24 @@ entities:
         -43,-59: RMCAreaBosenmoriBashoSouthEastSector
         -43,-58: RMCAreaBosenmoriBashoSouthEastSector
         -43,-57: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-56: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-55: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-54: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-53: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-52: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-51: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-50: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-49: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-48: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-47: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-46: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-45: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-44: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-43: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-42: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-41: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-40: RMCAreaBosenmoriBashoSouthEastSector
-        -43,-39: RMCAreaBosenmoriBashoSouthEastSector
+        -43,-56: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-55: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-54: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-53: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-52: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-51: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-50: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-49: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-48: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-47: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-46: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-45: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-44: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-43: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-42: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-41: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-40: RMCAreaBosenmoriBashoDrowningCrow
+        -43,-39: RMCAreaBosenmoriBashoDrowningCrow
         -43,-38: RMCAreaBosenmoriBashoSouthEastSector
         -43,-37: RMCAreaBosenmoriBashoSouthEastSector
         -43,-36: RMCAreaBosenmoriBashoSouthEastSector
@@ -40496,24 +40508,24 @@ entities:
         -42,-59: RMCAreaBosenmoriBashoSouthEastSector
         -42,-58: RMCAreaBosenmoriBashoSouthEastSector
         -42,-57: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-56: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-55: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-54: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-53: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-52: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-51: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-50: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-49: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-48: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-47: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-46: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-45: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-44: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-43: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-42: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-41: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-40: RMCAreaBosenmoriBashoSouthEastSector
-        -42,-39: RMCAreaBosenmoriBashoSouthEastSector
+        -42,-56: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-55: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-54: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-53: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-52: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-51: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-50: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-49: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-48: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-47: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-46: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-45: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-44: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-43: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-42: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-41: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-40: RMCAreaBosenmoriBashoDrowningCrow
+        -42,-39: RMCAreaBosenmoriBashoDrowningCrow
         -42,-38: RMCAreaBosenmoriBashoSouthEastSector
         -42,-37: RMCAreaBosenmoriBashoSouthEastSector
         -42,-36: RMCAreaBosenmoriBashoSouthEastSector
@@ -40719,24 +40731,24 @@ entities:
         -41,-60: RMCAreaBosenmoriBashoSouthEastSector
         -41,-59: RMCAreaBosenmoriBashoSouthEastSector
         -41,-58: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-57: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-56: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-55: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-54: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-53: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-52: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-51: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-50: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-49: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-48: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-47: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-46: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-45: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-44: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-43: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-42: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-41: RMCAreaBosenmoriBashoSouthEastSector
-        -41,-40: RMCAreaBosenmoriBashoSouthEastSector
+        -41,-57: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-56: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-55: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-54: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-53: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-52: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-51: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-50: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-49: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-48: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-47: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-46: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-45: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-44: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-43: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-42: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-41: RMCAreaBosenmoriBashoDrowningCrow
+        -41,-40: RMCAreaBosenmoriBashoDrowningCrow
         -41,-39: RMCAreaBosenmoriBashoSouthEastSector
         -41,-38: RMCAreaBosenmoriBashoSouthEastSector
         -41,-37: RMCAreaBosenmoriBashoSouthEastSector
@@ -40943,24 +40955,24 @@ entities:
         -40,-60: RMCAreaBosenmoriBashoSouthEastSector
         -40,-59: RMCAreaBosenmoriBashoSouthEastSector
         -40,-58: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-57: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-56: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-55: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-54: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-53: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-52: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-51: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-50: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-49: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-48: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-47: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-46: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-45: RMCAreaBosenmoriBashoSouthEastSector
+        -40,-57: RMCAreaBosenmoriBashoDrowningCrow
+        -40,-56: RMCAreaBosenmoriBashoDrowningCrow
+        -40,-55: RMCAreaBosenmoriBashoDrowningCrow
+        -40,-54: RMCAreaBosenmoriBashoDrowningCrow
+        -40,-53: RMCAreaBosenmoriBashoDrowningCrow
+        -40,-52: RMCAreaBosenmoriBashoDrowningCrow
+        -40,-51: RMCAreaBosenmoriBashoDrowningCrow
+        -40,-50: RMCAreaBosenmoriBashoDrowningCrow
+        -40,-49: RMCAreaBosenmoriBashoDrowningCrow
+        -40,-48: RMCAreaBosenmoriBashoDrowningCrow
+        -40,-47: RMCAreaBosenmoriBashoDrowningCrow
+        -40,-46: RMCAreaBosenmoriBashoDrowningCrow
+        -40,-45: RMCAreaBosenmoriBashoDrowningCrow
         -40,-44: RMCAreaBosenmoriBashoDrowningCrow
-        -40,-43: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-42: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-41: RMCAreaBosenmoriBashoSouthEastSector
-        -40,-40: RMCAreaBosenmoriBashoSouthEastSector
+        -40,-43: RMCAreaBosenmoriBashoDrowningCrow
+        -40,-42: RMCAreaBosenmoriBashoDrowningCrow
+        -40,-41: RMCAreaBosenmoriBashoDrowningCrow
+        -40,-40: RMCAreaBosenmoriBashoDrowningCrow
         -40,-39: RMCAreaBosenmoriBashoSouthEastSector
         -40,-38: RMCAreaBosenmoriBashoSouthEastSector
         -40,-37: RMCAreaBosenmoriBashoSouthEastSector
@@ -41168,23 +41180,23 @@ entities:
         -39,-59: RMCAreaBosenmoriBashoSouthEastSector
         -39,-58: RMCAreaBosenmoriBashoSouthEastSector
         -39,-57: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-56: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-55: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-54: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-53: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-52: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-51: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-50: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-49: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-48: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-47: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-46: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-45: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-44: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-43: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-42: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-41: RMCAreaBosenmoriBashoSouthEastSector
-        -39,-40: RMCAreaBosenmoriBashoSouthEastSector
+        -39,-56: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-55: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-54: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-53: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-52: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-51: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-50: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-49: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-48: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-47: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-46: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-45: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-44: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-43: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-42: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-41: RMCAreaBosenmoriBashoDrowningCrow
+        -39,-40: RMCAreaBosenmoriBashoDrowningCrow
         -39,-39: RMCAreaBosenmoriBashoSouthEastSector
         -39,-38: RMCAreaBosenmoriBashoSouthEastSector
         -39,-37: RMCAreaBosenmoriBashoSouthEastSector
@@ -41395,20 +41407,20 @@ entities:
         -38,-56: RMCAreaBosenmoriBashoSouthEastSector
         -38,-55: RMCAreaBosenmoriBashoSouthEastSector
         -38,-54: RMCAreaBosenmoriBashoSouthEastSector
-        -38,-53: RMCAreaBosenmoriBashoSouthEastSector
-        -38,-52: RMCAreaBosenmoriBashoSouthEastSector
-        -38,-51: RMCAreaBosenmoriBashoSouthEastSector
-        -38,-50: RMCAreaBosenmoriBashoSouthEastSector
-        -38,-49: RMCAreaBosenmoriBashoSouthEastSector
-        -38,-48: RMCAreaBosenmoriBashoSouthEastSector
-        -38,-47: RMCAreaBosenmoriBashoSouthEastSector
-        -38,-46: RMCAreaBosenmoriBashoSouthEastSector
-        -38,-45: RMCAreaBosenmoriBashoSouthEastSector
-        -38,-44: RMCAreaBosenmoriBashoSouthEastSector
-        -38,-43: RMCAreaBosenmoriBashoSouthEastSector
-        -38,-42: RMCAreaBosenmoriBashoSouthEastSector
-        -38,-41: RMCAreaBosenmoriBashoSouthEastSector
-        -38,-40: RMCAreaBosenmoriBashoSouthEastSector
+        -38,-53: RMCAreaBosenmoriBashoDrowningCrow
+        -38,-52: RMCAreaBosenmoriBashoDrowningCrow
+        -38,-51: RMCAreaBosenmoriBashoDrowningCrow
+        -38,-50: RMCAreaBosenmoriBashoDrowningCrow
+        -38,-49: RMCAreaBosenmoriBashoDrowningCrow
+        -38,-48: RMCAreaBosenmoriBashoDrowningCrow
+        -38,-47: RMCAreaBosenmoriBashoDrowningCrow
+        -38,-46: RMCAreaBosenmoriBashoDrowningCrow
+        -38,-45: RMCAreaBosenmoriBashoDrowningCrow
+        -38,-44: RMCAreaBosenmoriBashoDrowningCrow
+        -38,-43: RMCAreaBosenmoriBashoDrowningCrow
+        -38,-42: RMCAreaBosenmoriBashoDrowningCrow
+        -38,-41: RMCAreaBosenmoriBashoDrowningCrow
+        -38,-40: RMCAreaBosenmoriBashoDrowningCrow
         -38,-39: RMCAreaBosenmoriBashoSouthEastSector
         -38,-38: RMCAreaBosenmoriBashoSouthEastSector
         -38,-37: RMCAreaBosenmoriBashoSouthEastSector
@@ -41623,12 +41635,12 @@ entities:
         -37,-52: RMCAreaBosenmoriBashoSouthEastSector
         -37,-51: RMCAreaBosenmoriBashoSouthEastSector
         -37,-50: RMCAreaBosenmoriBashoSouthEastSector
-        -37,-49: RMCAreaBosenmoriBashoSouthEastSector
-        -37,-48: RMCAreaBosenmoriBashoSouthEastSector
-        -37,-47: RMCAreaBosenmoriBashoSouthEastSector
-        -37,-46: RMCAreaBosenmoriBashoSouthEastSector
-        -37,-45: RMCAreaBosenmoriBashoSouthEastSector
-        -37,-44: RMCAreaBosenmoriBashoSouthEastSector
+        -37,-49: RMCAreaBosenmoriBashoDrowningCrow
+        -37,-48: RMCAreaBosenmoriBashoDrowningCrow
+        -37,-47: RMCAreaBosenmoriBashoDrowningCrow
+        -37,-46: RMCAreaBosenmoriBashoDrowningCrow
+        -37,-45: RMCAreaBosenmoriBashoDrowningCrow
+        -37,-44: RMCAreaBosenmoriBashoDrowningCrow
         -37,-43: RMCAreaBosenmoriBashoSouthEastSector
         -37,-42: RMCAreaBosenmoriBashoSouthEastSector
         -37,-41: RMCAreaBosenmoriBashoSouthEastSector
@@ -75620,26 +75632,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -169.5,24.5
-  - uid: 159885
-    components:
-    - type: Transform
-      parent: 1
-      pos: -168.5,24.5
-  - uid: 159886
-    components:
-    - type: Transform
-      parent: 1
-      pos: -167.5,24.5
-  - uid: 159887
-    components:
-    - type: Transform
-      parent: 1
-      pos: -166.5,24.5
-  - uid: 159888
-    components:
-    - type: Transform
-      parent: 1
-      pos: -165.5,24.5
   - uid: 159891
     components:
     - type: Transform
@@ -75855,21 +75847,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -169.5,25.5
-  - uid: 159988
-    components:
-    - type: Transform
-      parent: 1
-      pos: -168.5,25.5
-  - uid: 159989
-    components:
-    - type: Transform
-      parent: 1
-      pos: -167.5,25.5
-  - uid: 159990
-    components:
-    - type: Transform
-      parent: 1
-      pos: -166.5,25.5
   - uid: 159994
     components:
     - type: Transform
@@ -76110,21 +76087,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -169.5,26.5
-  - uid: 160103
-    components:
-    - type: Transform
-      parent: 1
-      pos: -168.5,26.5
-  - uid: 160104
-    components:
-    - type: Transform
-      parent: 1
-      pos: -167.5,26.5
-  - uid: 160105
-    components:
-    - type: Transform
-      parent: 1
-      pos: -166.5,26.5
   - uid: 160110
     components:
     - type: Transform
@@ -76380,26 +76342,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -169.5,27.5
-  - uid: 160195
-    components:
-    - type: Transform
-      parent: 1
-      pos: -168.5,27.5
-  - uid: 160196
-    components:
-    - type: Transform
-      parent: 1
-      pos: -167.5,27.5
-  - uid: 160197
-    components:
-    - type: Transform
-      parent: 1
-      pos: -166.5,27.5
-  - uid: 160198
-    components:
-    - type: Transform
-      parent: 1
-      pos: -165.5,27.5
   - uid: 160201
     components:
     - type: Transform
@@ -95480,36 +95422,6 @@ entities:
     - type: Transform
       pos: -156.5,-112.5
       parent: 1
-  - uid: 1247
-    components:
-    - type: Transform
-      pos: -155.5,-112.5
-      parent: 1
-  - uid: 1248
-    components:
-    - type: Transform
-      pos: -154.5,-112.5
-      parent: 1
-  - uid: 1249
-    components:
-    - type: Transform
-      pos: -153.5,-112.5
-      parent: 1
-  - uid: 1250
-    components:
-    - type: Transform
-      pos: -152.5,-112.5
-      parent: 1
-  - uid: 1251
-    components:
-    - type: Transform
-      pos: -151.5,-112.5
-      parent: 1
-  - uid: 1252
-    components:
-    - type: Transform
-      pos: -150.5,-112.5
-      parent: 1
   - uid: 1253
     components:
     - type: Transform
@@ -95867,16 +95779,6 @@ entities:
     - type: Transform
       pos: -155.5,-111.5
       parent: 1
-  - uid: 1440
-    components:
-    - type: Transform
-      pos: -151.5,-111.5
-      parent: 1
-  - uid: 1441
-    components:
-    - type: Transform
-      pos: -150.5,-111.5
-      parent: 1
   - uid: 1442
     components:
     - type: Transform
@@ -96130,16 +96032,6 @@ entities:
     components:
     - type: Transform
       pos: -155.5,-110.5
-      parent: 1
-  - uid: 1604
-    components:
-    - type: Transform
-      pos: -151.5,-110.5
-      parent: 1
-  - uid: 1605
-    components:
-    - type: Transform
-      pos: -150.5,-110.5
       parent: 1
   - uid: 1606
     components:
@@ -105014,35 +104906,10 @@ entities:
     - type: Transform
       pos: -143.5,-113.5
       parent: 1
-  - uid: 35940
-    components:
-    - type: Transform
-      pos: -151.5,-113.5
-      parent: 1
-  - uid: 35941
-    components:
-    - type: Transform
-      pos: -152.5,-113.5
-      parent: 1
-  - uid: 35942
-    components:
-    - type: Transform
-      pos: -153.5,-113.5
-      parent: 1
   - uid: 35943
     components:
     - type: Transform
       pos: -149.5,-113.5
-      parent: 1
-  - uid: 35944
-    components:
-    - type: Transform
-      pos: -150.5,-113.5
-      parent: 1
-  - uid: 35945
-    components:
-    - type: Transform
-      pos: -154.5,-113.5
       parent: 1
   - uid: 35946
     components:
@@ -105384,36 +105251,6 @@ entities:
     - type: Transform
       pos: -52.5,92.5
       parent: 1
-  - uid: 200385
-    components:
-    - type: Transform
-      pos: -154.5,-110.5
-      parent: 1
-  - uid: 200386
-    components:
-    - type: Transform
-      pos: -154.5,-111.5
-      parent: 1
-  - uid: 200387
-    components:
-    - type: Transform
-      pos: -153.5,-110.5
-      parent: 1
-  - uid: 200388
-    components:
-    - type: Transform
-      pos: -152.5,-111.5
-      parent: 1
-  - uid: 200389
-    components:
-    - type: Transform
-      pos: -153.5,-111.5
-      parent: 1
-  - uid: 200390
-    components:
-    - type: Transform
-      pos: -152.5,-110.5
-      parent: 1
   - uid: 200391
     components:
     - type: Transform
@@ -105444,11 +105281,6 @@ entities:
     - type: Transform
       pos: -181.5,-103.5
       parent: 1
-  - uid: 200663
-    components:
-    - type: Transform
-      pos: -164.5,27.5
-      parent: 1
   - uid: 200664
     components:
     - type: Transform
@@ -105463,16 +105295,6 @@ entities:
     components:
     - type: Transform
       pos: -161.5,27.5
-      parent: 1
-  - uid: 200667
-    components:
-    - type: Transform
-      pos: -165.5,25.5
-      parent: 1
-  - uid: 200668
-    components:
-    - type: Transform
-      pos: -164.5,25.5
       parent: 1
   - uid: 200669
     components:
@@ -105494,16 +105316,6 @@ entities:
     - type: Transform
       pos: -160.5,25.5
       parent: 1
-  - uid: 200673
-    components:
-    - type: Transform
-      pos: -165.5,26.5
-      parent: 1
-  - uid: 200674
-    components:
-    - type: Transform
-      pos: -164.5,26.5
-      parent: 1
   - uid: 200675
     components:
     - type: Transform
@@ -105524,11 +105336,6 @@ entities:
     - type: Transform
       pos: -160.5,26.5
       parent: 1
-  - uid: 200679
-    components:
-    - type: Transform
-      pos: -164.5,24.5
-      parent: 1
   - uid: 200680
     components:
     - type: Transform
@@ -105543,6 +105350,116 @@ entities:
     components:
     - type: Transform
       pos: -161.5,24.5
+      parent: 1
+  - uid: 202075
+    components:
+    - type: Transform
+      pos: -148.5,-108.5
+      parent: 1
+  - uid: 202078
+    components:
+    - type: Transform
+      pos: -155.5,-112.5
+      parent: 1
+  - uid: 202079
+    components:
+    - type: Transform
+      pos: -154.5,-113.5
+      parent: 1
+  - uid: 202080
+    components:
+    - type: Transform
+      pos: -153.5,-113.5
+      parent: 1
+  - uid: 202081
+    components:
+    - type: Transform
+      pos: -152.5,-113.5
+      parent: 1
+  - uid: 202082
+    components:
+    - type: Transform
+      pos: -151.5,-113.5
+      parent: 1
+  - uid: 202083
+    components:
+    - type: Transform
+      pos: -150.5,-113.5
+      parent: 1
+  - uid: 202084
+    components:
+    - type: Transform
+      pos: -154.5,-112.5
+      parent: 1
+  - uid: 202085
+    components:
+    - type: Transform
+      pos: -153.5,-112.5
+      parent: 1
+  - uid: 202086
+    components:
+    - type: Transform
+      pos: -152.5,-112.5
+      parent: 1
+  - uid: 202087
+    components:
+    - type: Transform
+      pos: -151.5,-112.5
+      parent: 1
+  - uid: 202088
+    components:
+    - type: Transform
+      pos: -150.5,-112.5
+      parent: 1
+  - uid: 202089
+    components:
+    - type: Transform
+      pos: -154.5,-111.5
+      parent: 1
+  - uid: 202090
+    components:
+    - type: Transform
+      pos: -153.5,-111.5
+      parent: 1
+  - uid: 202091
+    components:
+    - type: Transform
+      pos: -152.5,-111.5
+      parent: 1
+  - uid: 202092
+    components:
+    - type: Transform
+      pos: -151.5,-111.5
+      parent: 1
+  - uid: 202093
+    components:
+    - type: Transform
+      pos: -150.5,-111.5
+      parent: 1
+  - uid: 202094
+    components:
+    - type: Transform
+      pos: -154.5,-110.5
+      parent: 1
+  - uid: 202095
+    components:
+    - type: Transform
+      pos: -153.5,-110.5
+      parent: 1
+  - uid: 202096
+    components:
+    - type: Transform
+      pos: -152.5,-110.5
+      parent: 1
+  - uid: 202097
+    components:
+    - type: Transform
+      pos: -151.5,-110.5
+      parent: 1
+  - uid: 202098
+    components:
+    - type: Transform
+      pos: -150.5,-110.5
       parent: 1
 - proto: CMWallShuttleOrange
   entities:
@@ -124527,6 +124444,17 @@ entities:
     - type: Transform
       pos: -92.5,-24.5
       parent: 1
+  - uid: 201995
+    components:
+    - type: Transform
+      pos: -77.5,2.5
+      parent: 1
+  - uid: 201996
+    components:
+    - type: Transform
+      pos: -77.5,1.5
+      parent: 1
+      rot: 3.141592653589793 rad
 - proto: RMCDoubleDoorSolidHybrisa
   entities:
   - uid: 32983
@@ -129565,12 +129493,6 @@ entities:
       pos: -80.5,-35.5
       parent: 1
       rot: 4.71238898038469 rad
-  - uid: 201682
-    components:
-    - type: Transform
-      pos: -57.5,-45.5
-      parent: 1
-      rot: 3.141592653589793 rad
   - uid: 201683
     components:
     - type: Transform
@@ -130513,6 +130435,163 @@ entities:
     components:
     - type: Transform
       pos: -144.5,-97.5
+      parent: 1
+      rot: 3.141592653589793 rad
+  - uid: 201998
+    components:
+    - type: Transform
+      pos: -42.5,-40.5
+      parent: 1
+  - uid: 201999
+    components:
+    - type: Transform
+      pos: -42.5,-41.5
+      parent: 1
+  - uid: 202000
+    components:
+    - type: Transform
+      pos: -42.5,-42.5
+      parent: 1
+  - uid: 202001
+    components:
+    - type: Transform
+      pos: -42.5,-43.5
+      parent: 1
+  - uid: 202002
+    components:
+    - type: Transform
+      pos: -42.5,-44.5
+      parent: 1
+  - uid: 202004
+    components:
+    - type: Transform
+      pos: -43.5,-45.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202005
+    components:
+    - type: Transform
+      pos: -44.5,-45.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202006
+    components:
+    - type: Transform
+      pos: -45.5,-45.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202007
+    components:
+    - type: Transform
+      pos: -46.5,-45.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202008
+    components:
+    - type: Transform
+      pos: -47.5,-45.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202009
+    components:
+    - type: Transform
+      pos: -48.5,-45.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202010
+    components:
+    - type: Transform
+      pos: -49.5,-45.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202011
+    components:
+    - type: Transform
+      pos: -50.5,-45.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202012
+    components:
+    - type: Transform
+      pos: -51.5,-45.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202013
+    components:
+    - type: Transform
+      pos: -52.5,-45.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202014
+    components:
+    - type: Transform
+      pos: -53.5,-45.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202015
+    components:
+    - type: Transform
+      pos: -54.5,-45.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202016
+    components:
+    - type: Transform
+      pos: -55.5,-45.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202018
+    components:
+    - type: Transform
+      pos: -56.5,-45.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202022
+    components:
+    - type: Transform
+      pos: -62.5,-103.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202023
+    components:
+    - type: Transform
+      pos: -61.5,-103.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202024
+    components:
+    - type: Transform
+      pos: -60.5,-104.5
+      parent: 1
+      rot: 3.141592653589793 rad
+  - uid: 202025
+    components:
+    - type: Transform
+      pos: -60.5,-105.5
+      parent: 1
+      rot: 3.141592653589793 rad
+  - uid: 202026
+    components:
+    - type: Transform
+      pos: -60.5,-106.5
+      parent: 1
+      rot: 3.141592653589793 rad
+  - uid: 202027
+    components:
+    - type: Transform
+      pos: -60.5,-107.5
+      parent: 1
+      rot: 3.141592653589793 rad
+  - uid: 202028
+    components:
+    - type: Transform
+      pos: -60.5,-108.5
+      parent: 1
+      rot: 3.141592653589793 rad
+  - uid: 202029
+    components:
+    - type: Transform
+      pos: -60.5,-109.5
       parent: 1
       rot: 3.141592653589793 rad
 - proto: RMCGirderDisplaced
@@ -138667,12 +138746,10 @@ entities:
       pos: -117.5,20.5
     - type: Sprite
       offset: -0.3125,0.09375
-- proto: RMCPlushieMotivationalMoth
-  entities:
-  - uid: 34932
+  - uid: 202104
     components:
     - type: Transform
-      pos: -120.50103,-97.447876
+      pos: -166.01173823304936,26.270111766637086
       parent: 1
 - proto: RMCPodDoorAlmayer
   entities:
@@ -140056,13 +140133,6 @@ entities:
     - type: Transform
       pos: -32.5,-45.5
       parent: 1
-- proto: RMCSpawnerRandomConfiscatedEquipment
-  entities:
-  - uid: 33091
-    components:
-    - type: Transform
-      pos: -39.5,-41.5
-      parent: 1
 - proto: RMCSpawnerRandomCrateLoot
   entities:
   - uid: 32944
@@ -140173,10 +140243,10 @@ entities:
     - type: Transform
       pos: -108.5,-48.5
       parent: 1
-  - uid: 200886
+  - uid: 201993
     components:
     - type: Transform
-      pos: -40.5,-44.5
+      pos: -39.5,-43.5
       parent: 1
 - proto: RMCSpawnerRandomPillBottleLowChance
   entities:
@@ -146113,11 +146183,6 @@ entities:
     - type: Transform
       pos: -155.5,-107.5
       parent: 1
-  - uid: 185244
-    components:
-    - type: Transform
-      pos: -152.5,-107.5
-      parent: 1
   - uid: 185245
     components:
     - type: Transform
@@ -148227,6 +148292,11 @@ entities:
     components:
     - type: Transform
       pos: -129.5,4.5
+      parent: 1
+  - uid: 202113
+    components:
+    - type: Transform
+      pos: -152.5,-107.5
       parent: 1
 - proto: RMCPlatformSandstone
   entities:
@@ -150663,6 +150733,18 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -75.5,50.5
+  - uid: 202031
+    components:
+    - type: Transform
+      pos: -88.5,-45.5
+      parent: 1
+      rot: 1.5707963267948966 rad
+  - uid: 202033
+    components:
+    - type: Transform
+      pos: -93.5,-42.5
+      parent: 1
+      rot: 1.5707963267948966 rad
 - proto: CMCatwalkShiva
   entities:
   - uid: 157002
@@ -153791,12 +153873,6 @@ entities:
       pos: -97.5,-102.5
       parent: 1
       rot: 4.71238898038469 rad
-  - uid: 201549
-    components:
-    - type: Transform
-      pos: -63.5,-103.5
-      parent: 1
-      rot: 4.71238898038469 rad
   - uid: 201550
     components:
     - type: Transform
@@ -154167,6 +154243,17 @@ entities:
     components:
     - type: Transform
       pos: -144.5,-94.5
+      parent: 1
+  - uid: 202003
+    components:
+    - type: Transform
+      pos: -42.5,-45.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202030
+    components:
+    - type: Transform
+      pos: -60.5,-103.5
       parent: 1
 - proto: RMCBrazier
   entities:
@@ -155701,12 +155788,6 @@ entities:
     components:
     - type: Transform
       pos: -89.5,-41.5
-      parent: 1
-      rot: 1.5707963267948966 rad
-  - uid: 184967
-    components:
-    - type: Transform
-      pos: -93.5,-40.5
       parent: 1
       rot: 1.5707963267948966 rad
   - uid: 184968
@@ -157803,11 +157884,6 @@ entities:
     - type: Transform
       pos: -175.5,-107.5
       parent: 1
-  - uid: 200367
-    components:
-    - type: Transform
-      pos: -148.5,-108.5
-      parent: 1
   - uid: 200368
     components:
     - type: Transform
@@ -158118,6 +158194,11 @@ entities:
       pos: -106.5,25.5
     - type: Fixtures
       fixtures: {}
+  - uid: 202074
+    components:
+    - type: Transform
+      pos: -150.5,-107.5
+      parent: 1
 - proto: RMCIronOre1
   entities:
   - uid: 158352
@@ -165990,12 +166071,6 @@ entities:
     - type: Transform
       pos: -140.5,-42.5
       parent: 1
-  - uid: 184901
-    components:
-    - type: Transform
-      pos: -100.5,-58.5
-      parent: 1
-      rot: 3.141592653589793 rad
   - uid: 185472
     components:
     - type: Transform
@@ -166129,6 +166204,18 @@ entities:
     components:
     - type: Transform
       pos: -33.5,-45.5
+      parent: 1
+      rot: 3.141592653589793 rad
+  - uid: 201990
+    components:
+    - type: Transform
+      pos: -58.5,-67.5
+      parent: 1
+      rot: 3.141592653589793 rad
+  - uid: 201991
+    components:
+    - type: Transform
+      pos: -100.5,-59.5
       parent: 1
       rot: 3.141592653589793 rad
 - proto: RMCLightFixtureSmallRedOffset
@@ -168637,13 +168724,6 @@ entities:
     - type: Transform
       pos: -58.49350502417564,-67.36846736211784
       parent: 1
-- proto: RMCSpawnerRandomGunRifleMed
-  entities:
-  - uid: 200887
-    components:
-    - type: Transform
-      pos: -45.5,-43.5
-      parent: 1
 - proto: RMCSpawnerRandomGunCorpMed
   entities:
   - uid: 200888
@@ -168957,4 +169037,106 @@ entities:
       pos: -131.5,-74.5
       parent: 1
       rot: 4.71238898038469 rad
+  - uid: 201997
+    components:
+    - type: Transform
+      pos: -57.5,-45.5
+      parent: 1
+      rot: 1.5707963267948966 rad
+  - uid: 202021
+    components:
+    - type: Transform
+      pos: -63.5,-103.5
+      parent: 1
+      rot: 3.141592653589793 rad
+- proto: RMCSpawnerRandomGunRifleMed
+  entities:
+  - uid: 201994
+    components:
+    - type: Transform
+      pos: -44.5,-42.5
+      parent: 1
+- proto: PlushieMoth
+  entities:
+  - uid: 202034
+    components:
+    - type: Transform
+      pos: -120.5,-97.5
+      parent: 1
+- proto: RMCPlushieAlec
+  entities:
+  - uid: 202099
+    components:
+    - type: Transform
+      pos: -166.51489400118132,25.200905759356658
+      parent: 1
+- proto: CMChairWood
+  entities:
+  - uid: 202100
+    components:
+    - type: Transform
+      pos: -165.5,25.5
+      parent: 1
+      rot: 4.71238898038469 rad
+- proto: RMCSpaceCash
+  entities:
+  - uid: 202101
+    components:
+    - type: Transform
+      pos: -167.0337733870674,26.09715197134173
+      parent: 1
+  - uid: 202102
+    components:
+    - type: Transform
+      pos: -167.0180497693133,26.191493677866475
+      parent: 1
+  - uid: 202105
+    components:
+    - type: Transform
+      pos: -166.9551552982968,26.36445347316183
+      parent: 1
+  - uid: 202106
+    components:
+    - type: Transform
+      pos: -166.8922608272803,26.09715197134173
+      parent: 1
+  - uid: 202107
+    components:
+    - type: Transform
+      pos: -166.93943168054267,26.28583538439122
+      parent: 1
+  - uid: 202108
+    components:
+    - type: Transform
+      pos: -166.84508997401792,26.002810264816986
+      parent: 1
+- proto: RMCTableCardsTable
+  entities:
+  - uid: 202103
+    components:
+    - type: Transform
+      pos: -166.5,26.5
+      parent: 1
+- proto: RMCPlushieXippy
+  entities:
+  - uid: 202109
+    components:
+    - type: Transform
+      pos: -166.51489400118132,26.78899115252318
+      parent: 1
+- proto: ChairWood
+  entities:
+  - uid: 202110
+    components:
+    - type: Transform
+      pos: -166.51489400118143,26.867609241293792
+      parent: 1
+- proto: RMCLightFixtureBlueDoubleAlwaysPowered
+  entities:
+  - uid: 202111
+    components:
+    - type: Transform
+      pos: -166.5,27.5
+      parent: 1
+      rot: 3.141592653589793 rad
 ...
