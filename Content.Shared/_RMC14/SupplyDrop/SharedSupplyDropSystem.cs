@@ -351,9 +351,10 @@ public abstract class SharedSupplyDropSystem : EntitySystem
 
     private void RemoveWarningMarker(Entity<BeingSupplyDroppedComponent> ent)
     {
+        // Mriya start
         if (_net.IsClient)
             return;
-
+        // Mriya end
         if (!TerminatingOrDeleted(ent.Comp.LandingEffect))
         {
             QueueDel(ent.Comp.LandingEffect);
@@ -364,10 +365,8 @@ public abstract class SharedSupplyDropSystem : EntitySystem
 
     public override void Update(float frameTime)
     {
-        // Mriya start
         if (_net.IsClient)
             return;
-        // Mriya end
 
         var time = _timing.CurTime;
         var computerQuery = EntityQueryEnumerator<SupplyDropComputerComponent>();

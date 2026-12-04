@@ -5,7 +5,7 @@ meta:
   forkId: rmc14
   forkVersion: 411bffbd0e444bdca64d9ab518e28006dd1595fa
   time: 10/27/2026 17:57:45
-  entityCount: 22383
+  entityCount: 22379
 maps:
 - 1
 grids:
@@ -18182,33 +18182,33 @@ entities:
         -136,69: RMCAreaBosenmoriBashoNorthBarrens
         -136,70: RMCAreaBosenmoriBashoNorthBarrens
         -136,71: RMCAreaBosenmoriBashoNorthBarrens
-        -136,72: MRAreaBosenmoriBashoCemetery
-        -136,73: MRAreaBosenmoriBashoCemetery
-        -136,74: MRAreaBosenmoriBashoCemetery
-        -136,75: MRAreaBosenmoriBashoCemetery
-        -136,76: MRAreaBosenmoriBashoCemetery
-        -136,77: MRAreaBosenmoriBashoCemetery
-        -136,78: MRAreaBosenmoriBashoCemetery
-        -136,79: MRAreaBosenmoriBashoCemetery
-        -136,80: MRAreaBosenmoriBashoCemetery
-        -136,81: MRAreaBosenmoriBashoCemetery
-        -136,82: MRAreaBosenmoriBashoCemetery
-        -136,83: MRAreaBosenmoriBashoCemetery
-        -136,84: MRAreaBosenmoriBashoCemetery
-        -136,85: MRAreaBosenmoriBashoCemetery
-        -136,86: MRAreaBosenmoriBashoCemetery
-        -136,87: MRAreaBosenmoriBashoCemetery
-        -136,88: MRAreaBosenmoriBashoCemetery
-        -136,89: MRAreaBosenmoriBashoCemetery
-        -136,90: MRAreaBosenmoriBashoCemetery
-        -136,91: MRAreaBosenmoriBashoCemetery
-        -136,92: MRAreaBosenmoriBashoCemetery
-        -136,93: MRAreaBosenmoriBashoCemetery
-        -136,94: MRAreaBosenmoriBashoCemetery
-        -136,95: MRAreaBosenmoriBashoCemetery
-        -136,96: MRAreaBosenmoriBashoCemetery
-        -136,97: MRAreaBosenmoriBashoCemetery
-        -136,98: MRAreaBosenmoriBashoCemetery
+        -136,72: MMCAreaBosenmoriBashoCemetery
+        -136,73: MMCAreaBosenmoriBashoCemetery
+        -136,74: MMCAreaBosenmoriBashoCemetery
+        -136,75: MMCAreaBosenmoriBashoCemetery
+        -136,76: MMCAreaBosenmoriBashoCemetery
+        -136,77: MMCAreaBosenmoriBashoCemetery
+        -136,78: MMCAreaBosenmoriBashoCemetery
+        -136,79: MMCAreaBosenmoriBashoCemetery
+        -136,80: MMCAreaBosenmoriBashoCemetery
+        -136,81: MMCAreaBosenmoriBashoCemetery
+        -136,82: MMCAreaBosenmoriBashoCemetery
+        -136,83: MMCAreaBosenmoriBashoCemetery
+        -136,84: MMCAreaBosenmoriBashoCemetery
+        -136,85: MMCAreaBosenmoriBashoCemetery
+        -136,86: MMCAreaBosenmoriBashoCemetery
+        -136,87: MMCAreaBosenmoriBashoCemetery
+        -136,88: MMCAreaBosenmoriBashoCemetery
+        -136,89: MMCAreaBosenmoriBashoCemetery
+        -136,90: MMCAreaBosenmoriBashoCemetery
+        -136,91: MMCAreaBosenmoriBashoCemetery
+        -136,92: MMCAreaBosenmoriBashoCemetery
+        -136,93: MMCAreaBosenmoriBashoCemetery
+        -136,94: MMCAreaBosenmoriBashoCemetery
+        -136,95: MMCAreaBosenmoriBashoCemetery
+        -136,96: MMCAreaBosenmoriBashoCemetery
+        -136,97: MMCAreaBosenmoriBashoCemetery
+        -136,98: MMCAreaBosenmoriBashoCemetery
         -136,99: RMCAreaBosenmoriBashoMountainClearing
         -136,100: RMCAreaBosenmoriBashoMountainClearing
         -136,101: RMCAreaBosenmoriBashoMountainClearing
@@ -18422,33 +18422,33 @@ entities:
         -135,69: RMCAreaBosenmoriBashoNorthBarrens
         -135,70: RMCAreaBosenmoriBashoNorthBarrens
         -135,71: RMCAreaBosenmoriBashoNorthBarrens
-        -135,72: MRAreaBosenmoriBashoCemetery
-        -135,73: MRAreaBosenmoriBashoCemetery
-        -135,74: MRAreaBosenmoriBashoCemetery
-        -135,75: MRAreaBosenmoriBashoCemetery
-        -135,76: MRAreaBosenmoriBashoCemetery
-        -135,77: MRAreaBosenmoriBashoCemetery
-        -135,78: MRAreaBosenmoriBashoCemetery
-        -135,79: MRAreaBosenmoriBashoCemetery
-        -135,80: MRAreaBosenmoriBashoCemetery
-        -135,81: MRAreaBosenmoriBashoCemetery
-        -135,82: MRAreaBosenmoriBashoCemetery
-        -135,83: MRAreaBosenmoriBashoCemetery
-        -135,84: MRAreaBosenmoriBashoCemetery
-        -135,85: MRAreaBosenmoriBashoCemetery
-        -135,86: MRAreaBosenmoriBashoCemetery
-        -135,87: MRAreaBosenmoriBashoCemetery
-        -135,88: MRAreaBosenmoriBashoCemetery
-        -135,89: MRAreaBosenmoriBashoCemetery
-        -135,90: MRAreaBosenmoriBashoCemetery
-        -135,91: MRAreaBosenmoriBashoCemetery
-        -135,92: MRAreaBosenmoriBashoCemetery
-        -135,93: MRAreaBosenmoriBashoCemetery
-        -135,94: MRAreaBosenmoriBashoCemetery
-        -135,95: MRAreaBosenmoriBashoCemetery
-        -135,96: MRAreaBosenmoriBashoCemetery
-        -135,97: MRAreaBosenmoriBashoCemetery
-        -135,98: MRAreaBosenmoriBashoCemetery
+        -135,72: MMCAreaBosenmoriBashoCemetery
+        -135,73: MMCAreaBosenmoriBashoCemetery
+        -135,74: MMCAreaBosenmoriBashoCemetery
+        -135,75: MMCAreaBosenmoriBashoCemetery
+        -135,76: MMCAreaBosenmoriBashoCemetery
+        -135,77: MMCAreaBosenmoriBashoCemetery
+        -135,78: MMCAreaBosenmoriBashoCemetery
+        -135,79: MMCAreaBosenmoriBashoCemetery
+        -135,80: MMCAreaBosenmoriBashoCemetery
+        -135,81: MMCAreaBosenmoriBashoCemetery
+        -135,82: MMCAreaBosenmoriBashoCemetery
+        -135,83: MMCAreaBosenmoriBashoCemetery
+        -135,84: MMCAreaBosenmoriBashoCemetery
+        -135,85: MMCAreaBosenmoriBashoCemetery
+        -135,86: MMCAreaBosenmoriBashoCemetery
+        -135,87: MMCAreaBosenmoriBashoCemetery
+        -135,88: MMCAreaBosenmoriBashoCemetery
+        -135,89: MMCAreaBosenmoriBashoCemetery
+        -135,90: MMCAreaBosenmoriBashoCemetery
+        -135,91: MMCAreaBosenmoriBashoCemetery
+        -135,92: MMCAreaBosenmoriBashoCemetery
+        -135,93: MMCAreaBosenmoriBashoCemetery
+        -135,94: MMCAreaBosenmoriBashoCemetery
+        -135,95: MMCAreaBosenmoriBashoCemetery
+        -135,96: MMCAreaBosenmoriBashoCemetery
+        -135,97: MMCAreaBosenmoriBashoCemetery
+        -135,98: MMCAreaBosenmoriBashoCemetery
         -135,99: RMCAreaBosenmoriBashoMountainClearing
         -135,100: RMCAreaBosenmoriBashoMountainClearing
         -135,101: RMCAreaBosenmoriBashoMountainClearing
@@ -18662,33 +18662,33 @@ entities:
         -134,69: RMCAreaBosenmoriBashoNorthBarrens
         -134,70: RMCAreaBosenmoriBashoNorthBarrens
         -134,71: RMCAreaBosenmoriBashoNorthBarrens
-        -134,72: MRAreaBosenmoriBashoCemetery
-        -134,73: MRAreaBosenmoriBashoCemetery
-        -134,74: MRAreaBosenmoriBashoCemetery
-        -134,75: MRAreaBosenmoriBashoCemetery
-        -134,76: MRAreaBosenmoriBashoCemetery
-        -134,77: MRAreaBosenmoriBashoCemetery
-        -134,78: MRAreaBosenmoriBashoCemetery
-        -134,79: MRAreaBosenmoriBashoCemetery
-        -134,80: MRAreaBosenmoriBashoCemetery
-        -134,81: MRAreaBosenmoriBashoCemetery
-        -134,82: MRAreaBosenmoriBashoCemetery
-        -134,83: MRAreaBosenmoriBashoCemetery
-        -134,84: MRAreaBosenmoriBashoCemetery
-        -134,85: MRAreaBosenmoriBashoCemetery
-        -134,86: MRAreaBosenmoriBashoCemetery
-        -134,87: MRAreaBosenmoriBashoCemetery
-        -134,88: MRAreaBosenmoriBashoCemetery
-        -134,89: MRAreaBosenmoriBashoCemetery
-        -134,90: MRAreaBosenmoriBashoCemetery
-        -134,91: MRAreaBosenmoriBashoCemetery
-        -134,92: MRAreaBosenmoriBashoCemetery
-        -134,93: MRAreaBosenmoriBashoCemetery
-        -134,94: MRAreaBosenmoriBashoCemetery
-        -134,95: MRAreaBosenmoriBashoCemetery
-        -134,96: MRAreaBosenmoriBashoCemetery
-        -134,97: MRAreaBosenmoriBashoCemetery
-        -134,98: MRAreaBosenmoriBashoCemetery
+        -134,72: MMCAreaBosenmoriBashoCemetery
+        -134,73: MMCAreaBosenmoriBashoCemetery
+        -134,74: MMCAreaBosenmoriBashoCemetery
+        -134,75: MMCAreaBosenmoriBashoCemetery
+        -134,76: MMCAreaBosenmoriBashoCemetery
+        -134,77: MMCAreaBosenmoriBashoCemetery
+        -134,78: MMCAreaBosenmoriBashoCemetery
+        -134,79: MMCAreaBosenmoriBashoCemetery
+        -134,80: MMCAreaBosenmoriBashoCemetery
+        -134,81: MMCAreaBosenmoriBashoCemetery
+        -134,82: MMCAreaBosenmoriBashoCemetery
+        -134,83: MMCAreaBosenmoriBashoCemetery
+        -134,84: MMCAreaBosenmoriBashoCemetery
+        -134,85: MMCAreaBosenmoriBashoCemetery
+        -134,86: MMCAreaBosenmoriBashoCemetery
+        -134,87: MMCAreaBosenmoriBashoCemetery
+        -134,88: MMCAreaBosenmoriBashoCemetery
+        -134,89: MMCAreaBosenmoriBashoCemetery
+        -134,90: MMCAreaBosenmoriBashoCemetery
+        -134,91: MMCAreaBosenmoriBashoCemetery
+        -134,92: MMCAreaBosenmoriBashoCemetery
+        -134,93: MMCAreaBosenmoriBashoCemetery
+        -134,94: MMCAreaBosenmoriBashoCemetery
+        -134,95: MMCAreaBosenmoriBashoCemetery
+        -134,96: MMCAreaBosenmoriBashoCemetery
+        -134,97: MMCAreaBosenmoriBashoCemetery
+        -134,98: MMCAreaBosenmoriBashoCemetery
         -134,99: RMCAreaBosenmoriBashoMountainClearing
         -134,100: RMCAreaBosenmoriBashoMountainClearing
         -134,101: RMCAreaBosenmoriBashoMountainClearing
@@ -18902,33 +18902,33 @@ entities:
         -133,69: RMCAreaBosenmoriBashoNorthBarrens
         -133,70: RMCAreaBosenmoriBashoNorthBarrens
         -133,71: RMCAreaBosenmoriBashoNorthBarrens
-        -133,72: MRAreaBosenmoriBashoCemetery
-        -133,73: MRAreaBosenmoriBashoCemetery
-        -133,74: MRAreaBosenmoriBashoCemetery
-        -133,75: MRAreaBosenmoriBashoCemetery
-        -133,76: MRAreaBosenmoriBashoCemetery
-        -133,77: MRAreaBosenmoriBashoCemetery
-        -133,78: MRAreaBosenmoriBashoCemetery
-        -133,79: MRAreaBosenmoriBashoCemetery
-        -133,80: MRAreaBosenmoriBashoCemetery
-        -133,81: MRAreaBosenmoriBashoCemetery
-        -133,82: MRAreaBosenmoriBashoCemetery
-        -133,83: MRAreaBosenmoriBashoCemetery
-        -133,84: MRAreaBosenmoriBashoCemetery
-        -133,85: MRAreaBosenmoriBashoCemetery
-        -133,86: MRAreaBosenmoriBashoCemetery
-        -133,87: MRAreaBosenmoriBashoCemetery
-        -133,88: MRAreaBosenmoriBashoCemetery
-        -133,89: MRAreaBosenmoriBashoCemetery
-        -133,90: MRAreaBosenmoriBashoCemetery
-        -133,91: MRAreaBosenmoriBashoCemetery
-        -133,92: MRAreaBosenmoriBashoCemetery
-        -133,93: MRAreaBosenmoriBashoCemetery
-        -133,94: MRAreaBosenmoriBashoCemetery
-        -133,95: MRAreaBosenmoriBashoCemetery
-        -133,96: MRAreaBosenmoriBashoCemetery
-        -133,97: MRAreaBosenmoriBashoCemetery
-        -133,98: MRAreaBosenmoriBashoCemetery
+        -133,72: MMCAreaBosenmoriBashoCemetery
+        -133,73: MMCAreaBosenmoriBashoCemetery
+        -133,74: MMCAreaBosenmoriBashoCemetery
+        -133,75: MMCAreaBosenmoriBashoCemetery
+        -133,76: MMCAreaBosenmoriBashoCemetery
+        -133,77: MMCAreaBosenmoriBashoCemetery
+        -133,78: MMCAreaBosenmoriBashoCemetery
+        -133,79: MMCAreaBosenmoriBashoCemetery
+        -133,80: MMCAreaBosenmoriBashoCemetery
+        -133,81: MMCAreaBosenmoriBashoCemetery
+        -133,82: MMCAreaBosenmoriBashoCemetery
+        -133,83: MMCAreaBosenmoriBashoCemetery
+        -133,84: MMCAreaBosenmoriBashoCemetery
+        -133,85: MMCAreaBosenmoriBashoCemetery
+        -133,86: MMCAreaBosenmoriBashoCemetery
+        -133,87: MMCAreaBosenmoriBashoCemetery
+        -133,88: MMCAreaBosenmoriBashoCemetery
+        -133,89: MMCAreaBosenmoriBashoCemetery
+        -133,90: MMCAreaBosenmoriBashoCemetery
+        -133,91: MMCAreaBosenmoriBashoCemetery
+        -133,92: MMCAreaBosenmoriBashoCemetery
+        -133,93: MMCAreaBosenmoriBashoCemetery
+        -133,94: MMCAreaBosenmoriBashoCemetery
+        -133,95: MMCAreaBosenmoriBashoCemetery
+        -133,96: MMCAreaBosenmoriBashoCemetery
+        -133,97: MMCAreaBosenmoriBashoCemetery
+        -133,98: MMCAreaBosenmoriBashoCemetery
         -133,99: RMCAreaBosenmoriBashoMountainClearing
         -133,100: RMCAreaBosenmoriBashoMountainClearing
         -133,101: RMCAreaBosenmoriBashoMountainClearing
@@ -19142,33 +19142,33 @@ entities:
         -132,69: RMCAreaBosenmoriBashoNorthBarrens
         -132,70: RMCAreaBosenmoriBashoNorthBarrens
         -132,71: RMCAreaBosenmoriBashoNorthBarrens
-        -132,72: MRAreaBosenmoriBashoCemetery
-        -132,73: MRAreaBosenmoriBashoCemetery
-        -132,74: MRAreaBosenmoriBashoCemetery
-        -132,75: MRAreaBosenmoriBashoCemetery
-        -132,76: MRAreaBosenmoriBashoCemetery
-        -132,77: MRAreaBosenmoriBashoCemetery
-        -132,78: MRAreaBosenmoriBashoCemetery
-        -132,79: MRAreaBosenmoriBashoCemetery
-        -132,80: MRAreaBosenmoriBashoCemetery
-        -132,81: MRAreaBosenmoriBashoCemetery
-        -132,82: MRAreaBosenmoriBashoCemetery
-        -132,83: MRAreaBosenmoriBashoCemetery
-        -132,84: MRAreaBosenmoriBashoCemetery
-        -132,85: MRAreaBosenmoriBashoCemetery
-        -132,86: MRAreaBosenmoriBashoCemetery
-        -132,87: MRAreaBosenmoriBashoCemetery
-        -132,88: MRAreaBosenmoriBashoCemetery
-        -132,89: MRAreaBosenmoriBashoCemetery
-        -132,90: MRAreaBosenmoriBashoCemetery
-        -132,91: MRAreaBosenmoriBashoCemetery
-        -132,92: MRAreaBosenmoriBashoCemetery
-        -132,93: MRAreaBosenmoriBashoCemetery
-        -132,94: MRAreaBosenmoriBashoCemetery
-        -132,95: MRAreaBosenmoriBashoCemetery
-        -132,96: MRAreaBosenmoriBashoCemetery
-        -132,97: MRAreaBosenmoriBashoCemetery
-        -132,98: MRAreaBosenmoriBashoCemetery
+        -132,72: MMCAreaBosenmoriBashoCemetery
+        -132,73: MMCAreaBosenmoriBashoCemetery
+        -132,74: MMCAreaBosenmoriBashoCemetery
+        -132,75: MMCAreaBosenmoriBashoCemetery
+        -132,76: MMCAreaBosenmoriBashoCemetery
+        -132,77: MMCAreaBosenmoriBashoCemetery
+        -132,78: MMCAreaBosenmoriBashoCemetery
+        -132,79: MMCAreaBosenmoriBashoCemetery
+        -132,80: MMCAreaBosenmoriBashoCemetery
+        -132,81: MMCAreaBosenmoriBashoCemetery
+        -132,82: MMCAreaBosenmoriBashoCemetery
+        -132,83: MMCAreaBosenmoriBashoCemetery
+        -132,84: MMCAreaBosenmoriBashoCemetery
+        -132,85: MMCAreaBosenmoriBashoCemetery
+        -132,86: MMCAreaBosenmoriBashoCemetery
+        -132,87: MMCAreaBosenmoriBashoCemetery
+        -132,88: MMCAreaBosenmoriBashoCemetery
+        -132,89: MMCAreaBosenmoriBashoCemetery
+        -132,90: MMCAreaBosenmoriBashoCemetery
+        -132,91: MMCAreaBosenmoriBashoCemetery
+        -132,92: MMCAreaBosenmoriBashoCemetery
+        -132,93: MMCAreaBosenmoriBashoCemetery
+        -132,94: MMCAreaBosenmoriBashoCemetery
+        -132,95: MMCAreaBosenmoriBashoCemetery
+        -132,96: MMCAreaBosenmoriBashoCemetery
+        -132,97: MMCAreaBosenmoriBashoCemetery
+        -132,98: MMCAreaBosenmoriBashoCemetery
         -132,99: RMCAreaBosenmoriBashoMountainClearing
         -132,100: RMCAreaBosenmoriBashoMountainClearing
         -132,101: RMCAreaBosenmoriBashoMountainClearing
@@ -19382,33 +19382,33 @@ entities:
         -131,69: RMCAreaBosenmoriBashoNorthBarrens
         -131,70: RMCAreaBosenmoriBashoNorthBarrens
         -131,71: RMCAreaBosenmoriBashoNorthBarrens
-        -131,72: MRAreaBosenmoriBashoCemetery
-        -131,73: MRAreaBosenmoriBashoCemetery
-        -131,74: MRAreaBosenmoriBashoCemetery
-        -131,75: MRAreaBosenmoriBashoCemetery
-        -131,76: MRAreaBosenmoriBashoCemetery
-        -131,77: MRAreaBosenmoriBashoCemetery
-        -131,78: MRAreaBosenmoriBashoCemetery
-        -131,79: MRAreaBosenmoriBashoCemetery
-        -131,80: MRAreaBosenmoriBashoCemetery
-        -131,81: MRAreaBosenmoriBashoCemetery
-        -131,82: MRAreaBosenmoriBashoCemetery
-        -131,83: MRAreaBosenmoriBashoCemetery
-        -131,84: MRAreaBosenmoriBashoCemetery
-        -131,85: MRAreaBosenmoriBashoCemetery
-        -131,86: MRAreaBosenmoriBashoCemetery
-        -131,87: MRAreaBosenmoriBashoCemetery
-        -131,88: MRAreaBosenmoriBashoCemetery
-        -131,89: MRAreaBosenmoriBashoCemetery
-        -131,90: MRAreaBosenmoriBashoCemetery
-        -131,91: MRAreaBosenmoriBashoCemetery
-        -131,92: MRAreaBosenmoriBashoCemetery
-        -131,93: MRAreaBosenmoriBashoCemetery
-        -131,94: MRAreaBosenmoriBashoCemetery
-        -131,95: MRAreaBosenmoriBashoCemetery
-        -131,96: MRAreaBosenmoriBashoCemetery
-        -131,97: MRAreaBosenmoriBashoCemetery
-        -131,98: MRAreaBosenmoriBashoCemetery
+        -131,72: MMCAreaBosenmoriBashoCemetery
+        -131,73: MMCAreaBosenmoriBashoCemetery
+        -131,74: MMCAreaBosenmoriBashoCemetery
+        -131,75: MMCAreaBosenmoriBashoCemetery
+        -131,76: MMCAreaBosenmoriBashoCemetery
+        -131,77: MMCAreaBosenmoriBashoCemetery
+        -131,78: MMCAreaBosenmoriBashoCemetery
+        -131,79: MMCAreaBosenmoriBashoCemetery
+        -131,80: MMCAreaBosenmoriBashoCemetery
+        -131,81: MMCAreaBosenmoriBashoCemetery
+        -131,82: MMCAreaBosenmoriBashoCemetery
+        -131,83: MMCAreaBosenmoriBashoCemetery
+        -131,84: MMCAreaBosenmoriBashoCemetery
+        -131,85: MMCAreaBosenmoriBashoCemetery
+        -131,86: MMCAreaBosenmoriBashoCemetery
+        -131,87: MMCAreaBosenmoriBashoCemetery
+        -131,88: MMCAreaBosenmoriBashoCemetery
+        -131,89: MMCAreaBosenmoriBashoCemetery
+        -131,90: MMCAreaBosenmoriBashoCemetery
+        -131,91: MMCAreaBosenmoriBashoCemetery
+        -131,92: MMCAreaBosenmoriBashoCemetery
+        -131,93: MMCAreaBosenmoriBashoCemetery
+        -131,94: MMCAreaBosenmoriBashoCemetery
+        -131,95: MMCAreaBosenmoriBashoCemetery
+        -131,96: MMCAreaBosenmoriBashoCemetery
+        -131,97: MMCAreaBosenmoriBashoCemetery
+        -131,98: MMCAreaBosenmoriBashoCemetery
         -131,99: RMCAreaBosenmoriBashoMountainClearing
         -131,100: RMCAreaBosenmoriBashoMountainClearing
         -131,101: RMCAreaBosenmoriBashoMountainClearing
@@ -19622,33 +19622,33 @@ entities:
         -130,69: RMCAreaBosenmoriBashoNorthBarrens
         -130,70: RMCAreaBosenmoriBashoNorthBarrens
         -130,71: RMCAreaBosenmoriBashoNorthBarrens
-        -130,72: MRAreaBosenmoriBashoCemetery
-        -130,73: MRAreaBosenmoriBashoCemetery
-        -130,74: MRAreaBosenmoriBashoCemetery
-        -130,75: MRAreaBosenmoriBashoCemetery
-        -130,76: MRAreaBosenmoriBashoCemetery
-        -130,77: MRAreaBosenmoriBashoCemetery
-        -130,78: MRAreaBosenmoriBashoCemetery
-        -130,79: MRAreaBosenmoriBashoCemetery
-        -130,80: MRAreaBosenmoriBashoCemetery
-        -130,81: MRAreaBosenmoriBashoCemetery
-        -130,82: MRAreaBosenmoriBashoCemetery
-        -130,83: MRAreaBosenmoriBashoCemetery
-        -130,84: MRAreaBosenmoriBashoCemetery
-        -130,85: MRAreaBosenmoriBashoCemetery
-        -130,86: MRAreaBosenmoriBashoCemetery
-        -130,87: MRAreaBosenmoriBashoCemetery
-        -130,88: MRAreaBosenmoriBashoCemetery
-        -130,89: MRAreaBosenmoriBashoCemetery
-        -130,90: MRAreaBosenmoriBashoCemetery
-        -130,91: MRAreaBosenmoriBashoCemetery
-        -130,92: MRAreaBosenmoriBashoCemetery
-        -130,93: MRAreaBosenmoriBashoCemetery
-        -130,94: MRAreaBosenmoriBashoCemetery
-        -130,95: MRAreaBosenmoriBashoCemetery
-        -130,96: MRAreaBosenmoriBashoCemetery
-        -130,97: MRAreaBosenmoriBashoCemetery
-        -130,98: MRAreaBosenmoriBashoCemetery
+        -130,72: MMCAreaBosenmoriBashoCemetery
+        -130,73: MMCAreaBosenmoriBashoCemetery
+        -130,74: MMCAreaBosenmoriBashoCemetery
+        -130,75: MMCAreaBosenmoriBashoCemetery
+        -130,76: MMCAreaBosenmoriBashoCemetery
+        -130,77: MMCAreaBosenmoriBashoCemetery
+        -130,78: MMCAreaBosenmoriBashoCemetery
+        -130,79: MMCAreaBosenmoriBashoCemetery
+        -130,80: MMCAreaBosenmoriBashoCemetery
+        -130,81: MMCAreaBosenmoriBashoCemetery
+        -130,82: MMCAreaBosenmoriBashoCemetery
+        -130,83: MMCAreaBosenmoriBashoCemetery
+        -130,84: MMCAreaBosenmoriBashoCemetery
+        -130,85: MMCAreaBosenmoriBashoCemetery
+        -130,86: MMCAreaBosenmoriBashoCemetery
+        -130,87: MMCAreaBosenmoriBashoCemetery
+        -130,88: MMCAreaBosenmoriBashoCemetery
+        -130,89: MMCAreaBosenmoriBashoCemetery
+        -130,90: MMCAreaBosenmoriBashoCemetery
+        -130,91: MMCAreaBosenmoriBashoCemetery
+        -130,92: MMCAreaBosenmoriBashoCemetery
+        -130,93: MMCAreaBosenmoriBashoCemetery
+        -130,94: MMCAreaBosenmoriBashoCemetery
+        -130,95: MMCAreaBosenmoriBashoCemetery
+        -130,96: MMCAreaBosenmoriBashoCemetery
+        -130,97: MMCAreaBosenmoriBashoCemetery
+        -130,98: MMCAreaBosenmoriBashoCemetery
         -130,99: RMCAreaBosenmoriBashoMountainClearing
         -130,100: RMCAreaBosenmoriBashoMountainClearing
         -130,101: RMCAreaBosenmoriBashoMountainClearing
@@ -19862,33 +19862,33 @@ entities:
         -129,69: RMCAreaBosenmoriBashoNorthBarrens
         -129,70: RMCAreaBosenmoriBashoNorthBarrens
         -129,71: RMCAreaBosenmoriBashoNorthBarrens
-        -129,72: MRAreaBosenmoriBashoCemetery
-        -129,73: MRAreaBosenmoriBashoCemetery
-        -129,74: MRAreaBosenmoriBashoCemetery
-        -129,75: MRAreaBosenmoriBashoCemetery
-        -129,76: MRAreaBosenmoriBashoCemetery
-        -129,77: MRAreaBosenmoriBashoCemetery
-        -129,78: MRAreaBosenmoriBashoCemetery
-        -129,79: MRAreaBosenmoriBashoCemetery
-        -129,80: MRAreaBosenmoriBashoCemetery
-        -129,81: MRAreaBosenmoriBashoCemetery
-        -129,82: MRAreaBosenmoriBashoCemetery
-        -129,83: MRAreaBosenmoriBashoCemetery
-        -129,84: MRAreaBosenmoriBashoCemetery
-        -129,85: MRAreaBosenmoriBashoCemetery
-        -129,86: MRAreaBosenmoriBashoCemetery
-        -129,87: MRAreaBosenmoriBashoCemetery
-        -129,88: MRAreaBosenmoriBashoCemetery
-        -129,89: MRAreaBosenmoriBashoCemetery
-        -129,90: MRAreaBosenmoriBashoCemetery
-        -129,91: MRAreaBosenmoriBashoCemetery
-        -129,92: MRAreaBosenmoriBashoCemetery
-        -129,93: MRAreaBosenmoriBashoCemetery
-        -129,94: MRAreaBosenmoriBashoCemetery
-        -129,95: MRAreaBosenmoriBashoCemetery
-        -129,96: MRAreaBosenmoriBashoCemetery
-        -129,97: MRAreaBosenmoriBashoCemetery
-        -129,98: MRAreaBosenmoriBashoCemetery
+        -129,72: MMCAreaBosenmoriBashoCemetery
+        -129,73: MMCAreaBosenmoriBashoCemetery
+        -129,74: MMCAreaBosenmoriBashoCemetery
+        -129,75: MMCAreaBosenmoriBashoCemetery
+        -129,76: MMCAreaBosenmoriBashoCemetery
+        -129,77: MMCAreaBosenmoriBashoCemetery
+        -129,78: MMCAreaBosenmoriBashoCemetery
+        -129,79: MMCAreaBosenmoriBashoCemetery
+        -129,80: MMCAreaBosenmoriBashoCemetery
+        -129,81: MMCAreaBosenmoriBashoCemetery
+        -129,82: MMCAreaBosenmoriBashoCemetery
+        -129,83: MMCAreaBosenmoriBashoCemetery
+        -129,84: MMCAreaBosenmoriBashoCemetery
+        -129,85: MMCAreaBosenmoriBashoCemetery
+        -129,86: MMCAreaBosenmoriBashoCemetery
+        -129,87: MMCAreaBosenmoriBashoCemetery
+        -129,88: MMCAreaBosenmoriBashoCemetery
+        -129,89: MMCAreaBosenmoriBashoCemetery
+        -129,90: MMCAreaBosenmoriBashoCemetery
+        -129,91: MMCAreaBosenmoriBashoCemetery
+        -129,92: MMCAreaBosenmoriBashoCemetery
+        -129,93: MMCAreaBosenmoriBashoCemetery
+        -129,94: MMCAreaBosenmoriBashoCemetery
+        -129,95: MMCAreaBosenmoriBashoCemetery
+        -129,96: MMCAreaBosenmoriBashoCemetery
+        -129,97: MMCAreaBosenmoriBashoCemetery
+        -129,98: MMCAreaBosenmoriBashoCemetery
         -129,99: RMCAreaBosenmoriBashoMountainClearing
         -129,100: RMCAreaBosenmoriBashoMountainClearing
         -129,101: RMCAreaBosenmoriBashoMountainClearing
@@ -20102,33 +20102,33 @@ entities:
         -128,69: RMCAreaBosenmoriBashoNorthBarrens
         -128,70: RMCAreaBosenmoriBashoNorthBarrens
         -128,71: RMCAreaBosenmoriBashoNorthBarrens
-        -128,72: MRAreaBosenmoriBashoCemetery
-        -128,73: MRAreaBosenmoriBashoCemetery
-        -128,74: MRAreaBosenmoriBashoCemetery
-        -128,75: MRAreaBosenmoriBashoCemetery
-        -128,76: MRAreaBosenmoriBashoCemetery
-        -128,77: MRAreaBosenmoriBashoCemetery
-        -128,78: MRAreaBosenmoriBashoCemetery
-        -128,79: MRAreaBosenmoriBashoCemetery
-        -128,80: MRAreaBosenmoriBashoCemetery
-        -128,81: MRAreaBosenmoriBashoCemetery
-        -128,82: MRAreaBosenmoriBashoCemetery
-        -128,83: MRAreaBosenmoriBashoCemetery
-        -128,84: MRAreaBosenmoriBashoCemetery
-        -128,85: MRAreaBosenmoriBashoCemetery
-        -128,86: MRAreaBosenmoriBashoCemetery
-        -128,87: MRAreaBosenmoriBashoCemetery
-        -128,88: MRAreaBosenmoriBashoCemetery
-        -128,89: MRAreaBosenmoriBashoCemetery
-        -128,90: MRAreaBosenmoriBashoCemetery
-        -128,91: MRAreaBosenmoriBashoCemetery
-        -128,92: MRAreaBosenmoriBashoCemetery
-        -128,93: MRAreaBosenmoriBashoCemetery
-        -128,94: MRAreaBosenmoriBashoCemetery
-        -128,95: MRAreaBosenmoriBashoCemetery
-        -128,96: MRAreaBosenmoriBashoCemetery
-        -128,97: MRAreaBosenmoriBashoCemetery
-        -128,98: MRAreaBosenmoriBashoCemetery
+        -128,72: MMCAreaBosenmoriBashoCemetery
+        -128,73: MMCAreaBosenmoriBashoCemetery
+        -128,74: MMCAreaBosenmoriBashoCemetery
+        -128,75: MMCAreaBosenmoriBashoCemetery
+        -128,76: MMCAreaBosenmoriBashoCemetery
+        -128,77: MMCAreaBosenmoriBashoCemetery
+        -128,78: MMCAreaBosenmoriBashoCemetery
+        -128,79: MMCAreaBosenmoriBashoCemetery
+        -128,80: MMCAreaBosenmoriBashoCemetery
+        -128,81: MMCAreaBosenmoriBashoCemetery
+        -128,82: MMCAreaBosenmoriBashoCemetery
+        -128,83: MMCAreaBosenmoriBashoCemetery
+        -128,84: MMCAreaBosenmoriBashoCemetery
+        -128,85: MMCAreaBosenmoriBashoCemetery
+        -128,86: MMCAreaBosenmoriBashoCemetery
+        -128,87: MMCAreaBosenmoriBashoCemetery
+        -128,88: MMCAreaBosenmoriBashoCemetery
+        -128,89: MMCAreaBosenmoriBashoCemetery
+        -128,90: MMCAreaBosenmoriBashoCemetery
+        -128,91: MMCAreaBosenmoriBashoCemetery
+        -128,92: MMCAreaBosenmoriBashoCemetery
+        -128,93: MMCAreaBosenmoriBashoCemetery
+        -128,94: MMCAreaBosenmoriBashoCemetery
+        -128,95: MMCAreaBosenmoriBashoCemetery
+        -128,96: MMCAreaBosenmoriBashoCemetery
+        -128,97: MMCAreaBosenmoriBashoCemetery
+        -128,98: MMCAreaBosenmoriBashoCemetery
         -128,99: RMCAreaBosenmoriBashoMountainClearing
         -128,100: RMCAreaBosenmoriBashoMountainClearing
         -128,101: RMCAreaBosenmoriBashoMountainClearing
@@ -20342,33 +20342,33 @@ entities:
         -127,69: RMCAreaBosenmoriBashoNorthBarrens
         -127,70: RMCAreaBosenmoriBashoNorthBarrens
         -127,71: RMCAreaBosenmoriBashoNorthBarrens
-        -127,72: MRAreaBosenmoriBashoCemetery
-        -127,73: MRAreaBosenmoriBashoCemetery
-        -127,74: MRAreaBosenmoriBashoCemetery
-        -127,75: MRAreaBosenmoriBashoCemetery
-        -127,76: MRAreaBosenmoriBashoCemetery
-        -127,77: MRAreaBosenmoriBashoCemetery
-        -127,78: MRAreaBosenmoriBashoCemetery
-        -127,79: MRAreaBosenmoriBashoCemetery
-        -127,80: MRAreaBosenmoriBashoCemetery
-        -127,81: MRAreaBosenmoriBashoCemetery
-        -127,82: MRAreaBosenmoriBashoCemetery
-        -127,83: MRAreaBosenmoriBashoCemetery
-        -127,84: MRAreaBosenmoriBashoCemetery
-        -127,85: MRAreaBosenmoriBashoCemetery
-        -127,86: MRAreaBosenmoriBashoCemetery
-        -127,87: MRAreaBosenmoriBashoCemetery
-        -127,88: MRAreaBosenmoriBashoCemetery
-        -127,89: MRAreaBosenmoriBashoCemetery
-        -127,90: MRAreaBosenmoriBashoCemetery
-        -127,91: MRAreaBosenmoriBashoCemetery
-        -127,92: MRAreaBosenmoriBashoCemetery
-        -127,93: MRAreaBosenmoriBashoCemetery
-        -127,94: MRAreaBosenmoriBashoCemetery
-        -127,95: MRAreaBosenmoriBashoCemetery
-        -127,96: MRAreaBosenmoriBashoCemetery
-        -127,97: MRAreaBosenmoriBashoCemetery
-        -127,98: MRAreaBosenmoriBashoCemetery
+        -127,72: MMCAreaBosenmoriBashoCemetery
+        -127,73: MMCAreaBosenmoriBashoCemetery
+        -127,74: MMCAreaBosenmoriBashoCemetery
+        -127,75: MMCAreaBosenmoriBashoCemetery
+        -127,76: MMCAreaBosenmoriBashoCemetery
+        -127,77: MMCAreaBosenmoriBashoCemetery
+        -127,78: MMCAreaBosenmoriBashoCemetery
+        -127,79: MMCAreaBosenmoriBashoCemetery
+        -127,80: MMCAreaBosenmoriBashoCemetery
+        -127,81: MMCAreaBosenmoriBashoCemetery
+        -127,82: MMCAreaBosenmoriBashoCemetery
+        -127,83: MMCAreaBosenmoriBashoCemetery
+        -127,84: MMCAreaBosenmoriBashoCemetery
+        -127,85: MMCAreaBosenmoriBashoCemetery
+        -127,86: MMCAreaBosenmoriBashoCemetery
+        -127,87: MMCAreaBosenmoriBashoCemetery
+        -127,88: MMCAreaBosenmoriBashoCemetery
+        -127,89: MMCAreaBosenmoriBashoCemetery
+        -127,90: MMCAreaBosenmoriBashoCemetery
+        -127,91: MMCAreaBosenmoriBashoCemetery
+        -127,92: MMCAreaBosenmoriBashoCemetery
+        -127,93: MMCAreaBosenmoriBashoCemetery
+        -127,94: MMCAreaBosenmoriBashoCemetery
+        -127,95: MMCAreaBosenmoriBashoCemetery
+        -127,96: MMCAreaBosenmoriBashoCemetery
+        -127,97: MMCAreaBosenmoriBashoCemetery
+        -127,98: MMCAreaBosenmoriBashoCemetery
         -127,99: RMCAreaBosenmoriBashoMountainClearing
         -127,100: RMCAreaBosenmoriBashoMountainClearing
         -127,101: RMCAreaBosenmoriBashoMountainClearing
@@ -20582,33 +20582,33 @@ entities:
         -126,69: RMCAreaBosenmoriBashoNorthBarrens
         -126,70: RMCAreaBosenmoriBashoNorthBarrens
         -126,71: RMCAreaBosenmoriBashoNorthBarrens
-        -126,72: MRAreaBosenmoriBashoCemetery
-        -126,73: MRAreaBosenmoriBashoCemetery
-        -126,74: MRAreaBosenmoriBashoCemetery
-        -126,75: MRAreaBosenmoriBashoCemetery
-        -126,76: MRAreaBosenmoriBashoCemetery
-        -126,77: MRAreaBosenmoriBashoCemetery
-        -126,78: MRAreaBosenmoriBashoCemetery
-        -126,79: MRAreaBosenmoriBashoCemetery
-        -126,80: MRAreaBosenmoriBashoCemetery
-        -126,81: MRAreaBosenmoriBashoCemetery
-        -126,82: MRAreaBosenmoriBashoCemetery
-        -126,83: MRAreaBosenmoriBashoCemetery
-        -126,84: MRAreaBosenmoriBashoCemetery
-        -126,85: MRAreaBosenmoriBashoCemetery
-        -126,86: MRAreaBosenmoriBashoCemetery
-        -126,87: MRAreaBosenmoriBashoCemetery
-        -126,88: MRAreaBosenmoriBashoCemetery
-        -126,89: MRAreaBosenmoriBashoCemetery
-        -126,90: MRAreaBosenmoriBashoCemetery
-        -126,91: MRAreaBosenmoriBashoCemetery
-        -126,92: MRAreaBosenmoriBashoCemetery
-        -126,93: MRAreaBosenmoriBashoCemetery
-        -126,94: MRAreaBosenmoriBashoCemetery
-        -126,95: MRAreaBosenmoriBashoCemetery
-        -126,96: MRAreaBosenmoriBashoCemetery
-        -126,97: MRAreaBosenmoriBashoCemetery
-        -126,98: MRAreaBosenmoriBashoCemetery
+        -126,72: MMCAreaBosenmoriBashoCemetery
+        -126,73: MMCAreaBosenmoriBashoCemetery
+        -126,74: MMCAreaBosenmoriBashoCemetery
+        -126,75: MMCAreaBosenmoriBashoCemetery
+        -126,76: MMCAreaBosenmoriBashoCemetery
+        -126,77: MMCAreaBosenmoriBashoCemetery
+        -126,78: MMCAreaBosenmoriBashoCemetery
+        -126,79: MMCAreaBosenmoriBashoCemetery
+        -126,80: MMCAreaBosenmoriBashoCemetery
+        -126,81: MMCAreaBosenmoriBashoCemetery
+        -126,82: MMCAreaBosenmoriBashoCemetery
+        -126,83: MMCAreaBosenmoriBashoCemetery
+        -126,84: MMCAreaBosenmoriBashoCemetery
+        -126,85: MMCAreaBosenmoriBashoCemetery
+        -126,86: MMCAreaBosenmoriBashoCemetery
+        -126,87: MMCAreaBosenmoriBashoCemetery
+        -126,88: MMCAreaBosenmoriBashoCemetery
+        -126,89: MMCAreaBosenmoriBashoCemetery
+        -126,90: MMCAreaBosenmoriBashoCemetery
+        -126,91: MMCAreaBosenmoriBashoCemetery
+        -126,92: MMCAreaBosenmoriBashoCemetery
+        -126,93: MMCAreaBosenmoriBashoCemetery
+        -126,94: MMCAreaBosenmoriBashoCemetery
+        -126,95: MMCAreaBosenmoriBashoCemetery
+        -126,96: MMCAreaBosenmoriBashoCemetery
+        -126,97: MMCAreaBosenmoriBashoCemetery
+        -126,98: MMCAreaBosenmoriBashoCemetery
         -126,99: RMCAreaBosenmoriBashoMountainClearing
         -126,100: RMCAreaBosenmoriBashoMountainClearing
         -126,101: RMCAreaBosenmoriBashoMountainClearing
@@ -20822,33 +20822,33 @@ entities:
         -125,69: RMCAreaBosenmoriBashoNorthBarrens
         -125,70: RMCAreaBosenmoriBashoNorthBarrens
         -125,71: RMCAreaBosenmoriBashoNorthBarrens
-        -125,72: MRAreaBosenmoriBashoCemetery
-        -125,73: MRAreaBosenmoriBashoCemetery
-        -125,74: MRAreaBosenmoriBashoCemetery
-        -125,75: MRAreaBosenmoriBashoCemetery
-        -125,76: MRAreaBosenmoriBashoCemetery
-        -125,77: MRAreaBosenmoriBashoCemetery
-        -125,78: MRAreaBosenmoriBashoCemetery
-        -125,79: MRAreaBosenmoriBashoCemetery
-        -125,80: MRAreaBosenmoriBashoCemetery
-        -125,81: MRAreaBosenmoriBashoCemetery
-        -125,82: MRAreaBosenmoriBashoCemetery
-        -125,83: MRAreaBosenmoriBashoCemetery
-        -125,84: MRAreaBosenmoriBashoCemetery
-        -125,85: MRAreaBosenmoriBashoCemetery
-        -125,86: MRAreaBosenmoriBashoCemetery
-        -125,87: MRAreaBosenmoriBashoCemetery
-        -125,88: MRAreaBosenmoriBashoCemetery
-        -125,89: MRAreaBosenmoriBashoCemetery
-        -125,90: MRAreaBosenmoriBashoCemetery
-        -125,91: MRAreaBosenmoriBashoCemetery
-        -125,92: MRAreaBosenmoriBashoCemetery
-        -125,93: MRAreaBosenmoriBashoCemetery
-        -125,94: MRAreaBosenmoriBashoCemetery
-        -125,95: MRAreaBosenmoriBashoCemetery
-        -125,96: MRAreaBosenmoriBashoCemetery
-        -125,97: MRAreaBosenmoriBashoCemetery
-        -125,98: MRAreaBosenmoriBashoCemetery
+        -125,72: MMCAreaBosenmoriBashoCemetery
+        -125,73: MMCAreaBosenmoriBashoCemetery
+        -125,74: MMCAreaBosenmoriBashoCemetery
+        -125,75: MMCAreaBosenmoriBashoCemetery
+        -125,76: MMCAreaBosenmoriBashoCemetery
+        -125,77: MMCAreaBosenmoriBashoCemetery
+        -125,78: MMCAreaBosenmoriBashoCemetery
+        -125,79: MMCAreaBosenmoriBashoCemetery
+        -125,80: MMCAreaBosenmoriBashoCemetery
+        -125,81: MMCAreaBosenmoriBashoCemetery
+        -125,82: MMCAreaBosenmoriBashoCemetery
+        -125,83: MMCAreaBosenmoriBashoCemetery
+        -125,84: MMCAreaBosenmoriBashoCemetery
+        -125,85: MMCAreaBosenmoriBashoCemetery
+        -125,86: MMCAreaBosenmoriBashoCemetery
+        -125,87: MMCAreaBosenmoriBashoCemetery
+        -125,88: MMCAreaBosenmoriBashoCemetery
+        -125,89: MMCAreaBosenmoriBashoCemetery
+        -125,90: MMCAreaBosenmoriBashoCemetery
+        -125,91: MMCAreaBosenmoriBashoCemetery
+        -125,92: MMCAreaBosenmoriBashoCemetery
+        -125,93: MMCAreaBosenmoriBashoCemetery
+        -125,94: MMCAreaBosenmoriBashoCemetery
+        -125,95: MMCAreaBosenmoriBashoCemetery
+        -125,96: MMCAreaBosenmoriBashoCemetery
+        -125,97: MMCAreaBosenmoriBashoCemetery
+        -125,98: MMCAreaBosenmoriBashoCemetery
         -125,99: RMCAreaBosenmoriBashoMountainClearing
         -125,100: RMCAreaBosenmoriBashoMountainClearing
         -125,101: RMCAreaBosenmoriBashoMountainClearing
@@ -21005,23 +21005,23 @@ entities:
         -124,12: RMCAreaBosenmoriBashoNorthSector
         -124,13: RMCAreaBosenmoriBashoNorthSector
         -124,14: RMCAreaBosenmoriBashoNorthSector
-        -124,15: MRAreaBosenmoriBashoMinersBar
-        -124,16: MRAreaBosenmoriBashoMinersBar
-        -124,17: MRAreaBosenmoriBashoMinersBar
-        -124,18: MRAreaBosenmoriBashoMinersBar
-        -124,19: MRAreaBosenmoriBashoMinersBar
-        -124,20: MRAreaBosenmoriBashoMinersBar
-        -124,21: MRAreaBosenmoriBashoMinersBar
-        -124,22: MRAreaBosenmoriBashoMinersBar
-        -124,23: MRAreaBosenmoriBashoMinersBar
-        -124,24: MRAreaBosenmoriBashoMinersBar
-        -124,25: MRAreaBosenmoriBashoMinersBar
-        -124,26: MRAreaBosenmoriBashoMinersBar
-        -124,27: MRAreaBosenmoriBashoMinersBar
-        -124,28: MRAreaBosenmoriBashoMinersBar
-        -124,29: MRAreaBosenmoriBashoMinersBar
-        -124,30: MRAreaBosenmoriBashoMinersBar
-        -124,31: MRAreaBosenmoriBashoMinersBar
+        -124,15: MMCAreaBosenmoriBashoMinersBar
+        -124,16: MMCAreaBosenmoriBashoMinersBar
+        -124,17: MMCAreaBosenmoriBashoMinersBar
+        -124,18: MMCAreaBosenmoriBashoMinersBar
+        -124,19: MMCAreaBosenmoriBashoMinersBar
+        -124,20: MMCAreaBosenmoriBashoMinersBar
+        -124,21: MMCAreaBosenmoriBashoMinersBar
+        -124,22: MMCAreaBosenmoriBashoMinersBar
+        -124,23: MMCAreaBosenmoriBashoMinersBar
+        -124,24: MMCAreaBosenmoriBashoMinersBar
+        -124,25: MMCAreaBosenmoriBashoMinersBar
+        -124,26: MMCAreaBosenmoriBashoMinersBar
+        -124,27: MMCAreaBosenmoriBashoMinersBar
+        -124,28: MMCAreaBosenmoriBashoMinersBar
+        -124,29: MMCAreaBosenmoriBashoMinersBar
+        -124,30: MMCAreaBosenmoriBashoMinersBar
+        -124,31: MMCAreaBosenmoriBashoMinersBar
         -124,32: RMCAreaBosenmoriBashoNorthSector
         -124,33: RMCAreaBosenmoriBashoNorthSector
         -124,34: RMCAreaBosenmoriBashoNorthSector
@@ -21062,33 +21062,33 @@ entities:
         -124,69: RMCAreaBosenmoriBashoNorthBarrens
         -124,70: RMCAreaBosenmoriBashoNorthBarrens
         -124,71: RMCAreaBosenmoriBashoNorthBarrens
-        -124,72: MRAreaBosenmoriBashoCemetery
-        -124,73: MRAreaBosenmoriBashoCemetery
-        -124,74: MRAreaBosenmoriBashoCemetery
-        -124,75: MRAreaBosenmoriBashoCemetery
-        -124,76: MRAreaBosenmoriBashoCemetery
-        -124,77: MRAreaBosenmoriBashoCemetery
-        -124,78: MRAreaBosenmoriBashoCemetery
-        -124,79: MRAreaBosenmoriBashoCemetery
-        -124,80: MRAreaBosenmoriBashoCemetery
-        -124,81: MRAreaBosenmoriBashoCemetery
-        -124,82: MRAreaBosenmoriBashoCemetery
-        -124,83: MRAreaBosenmoriBashoCemetery
-        -124,84: MRAreaBosenmoriBashoCemetery
-        -124,85: MRAreaBosenmoriBashoCemetery
-        -124,86: MRAreaBosenmoriBashoCemetery
-        -124,87: MRAreaBosenmoriBashoCemetery
-        -124,88: MRAreaBosenmoriBashoCemetery
-        -124,89: MRAreaBosenmoriBashoCemetery
-        -124,90: MRAreaBosenmoriBashoCemetery
-        -124,91: MRAreaBosenmoriBashoCemetery
-        -124,92: MRAreaBosenmoriBashoCemetery
-        -124,93: MRAreaBosenmoriBashoCemetery
-        -124,94: MRAreaBosenmoriBashoCemetery
-        -124,95: MRAreaBosenmoriBashoCemetery
-        -124,96: MRAreaBosenmoriBashoCemetery
-        -124,97: MRAreaBosenmoriBashoCemetery
-        -124,98: MRAreaBosenmoriBashoCemetery
+        -124,72: MMCAreaBosenmoriBashoCemetery
+        -124,73: MMCAreaBosenmoriBashoCemetery
+        -124,74: MMCAreaBosenmoriBashoCemetery
+        -124,75: MMCAreaBosenmoriBashoCemetery
+        -124,76: MMCAreaBosenmoriBashoCemetery
+        -124,77: MMCAreaBosenmoriBashoCemetery
+        -124,78: MMCAreaBosenmoriBashoCemetery
+        -124,79: MMCAreaBosenmoriBashoCemetery
+        -124,80: MMCAreaBosenmoriBashoCemetery
+        -124,81: MMCAreaBosenmoriBashoCemetery
+        -124,82: MMCAreaBosenmoriBashoCemetery
+        -124,83: MMCAreaBosenmoriBashoCemetery
+        -124,84: MMCAreaBosenmoriBashoCemetery
+        -124,85: MMCAreaBosenmoriBashoCemetery
+        -124,86: MMCAreaBosenmoriBashoCemetery
+        -124,87: MMCAreaBosenmoriBashoCemetery
+        -124,88: MMCAreaBosenmoriBashoCemetery
+        -124,89: MMCAreaBosenmoriBashoCemetery
+        -124,90: MMCAreaBosenmoriBashoCemetery
+        -124,91: MMCAreaBosenmoriBashoCemetery
+        -124,92: MMCAreaBosenmoriBashoCemetery
+        -124,93: MMCAreaBosenmoriBashoCemetery
+        -124,94: MMCAreaBosenmoriBashoCemetery
+        -124,95: MMCAreaBosenmoriBashoCemetery
+        -124,96: MMCAreaBosenmoriBashoCemetery
+        -124,97: MMCAreaBosenmoriBashoCemetery
+        -124,98: MMCAreaBosenmoriBashoCemetery
         -124,99: RMCAreaBosenmoriBashoMountainClearing
         -124,100: RMCAreaBosenmoriBashoMountainClearing
         -124,101: RMCAreaBosenmoriBashoMountainClearing
@@ -21245,23 +21245,23 @@ entities:
         -123,12: RMCAreaBosenmoriBashoNorthSector
         -123,13: RMCAreaBosenmoriBashoNorthSector
         -123,14: RMCAreaBosenmoriBashoNorthSector
-        -123,15: MRAreaBosenmoriBashoMinersBar
-        -123,16: MRAreaBosenmoriBashoMinersBar
-        -123,17: MRAreaBosenmoriBashoMinersBar
-        -123,18: MRAreaBosenmoriBashoMinersBar
-        -123,19: MRAreaBosenmoriBashoMinersBar
-        -123,20: MRAreaBosenmoriBashoMinersBar
-        -123,21: MRAreaBosenmoriBashoMinersBar
-        -123,22: MRAreaBosenmoriBashoMinersBar
-        -123,23: MRAreaBosenmoriBashoMinersBar
-        -123,24: MRAreaBosenmoriBashoMinersBar
-        -123,25: MRAreaBosenmoriBashoMinersBar
-        -123,26: MRAreaBosenmoriBashoMinersBar
-        -123,27: MRAreaBosenmoriBashoMinersBar
-        -123,28: MRAreaBosenmoriBashoMinersBar
-        -123,29: MRAreaBosenmoriBashoMinersBar
-        -123,30: MRAreaBosenmoriBashoMinersBar
-        -123,31: MRAreaBosenmoriBashoMinersBar
+        -123,15: MMCAreaBosenmoriBashoMinersBar
+        -123,16: MMCAreaBosenmoriBashoMinersBar
+        -123,17: MMCAreaBosenmoriBashoMinersBar
+        -123,18: MMCAreaBosenmoriBashoMinersBar
+        -123,19: MMCAreaBosenmoriBashoMinersBar
+        -123,20: MMCAreaBosenmoriBashoMinersBar
+        -123,21: MMCAreaBosenmoriBashoMinersBar
+        -123,22: MMCAreaBosenmoriBashoMinersBar
+        -123,23: MMCAreaBosenmoriBashoMinersBar
+        -123,24: MMCAreaBosenmoriBashoMinersBar
+        -123,25: MMCAreaBosenmoriBashoMinersBar
+        -123,26: MMCAreaBosenmoriBashoMinersBar
+        -123,27: MMCAreaBosenmoriBashoMinersBar
+        -123,28: MMCAreaBosenmoriBashoMinersBar
+        -123,29: MMCAreaBosenmoriBashoMinersBar
+        -123,30: MMCAreaBosenmoriBashoMinersBar
+        -123,31: MMCAreaBosenmoriBashoMinersBar
         -123,32: RMCAreaBosenmoriBashoNorthSector
         -123,33: RMCAreaBosenmoriBashoNorthSector
         -123,34: RMCAreaBosenmoriBashoNorthSector
@@ -21302,33 +21302,33 @@ entities:
         -123,69: RMCAreaBosenmoriBashoNorthBarrens
         -123,70: RMCAreaBosenmoriBashoNorthBarrens
         -123,71: RMCAreaBosenmoriBashoNorthBarrens
-        -123,72: MRAreaBosenmoriBashoCemetery
-        -123,73: MRAreaBosenmoriBashoCemetery
-        -123,74: MRAreaBosenmoriBashoCemetery
-        -123,75: MRAreaBosenmoriBashoCemetery
-        -123,76: MRAreaBosenmoriBashoCemetery
-        -123,77: MRAreaBosenmoriBashoCemetery
-        -123,78: MRAreaBosenmoriBashoCemetery
-        -123,79: MRAreaBosenmoriBashoCemetery
-        -123,80: MRAreaBosenmoriBashoCemetery
-        -123,81: MRAreaBosenmoriBashoCemetery
-        -123,82: MRAreaBosenmoriBashoCemetery
-        -123,83: MRAreaBosenmoriBashoCemetery
-        -123,84: MRAreaBosenmoriBashoCemetery
-        -123,85: MRAreaBosenmoriBashoCemetery
-        -123,86: MRAreaBosenmoriBashoCemetery
-        -123,87: MRAreaBosenmoriBashoCemetery
-        -123,88: MRAreaBosenmoriBashoCemetery
-        -123,89: MRAreaBosenmoriBashoCemetery
-        -123,90: MRAreaBosenmoriBashoCemetery
-        -123,91: MRAreaBosenmoriBashoCemetery
-        -123,92: MRAreaBosenmoriBashoCemetery
-        -123,93: MRAreaBosenmoriBashoCemetery
-        -123,94: MRAreaBosenmoriBashoCemetery
-        -123,95: MRAreaBosenmoriBashoCemetery
-        -123,96: MRAreaBosenmoriBashoCemetery
-        -123,97: MRAreaBosenmoriBashoCemetery
-        -123,98: MRAreaBosenmoriBashoCemetery
+        -123,72: MMCAreaBosenmoriBashoCemetery
+        -123,73: MMCAreaBosenmoriBashoCemetery
+        -123,74: MMCAreaBosenmoriBashoCemetery
+        -123,75: MMCAreaBosenmoriBashoCemetery
+        -123,76: MMCAreaBosenmoriBashoCemetery
+        -123,77: MMCAreaBosenmoriBashoCemetery
+        -123,78: MMCAreaBosenmoriBashoCemetery
+        -123,79: MMCAreaBosenmoriBashoCemetery
+        -123,80: MMCAreaBosenmoriBashoCemetery
+        -123,81: MMCAreaBosenmoriBashoCemetery
+        -123,82: MMCAreaBosenmoriBashoCemetery
+        -123,83: MMCAreaBosenmoriBashoCemetery
+        -123,84: MMCAreaBosenmoriBashoCemetery
+        -123,85: MMCAreaBosenmoriBashoCemetery
+        -123,86: MMCAreaBosenmoriBashoCemetery
+        -123,87: MMCAreaBosenmoriBashoCemetery
+        -123,88: MMCAreaBosenmoriBashoCemetery
+        -123,89: MMCAreaBosenmoriBashoCemetery
+        -123,90: MMCAreaBosenmoriBashoCemetery
+        -123,91: MMCAreaBosenmoriBashoCemetery
+        -123,92: MMCAreaBosenmoriBashoCemetery
+        -123,93: MMCAreaBosenmoriBashoCemetery
+        -123,94: MMCAreaBosenmoriBashoCemetery
+        -123,95: MMCAreaBosenmoriBashoCemetery
+        -123,96: MMCAreaBosenmoriBashoCemetery
+        -123,97: MMCAreaBosenmoriBashoCemetery
+        -123,98: MMCAreaBosenmoriBashoCemetery
         -123,99: RMCAreaBosenmoriBashoMountainClearing
         -123,100: RMCAreaBosenmoriBashoMountainClearing
         -123,101: RMCAreaBosenmoriBashoMountainClearing
@@ -21485,23 +21485,23 @@ entities:
         -122,12: RMCAreaBosenmoriBashoNorthSector
         -122,13: RMCAreaBosenmoriBashoNorthSector
         -122,14: RMCAreaBosenmoriBashoNorthSector
-        -122,15: MRAreaBosenmoriBashoMinersBar
-        -122,16: MRAreaBosenmoriBashoMinersBar
-        -122,17: MRAreaBosenmoriBashoMinersBar
-        -122,18: MRAreaBosenmoriBashoMinersBar
-        -122,19: MRAreaBosenmoriBashoMinersBar
-        -122,20: MRAreaBosenmoriBashoMinersBar
-        -122,21: MRAreaBosenmoriBashoMinersBar
-        -122,22: MRAreaBosenmoriBashoMinersBar
-        -122,23: MRAreaBosenmoriBashoMinersBar
-        -122,24: MRAreaBosenmoriBashoMinersBar
-        -122,25: MRAreaBosenmoriBashoMinersBar
-        -122,26: MRAreaBosenmoriBashoMinersBar
-        -122,27: MRAreaBosenmoriBashoMinersBar
-        -122,28: MRAreaBosenmoriBashoMinersBar
-        -122,29: MRAreaBosenmoriBashoMinersBar
-        -122,30: MRAreaBosenmoriBashoMinersBar
-        -122,31: MRAreaBosenmoriBashoMinersBar
+        -122,15: MMCAreaBosenmoriBashoMinersBar
+        -122,16: MMCAreaBosenmoriBashoMinersBar
+        -122,17: MMCAreaBosenmoriBashoMinersBar
+        -122,18: MMCAreaBosenmoriBashoMinersBar
+        -122,19: MMCAreaBosenmoriBashoMinersBar
+        -122,20: MMCAreaBosenmoriBashoMinersBar
+        -122,21: MMCAreaBosenmoriBashoMinersBar
+        -122,22: MMCAreaBosenmoriBashoMinersBar
+        -122,23: MMCAreaBosenmoriBashoMinersBar
+        -122,24: MMCAreaBosenmoriBashoMinersBar
+        -122,25: MMCAreaBosenmoriBashoMinersBar
+        -122,26: MMCAreaBosenmoriBashoMinersBar
+        -122,27: MMCAreaBosenmoriBashoMinersBar
+        -122,28: MMCAreaBosenmoriBashoMinersBar
+        -122,29: MMCAreaBosenmoriBashoMinersBar
+        -122,30: MMCAreaBosenmoriBashoMinersBar
+        -122,31: MMCAreaBosenmoriBashoMinersBar
         -122,32: RMCAreaBosenmoriBashoNorthSector
         -122,33: RMCAreaBosenmoriBashoNorthSector
         -122,34: RMCAreaBosenmoriBashoNorthSector
@@ -21542,33 +21542,33 @@ entities:
         -122,69: RMCAreaBosenmoriBashoNorthBarrens
         -122,70: RMCAreaBosenmoriBashoNorthBarrens
         -122,71: RMCAreaBosenmoriBashoNorthBarrens
-        -122,72: MRAreaBosenmoriBashoCemetery
-        -122,73: MRAreaBosenmoriBashoCemetery
-        -122,74: MRAreaBosenmoriBashoCemetery
-        -122,75: MRAreaBosenmoriBashoCemetery
-        -122,76: MRAreaBosenmoriBashoCemetery
-        -122,77: MRAreaBosenmoriBashoCemetery
-        -122,78: MRAreaBosenmoriBashoCemetery
-        -122,79: MRAreaBosenmoriBashoCemetery
-        -122,80: MRAreaBosenmoriBashoCemetery
-        -122,81: MRAreaBosenmoriBashoCemetery
-        -122,82: MRAreaBosenmoriBashoCemetery
-        -122,83: MRAreaBosenmoriBashoCemetery
-        -122,84: MRAreaBosenmoriBashoCemetery
-        -122,85: MRAreaBosenmoriBashoCemetery
-        -122,86: MRAreaBosenmoriBashoCemetery
-        -122,87: MRAreaBosenmoriBashoCemetery
-        -122,88: MRAreaBosenmoriBashoCemetery
-        -122,89: MRAreaBosenmoriBashoCemetery
-        -122,90: MRAreaBosenmoriBashoCemetery
-        -122,91: MRAreaBosenmoriBashoCemetery
-        -122,92: MRAreaBosenmoriBashoCemetery
-        -122,93: MRAreaBosenmoriBashoCemetery
-        -122,94: MRAreaBosenmoriBashoCemetery
-        -122,95: MRAreaBosenmoriBashoCemetery
-        -122,96: MRAreaBosenmoriBashoCemetery
-        -122,97: MRAreaBosenmoriBashoCemetery
-        -122,98: MRAreaBosenmoriBashoCemetery
+        -122,72: MMCAreaBosenmoriBashoCemetery
+        -122,73: MMCAreaBosenmoriBashoCemetery
+        -122,74: MMCAreaBosenmoriBashoCemetery
+        -122,75: MMCAreaBosenmoriBashoCemetery
+        -122,76: MMCAreaBosenmoriBashoCemetery
+        -122,77: MMCAreaBosenmoriBashoCemetery
+        -122,78: MMCAreaBosenmoriBashoCemetery
+        -122,79: MMCAreaBosenmoriBashoCemetery
+        -122,80: MMCAreaBosenmoriBashoCemetery
+        -122,81: MMCAreaBosenmoriBashoCemetery
+        -122,82: MMCAreaBosenmoriBashoCemetery
+        -122,83: MMCAreaBosenmoriBashoCemetery
+        -122,84: MMCAreaBosenmoriBashoCemetery
+        -122,85: MMCAreaBosenmoriBashoCemetery
+        -122,86: MMCAreaBosenmoriBashoCemetery
+        -122,87: MMCAreaBosenmoriBashoCemetery
+        -122,88: MMCAreaBosenmoriBashoCemetery
+        -122,89: MMCAreaBosenmoriBashoCemetery
+        -122,90: MMCAreaBosenmoriBashoCemetery
+        -122,91: MMCAreaBosenmoriBashoCemetery
+        -122,92: MMCAreaBosenmoriBashoCemetery
+        -122,93: MMCAreaBosenmoriBashoCemetery
+        -122,94: MMCAreaBosenmoriBashoCemetery
+        -122,95: MMCAreaBosenmoriBashoCemetery
+        -122,96: MMCAreaBosenmoriBashoCemetery
+        -122,97: MMCAreaBosenmoriBashoCemetery
+        -122,98: MMCAreaBosenmoriBashoCemetery
         -122,99: RMCAreaBosenmoriBashoMountainClearing
         -122,100: RMCAreaBosenmoriBashoMountainClearing
         -122,101: RMCAreaBosenmoriBashoMountainClearing
@@ -21725,23 +21725,23 @@ entities:
         -121,12: RMCAreaBosenmoriBashoNorthSector
         -121,13: RMCAreaBosenmoriBashoNorthSector
         -121,14: RMCAreaBosenmoriBashoNorthSector
-        -121,15: MRAreaBosenmoriBashoMinersBar
-        -121,16: MRAreaBosenmoriBashoMinersBar
-        -121,17: MRAreaBosenmoriBashoMinersBar
-        -121,18: MRAreaBosenmoriBashoMinersBar
-        -121,19: MRAreaBosenmoriBashoMinersBar
-        -121,20: MRAreaBosenmoriBashoMinersBar
-        -121,21: MRAreaBosenmoriBashoMinersBar
-        -121,22: MRAreaBosenmoriBashoMinersBar
-        -121,23: MRAreaBosenmoriBashoMinersBar
-        -121,24: MRAreaBosenmoriBashoMinersBar
-        -121,25: MRAreaBosenmoriBashoMinersBar
-        -121,26: MRAreaBosenmoriBashoMinersBar
-        -121,27: MRAreaBosenmoriBashoMinersBar
-        -121,28: MRAreaBosenmoriBashoMinersBar
-        -121,29: MRAreaBosenmoriBashoMinersBar
-        -121,30: MRAreaBosenmoriBashoMinersBar
-        -121,31: MRAreaBosenmoriBashoMinersBar
+        -121,15: MMCAreaBosenmoriBashoMinersBar
+        -121,16: MMCAreaBosenmoriBashoMinersBar
+        -121,17: MMCAreaBosenmoriBashoMinersBar
+        -121,18: MMCAreaBosenmoriBashoMinersBar
+        -121,19: MMCAreaBosenmoriBashoMinersBar
+        -121,20: MMCAreaBosenmoriBashoMinersBar
+        -121,21: MMCAreaBosenmoriBashoMinersBar
+        -121,22: MMCAreaBosenmoriBashoMinersBar
+        -121,23: MMCAreaBosenmoriBashoMinersBar
+        -121,24: MMCAreaBosenmoriBashoMinersBar
+        -121,25: MMCAreaBosenmoriBashoMinersBar
+        -121,26: MMCAreaBosenmoriBashoMinersBar
+        -121,27: MMCAreaBosenmoriBashoMinersBar
+        -121,28: MMCAreaBosenmoriBashoMinersBar
+        -121,29: MMCAreaBosenmoriBashoMinersBar
+        -121,30: MMCAreaBosenmoriBashoMinersBar
+        -121,31: MMCAreaBosenmoriBashoMinersBar
         -121,32: RMCAreaBosenmoriBashoNorthSector
         -121,33: RMCAreaBosenmoriBashoNorthSector
         -121,34: RMCAreaBosenmoriBashoNorthSector
@@ -21782,33 +21782,33 @@ entities:
         -121,69: RMCAreaBosenmoriBashoNorthBarrens
         -121,70: RMCAreaBosenmoriBashoNorthBarrens
         -121,71: RMCAreaBosenmoriBashoNorthBarrens
-        -121,72: MRAreaBosenmoriBashoCemetery
-        -121,73: MRAreaBosenmoriBashoCemetery
-        -121,74: MRAreaBosenmoriBashoCemetery
-        -121,75: MRAreaBosenmoriBashoCemetery
-        -121,76: MRAreaBosenmoriBashoCemetery
-        -121,77: MRAreaBosenmoriBashoCemetery
-        -121,78: MRAreaBosenmoriBashoCemetery
-        -121,79: MRAreaBosenmoriBashoCemetery
-        -121,80: MRAreaBosenmoriBashoCemetery
-        -121,81: MRAreaBosenmoriBashoCemetery
-        -121,82: MRAreaBosenmoriBashoCemetery
-        -121,83: MRAreaBosenmoriBashoCemetery
-        -121,84: MRAreaBosenmoriBashoCemetery
-        -121,85: MRAreaBosenmoriBashoCemetery
-        -121,86: MRAreaBosenmoriBashoCemetery
-        -121,87: MRAreaBosenmoriBashoCemetery
-        -121,88: MRAreaBosenmoriBashoCemetery
-        -121,89: MRAreaBosenmoriBashoCemetery
-        -121,90: MRAreaBosenmoriBashoCemetery
-        -121,91: MRAreaBosenmoriBashoCemetery
-        -121,92: MRAreaBosenmoriBashoCemetery
-        -121,93: MRAreaBosenmoriBashoCemetery
-        -121,94: MRAreaBosenmoriBashoCemetery
-        -121,95: MRAreaBosenmoriBashoCemetery
-        -121,96: MRAreaBosenmoriBashoCemetery
-        -121,97: MRAreaBosenmoriBashoCemetery
-        -121,98: MRAreaBosenmoriBashoCemetery
+        -121,72: MMCAreaBosenmoriBashoCemetery
+        -121,73: MMCAreaBosenmoriBashoCemetery
+        -121,74: MMCAreaBosenmoriBashoCemetery
+        -121,75: MMCAreaBosenmoriBashoCemetery
+        -121,76: MMCAreaBosenmoriBashoCemetery
+        -121,77: MMCAreaBosenmoriBashoCemetery
+        -121,78: MMCAreaBosenmoriBashoCemetery
+        -121,79: MMCAreaBosenmoriBashoCemetery
+        -121,80: MMCAreaBosenmoriBashoCemetery
+        -121,81: MMCAreaBosenmoriBashoCemetery
+        -121,82: MMCAreaBosenmoriBashoCemetery
+        -121,83: MMCAreaBosenmoriBashoCemetery
+        -121,84: MMCAreaBosenmoriBashoCemetery
+        -121,85: MMCAreaBosenmoriBashoCemetery
+        -121,86: MMCAreaBosenmoriBashoCemetery
+        -121,87: MMCAreaBosenmoriBashoCemetery
+        -121,88: MMCAreaBosenmoriBashoCemetery
+        -121,89: MMCAreaBosenmoriBashoCemetery
+        -121,90: MMCAreaBosenmoriBashoCemetery
+        -121,91: MMCAreaBosenmoriBashoCemetery
+        -121,92: MMCAreaBosenmoriBashoCemetery
+        -121,93: MMCAreaBosenmoriBashoCemetery
+        -121,94: MMCAreaBosenmoriBashoCemetery
+        -121,95: MMCAreaBosenmoriBashoCemetery
+        -121,96: MMCAreaBosenmoriBashoCemetery
+        -121,97: MMCAreaBosenmoriBashoCemetery
+        -121,98: MMCAreaBosenmoriBashoCemetery
         -121,99: RMCAreaBosenmoriBashoMountainClearing
         -121,100: RMCAreaBosenmoriBashoMountainClearing
         -121,101: RMCAreaBosenmoriBashoMountainClearing
@@ -21965,23 +21965,23 @@ entities:
         -120,12: RMCAreaBosenmoriBashoNorthSector
         -120,13: RMCAreaBosenmoriBashoNorthSector
         -120,14: RMCAreaBosenmoriBashoNorthSector
-        -120,15: MRAreaBosenmoriBashoMinersBar
-        -120,16: MRAreaBosenmoriBashoMinersBar
-        -120,17: MRAreaBosenmoriBashoMinersBar
-        -120,18: MRAreaBosenmoriBashoMinersBar
-        -120,19: MRAreaBosenmoriBashoMinersBar
-        -120,20: MRAreaBosenmoriBashoMinersBar
-        -120,21: MRAreaBosenmoriBashoMinersBar
-        -120,22: MRAreaBosenmoriBashoMinersBar
-        -120,23: MRAreaBosenmoriBashoMinersBar
-        -120,24: MRAreaBosenmoriBashoMinersBar
-        -120,25: MRAreaBosenmoriBashoMinersBar
-        -120,26: MRAreaBosenmoriBashoMinersBar
-        -120,27: MRAreaBosenmoriBashoMinersBar
-        -120,28: MRAreaBosenmoriBashoMinersBar
-        -120,29: MRAreaBosenmoriBashoMinersBar
-        -120,30: MRAreaBosenmoriBashoMinersBar
-        -120,31: MRAreaBosenmoriBashoMinersBar
+        -120,15: MMCAreaBosenmoriBashoMinersBar
+        -120,16: MMCAreaBosenmoriBashoMinersBar
+        -120,17: MMCAreaBosenmoriBashoMinersBar
+        -120,18: MMCAreaBosenmoriBashoMinersBar
+        -120,19: MMCAreaBosenmoriBashoMinersBar
+        -120,20: MMCAreaBosenmoriBashoMinersBar
+        -120,21: MMCAreaBosenmoriBashoMinersBar
+        -120,22: MMCAreaBosenmoriBashoMinersBar
+        -120,23: MMCAreaBosenmoriBashoMinersBar
+        -120,24: MMCAreaBosenmoriBashoMinersBar
+        -120,25: MMCAreaBosenmoriBashoMinersBar
+        -120,26: MMCAreaBosenmoriBashoMinersBar
+        -120,27: MMCAreaBosenmoriBashoMinersBar
+        -120,28: MMCAreaBosenmoriBashoMinersBar
+        -120,29: MMCAreaBosenmoriBashoMinersBar
+        -120,30: MMCAreaBosenmoriBashoMinersBar
+        -120,31: MMCAreaBosenmoriBashoMinersBar
         -120,32: RMCAreaBosenmoriBashoNorthSector
         -120,33: RMCAreaBosenmoriBashoNorthSector
         -120,34: RMCAreaBosenmoriBashoNorthSector
@@ -22022,33 +22022,33 @@ entities:
         -120,69: RMCAreaBosenmoriBashoNorthBarrens
         -120,70: RMCAreaBosenmoriBashoNorthBarrens
         -120,71: RMCAreaBosenmoriBashoNorthBarrens
-        -120,72: MRAreaBosenmoriBashoCemetery
-        -120,73: MRAreaBosenmoriBashoCemetery
-        -120,74: MRAreaBosenmoriBashoCemetery
-        -120,75: MRAreaBosenmoriBashoCemetery
-        -120,76: MRAreaBosenmoriBashoCemetery
-        -120,77: MRAreaBosenmoriBashoCemetery
-        -120,78: MRAreaBosenmoriBashoCemetery
-        -120,79: MRAreaBosenmoriBashoCemetery
-        -120,80: MRAreaBosenmoriBashoCemetery
-        -120,81: MRAreaBosenmoriBashoCemetery
-        -120,82: MRAreaBosenmoriBashoCemetery
-        -120,83: MRAreaBosenmoriBashoCemetery
-        -120,84: MRAreaBosenmoriBashoCemetery
-        -120,85: MRAreaBosenmoriBashoCemetery
-        -120,86: MRAreaBosenmoriBashoCemetery
-        -120,87: MRAreaBosenmoriBashoCemetery
-        -120,88: MRAreaBosenmoriBashoCemetery
-        -120,89: MRAreaBosenmoriBashoCemetery
-        -120,90: MRAreaBosenmoriBashoCemetery
-        -120,91: MRAreaBosenmoriBashoCemetery
-        -120,92: MRAreaBosenmoriBashoCemetery
-        -120,93: MRAreaBosenmoriBashoCemetery
-        -120,94: MRAreaBosenmoriBashoCemetery
-        -120,95: MRAreaBosenmoriBashoCemetery
-        -120,96: MRAreaBosenmoriBashoCemetery
-        -120,97: MRAreaBosenmoriBashoCemetery
-        -120,98: MRAreaBosenmoriBashoCemetery
+        -120,72: MMCAreaBosenmoriBashoCemetery
+        -120,73: MMCAreaBosenmoriBashoCemetery
+        -120,74: MMCAreaBosenmoriBashoCemetery
+        -120,75: MMCAreaBosenmoriBashoCemetery
+        -120,76: MMCAreaBosenmoriBashoCemetery
+        -120,77: MMCAreaBosenmoriBashoCemetery
+        -120,78: MMCAreaBosenmoriBashoCemetery
+        -120,79: MMCAreaBosenmoriBashoCemetery
+        -120,80: MMCAreaBosenmoriBashoCemetery
+        -120,81: MMCAreaBosenmoriBashoCemetery
+        -120,82: MMCAreaBosenmoriBashoCemetery
+        -120,83: MMCAreaBosenmoriBashoCemetery
+        -120,84: MMCAreaBosenmoriBashoCemetery
+        -120,85: MMCAreaBosenmoriBashoCemetery
+        -120,86: MMCAreaBosenmoriBashoCemetery
+        -120,87: MMCAreaBosenmoriBashoCemetery
+        -120,88: MMCAreaBosenmoriBashoCemetery
+        -120,89: MMCAreaBosenmoriBashoCemetery
+        -120,90: MMCAreaBosenmoriBashoCemetery
+        -120,91: MMCAreaBosenmoriBashoCemetery
+        -120,92: MMCAreaBosenmoriBashoCemetery
+        -120,93: MMCAreaBosenmoriBashoCemetery
+        -120,94: MMCAreaBosenmoriBashoCemetery
+        -120,95: MMCAreaBosenmoriBashoCemetery
+        -120,96: MMCAreaBosenmoriBashoCemetery
+        -120,97: MMCAreaBosenmoriBashoCemetery
+        -120,98: MMCAreaBosenmoriBashoCemetery
         -120,99: RMCAreaBosenmoriBashoMountainClearing
         -120,100: RMCAreaBosenmoriBashoMountainClearing
         -120,101: RMCAreaBosenmoriBashoMountainClearing
@@ -22205,23 +22205,23 @@ entities:
         -119,12: RMCAreaBosenmoriBashoNorthSector
         -119,13: RMCAreaBosenmoriBashoNorthSector
         -119,14: RMCAreaBosenmoriBashoNorthSector
-        -119,15: MRAreaBosenmoriBashoMinersBar
-        -119,16: MRAreaBosenmoriBashoMinersBar
-        -119,17: MRAreaBosenmoriBashoMinersBar
-        -119,18: MRAreaBosenmoriBashoMinersBar
-        -119,19: MRAreaBosenmoriBashoMinersBar
-        -119,20: MRAreaBosenmoriBashoMinersBar
-        -119,21: MRAreaBosenmoriBashoMinersBar
-        -119,22: MRAreaBosenmoriBashoMinersBar
-        -119,23: MRAreaBosenmoriBashoMinersBar
-        -119,24: MRAreaBosenmoriBashoMinersBar
-        -119,25: MRAreaBosenmoriBashoMinersBar
-        -119,26: MRAreaBosenmoriBashoMinersBar
-        -119,27: MRAreaBosenmoriBashoMinersBar
-        -119,28: MRAreaBosenmoriBashoMinersBar
-        -119,29: MRAreaBosenmoriBashoMinersBar
-        -119,30: MRAreaBosenmoriBashoMinersBar
-        -119,31: MRAreaBosenmoriBashoMinersBar
+        -119,15: MMCAreaBosenmoriBashoMinersBar
+        -119,16: MMCAreaBosenmoriBashoMinersBar
+        -119,17: MMCAreaBosenmoriBashoMinersBar
+        -119,18: MMCAreaBosenmoriBashoMinersBar
+        -119,19: MMCAreaBosenmoriBashoMinersBar
+        -119,20: MMCAreaBosenmoriBashoMinersBar
+        -119,21: MMCAreaBosenmoriBashoMinersBar
+        -119,22: MMCAreaBosenmoriBashoMinersBar
+        -119,23: MMCAreaBosenmoriBashoMinersBar
+        -119,24: MMCAreaBosenmoriBashoMinersBar
+        -119,25: MMCAreaBosenmoriBashoMinersBar
+        -119,26: MMCAreaBosenmoriBashoMinersBar
+        -119,27: MMCAreaBosenmoriBashoMinersBar
+        -119,28: MMCAreaBosenmoriBashoMinersBar
+        -119,29: MMCAreaBosenmoriBashoMinersBar
+        -119,30: MMCAreaBosenmoriBashoMinersBar
+        -119,31: MMCAreaBosenmoriBashoMinersBar
         -119,32: RMCAreaBosenmoriBashoNorthSector
         -119,33: RMCAreaBosenmoriBashoNorthSector
         -119,34: RMCAreaBosenmoriBashoNorthSector
@@ -22262,33 +22262,33 @@ entities:
         -119,69: RMCAreaBosenmoriBashoNorthBarrens
         -119,70: RMCAreaBosenmoriBashoNorthBarrens
         -119,71: RMCAreaBosenmoriBashoNorthBarrens
-        -119,72: MRAreaBosenmoriBashoCemetery
-        -119,73: MRAreaBosenmoriBashoCemetery
-        -119,74: MRAreaBosenmoriBashoCemetery
-        -119,75: MRAreaBosenmoriBashoCemetery
-        -119,76: MRAreaBosenmoriBashoCemetery
-        -119,77: MRAreaBosenmoriBashoCemetery
-        -119,78: MRAreaBosenmoriBashoCemetery
-        -119,79: MRAreaBosenmoriBashoCemetery
-        -119,80: MRAreaBosenmoriBashoCemetery
-        -119,81: MRAreaBosenmoriBashoCemetery
-        -119,82: MRAreaBosenmoriBashoCemetery
-        -119,83: MRAreaBosenmoriBashoCemetery
-        -119,84: MRAreaBosenmoriBashoCemetery
-        -119,85: MRAreaBosenmoriBashoCemetery
-        -119,86: MRAreaBosenmoriBashoCemetery
-        -119,87: MRAreaBosenmoriBashoCemetery
-        -119,88: MRAreaBosenmoriBashoCemetery
-        -119,89: MRAreaBosenmoriBashoCemetery
-        -119,90: MRAreaBosenmoriBashoCemetery
-        -119,91: MRAreaBosenmoriBashoCemetery
-        -119,92: MRAreaBosenmoriBashoCemetery
-        -119,93: MRAreaBosenmoriBashoCemetery
-        -119,94: MRAreaBosenmoriBashoCemetery
-        -119,95: MRAreaBosenmoriBashoCemetery
-        -119,96: MRAreaBosenmoriBashoCemetery
-        -119,97: MRAreaBosenmoriBashoCemetery
-        -119,98: MRAreaBosenmoriBashoCemetery
+        -119,72: MMCAreaBosenmoriBashoCemetery
+        -119,73: MMCAreaBosenmoriBashoCemetery
+        -119,74: MMCAreaBosenmoriBashoCemetery
+        -119,75: MMCAreaBosenmoriBashoCemetery
+        -119,76: MMCAreaBosenmoriBashoCemetery
+        -119,77: MMCAreaBosenmoriBashoCemetery
+        -119,78: MMCAreaBosenmoriBashoCemetery
+        -119,79: MMCAreaBosenmoriBashoCemetery
+        -119,80: MMCAreaBosenmoriBashoCemetery
+        -119,81: MMCAreaBosenmoriBashoCemetery
+        -119,82: MMCAreaBosenmoriBashoCemetery
+        -119,83: MMCAreaBosenmoriBashoCemetery
+        -119,84: MMCAreaBosenmoriBashoCemetery
+        -119,85: MMCAreaBosenmoriBashoCemetery
+        -119,86: MMCAreaBosenmoriBashoCemetery
+        -119,87: MMCAreaBosenmoriBashoCemetery
+        -119,88: MMCAreaBosenmoriBashoCemetery
+        -119,89: MMCAreaBosenmoriBashoCemetery
+        -119,90: MMCAreaBosenmoriBashoCemetery
+        -119,91: MMCAreaBosenmoriBashoCemetery
+        -119,92: MMCAreaBosenmoriBashoCemetery
+        -119,93: MMCAreaBosenmoriBashoCemetery
+        -119,94: MMCAreaBosenmoriBashoCemetery
+        -119,95: MMCAreaBosenmoriBashoCemetery
+        -119,96: MMCAreaBosenmoriBashoCemetery
+        -119,97: MMCAreaBosenmoriBashoCemetery
+        -119,98: MMCAreaBosenmoriBashoCemetery
         -119,99: RMCAreaBosenmoriBashoMountainClearing
         -119,100: RMCAreaBosenmoriBashoMountainClearing
         -119,101: RMCAreaBosenmoriBashoMountainClearing
@@ -22445,23 +22445,23 @@ entities:
         -118,12: RMCAreaBosenmoriBashoNorthSector
         -118,13: RMCAreaBosenmoriBashoNorthSector
         -118,14: RMCAreaBosenmoriBashoNorthSector
-        -118,15: MRAreaBosenmoriBashoMinersBar
-        -118,16: MRAreaBosenmoriBashoMinersBar
-        -118,17: MRAreaBosenmoriBashoMinersBar
-        -118,18: MRAreaBosenmoriBashoMinersBar
-        -118,19: MRAreaBosenmoriBashoMinersBar
-        -118,20: MRAreaBosenmoriBashoMinersBar
-        -118,21: MRAreaBosenmoriBashoMinersBar
-        -118,22: MRAreaBosenmoriBashoMinersBar
-        -118,23: MRAreaBosenmoriBashoMinersBar
-        -118,24: MRAreaBosenmoriBashoMinersBar
-        -118,25: MRAreaBosenmoriBashoMinersBar
-        -118,26: MRAreaBosenmoriBashoMinersBar
-        -118,27: MRAreaBosenmoriBashoMinersBar
-        -118,28: MRAreaBosenmoriBashoMinersBar
-        -118,29: MRAreaBosenmoriBashoMinersBar
-        -118,30: MRAreaBosenmoriBashoMinersBar
-        -118,31: MRAreaBosenmoriBashoMinersBar
+        -118,15: MMCAreaBosenmoriBashoMinersBar
+        -118,16: MMCAreaBosenmoriBashoMinersBar
+        -118,17: MMCAreaBosenmoriBashoMinersBar
+        -118,18: MMCAreaBosenmoriBashoMinersBar
+        -118,19: MMCAreaBosenmoriBashoMinersBar
+        -118,20: MMCAreaBosenmoriBashoMinersBar
+        -118,21: MMCAreaBosenmoriBashoMinersBar
+        -118,22: MMCAreaBosenmoriBashoMinersBar
+        -118,23: MMCAreaBosenmoriBashoMinersBar
+        -118,24: MMCAreaBosenmoriBashoMinersBar
+        -118,25: MMCAreaBosenmoriBashoMinersBar
+        -118,26: MMCAreaBosenmoriBashoMinersBar
+        -118,27: MMCAreaBosenmoriBashoMinersBar
+        -118,28: MMCAreaBosenmoriBashoMinersBar
+        -118,29: MMCAreaBosenmoriBashoMinersBar
+        -118,30: MMCAreaBosenmoriBashoMinersBar
+        -118,31: MMCAreaBosenmoriBashoMinersBar
         -118,32: RMCAreaBosenmoriBashoNorthSector
         -118,33: RMCAreaBosenmoriBashoNorthSector
         -118,34: RMCAreaBosenmoriBashoNorthSector
@@ -22502,33 +22502,33 @@ entities:
         -118,69: RMCAreaBosenmoriBashoNorthBarrens
         -118,70: RMCAreaBosenmoriBashoNorthBarrens
         -118,71: RMCAreaBosenmoriBashoNorthBarrens
-        -118,72: MRAreaBosenmoriBashoCemetery
-        -118,73: MRAreaBosenmoriBashoCemetery
-        -118,74: MRAreaBosenmoriBashoCemetery
-        -118,75: MRAreaBosenmoriBashoCemetery
-        -118,76: MRAreaBosenmoriBashoCemetery
-        -118,77: MRAreaBosenmoriBashoCemetery
-        -118,78: MRAreaBosenmoriBashoCemetery
-        -118,79: MRAreaBosenmoriBashoCemetery
-        -118,80: MRAreaBosenmoriBashoCemetery
-        -118,81: MRAreaBosenmoriBashoCemetery
-        -118,82: MRAreaBosenmoriBashoCemetery
-        -118,83: MRAreaBosenmoriBashoCemetery
-        -118,84: MRAreaBosenmoriBashoCemetery
-        -118,85: MRAreaBosenmoriBashoCemetery
-        -118,86: MRAreaBosenmoriBashoCemetery
-        -118,87: MRAreaBosenmoriBashoCemetery
-        -118,88: MRAreaBosenmoriBashoCemetery
-        -118,89: MRAreaBosenmoriBashoCemetery
-        -118,90: MRAreaBosenmoriBashoCemetery
-        -118,91: MRAreaBosenmoriBashoCemetery
-        -118,92: MRAreaBosenmoriBashoCemetery
-        -118,93: MRAreaBosenmoriBashoCemetery
-        -118,94: MRAreaBosenmoriBashoCemetery
-        -118,95: MRAreaBosenmoriBashoCemetery
-        -118,96: MRAreaBosenmoriBashoCemetery
-        -118,97: MRAreaBosenmoriBashoCemetery
-        -118,98: MRAreaBosenmoriBashoCemetery
+        -118,72: MMCAreaBosenmoriBashoCemetery
+        -118,73: MMCAreaBosenmoriBashoCemetery
+        -118,74: MMCAreaBosenmoriBashoCemetery
+        -118,75: MMCAreaBosenmoriBashoCemetery
+        -118,76: MMCAreaBosenmoriBashoCemetery
+        -118,77: MMCAreaBosenmoriBashoCemetery
+        -118,78: MMCAreaBosenmoriBashoCemetery
+        -118,79: MMCAreaBosenmoriBashoCemetery
+        -118,80: MMCAreaBosenmoriBashoCemetery
+        -118,81: MMCAreaBosenmoriBashoCemetery
+        -118,82: MMCAreaBosenmoriBashoCemetery
+        -118,83: MMCAreaBosenmoriBashoCemetery
+        -118,84: MMCAreaBosenmoriBashoCemetery
+        -118,85: MMCAreaBosenmoriBashoCemetery
+        -118,86: MMCAreaBosenmoriBashoCemetery
+        -118,87: MMCAreaBosenmoriBashoCemetery
+        -118,88: MMCAreaBosenmoriBashoCemetery
+        -118,89: MMCAreaBosenmoriBashoCemetery
+        -118,90: MMCAreaBosenmoriBashoCemetery
+        -118,91: MMCAreaBosenmoriBashoCemetery
+        -118,92: MMCAreaBosenmoriBashoCemetery
+        -118,93: MMCAreaBosenmoriBashoCemetery
+        -118,94: MMCAreaBosenmoriBashoCemetery
+        -118,95: MMCAreaBosenmoriBashoCemetery
+        -118,96: MMCAreaBosenmoriBashoCemetery
+        -118,97: MMCAreaBosenmoriBashoCemetery
+        -118,98: MMCAreaBosenmoriBashoCemetery
         -118,99: RMCAreaBosenmoriBashoMountainClearing
         -118,100: RMCAreaBosenmoriBashoMountainClearing
         -118,101: RMCAreaBosenmoriBashoMountainClearing
@@ -22685,23 +22685,23 @@ entities:
         -117,12: RMCAreaBosenmoriBashoNorthSector
         -117,13: RMCAreaBosenmoriBashoNorthSector
         -117,14: RMCAreaBosenmoriBashoNorthSector
-        -117,15: MRAreaBosenmoriBashoMinersBar
-        -117,16: MRAreaBosenmoriBashoMinersBar
-        -117,17: MRAreaBosenmoriBashoMinersBar
-        -117,18: MRAreaBosenmoriBashoMinersBar
-        -117,19: MRAreaBosenmoriBashoMinersBar
-        -117,20: MRAreaBosenmoriBashoMinersBar
-        -117,21: MRAreaBosenmoriBashoMinersBar
-        -117,22: MRAreaBosenmoriBashoMinersBar
-        -117,23: MRAreaBosenmoriBashoMinersBar
-        -117,24: MRAreaBosenmoriBashoMinersBar
-        -117,25: MRAreaBosenmoriBashoMinersBar
-        -117,26: MRAreaBosenmoriBashoMinersBar
-        -117,27: MRAreaBosenmoriBashoMinersBar
-        -117,28: MRAreaBosenmoriBashoMinersBar
-        -117,29: MRAreaBosenmoriBashoMinersBar
-        -117,30: MRAreaBosenmoriBashoMinersBar
-        -117,31: MRAreaBosenmoriBashoMinersBar
+        -117,15: MMCAreaBosenmoriBashoMinersBar
+        -117,16: MMCAreaBosenmoriBashoMinersBar
+        -117,17: MMCAreaBosenmoriBashoMinersBar
+        -117,18: MMCAreaBosenmoriBashoMinersBar
+        -117,19: MMCAreaBosenmoriBashoMinersBar
+        -117,20: MMCAreaBosenmoriBashoMinersBar
+        -117,21: MMCAreaBosenmoriBashoMinersBar
+        -117,22: MMCAreaBosenmoriBashoMinersBar
+        -117,23: MMCAreaBosenmoriBashoMinersBar
+        -117,24: MMCAreaBosenmoriBashoMinersBar
+        -117,25: MMCAreaBosenmoriBashoMinersBar
+        -117,26: MMCAreaBosenmoriBashoMinersBar
+        -117,27: MMCAreaBosenmoriBashoMinersBar
+        -117,28: MMCAreaBosenmoriBashoMinersBar
+        -117,29: MMCAreaBosenmoriBashoMinersBar
+        -117,30: MMCAreaBosenmoriBashoMinersBar
+        -117,31: MMCAreaBosenmoriBashoMinersBar
         -117,32: RMCAreaBosenmoriBashoNorthSector
         -117,33: RMCAreaBosenmoriBashoNorthSector
         -117,34: RMCAreaBosenmoriBashoNorthSector
@@ -22742,33 +22742,33 @@ entities:
         -117,69: RMCAreaBosenmoriBashoNorthBarrens
         -117,70: RMCAreaBosenmoriBashoNorthBarrens
         -117,71: RMCAreaBosenmoriBashoNorthBarrens
-        -117,72: MRAreaBosenmoriBashoCemetery
-        -117,73: MRAreaBosenmoriBashoCemetery
-        -117,74: MRAreaBosenmoriBashoCemetery
-        -117,75: MRAreaBosenmoriBashoCemetery
-        -117,76: MRAreaBosenmoriBashoCemetery
-        -117,77: MRAreaBosenmoriBashoCemetery
-        -117,78: MRAreaBosenmoriBashoCemetery
-        -117,79: MRAreaBosenmoriBashoCemetery
-        -117,80: MRAreaBosenmoriBashoCemetery
-        -117,81: MRAreaBosenmoriBashoCemetery
-        -117,82: MRAreaBosenmoriBashoCemetery
-        -117,83: MRAreaBosenmoriBashoCemetery
-        -117,84: MRAreaBosenmoriBashoCemetery
-        -117,85: MRAreaBosenmoriBashoCemetery
-        -117,86: MRAreaBosenmoriBashoCemetery
-        -117,87: MRAreaBosenmoriBashoCemetery
-        -117,88: MRAreaBosenmoriBashoCemetery
-        -117,89: MRAreaBosenmoriBashoCemetery
-        -117,90: MRAreaBosenmoriBashoCemetery
-        -117,91: MRAreaBosenmoriBashoCemetery
-        -117,92: MRAreaBosenmoriBashoCemetery
-        -117,93: MRAreaBosenmoriBashoCemetery
-        -117,94: MRAreaBosenmoriBashoCemetery
-        -117,95: MRAreaBosenmoriBashoCemetery
-        -117,96: MRAreaBosenmoriBashoCemetery
-        -117,97: MRAreaBosenmoriBashoCemetery
-        -117,98: MRAreaBosenmoriBashoCemetery
+        -117,72: MMCAreaBosenmoriBashoCemetery
+        -117,73: MMCAreaBosenmoriBashoCemetery
+        -117,74: MMCAreaBosenmoriBashoCemetery
+        -117,75: MMCAreaBosenmoriBashoCemetery
+        -117,76: MMCAreaBosenmoriBashoCemetery
+        -117,77: MMCAreaBosenmoriBashoCemetery
+        -117,78: MMCAreaBosenmoriBashoCemetery
+        -117,79: MMCAreaBosenmoriBashoCemetery
+        -117,80: MMCAreaBosenmoriBashoCemetery
+        -117,81: MMCAreaBosenmoriBashoCemetery
+        -117,82: MMCAreaBosenmoriBashoCemetery
+        -117,83: MMCAreaBosenmoriBashoCemetery
+        -117,84: MMCAreaBosenmoriBashoCemetery
+        -117,85: MMCAreaBosenmoriBashoCemetery
+        -117,86: MMCAreaBosenmoriBashoCemetery
+        -117,87: MMCAreaBosenmoriBashoCemetery
+        -117,88: MMCAreaBosenmoriBashoCemetery
+        -117,89: MMCAreaBosenmoriBashoCemetery
+        -117,90: MMCAreaBosenmoriBashoCemetery
+        -117,91: MMCAreaBosenmoriBashoCemetery
+        -117,92: MMCAreaBosenmoriBashoCemetery
+        -117,93: MMCAreaBosenmoriBashoCemetery
+        -117,94: MMCAreaBosenmoriBashoCemetery
+        -117,95: MMCAreaBosenmoriBashoCemetery
+        -117,96: MMCAreaBosenmoriBashoCemetery
+        -117,97: MMCAreaBosenmoriBashoCemetery
+        -117,98: MMCAreaBosenmoriBashoCemetery
         -117,99: RMCAreaBosenmoriBashoMountainClearing
         -117,100: RMCAreaBosenmoriBashoMountainClearing
         -117,101: RMCAreaBosenmoriBashoMountainClearing
@@ -22925,23 +22925,23 @@ entities:
         -116,12: RMCAreaBosenmoriBashoNorthSector
         -116,13: RMCAreaBosenmoriBashoNorthSector
         -116,14: RMCAreaBosenmoriBashoNorthSector
-        -116,15: MRAreaBosenmoriBashoMinersBar
-        -116,16: MRAreaBosenmoriBashoMinersBar
-        -116,17: MRAreaBosenmoriBashoMinersBar
-        -116,18: MRAreaBosenmoriBashoMinersBar
-        -116,19: MRAreaBosenmoriBashoMinersBar
-        -116,20: MRAreaBosenmoriBashoMinersBar
-        -116,21: MRAreaBosenmoriBashoMinersBar
-        -116,22: MRAreaBosenmoriBashoMinersBar
-        -116,23: MRAreaBosenmoriBashoMinersBar
-        -116,24: MRAreaBosenmoriBashoMinersBar
-        -116,25: MRAreaBosenmoriBashoMinersBar
-        -116,26: MRAreaBosenmoriBashoMinersBar
-        -116,27: MRAreaBosenmoriBashoMinersBar
-        -116,28: MRAreaBosenmoriBashoMinersBar
-        -116,29: MRAreaBosenmoriBashoMinersBar
-        -116,30: MRAreaBosenmoriBashoMinersBar
-        -116,31: MRAreaBosenmoriBashoMinersBar
+        -116,15: MMCAreaBosenmoriBashoMinersBar
+        -116,16: MMCAreaBosenmoriBashoMinersBar
+        -116,17: MMCAreaBosenmoriBashoMinersBar
+        -116,18: MMCAreaBosenmoriBashoMinersBar
+        -116,19: MMCAreaBosenmoriBashoMinersBar
+        -116,20: MMCAreaBosenmoriBashoMinersBar
+        -116,21: MMCAreaBosenmoriBashoMinersBar
+        -116,22: MMCAreaBosenmoriBashoMinersBar
+        -116,23: MMCAreaBosenmoriBashoMinersBar
+        -116,24: MMCAreaBosenmoriBashoMinersBar
+        -116,25: MMCAreaBosenmoriBashoMinersBar
+        -116,26: MMCAreaBosenmoriBashoMinersBar
+        -116,27: MMCAreaBosenmoriBashoMinersBar
+        -116,28: MMCAreaBosenmoriBashoMinersBar
+        -116,29: MMCAreaBosenmoriBashoMinersBar
+        -116,30: MMCAreaBosenmoriBashoMinersBar
+        -116,31: MMCAreaBosenmoriBashoMinersBar
         -116,32: RMCAreaBosenmoriBashoNorthSector
         -116,33: RMCAreaBosenmoriBashoNorthSector
         -116,34: RMCAreaBosenmoriBashoNorthSector
@@ -22982,33 +22982,33 @@ entities:
         -116,69: RMCAreaBosenmoriBashoNorthBarrens
         -116,70: RMCAreaBosenmoriBashoNorthBarrens
         -116,71: RMCAreaBosenmoriBashoNorthBarrens
-        -116,72: MRAreaBosenmoriBashoCemetery
-        -116,73: MRAreaBosenmoriBashoCemetery
-        -116,74: MRAreaBosenmoriBashoCemetery
-        -116,75: MRAreaBosenmoriBashoCemetery
-        -116,76: MRAreaBosenmoriBashoCemetery
-        -116,77: MRAreaBosenmoriBashoCemetery
-        -116,78: MRAreaBosenmoriBashoCemetery
-        -116,79: MRAreaBosenmoriBashoCemetery
-        -116,80: MRAreaBosenmoriBashoCemetery
-        -116,81: MRAreaBosenmoriBashoCemetery
-        -116,82: MRAreaBosenmoriBashoCemetery
-        -116,83: MRAreaBosenmoriBashoCemetery
-        -116,84: MRAreaBosenmoriBashoCemetery
-        -116,85: MRAreaBosenmoriBashoCemetery
-        -116,86: MRAreaBosenmoriBashoCemetery
-        -116,87: MRAreaBosenmoriBashoCemetery
-        -116,88: MRAreaBosenmoriBashoCemetery
-        -116,89: MRAreaBosenmoriBashoCemetery
-        -116,90: MRAreaBosenmoriBashoCemetery
-        -116,91: MRAreaBosenmoriBashoCemetery
-        -116,92: MRAreaBosenmoriBashoCemetery
-        -116,93: MRAreaBosenmoriBashoCemetery
-        -116,94: MRAreaBosenmoriBashoCemetery
-        -116,95: MRAreaBosenmoriBashoCemetery
-        -116,96: MRAreaBosenmoriBashoCemetery
-        -116,97: MRAreaBosenmoriBashoCemetery
-        -116,98: MRAreaBosenmoriBashoCemetery
+        -116,72: MMCAreaBosenmoriBashoCemetery
+        -116,73: MMCAreaBosenmoriBashoCemetery
+        -116,74: MMCAreaBosenmoriBashoCemetery
+        -116,75: MMCAreaBosenmoriBashoCemetery
+        -116,76: MMCAreaBosenmoriBashoCemetery
+        -116,77: MMCAreaBosenmoriBashoCemetery
+        -116,78: MMCAreaBosenmoriBashoCemetery
+        -116,79: MMCAreaBosenmoriBashoCemetery
+        -116,80: MMCAreaBosenmoriBashoCemetery
+        -116,81: MMCAreaBosenmoriBashoCemetery
+        -116,82: MMCAreaBosenmoriBashoCemetery
+        -116,83: MMCAreaBosenmoriBashoCemetery
+        -116,84: MMCAreaBosenmoriBashoCemetery
+        -116,85: MMCAreaBosenmoriBashoCemetery
+        -116,86: MMCAreaBosenmoriBashoCemetery
+        -116,87: MMCAreaBosenmoriBashoCemetery
+        -116,88: MMCAreaBosenmoriBashoCemetery
+        -116,89: MMCAreaBosenmoriBashoCemetery
+        -116,90: MMCAreaBosenmoriBashoCemetery
+        -116,91: MMCAreaBosenmoriBashoCemetery
+        -116,92: MMCAreaBosenmoriBashoCemetery
+        -116,93: MMCAreaBosenmoriBashoCemetery
+        -116,94: MMCAreaBosenmoriBashoCemetery
+        -116,95: MMCAreaBosenmoriBashoCemetery
+        -116,96: MMCAreaBosenmoriBashoCemetery
+        -116,97: MMCAreaBosenmoriBashoCemetery
+        -116,98: MMCAreaBosenmoriBashoCemetery
         -116,99: RMCAreaBosenmoriBashoMountainClearing
         -116,100: RMCAreaBosenmoriBashoMountainClearing
         -116,101: RMCAreaBosenmoriBashoMountainClearing
@@ -23165,23 +23165,23 @@ entities:
         -115,12: RMCAreaBosenmoriBashoNorthSector
         -115,13: RMCAreaBosenmoriBashoNorthSector
         -115,14: RMCAreaBosenmoriBashoNorthSector
-        -115,15: MRAreaBosenmoriBashoMinersBar
-        -115,16: MRAreaBosenmoriBashoMinersBar
-        -115,17: MRAreaBosenmoriBashoMinersBar
-        -115,18: MRAreaBosenmoriBashoMinersBar
-        -115,19: MRAreaBosenmoriBashoMinersBar
-        -115,20: MRAreaBosenmoriBashoMinersBar
-        -115,21: MRAreaBosenmoriBashoMinersBar
-        -115,22: MRAreaBosenmoriBashoMinersBar
-        -115,23: MRAreaBosenmoriBashoMinersBar
-        -115,24: MRAreaBosenmoriBashoMinersBar
-        -115,25: MRAreaBosenmoriBashoMinersBar
-        -115,26: MRAreaBosenmoriBashoMinersBar
-        -115,27: MRAreaBosenmoriBashoMinersBar
-        -115,28: MRAreaBosenmoriBashoMinersBar
-        -115,29: MRAreaBosenmoriBashoMinersBar
-        -115,30: MRAreaBosenmoriBashoMinersBar
-        -115,31: MRAreaBosenmoriBashoMinersBar
+        -115,15: MMCAreaBosenmoriBashoMinersBar
+        -115,16: MMCAreaBosenmoriBashoMinersBar
+        -115,17: MMCAreaBosenmoriBashoMinersBar
+        -115,18: MMCAreaBosenmoriBashoMinersBar
+        -115,19: MMCAreaBosenmoriBashoMinersBar
+        -115,20: MMCAreaBosenmoriBashoMinersBar
+        -115,21: MMCAreaBosenmoriBashoMinersBar
+        -115,22: MMCAreaBosenmoriBashoMinersBar
+        -115,23: MMCAreaBosenmoriBashoMinersBar
+        -115,24: MMCAreaBosenmoriBashoMinersBar
+        -115,25: MMCAreaBosenmoriBashoMinersBar
+        -115,26: MMCAreaBosenmoriBashoMinersBar
+        -115,27: MMCAreaBosenmoriBashoMinersBar
+        -115,28: MMCAreaBosenmoriBashoMinersBar
+        -115,29: MMCAreaBosenmoriBashoMinersBar
+        -115,30: MMCAreaBosenmoriBashoMinersBar
+        -115,31: MMCAreaBosenmoriBashoMinersBar
         -115,32: RMCAreaBosenmoriBashoNorthSector
         -115,33: RMCAreaBosenmoriBashoNorthSector
         -115,34: RMCAreaBosenmoriBashoNorthSector
@@ -23222,33 +23222,33 @@ entities:
         -115,69: RMCAreaBosenmoriBashoNorthBarrens
         -115,70: RMCAreaBosenmoriBashoNorthBarrens
         -115,71: RMCAreaBosenmoriBashoNorthBarrens
-        -115,72: MRAreaBosenmoriBashoCemetery
-        -115,73: MRAreaBosenmoriBashoCemetery
-        -115,74: MRAreaBosenmoriBashoCemetery
-        -115,75: MRAreaBosenmoriBashoCemetery
-        -115,76: MRAreaBosenmoriBashoCemetery
-        -115,77: MRAreaBosenmoriBashoCemetery
-        -115,78: MRAreaBosenmoriBashoCemetery
-        -115,79: MRAreaBosenmoriBashoCemetery
-        -115,80: MRAreaBosenmoriBashoCemetery
-        -115,81: MRAreaBosenmoriBashoCemetery
-        -115,82: MRAreaBosenmoriBashoCemetery
-        -115,83: MRAreaBosenmoriBashoCemetery
-        -115,84: MRAreaBosenmoriBashoCemetery
-        -115,85: MRAreaBosenmoriBashoCemetery
-        -115,86: MRAreaBosenmoriBashoCemetery
-        -115,87: MRAreaBosenmoriBashoCemetery
-        -115,88: MRAreaBosenmoriBashoCemetery
-        -115,89: MRAreaBosenmoriBashoCemetery
-        -115,90: MRAreaBosenmoriBashoCemetery
-        -115,91: MRAreaBosenmoriBashoCemetery
-        -115,92: MRAreaBosenmoriBashoCemetery
-        -115,93: MRAreaBosenmoriBashoCemetery
-        -115,94: MRAreaBosenmoriBashoCemetery
-        -115,95: MRAreaBosenmoriBashoCemetery
-        -115,96: MRAreaBosenmoriBashoCemetery
-        -115,97: MRAreaBosenmoriBashoCemetery
-        -115,98: MRAreaBosenmoriBashoCemetery
+        -115,72: MMCAreaBosenmoriBashoCemetery
+        -115,73: MMCAreaBosenmoriBashoCemetery
+        -115,74: MMCAreaBosenmoriBashoCemetery
+        -115,75: MMCAreaBosenmoriBashoCemetery
+        -115,76: MMCAreaBosenmoriBashoCemetery
+        -115,77: MMCAreaBosenmoriBashoCemetery
+        -115,78: MMCAreaBosenmoriBashoCemetery
+        -115,79: MMCAreaBosenmoriBashoCemetery
+        -115,80: MMCAreaBosenmoriBashoCemetery
+        -115,81: MMCAreaBosenmoriBashoCemetery
+        -115,82: MMCAreaBosenmoriBashoCemetery
+        -115,83: MMCAreaBosenmoriBashoCemetery
+        -115,84: MMCAreaBosenmoriBashoCemetery
+        -115,85: MMCAreaBosenmoriBashoCemetery
+        -115,86: MMCAreaBosenmoriBashoCemetery
+        -115,87: MMCAreaBosenmoriBashoCemetery
+        -115,88: MMCAreaBosenmoriBashoCemetery
+        -115,89: MMCAreaBosenmoriBashoCemetery
+        -115,90: MMCAreaBosenmoriBashoCemetery
+        -115,91: MMCAreaBosenmoriBashoCemetery
+        -115,92: MMCAreaBosenmoriBashoCemetery
+        -115,93: MMCAreaBosenmoriBashoCemetery
+        -115,94: MMCAreaBosenmoriBashoCemetery
+        -115,95: MMCAreaBosenmoriBashoCemetery
+        -115,96: MMCAreaBosenmoriBashoCemetery
+        -115,97: MMCAreaBosenmoriBashoCemetery
+        -115,98: MMCAreaBosenmoriBashoCemetery
         -115,99: RMCAreaBosenmoriBashoMountainClearing
         -115,100: RMCAreaBosenmoriBashoMountainClearing
         -115,101: RMCAreaBosenmoriBashoMountainClearing
@@ -23405,23 +23405,23 @@ entities:
         -114,12: RMCAreaBosenmoriBashoNorthSector
         -114,13: RMCAreaBosenmoriBashoNorthSector
         -114,14: RMCAreaBosenmoriBashoNorthSector
-        -114,15: MRAreaBosenmoriBashoMinersBar
-        -114,16: MRAreaBosenmoriBashoMinersBar
-        -114,17: MRAreaBosenmoriBashoMinersBar
-        -114,18: MRAreaBosenmoriBashoMinersBar
-        -114,19: MRAreaBosenmoriBashoMinersBar
-        -114,20: MRAreaBosenmoriBashoMinersBar
-        -114,21: MRAreaBosenmoriBashoMinersBar
-        -114,22: MRAreaBosenmoriBashoMinersBar
-        -114,23: MRAreaBosenmoriBashoMinersBar
-        -114,24: MRAreaBosenmoriBashoMinersBar
-        -114,25: MRAreaBosenmoriBashoMinersBar
-        -114,26: MRAreaBosenmoriBashoMinersBar
-        -114,27: MRAreaBosenmoriBashoMinersBar
-        -114,28: MRAreaBosenmoriBashoMinersBar
-        -114,29: MRAreaBosenmoriBashoMinersBar
-        -114,30: MRAreaBosenmoriBashoMinersBar
-        -114,31: MRAreaBosenmoriBashoMinersBar
+        -114,15: MMCAreaBosenmoriBashoMinersBar
+        -114,16: MMCAreaBosenmoriBashoMinersBar
+        -114,17: MMCAreaBosenmoriBashoMinersBar
+        -114,18: MMCAreaBosenmoriBashoMinersBar
+        -114,19: MMCAreaBosenmoriBashoMinersBar
+        -114,20: MMCAreaBosenmoriBashoMinersBar
+        -114,21: MMCAreaBosenmoriBashoMinersBar
+        -114,22: MMCAreaBosenmoriBashoMinersBar
+        -114,23: MMCAreaBosenmoriBashoMinersBar
+        -114,24: MMCAreaBosenmoriBashoMinersBar
+        -114,25: MMCAreaBosenmoriBashoMinersBar
+        -114,26: MMCAreaBosenmoriBashoMinersBar
+        -114,27: MMCAreaBosenmoriBashoMinersBar
+        -114,28: MMCAreaBosenmoriBashoMinersBar
+        -114,29: MMCAreaBosenmoriBashoMinersBar
+        -114,30: MMCAreaBosenmoriBashoMinersBar
+        -114,31: MMCAreaBosenmoriBashoMinersBar
         -114,32: RMCAreaBosenmoriBashoNorthSector
         -114,33: RMCAreaBosenmoriBashoNorthSector
         -114,34: RMCAreaBosenmoriBashoNorthSector
@@ -23462,33 +23462,33 @@ entities:
         -114,69: RMCAreaBosenmoriBashoNorthBarrens
         -114,70: RMCAreaBosenmoriBashoNorthBarrens
         -114,71: RMCAreaBosenmoriBashoNorthBarrens
-        -114,72: MRAreaBosenmoriBashoCemetery
-        -114,73: MRAreaBosenmoriBashoCemetery
-        -114,74: MRAreaBosenmoriBashoCemetery
-        -114,75: MRAreaBosenmoriBashoCemetery
-        -114,76: MRAreaBosenmoriBashoCemetery
-        -114,77: MRAreaBosenmoriBashoCemetery
-        -114,78: MRAreaBosenmoriBashoCemetery
-        -114,79: MRAreaBosenmoriBashoCemetery
-        -114,80: MRAreaBosenmoriBashoCemetery
-        -114,81: MRAreaBosenmoriBashoCemetery
-        -114,82: MRAreaBosenmoriBashoCemetery
-        -114,83: MRAreaBosenmoriBashoCemetery
-        -114,84: MRAreaBosenmoriBashoCemetery
-        -114,85: MRAreaBosenmoriBashoCemetery
-        -114,86: MRAreaBosenmoriBashoCemetery
-        -114,87: MRAreaBosenmoriBashoCemetery
-        -114,88: MRAreaBosenmoriBashoCemetery
-        -114,89: MRAreaBosenmoriBashoCemetery
-        -114,90: MRAreaBosenmoriBashoCemetery
-        -114,91: MRAreaBosenmoriBashoCemetery
-        -114,92: MRAreaBosenmoriBashoCemetery
-        -114,93: MRAreaBosenmoriBashoCemetery
-        -114,94: MRAreaBosenmoriBashoCemetery
-        -114,95: MRAreaBosenmoriBashoCemetery
-        -114,96: MRAreaBosenmoriBashoCemetery
-        -114,97: MRAreaBosenmoriBashoCemetery
-        -114,98: MRAreaBosenmoriBashoCemetery
+        -114,72: MMCAreaBosenmoriBashoCemetery
+        -114,73: MMCAreaBosenmoriBashoCemetery
+        -114,74: MMCAreaBosenmoriBashoCemetery
+        -114,75: MMCAreaBosenmoriBashoCemetery
+        -114,76: MMCAreaBosenmoriBashoCemetery
+        -114,77: MMCAreaBosenmoriBashoCemetery
+        -114,78: MMCAreaBosenmoriBashoCemetery
+        -114,79: MMCAreaBosenmoriBashoCemetery
+        -114,80: MMCAreaBosenmoriBashoCemetery
+        -114,81: MMCAreaBosenmoriBashoCemetery
+        -114,82: MMCAreaBosenmoriBashoCemetery
+        -114,83: MMCAreaBosenmoriBashoCemetery
+        -114,84: MMCAreaBosenmoriBashoCemetery
+        -114,85: MMCAreaBosenmoriBashoCemetery
+        -114,86: MMCAreaBosenmoriBashoCemetery
+        -114,87: MMCAreaBosenmoriBashoCemetery
+        -114,88: MMCAreaBosenmoriBashoCemetery
+        -114,89: MMCAreaBosenmoriBashoCemetery
+        -114,90: MMCAreaBosenmoriBashoCemetery
+        -114,91: MMCAreaBosenmoriBashoCemetery
+        -114,92: MMCAreaBosenmoriBashoCemetery
+        -114,93: MMCAreaBosenmoriBashoCemetery
+        -114,94: MMCAreaBosenmoriBashoCemetery
+        -114,95: MMCAreaBosenmoriBashoCemetery
+        -114,96: MMCAreaBosenmoriBashoCemetery
+        -114,97: MMCAreaBosenmoriBashoCemetery
+        -114,98: MMCAreaBosenmoriBashoCemetery
         -114,99: RMCAreaBosenmoriBashoMountainClearing
         -114,100: RMCAreaBosenmoriBashoMountainClearing
         -114,101: RMCAreaBosenmoriBashoMountainClearing
@@ -23645,23 +23645,23 @@ entities:
         -113,12: RMCAreaBosenmoriBashoNorthSector
         -113,13: RMCAreaBosenmoriBashoNorthSector
         -113,14: RMCAreaBosenmoriBashoNorthSector
-        -113,15: MRAreaBosenmoriBashoMinersBar
-        -113,16: MRAreaBosenmoriBashoMinersBar
-        -113,17: MRAreaBosenmoriBashoMinersBar
-        -113,18: MRAreaBosenmoriBashoMinersBar
-        -113,19: MRAreaBosenmoriBashoMinersBar
-        -113,20: MRAreaBosenmoriBashoMinersBar
-        -113,21: MRAreaBosenmoriBashoMinersBar
-        -113,22: MRAreaBosenmoriBashoMinersBar
-        -113,23: MRAreaBosenmoriBashoMinersBar
-        -113,24: MRAreaBosenmoriBashoMinersBar
-        -113,25: MRAreaBosenmoriBashoMinersBar
-        -113,26: MRAreaBosenmoriBashoMinersBar
-        -113,27: MRAreaBosenmoriBashoMinersBar
-        -113,28: MRAreaBosenmoriBashoMinersBar
-        -113,29: MRAreaBosenmoriBashoMinersBar
-        -113,30: MRAreaBosenmoriBashoMinersBar
-        -113,31: MRAreaBosenmoriBashoMinersBar
+        -113,15: MMCAreaBosenmoriBashoMinersBar
+        -113,16: MMCAreaBosenmoriBashoMinersBar
+        -113,17: MMCAreaBosenmoriBashoMinersBar
+        -113,18: MMCAreaBosenmoriBashoMinersBar
+        -113,19: MMCAreaBosenmoriBashoMinersBar
+        -113,20: MMCAreaBosenmoriBashoMinersBar
+        -113,21: MMCAreaBosenmoriBashoMinersBar
+        -113,22: MMCAreaBosenmoriBashoMinersBar
+        -113,23: MMCAreaBosenmoriBashoMinersBar
+        -113,24: MMCAreaBosenmoriBashoMinersBar
+        -113,25: MMCAreaBosenmoriBashoMinersBar
+        -113,26: MMCAreaBosenmoriBashoMinersBar
+        -113,27: MMCAreaBosenmoriBashoMinersBar
+        -113,28: MMCAreaBosenmoriBashoMinersBar
+        -113,29: MMCAreaBosenmoriBashoMinersBar
+        -113,30: MMCAreaBosenmoriBashoMinersBar
+        -113,31: MMCAreaBosenmoriBashoMinersBar
         -113,32: RMCAreaBosenmoriBashoNorthSector
         -113,33: RMCAreaBosenmoriBashoNorthSector
         -113,34: RMCAreaBosenmoriBashoNorthSector
@@ -23702,33 +23702,33 @@ entities:
         -113,69: RMCAreaBosenmoriBashoNorthBarrens
         -113,70: RMCAreaBosenmoriBashoNorthBarrens
         -113,71: RMCAreaBosenmoriBashoNorthBarrens
-        -113,72: MRAreaBosenmoriBashoCemetery
-        -113,73: MRAreaBosenmoriBashoCemetery
-        -113,74: MRAreaBosenmoriBashoCemetery
-        -113,75: MRAreaBosenmoriBashoCemetery
-        -113,76: MRAreaBosenmoriBashoCemetery
-        -113,77: MRAreaBosenmoriBashoCemetery
-        -113,78: MRAreaBosenmoriBashoCemetery
-        -113,79: MRAreaBosenmoriBashoCemetery
-        -113,80: MRAreaBosenmoriBashoCemetery
-        -113,81: MRAreaBosenmoriBashoCemetery
-        -113,82: MRAreaBosenmoriBashoCemetery
-        -113,83: MRAreaBosenmoriBashoCemetery
-        -113,84: MRAreaBosenmoriBashoCemetery
-        -113,85: MRAreaBosenmoriBashoCemetery
-        -113,86: MRAreaBosenmoriBashoCemetery
-        -113,87: MRAreaBosenmoriBashoCemetery
-        -113,88: MRAreaBosenmoriBashoCemetery
-        -113,89: MRAreaBosenmoriBashoCemetery
-        -113,90: MRAreaBosenmoriBashoCemetery
-        -113,91: MRAreaBosenmoriBashoCemetery
-        -113,92: MRAreaBosenmoriBashoCemetery
-        -113,93: MRAreaBosenmoriBashoCemetery
-        -113,94: MRAreaBosenmoriBashoCemetery
-        -113,95: MRAreaBosenmoriBashoCemetery
-        -113,96: MRAreaBosenmoriBashoCemetery
-        -113,97: MRAreaBosenmoriBashoCemetery
-        -113,98: MRAreaBosenmoriBashoCemetery
+        -113,72: MMCAreaBosenmoriBashoCemetery
+        -113,73: MMCAreaBosenmoriBashoCemetery
+        -113,74: MMCAreaBosenmoriBashoCemetery
+        -113,75: MMCAreaBosenmoriBashoCemetery
+        -113,76: MMCAreaBosenmoriBashoCemetery
+        -113,77: MMCAreaBosenmoriBashoCemetery
+        -113,78: MMCAreaBosenmoriBashoCemetery
+        -113,79: MMCAreaBosenmoriBashoCemetery
+        -113,80: MMCAreaBosenmoriBashoCemetery
+        -113,81: MMCAreaBosenmoriBashoCemetery
+        -113,82: MMCAreaBosenmoriBashoCemetery
+        -113,83: MMCAreaBosenmoriBashoCemetery
+        -113,84: MMCAreaBosenmoriBashoCemetery
+        -113,85: MMCAreaBosenmoriBashoCemetery
+        -113,86: MMCAreaBosenmoriBashoCemetery
+        -113,87: MMCAreaBosenmoriBashoCemetery
+        -113,88: MMCAreaBosenmoriBashoCemetery
+        -113,89: MMCAreaBosenmoriBashoCemetery
+        -113,90: MMCAreaBosenmoriBashoCemetery
+        -113,91: MMCAreaBosenmoriBashoCemetery
+        -113,92: MMCAreaBosenmoriBashoCemetery
+        -113,93: MMCAreaBosenmoriBashoCemetery
+        -113,94: MMCAreaBosenmoriBashoCemetery
+        -113,95: MMCAreaBosenmoriBashoCemetery
+        -113,96: MMCAreaBosenmoriBashoCemetery
+        -113,97: MMCAreaBosenmoriBashoCemetery
+        -113,98: MMCAreaBosenmoriBashoCemetery
         -113,99: RMCAreaBosenmoriBashoMountainClearing
         -113,100: RMCAreaBosenmoriBashoMountainClearing
         -113,101: RMCAreaBosenmoriBashoMountainClearing
@@ -23885,23 +23885,23 @@ entities:
         -112,12: RMCAreaBosenmoriBashoNorthSector
         -112,13: RMCAreaBosenmoriBashoNorthSector
         -112,14: RMCAreaBosenmoriBashoNorthSector
-        -112,15: MRAreaBosenmoriBashoMinersBar
-        -112,16: MRAreaBosenmoriBashoMinersBar
-        -112,17: MRAreaBosenmoriBashoMinersBar
-        -112,18: MRAreaBosenmoriBashoMinersBar
-        -112,19: MRAreaBosenmoriBashoMinersBar
-        -112,20: MRAreaBosenmoriBashoMinersBar
-        -112,21: MRAreaBosenmoriBashoMinersBar
-        -112,22: MRAreaBosenmoriBashoMinersBar
-        -112,23: MRAreaBosenmoriBashoMinersBar
-        -112,24: MRAreaBosenmoriBashoMinersBar
-        -112,25: MRAreaBosenmoriBashoMinersBar
-        -112,26: MRAreaBosenmoriBashoMinersBar
-        -112,27: MRAreaBosenmoriBashoMinersBar
-        -112,28: MRAreaBosenmoriBashoMinersBar
-        -112,29: MRAreaBosenmoriBashoMinersBar
-        -112,30: MRAreaBosenmoriBashoMinersBar
-        -112,31: MRAreaBosenmoriBashoMinersBar
+        -112,15: MMCAreaBosenmoriBashoMinersBar
+        -112,16: MMCAreaBosenmoriBashoMinersBar
+        -112,17: MMCAreaBosenmoriBashoMinersBar
+        -112,18: MMCAreaBosenmoriBashoMinersBar
+        -112,19: MMCAreaBosenmoriBashoMinersBar
+        -112,20: MMCAreaBosenmoriBashoMinersBar
+        -112,21: MMCAreaBosenmoriBashoMinersBar
+        -112,22: MMCAreaBosenmoriBashoMinersBar
+        -112,23: MMCAreaBosenmoriBashoMinersBar
+        -112,24: MMCAreaBosenmoriBashoMinersBar
+        -112,25: MMCAreaBosenmoriBashoMinersBar
+        -112,26: MMCAreaBosenmoriBashoMinersBar
+        -112,27: MMCAreaBosenmoriBashoMinersBar
+        -112,28: MMCAreaBosenmoriBashoMinersBar
+        -112,29: MMCAreaBosenmoriBashoMinersBar
+        -112,30: MMCAreaBosenmoriBashoMinersBar
+        -112,31: MMCAreaBosenmoriBashoMinersBar
         -112,32: RMCAreaBosenmoriBashoNorthSector
         -112,33: RMCAreaBosenmoriBashoNorthSector
         -112,34: RMCAreaBosenmoriBashoNorthSector
@@ -23942,33 +23942,33 @@ entities:
         -112,69: RMCAreaBosenmoriBashoNorthBarrens
         -112,70: RMCAreaBosenmoriBashoNorthBarrens
         -112,71: RMCAreaBosenmoriBashoNorthBarrens
-        -112,72: MRAreaBosenmoriBashoCemetery
-        -112,73: MRAreaBosenmoriBashoCemetery
-        -112,74: MRAreaBosenmoriBashoCemetery
-        -112,75: MRAreaBosenmoriBashoCemetery
-        -112,76: MRAreaBosenmoriBashoCemetery
-        -112,77: MRAreaBosenmoriBashoCemetery
-        -112,78: MRAreaBosenmoriBashoCemetery
-        -112,79: MRAreaBosenmoriBashoCemetery
-        -112,80: MRAreaBosenmoriBashoCemetery
-        -112,81: MRAreaBosenmoriBashoCemetery
-        -112,82: MRAreaBosenmoriBashoCemetery
-        -112,83: MRAreaBosenmoriBashoCemetery
-        -112,84: MRAreaBosenmoriBashoCemetery
-        -112,85: MRAreaBosenmoriBashoCemetery
-        -112,86: MRAreaBosenmoriBashoCemetery
-        -112,87: MRAreaBosenmoriBashoCemetery
-        -112,88: MRAreaBosenmoriBashoCemetery
-        -112,89: MRAreaBosenmoriBashoCemetery
-        -112,90: MRAreaBosenmoriBashoCemetery
-        -112,91: MRAreaBosenmoriBashoCemetery
-        -112,92: MRAreaBosenmoriBashoCemetery
-        -112,93: MRAreaBosenmoriBashoCemetery
-        -112,94: MRAreaBosenmoriBashoCemetery
-        -112,95: MRAreaBosenmoriBashoCemetery
-        -112,96: MRAreaBosenmoriBashoCemetery
-        -112,97: MRAreaBosenmoriBashoCemetery
-        -112,98: MRAreaBosenmoriBashoCemetery
+        -112,72: MMCAreaBosenmoriBashoCemetery
+        -112,73: MMCAreaBosenmoriBashoCemetery
+        -112,74: MMCAreaBosenmoriBashoCemetery
+        -112,75: MMCAreaBosenmoriBashoCemetery
+        -112,76: MMCAreaBosenmoriBashoCemetery
+        -112,77: MMCAreaBosenmoriBashoCemetery
+        -112,78: MMCAreaBosenmoriBashoCemetery
+        -112,79: MMCAreaBosenmoriBashoCemetery
+        -112,80: MMCAreaBosenmoriBashoCemetery
+        -112,81: MMCAreaBosenmoriBashoCemetery
+        -112,82: MMCAreaBosenmoriBashoCemetery
+        -112,83: MMCAreaBosenmoriBashoCemetery
+        -112,84: MMCAreaBosenmoriBashoCemetery
+        -112,85: MMCAreaBosenmoriBashoCemetery
+        -112,86: MMCAreaBosenmoriBashoCemetery
+        -112,87: MMCAreaBosenmoriBashoCemetery
+        -112,88: MMCAreaBosenmoriBashoCemetery
+        -112,89: MMCAreaBosenmoriBashoCemetery
+        -112,90: MMCAreaBosenmoriBashoCemetery
+        -112,91: MMCAreaBosenmoriBashoCemetery
+        -112,92: MMCAreaBosenmoriBashoCemetery
+        -112,93: MMCAreaBosenmoriBashoCemetery
+        -112,94: MMCAreaBosenmoriBashoCemetery
+        -112,95: MMCAreaBosenmoriBashoCemetery
+        -112,96: MMCAreaBosenmoriBashoCemetery
+        -112,97: MMCAreaBosenmoriBashoCemetery
+        -112,98: MMCAreaBosenmoriBashoCemetery
         -112,99: RMCAreaBosenmoriBashoMountainClearing
         -112,100: RMCAreaBosenmoriBashoMountainClearing
         -112,101: RMCAreaBosenmoriBashoMountainClearing
@@ -24125,23 +24125,23 @@ entities:
         -111,12: RMCAreaBosenmoriBashoNorthSector
         -111,13: RMCAreaBosenmoriBashoNorthSector
         -111,14: RMCAreaBosenmoriBashoNorthSector
-        -111,15: MRAreaBosenmoriBashoMinersBar
-        -111,16: MRAreaBosenmoriBashoMinersBar
-        -111,17: MRAreaBosenmoriBashoMinersBar
-        -111,18: MRAreaBosenmoriBashoMinersBar
-        -111,19: MRAreaBosenmoriBashoMinersBar
-        -111,20: MRAreaBosenmoriBashoMinersBar
-        -111,21: MRAreaBosenmoriBashoMinersBar
-        -111,22: MRAreaBosenmoriBashoMinersBar
-        -111,23: MRAreaBosenmoriBashoMinersBar
-        -111,24: MRAreaBosenmoriBashoMinersBar
-        -111,25: MRAreaBosenmoriBashoMinersBar
-        -111,26: MRAreaBosenmoriBashoMinersBar
-        -111,27: MRAreaBosenmoriBashoMinersBar
-        -111,28: MRAreaBosenmoriBashoMinersBar
-        -111,29: MRAreaBosenmoriBashoMinersBar
-        -111,30: MRAreaBosenmoriBashoMinersBar
-        -111,31: MRAreaBosenmoriBashoMinersBar
+        -111,15: MMCAreaBosenmoriBashoMinersBar
+        -111,16: MMCAreaBosenmoriBashoMinersBar
+        -111,17: MMCAreaBosenmoriBashoMinersBar
+        -111,18: MMCAreaBosenmoriBashoMinersBar
+        -111,19: MMCAreaBosenmoriBashoMinersBar
+        -111,20: MMCAreaBosenmoriBashoMinersBar
+        -111,21: MMCAreaBosenmoriBashoMinersBar
+        -111,22: MMCAreaBosenmoriBashoMinersBar
+        -111,23: MMCAreaBosenmoriBashoMinersBar
+        -111,24: MMCAreaBosenmoriBashoMinersBar
+        -111,25: MMCAreaBosenmoriBashoMinersBar
+        -111,26: MMCAreaBosenmoriBashoMinersBar
+        -111,27: MMCAreaBosenmoriBashoMinersBar
+        -111,28: MMCAreaBosenmoriBashoMinersBar
+        -111,29: MMCAreaBosenmoriBashoMinersBar
+        -111,30: MMCAreaBosenmoriBashoMinersBar
+        -111,31: MMCAreaBosenmoriBashoMinersBar
         -111,32: RMCAreaBosenmoriBashoNorthSector
         -111,33: RMCAreaBosenmoriBashoNorthSector
         -111,34: RMCAreaBosenmoriBashoNorthSector
@@ -24182,33 +24182,33 @@ entities:
         -111,69: RMCAreaBosenmoriBashoNorthBarrens
         -111,70: RMCAreaBosenmoriBashoNorthBarrens
         -111,71: RMCAreaBosenmoriBashoNorthBarrens
-        -111,72: MRAreaBosenmoriBashoCemetery
-        -111,73: MRAreaBosenmoriBashoCemetery
-        -111,74: MRAreaBosenmoriBashoCemetery
-        -111,75: MRAreaBosenmoriBashoCemetery
-        -111,76: MRAreaBosenmoriBashoCemetery
-        -111,77: MRAreaBosenmoriBashoCemetery
-        -111,78: MRAreaBosenmoriBashoCemetery
-        -111,79: MRAreaBosenmoriBashoCemetery
-        -111,80: MRAreaBosenmoriBashoCemetery
-        -111,81: MRAreaBosenmoriBashoCemetery
-        -111,82: MRAreaBosenmoriBashoCemetery
-        -111,83: MRAreaBosenmoriBashoCemetery
-        -111,84: MRAreaBosenmoriBashoCemetery
-        -111,85: MRAreaBosenmoriBashoCemetery
-        -111,86: MRAreaBosenmoriBashoCemetery
-        -111,87: MRAreaBosenmoriBashoCemetery
-        -111,88: MRAreaBosenmoriBashoCemetery
-        -111,89: MRAreaBosenmoriBashoCemetery
-        -111,90: MRAreaBosenmoriBashoCemetery
-        -111,91: MRAreaBosenmoriBashoCemetery
-        -111,92: MRAreaBosenmoriBashoCemetery
-        -111,93: MRAreaBosenmoriBashoCemetery
-        -111,94: MRAreaBosenmoriBashoCemetery
-        -111,95: MRAreaBosenmoriBashoCemetery
-        -111,96: MRAreaBosenmoriBashoCemetery
-        -111,97: MRAreaBosenmoriBashoCemetery
-        -111,98: MRAreaBosenmoriBashoCemetery
+        -111,72: MMCAreaBosenmoriBashoCemetery
+        -111,73: MMCAreaBosenmoriBashoCemetery
+        -111,74: MMCAreaBosenmoriBashoCemetery
+        -111,75: MMCAreaBosenmoriBashoCemetery
+        -111,76: MMCAreaBosenmoriBashoCemetery
+        -111,77: MMCAreaBosenmoriBashoCemetery
+        -111,78: MMCAreaBosenmoriBashoCemetery
+        -111,79: MMCAreaBosenmoriBashoCemetery
+        -111,80: MMCAreaBosenmoriBashoCemetery
+        -111,81: MMCAreaBosenmoriBashoCemetery
+        -111,82: MMCAreaBosenmoriBashoCemetery
+        -111,83: MMCAreaBosenmoriBashoCemetery
+        -111,84: MMCAreaBosenmoriBashoCemetery
+        -111,85: MMCAreaBosenmoriBashoCemetery
+        -111,86: MMCAreaBosenmoriBashoCemetery
+        -111,87: MMCAreaBosenmoriBashoCemetery
+        -111,88: MMCAreaBosenmoriBashoCemetery
+        -111,89: MMCAreaBosenmoriBashoCemetery
+        -111,90: MMCAreaBosenmoriBashoCemetery
+        -111,91: MMCAreaBosenmoriBashoCemetery
+        -111,92: MMCAreaBosenmoriBashoCemetery
+        -111,93: MMCAreaBosenmoriBashoCemetery
+        -111,94: MMCAreaBosenmoriBashoCemetery
+        -111,95: MMCAreaBosenmoriBashoCemetery
+        -111,96: MMCAreaBosenmoriBashoCemetery
+        -111,97: MMCAreaBosenmoriBashoCemetery
+        -111,98: MMCAreaBosenmoriBashoCemetery
         -111,99: RMCAreaBosenmoriBashoMountainClearing
         -111,100: RMCAreaBosenmoriBashoMountainClearing
         -111,101: RMCAreaBosenmoriBashoMountainClearing
@@ -24422,33 +24422,33 @@ entities:
         -110,69: RMCAreaBosenmoriBashoNorthBarrens
         -110,70: RMCAreaBosenmoriBashoNorthBarrens
         -110,71: RMCAreaBosenmoriBashoNorthBarrens
-        -110,72: MRAreaBosenmoriBashoCemetery
-        -110,73: MRAreaBosenmoriBashoCemetery
-        -110,74: MRAreaBosenmoriBashoCemetery
-        -110,75: MRAreaBosenmoriBashoCemetery
-        -110,76: MRAreaBosenmoriBashoCemetery
-        -110,77: MRAreaBosenmoriBashoCemetery
-        -110,78: MRAreaBosenmoriBashoCemetery
-        -110,79: MRAreaBosenmoriBashoCemetery
-        -110,80: MRAreaBosenmoriBashoCemetery
-        -110,81: MRAreaBosenmoriBashoCemetery
-        -110,82: MRAreaBosenmoriBashoCemetery
-        -110,83: MRAreaBosenmoriBashoCemetery
-        -110,84: MRAreaBosenmoriBashoCemetery
-        -110,85: MRAreaBosenmoriBashoCemetery
-        -110,86: MRAreaBosenmoriBashoCemetery
-        -110,87: MRAreaBosenmoriBashoCemetery
-        -110,88: MRAreaBosenmoriBashoCemetery
-        -110,89: MRAreaBosenmoriBashoCemetery
-        -110,90: MRAreaBosenmoriBashoCemetery
-        -110,91: MRAreaBosenmoriBashoCemetery
-        -110,92: MRAreaBosenmoriBashoCemetery
-        -110,93: MRAreaBosenmoriBashoCemetery
-        -110,94: MRAreaBosenmoriBashoCemetery
-        -110,95: MRAreaBosenmoriBashoCemetery
-        -110,96: MRAreaBosenmoriBashoCemetery
-        -110,97: MRAreaBosenmoriBashoCemetery
-        -110,98: MRAreaBosenmoriBashoCemetery
+        -110,72: MMCAreaBosenmoriBashoCemetery
+        -110,73: MMCAreaBosenmoriBashoCemetery
+        -110,74: MMCAreaBosenmoriBashoCemetery
+        -110,75: MMCAreaBosenmoriBashoCemetery
+        -110,76: MMCAreaBosenmoriBashoCemetery
+        -110,77: MMCAreaBosenmoriBashoCemetery
+        -110,78: MMCAreaBosenmoriBashoCemetery
+        -110,79: MMCAreaBosenmoriBashoCemetery
+        -110,80: MMCAreaBosenmoriBashoCemetery
+        -110,81: MMCAreaBosenmoriBashoCemetery
+        -110,82: MMCAreaBosenmoriBashoCemetery
+        -110,83: MMCAreaBosenmoriBashoCemetery
+        -110,84: MMCAreaBosenmoriBashoCemetery
+        -110,85: MMCAreaBosenmoriBashoCemetery
+        -110,86: MMCAreaBosenmoriBashoCemetery
+        -110,87: MMCAreaBosenmoriBashoCemetery
+        -110,88: MMCAreaBosenmoriBashoCemetery
+        -110,89: MMCAreaBosenmoriBashoCemetery
+        -110,90: MMCAreaBosenmoriBashoCemetery
+        -110,91: MMCAreaBosenmoriBashoCemetery
+        -110,92: MMCAreaBosenmoriBashoCemetery
+        -110,93: MMCAreaBosenmoriBashoCemetery
+        -110,94: MMCAreaBosenmoriBashoCemetery
+        -110,95: MMCAreaBosenmoriBashoCemetery
+        -110,96: MMCAreaBosenmoriBashoCemetery
+        -110,97: MMCAreaBosenmoriBashoCemetery
+        -110,98: MMCAreaBosenmoriBashoCemetery
         -110,99: RMCAreaBosenmoriBashoMountainClearing
         -110,100: RMCAreaBosenmoriBashoMountainClearing
         -110,101: RMCAreaBosenmoriBashoMountainClearing
@@ -24524,15 +24524,15 @@ entities:
         -109,-69: RMCAreaBosenmoriBashoSouthEastSector
         -109,-68: RMCAreaBosenmoriBashoSouthEastSector
         -109,-67: RMCAreaBosenmoriBashoSouthEastSector
-        -109,-66: MRAreaBosenmoriBashoReportersOffice
-        -109,-65: MRAreaBosenmoriBashoReportersOffice
-        -109,-64: MRAreaBosenmoriBashoReportersOffice
-        -109,-63: MRAreaBosenmoriBashoReportersOffice
-        -109,-62: MRAreaBosenmoriBashoReportersOffice
-        -109,-61: MRAreaBosenmoriBashoReportersOffice
-        -109,-60: MRAreaBosenmoriBashoReportersOffice
-        -109,-59: MRAreaBosenmoriBashoReportersOffice
-        -109,-58: MRAreaBosenmoriBashoReportersOffice
+        -109,-66: MMCAreaBosenmoriBashoReportersOffice
+        -109,-65: MMCAreaBosenmoriBashoReportersOffice
+        -109,-64: MMCAreaBosenmoriBashoReportersOffice
+        -109,-63: MMCAreaBosenmoriBashoReportersOffice
+        -109,-62: MMCAreaBosenmoriBashoReportersOffice
+        -109,-61: MMCAreaBosenmoriBashoReportersOffice
+        -109,-60: MMCAreaBosenmoriBashoReportersOffice
+        -109,-59: MMCAreaBosenmoriBashoReportersOffice
+        -109,-58: MMCAreaBosenmoriBashoReportersOffice
         -109,-57: RMCAreaBosenmoriBashoSouthEastSector
         -109,-56: RMCAreaBosenmoriBashoSouthEastSector
         -109,-55: RMCAreaBosenmoriBashoSouthEastSector
@@ -24763,16 +24763,16 @@ entities:
         -108,-70: RMCAreaBosenmoriBashoSouthEastSector
         -108,-69: RMCAreaBosenmoriBashoSouthEastSector
         -108,-68: RMCAreaBosenmoriBashoSouthEastSector
-        -108,-67: MRAreaBosenmoriBashoReportersOffice
-        -108,-66: MRAreaBosenmoriBashoReportersOffice
-        -108,-65: MRAreaBosenmoriBashoReportersOffice
-        -108,-64: MRAreaBosenmoriBashoReportersOffice
-        -108,-63: MRAreaBosenmoriBashoReportersOffice
-        -108,-62: MRAreaBosenmoriBashoReportersOffice
-        -108,-61: MRAreaBosenmoriBashoReportersOffice
-        -108,-60: MRAreaBosenmoriBashoReportersOffice
-        -108,-59: MRAreaBosenmoriBashoReportersOffice
-        -108,-58: MRAreaBosenmoriBashoReportersOffice
+        -108,-67: MMCAreaBosenmoriBashoReportersOffice
+        -108,-66: MMCAreaBosenmoriBashoReportersOffice
+        -108,-65: MMCAreaBosenmoriBashoReportersOffice
+        -108,-64: MMCAreaBosenmoriBashoReportersOffice
+        -108,-63: MMCAreaBosenmoriBashoReportersOffice
+        -108,-62: MMCAreaBosenmoriBashoReportersOffice
+        -108,-61: MMCAreaBosenmoriBashoReportersOffice
+        -108,-60: MMCAreaBosenmoriBashoReportersOffice
+        -108,-59: MMCAreaBosenmoriBashoReportersOffice
+        -108,-58: MMCAreaBosenmoriBashoReportersOffice
         -108,-57: RMCAreaBosenmoriBashoSouthEastSector
         -108,-56: RMCAreaBosenmoriBashoSouthEastSector
         -108,-55: RMCAreaBosenmoriBashoSouthEastSector
@@ -25003,16 +25003,16 @@ entities:
         -107,-70: RMCAreaBosenmoriBashoSouthEastSector
         -107,-69: RMCAreaBosenmoriBashoSouthEastSector
         -107,-68: RMCAreaBosenmoriBashoSouthEastSector
-        -107,-67: MRAreaBosenmoriBashoReportersOffice
-        -107,-66: MRAreaBosenmoriBashoReportersOffice
-        -107,-65: MRAreaBosenmoriBashoReportersOffice
-        -107,-64: MRAreaBosenmoriBashoReportersOffice
-        -107,-63: MRAreaBosenmoriBashoReportersOffice
-        -107,-62: MRAreaBosenmoriBashoReportersOffice
-        -107,-61: MRAreaBosenmoriBashoReportersOffice
-        -107,-60: MRAreaBosenmoriBashoReportersOffice
-        -107,-59: MRAreaBosenmoriBashoReportersOffice
-        -107,-58: MRAreaBosenmoriBashoReportersOffice
+        -107,-67: MMCAreaBosenmoriBashoReportersOffice
+        -107,-66: MMCAreaBosenmoriBashoReportersOffice
+        -107,-65: MMCAreaBosenmoriBashoReportersOffice
+        -107,-64: MMCAreaBosenmoriBashoReportersOffice
+        -107,-63: MMCAreaBosenmoriBashoReportersOffice
+        -107,-62: MMCAreaBosenmoriBashoReportersOffice
+        -107,-61: MMCAreaBosenmoriBashoReportersOffice
+        -107,-60: MMCAreaBosenmoriBashoReportersOffice
+        -107,-59: MMCAreaBosenmoriBashoReportersOffice
+        -107,-58: MMCAreaBosenmoriBashoReportersOffice
         -107,-57: RMCAreaBosenmoriBashoSouthEastSector
         -107,-56: RMCAreaBosenmoriBashoSouthEastSector
         -107,-55: RMCAreaBosenmoriBashoSouthEastSector
@@ -25243,16 +25243,16 @@ entities:
         -106,-70: RMCAreaBosenmoriBashoSouthEastSector
         -106,-69: RMCAreaBosenmoriBashoSouthEastSector
         -106,-68: RMCAreaBosenmoriBashoSouthEastSector
-        -106,-67: MRAreaBosenmoriBashoReportersOffice
-        -106,-66: MRAreaBosenmoriBashoReportersOffice
-        -106,-65: MRAreaBosenmoriBashoReportersOffice
-        -106,-64: MRAreaBosenmoriBashoReportersOffice
-        -106,-63: MRAreaBosenmoriBashoReportersOffice
-        -106,-62: MRAreaBosenmoriBashoReportersOffice
-        -106,-61: MRAreaBosenmoriBashoReportersOffice
-        -106,-60: MRAreaBosenmoriBashoReportersOffice
-        -106,-59: MRAreaBosenmoriBashoReportersOffice
-        -106,-58: MRAreaBosenmoriBashoReportersOffice
+        -106,-67: MMCAreaBosenmoriBashoReportersOffice
+        -106,-66: MMCAreaBosenmoriBashoReportersOffice
+        -106,-65: MMCAreaBosenmoriBashoReportersOffice
+        -106,-64: MMCAreaBosenmoriBashoReportersOffice
+        -106,-63: MMCAreaBosenmoriBashoReportersOffice
+        -106,-62: MMCAreaBosenmoriBashoReportersOffice
+        -106,-61: MMCAreaBosenmoriBashoReportersOffice
+        -106,-60: MMCAreaBosenmoriBashoReportersOffice
+        -106,-59: MMCAreaBosenmoriBashoReportersOffice
+        -106,-58: MMCAreaBosenmoriBashoReportersOffice
         -106,-57: RMCAreaBosenmoriBashoSouthEastSector
         -106,-56: RMCAreaBosenmoriBashoSouthEastSector
         -106,-55: RMCAreaBosenmoriBashoSouthEastSector
@@ -25483,16 +25483,16 @@ entities:
         -105,-70: RMCAreaBosenmoriBashoSouthEastSector
         -105,-69: RMCAreaBosenmoriBashoSouthEastSector
         -105,-68: RMCAreaBosenmoriBashoSouthEastSector
-        -105,-67: MRAreaBosenmoriBashoReportersOffice
-        -105,-66: MRAreaBosenmoriBashoReportersOffice
-        -105,-65: MRAreaBosenmoriBashoReportersOffice
-        -105,-64: MRAreaBosenmoriBashoReportersOffice
-        -105,-63: MRAreaBosenmoriBashoReportersOffice
-        -105,-62: MRAreaBosenmoriBashoReportersOffice
-        -105,-61: MRAreaBosenmoriBashoReportersOffice
-        -105,-60: MRAreaBosenmoriBashoReportersOffice
-        -105,-59: MRAreaBosenmoriBashoReportersOffice
-        -105,-58: MRAreaBosenmoriBashoReportersOffice
+        -105,-67: MMCAreaBosenmoriBashoReportersOffice
+        -105,-66: MMCAreaBosenmoriBashoReportersOffice
+        -105,-65: MMCAreaBosenmoriBashoReportersOffice
+        -105,-64: MMCAreaBosenmoriBashoReportersOffice
+        -105,-63: MMCAreaBosenmoriBashoReportersOffice
+        -105,-62: MMCAreaBosenmoriBashoReportersOffice
+        -105,-61: MMCAreaBosenmoriBashoReportersOffice
+        -105,-60: MMCAreaBosenmoriBashoReportersOffice
+        -105,-59: MMCAreaBosenmoriBashoReportersOffice
+        -105,-58: MMCAreaBosenmoriBashoReportersOffice
         -105,-57: RMCAreaBosenmoriBashoSouthEastSector
         -105,-56: RMCAreaBosenmoriBashoSouthEastSector
         -105,-55: RMCAreaBosenmoriBashoSouthEastSector
@@ -25722,17 +25722,17 @@ entities:
         -104,-71: RMCAreaBosenmoriBashoSouthEastSector
         -104,-70: RMCAreaBosenmoriBashoSouthEastSector
         -104,-69: RMCAreaBosenmoriBashoSouthEastSector
-        -104,-68: MRAreaBosenmoriBashoReportersOffice
-        -104,-67: MRAreaBosenmoriBashoReportersOffice
-        -104,-66: MRAreaBosenmoriBashoReportersOffice
-        -104,-65: MRAreaBosenmoriBashoReportersOffice
-        -104,-64: MRAreaBosenmoriBashoReportersOffice
-        -104,-63: MRAreaBosenmoriBashoReportersOffice
-        -104,-62: MRAreaBosenmoriBashoReportersOffice
-        -104,-61: MRAreaBosenmoriBashoReportersOffice
-        -104,-60: MRAreaBosenmoriBashoReportersOffice
-        -104,-59: MRAreaBosenmoriBashoReportersOffice
-        -104,-58: MRAreaBosenmoriBashoReportersOffice
+        -104,-68: MMCAreaBosenmoriBashoReportersOffice
+        -104,-67: MMCAreaBosenmoriBashoReportersOffice
+        -104,-66: MMCAreaBosenmoriBashoReportersOffice
+        -104,-65: MMCAreaBosenmoriBashoReportersOffice
+        -104,-64: MMCAreaBosenmoriBashoReportersOffice
+        -104,-63: MMCAreaBosenmoriBashoReportersOffice
+        -104,-62: MMCAreaBosenmoriBashoReportersOffice
+        -104,-61: MMCAreaBosenmoriBashoReportersOffice
+        -104,-60: MMCAreaBosenmoriBashoReportersOffice
+        -104,-59: MMCAreaBosenmoriBashoReportersOffice
+        -104,-58: MMCAreaBosenmoriBashoReportersOffice
         -104,-57: RMCAreaBosenmoriBashoSouthEastSector
         -104,-56: RMCAreaBosenmoriBashoSouthEastSector
         -104,-55: RMCAreaBosenmoriBashoSouthEastSector
@@ -25962,17 +25962,17 @@ entities:
         -103,-71: RMCAreaBosenmoriBashoSouthEastSector
         -103,-70: RMCAreaBosenmoriBashoSouthEastSector
         -103,-69: RMCAreaBosenmoriBashoSouthEastSector
-        -103,-68: MRAreaBosenmoriBashoReportersOffice
-        -103,-67: MRAreaBosenmoriBashoReportersOffice
-        -103,-66: MRAreaBosenmoriBashoReportersOffice
-        -103,-65: MRAreaBosenmoriBashoReportersOffice
-        -103,-64: MRAreaBosenmoriBashoReportersOffice
-        -103,-63: MRAreaBosenmoriBashoReportersOffice
-        -103,-62: MRAreaBosenmoriBashoReportersOffice
-        -103,-61: MRAreaBosenmoriBashoReportersOffice
-        -103,-60: MRAreaBosenmoriBashoReportersOffice
-        -103,-59: MRAreaBosenmoriBashoReportersOffice
-        -103,-58: MRAreaBosenmoriBashoReportersOffice
+        -103,-68: MMCAreaBosenmoriBashoReportersOffice
+        -103,-67: MMCAreaBosenmoriBashoReportersOffice
+        -103,-66: MMCAreaBosenmoriBashoReportersOffice
+        -103,-65: MMCAreaBosenmoriBashoReportersOffice
+        -103,-64: MMCAreaBosenmoriBashoReportersOffice
+        -103,-63: MMCAreaBosenmoriBashoReportersOffice
+        -103,-62: MMCAreaBosenmoriBashoReportersOffice
+        -103,-61: MMCAreaBosenmoriBashoReportersOffice
+        -103,-60: MMCAreaBosenmoriBashoReportersOffice
+        -103,-59: MMCAreaBosenmoriBashoReportersOffice
+        -103,-58: MMCAreaBosenmoriBashoReportersOffice
         -103,-57: RMCAreaBosenmoriBashoSouthEastSector
         -103,-56: RMCAreaBosenmoriBashoSouthEastSector
         -103,-55: RMCAreaBosenmoriBashoSouthEastSector
@@ -26202,17 +26202,17 @@ entities:
         -102,-71: RMCAreaBosenmoriBashoSouthEastSector
         -102,-70: RMCAreaBosenmoriBashoSouthEastSector
         -102,-69: RMCAreaBosenmoriBashoSouthEastSector
-        -102,-68: MRAreaBosenmoriBashoReportersOffice
-        -102,-67: MRAreaBosenmoriBashoReportersOffice
-        -102,-66: MRAreaBosenmoriBashoReportersOffice
-        -102,-65: MRAreaBosenmoriBashoReportersOffice
-        -102,-64: MRAreaBosenmoriBashoReportersOffice
-        -102,-63: MRAreaBosenmoriBashoReportersOffice
-        -102,-62: MRAreaBosenmoriBashoReportersOffice
-        -102,-61: MRAreaBosenmoriBashoReportersOffice
-        -102,-60: MRAreaBosenmoriBashoReportersOffice
-        -102,-59: MRAreaBosenmoriBashoReportersOffice
-        -102,-58: MRAreaBosenmoriBashoReportersOffice
+        -102,-68: MMCAreaBosenmoriBashoReportersOffice
+        -102,-67: MMCAreaBosenmoriBashoReportersOffice
+        -102,-66: MMCAreaBosenmoriBashoReportersOffice
+        -102,-65: MMCAreaBosenmoriBashoReportersOffice
+        -102,-64: MMCAreaBosenmoriBashoReportersOffice
+        -102,-63: MMCAreaBosenmoriBashoReportersOffice
+        -102,-62: MMCAreaBosenmoriBashoReportersOffice
+        -102,-61: MMCAreaBosenmoriBashoReportersOffice
+        -102,-60: MMCAreaBosenmoriBashoReportersOffice
+        -102,-59: MMCAreaBosenmoriBashoReportersOffice
+        -102,-58: MMCAreaBosenmoriBashoReportersOffice
         -102,-57: RMCAreaBosenmoriBashoSouthEastSector
         -102,-56: RMCAreaBosenmoriBashoSouthEastSector
         -102,-55: RMCAreaBosenmoriBashoSouthEastSector
@@ -26443,16 +26443,16 @@ entities:
         -101,-70: RMCAreaBosenmoriBashoSouthEastSector
         -101,-69: RMCAreaBosenmoriBashoSouthEastSector
         -101,-68: RMCAreaBosenmoriBashoSouthEastSector
-        -101,-67: MRAreaBosenmoriBashoReportersOffice
-        -101,-66: MRAreaBosenmoriBashoReportersOffice
-        -101,-65: MRAreaBosenmoriBashoReportersOffice
-        -101,-64: MRAreaBosenmoriBashoReportersOffice
-        -101,-63: MRAreaBosenmoriBashoReportersOffice
-        -101,-62: MRAreaBosenmoriBashoReportersOffice
-        -101,-61: MRAreaBosenmoriBashoReportersOffice
-        -101,-60: MRAreaBosenmoriBashoReportersOffice
-        -101,-59: MRAreaBosenmoriBashoReportersOffice
-        -101,-58: MRAreaBosenmoriBashoReportersOffice
+        -101,-67: MMCAreaBosenmoriBashoReportersOffice
+        -101,-66: MMCAreaBosenmoriBashoReportersOffice
+        -101,-65: MMCAreaBosenmoriBashoReportersOffice
+        -101,-64: MMCAreaBosenmoriBashoReportersOffice
+        -101,-63: MMCAreaBosenmoriBashoReportersOffice
+        -101,-62: MMCAreaBosenmoriBashoReportersOffice
+        -101,-61: MMCAreaBosenmoriBashoReportersOffice
+        -101,-60: MMCAreaBosenmoriBashoReportersOffice
+        -101,-59: MMCAreaBosenmoriBashoReportersOffice
+        -101,-58: MMCAreaBosenmoriBashoReportersOffice
         -101,-57: RMCAreaBosenmoriBashoSouthEastSector
         -101,-56: RMCAreaBosenmoriBashoSouthEastSector
         -101,-55: RMCAreaBosenmoriBashoSouthEastSector
@@ -26589,21 +26589,21 @@ entities:
         -101,76: RMCAreaBosenmoriBashoNorthBarrens
         -101,77: RMCAreaBosenmoriBashoNorthBarrens
         -101,78: RMCAreaBosenmoriBashoNorthBarrens
-        -101,79: MRAreaBosenmoriBashoMarshalsHouse
-        -101,80: MRAreaBosenmoriBashoMarshalsHouse
-        -101,81: MRAreaBosenmoriBashoMarshalsHouse
-        -101,82: MRAreaBosenmoriBashoMarshalsHouse
-        -101,83: MRAreaBosenmoriBashoMarshalsHouse
-        -101,84: MRAreaBosenmoriBashoMarshalsHouse
-        -101,85: MRAreaBosenmoriBashoMarshalsHouse
-        -101,86: MRAreaBosenmoriBashoMarshalsHouse
-        -101,87: MRAreaBosenmoriBashoMarshalsHouse
-        -101,88: MRAreaBosenmoriBashoMarshalsHouse
-        -101,89: MRAreaBosenmoriBashoMarshalsHouse
-        -101,90: MRAreaBosenmoriBashoMarshalsHouse
-        -101,91: MRAreaBosenmoriBashoMarshalsHouse
-        -101,92: MRAreaBosenmoriBashoMarshalsHouse
-        -101,93: MRAreaBosenmoriBashoMarshalsHouse
+        -101,79: MMCAreaBosenmoriBashoMarshalsHouse
+        -101,80: MMCAreaBosenmoriBashoMarshalsHouse
+        -101,81: MMCAreaBosenmoriBashoMarshalsHouse
+        -101,82: MMCAreaBosenmoriBashoMarshalsHouse
+        -101,83: MMCAreaBosenmoriBashoMarshalsHouse
+        -101,84: MMCAreaBosenmoriBashoMarshalsHouse
+        -101,85: MMCAreaBosenmoriBashoMarshalsHouse
+        -101,86: MMCAreaBosenmoriBashoMarshalsHouse
+        -101,87: MMCAreaBosenmoriBashoMarshalsHouse
+        -101,88: MMCAreaBosenmoriBashoMarshalsHouse
+        -101,89: MMCAreaBosenmoriBashoMarshalsHouse
+        -101,90: MMCAreaBosenmoriBashoMarshalsHouse
+        -101,91: MMCAreaBosenmoriBashoMarshalsHouse
+        -101,92: MMCAreaBosenmoriBashoMarshalsHouse
+        -101,93: MMCAreaBosenmoriBashoMarshalsHouse
         -101,94: RMCAreaBosenmoriBashoMountainClearing
         -101,95: RMCAreaBosenmoriBashoMountainClearing
         -101,96: RMCAreaBosenmoriBashoMountainClearing
@@ -26682,15 +26682,15 @@ entities:
         -100,-71: RMCAreaBosenmoriBashoSouthEastSector
         -100,-70: RMCAreaBosenmoriBashoSouthEastSector
         -100,-69: RMCAreaBosenmoriBashoSouthEastSector
-        -100,-68: MRAreaBosenmoriBashoReportersOffice
-        -100,-67: MRAreaBosenmoriBashoReportersOffice
-        -100,-66: MRAreaBosenmoriBashoReportersOffice
-        -100,-65: MRAreaBosenmoriBashoReportersOffice
-        -100,-64: MRAreaBosenmoriBashoReportersOffice
-        -100,-63: MRAreaBosenmoriBashoReportersOffice
-        -100,-62: MRAreaBosenmoriBashoReportersOffice
-        -100,-61: MRAreaBosenmoriBashoReportersOffice
-        -100,-60: MRAreaBosenmoriBashoReportersOffice
+        -100,-68: MMCAreaBosenmoriBashoReportersOffice
+        -100,-67: MMCAreaBosenmoriBashoReportersOffice
+        -100,-66: MMCAreaBosenmoriBashoReportersOffice
+        -100,-65: MMCAreaBosenmoriBashoReportersOffice
+        -100,-64: MMCAreaBosenmoriBashoReportersOffice
+        -100,-63: MMCAreaBosenmoriBashoReportersOffice
+        -100,-62: MMCAreaBosenmoriBashoReportersOffice
+        -100,-61: MMCAreaBosenmoriBashoReportersOffice
+        -100,-60: MMCAreaBosenmoriBashoReportersOffice
         -100,-59: RMCAreaBosenmoriBashoSouthEastSector
         -100,-58: RMCAreaBosenmoriBashoSouthEastSector
         -100,-57: RMCAreaBosenmoriBashoSouthEastSector
@@ -26829,21 +26829,21 @@ entities:
         -100,76: RMCAreaBosenmoriBashoNorthBarrens
         -100,77: RMCAreaBosenmoriBashoNorthBarrens
         -100,78: RMCAreaBosenmoriBashoNorthBarrens
-        -100,79: MRAreaBosenmoriBashoMarshalsHouse
-        -100,80: MRAreaBosenmoriBashoMarshalsHouse
-        -100,81: MRAreaBosenmoriBashoMarshalsHouse
-        -100,82: MRAreaBosenmoriBashoMarshalsHouse
-        -100,83: MRAreaBosenmoriBashoMarshalsHouse
-        -100,84: MRAreaBosenmoriBashoMarshalsHouse
-        -100,85: MRAreaBosenmoriBashoMarshalsHouse
-        -100,86: MRAreaBosenmoriBashoMarshalsHouse
-        -100,87: MRAreaBosenmoriBashoMarshalsHouse
-        -100,88: MRAreaBosenmoriBashoMarshalsHouse
-        -100,89: MRAreaBosenmoriBashoMarshalsHouse
-        -100,90: MRAreaBosenmoriBashoMarshalsHouse
-        -100,91: MRAreaBosenmoriBashoMarshalsHouse
-        -100,92: MRAreaBosenmoriBashoMarshalsHouse
-        -100,93: MRAreaBosenmoriBashoMarshalsHouse
+        -100,79: MMCAreaBosenmoriBashoMarshalsHouse
+        -100,80: MMCAreaBosenmoriBashoMarshalsHouse
+        -100,81: MMCAreaBosenmoriBashoMarshalsHouse
+        -100,82: MMCAreaBosenmoriBashoMarshalsHouse
+        -100,83: MMCAreaBosenmoriBashoMarshalsHouse
+        -100,84: MMCAreaBosenmoriBashoMarshalsHouse
+        -100,85: MMCAreaBosenmoriBashoMarshalsHouse
+        -100,86: MMCAreaBosenmoriBashoMarshalsHouse
+        -100,87: MMCAreaBosenmoriBashoMarshalsHouse
+        -100,88: MMCAreaBosenmoriBashoMarshalsHouse
+        -100,89: MMCAreaBosenmoriBashoMarshalsHouse
+        -100,90: MMCAreaBosenmoriBashoMarshalsHouse
+        -100,91: MMCAreaBosenmoriBashoMarshalsHouse
+        -100,92: MMCAreaBosenmoriBashoMarshalsHouse
+        -100,93: MMCAreaBosenmoriBashoMarshalsHouse
         -100,94: RMCAreaBosenmoriBashoMountainClearing
         -100,95: RMCAreaBosenmoriBashoMountainClearing
         -100,96: RMCAreaBosenmoriBashoMountainClearing
@@ -27069,21 +27069,21 @@ entities:
         -99,76: RMCAreaBosenmoriBashoNorthBarrens
         -99,77: RMCAreaBosenmoriBashoNorthBarrens
         -99,78: RMCAreaBosenmoriBashoNorthBarrens
-        -99,79: MRAreaBosenmoriBashoMarshalsHouse
-        -99,80: MRAreaBosenmoriBashoMarshalsHouse
-        -99,81: MRAreaBosenmoriBashoMarshalsHouse
-        -99,82: MRAreaBosenmoriBashoMarshalsHouse
-        -99,83: MRAreaBosenmoriBashoMarshalsHouse
-        -99,84: MRAreaBosenmoriBashoMarshalsHouse
-        -99,85: MRAreaBosenmoriBashoMarshalsHouse
-        -99,86: MRAreaBosenmoriBashoMarshalsHouse
-        -99,87: MRAreaBosenmoriBashoMarshalsHouse
-        -99,88: MRAreaBosenmoriBashoMarshalsHouse
-        -99,89: MRAreaBosenmoriBashoMarshalsHouse
-        -99,90: MRAreaBosenmoriBashoMarshalsHouse
-        -99,91: MRAreaBosenmoriBashoMarshalsHouse
-        -99,92: MRAreaBosenmoriBashoMarshalsHouse
-        -99,93: MRAreaBosenmoriBashoMarshalsHouse
+        -99,79: MMCAreaBosenmoriBashoMarshalsHouse
+        -99,80: MMCAreaBosenmoriBashoMarshalsHouse
+        -99,81: MMCAreaBosenmoriBashoMarshalsHouse
+        -99,82: MMCAreaBosenmoriBashoMarshalsHouse
+        -99,83: MMCAreaBosenmoriBashoMarshalsHouse
+        -99,84: MMCAreaBosenmoriBashoMarshalsHouse
+        -99,85: MMCAreaBosenmoriBashoMarshalsHouse
+        -99,86: MMCAreaBosenmoriBashoMarshalsHouse
+        -99,87: MMCAreaBosenmoriBashoMarshalsHouse
+        -99,88: MMCAreaBosenmoriBashoMarshalsHouse
+        -99,89: MMCAreaBosenmoriBashoMarshalsHouse
+        -99,90: MMCAreaBosenmoriBashoMarshalsHouse
+        -99,91: MMCAreaBosenmoriBashoMarshalsHouse
+        -99,92: MMCAreaBosenmoriBashoMarshalsHouse
+        -99,93: MMCAreaBosenmoriBashoMarshalsHouse
         -99,94: RMCAreaBosenmoriBashoMountainClearing
         -99,95: RMCAreaBosenmoriBashoMountainClearing
         -99,96: RMCAreaBosenmoriBashoMountainClearing
@@ -27309,21 +27309,21 @@ entities:
         -98,76: RMCAreaBosenmoriBashoNorthBarrens
         -98,77: RMCAreaBosenmoriBashoNorthBarrens
         -98,78: RMCAreaBosenmoriBashoNorthBarrens
-        -98,79: MRAreaBosenmoriBashoMarshalsHouse
-        -98,80: MRAreaBosenmoriBashoMarshalsHouse
-        -98,81: MRAreaBosenmoriBashoMarshalsHouse
-        -98,82: MRAreaBosenmoriBashoMarshalsHouse
-        -98,83: MRAreaBosenmoriBashoMarshalsHouse
-        -98,84: MRAreaBosenmoriBashoMarshalsHouse
-        -98,85: MRAreaBosenmoriBashoMarshalsHouse
-        -98,86: MRAreaBosenmoriBashoMarshalsHouse
-        -98,87: MRAreaBosenmoriBashoMarshalsHouse
-        -98,88: MRAreaBosenmoriBashoMarshalsHouse
-        -98,89: MRAreaBosenmoriBashoMarshalsHouse
-        -98,90: MRAreaBosenmoriBashoMarshalsHouse
-        -98,91: MRAreaBosenmoriBashoMarshalsHouse
-        -98,92: MRAreaBosenmoriBashoMarshalsHouse
-        -98,93: MRAreaBosenmoriBashoMarshalsHouse
+        -98,79: MMCAreaBosenmoriBashoMarshalsHouse
+        -98,80: MMCAreaBosenmoriBashoMarshalsHouse
+        -98,81: MMCAreaBosenmoriBashoMarshalsHouse
+        -98,82: MMCAreaBosenmoriBashoMarshalsHouse
+        -98,83: MMCAreaBosenmoriBashoMarshalsHouse
+        -98,84: MMCAreaBosenmoriBashoMarshalsHouse
+        -98,85: MMCAreaBosenmoriBashoMarshalsHouse
+        -98,86: MMCAreaBosenmoriBashoMarshalsHouse
+        -98,87: MMCAreaBosenmoriBashoMarshalsHouse
+        -98,88: MMCAreaBosenmoriBashoMarshalsHouse
+        -98,89: MMCAreaBosenmoriBashoMarshalsHouse
+        -98,90: MMCAreaBosenmoriBashoMarshalsHouse
+        -98,91: MMCAreaBosenmoriBashoMarshalsHouse
+        -98,92: MMCAreaBosenmoriBashoMarshalsHouse
+        -98,93: MMCAreaBosenmoriBashoMarshalsHouse
         -98,94: RMCAreaBosenmoriBashoMountainClearing
         -98,95: RMCAreaBosenmoriBashoMountainClearing
         -98,96: RMCAreaBosenmoriBashoMountainClearing
@@ -27549,21 +27549,21 @@ entities:
         -97,76: RMCAreaBosenmoriBashoNorthBarrens
         -97,77: RMCAreaBosenmoriBashoNorthBarrens
         -97,78: RMCAreaBosenmoriBashoNorthBarrens
-        -97,79: MRAreaBosenmoriBashoMarshalsHouse
-        -97,80: MRAreaBosenmoriBashoMarshalsHouse
-        -97,81: MRAreaBosenmoriBashoMarshalsHouse
-        -97,82: MRAreaBosenmoriBashoMarshalsHouse
-        -97,83: MRAreaBosenmoriBashoMarshalsHouse
-        -97,84: MRAreaBosenmoriBashoMarshalsHouse
-        -97,85: MRAreaBosenmoriBashoMarshalsHouse
-        -97,86: MRAreaBosenmoriBashoMarshalsHouse
-        -97,87: MRAreaBosenmoriBashoMarshalsHouse
-        -97,88: MRAreaBosenmoriBashoMarshalsHouse
-        -97,89: MRAreaBosenmoriBashoMarshalsHouse
-        -97,90: MRAreaBosenmoriBashoMarshalsHouse
-        -97,91: MRAreaBosenmoriBashoMarshalsHouse
-        -97,92: MRAreaBosenmoriBashoMarshalsHouse
-        -97,93: MRAreaBosenmoriBashoMarshalsHouse
+        -97,79: MMCAreaBosenmoriBashoMarshalsHouse
+        -97,80: MMCAreaBosenmoriBashoMarshalsHouse
+        -97,81: MMCAreaBosenmoriBashoMarshalsHouse
+        -97,82: MMCAreaBosenmoriBashoMarshalsHouse
+        -97,83: MMCAreaBosenmoriBashoMarshalsHouse
+        -97,84: MMCAreaBosenmoriBashoMarshalsHouse
+        -97,85: MMCAreaBosenmoriBashoMarshalsHouse
+        -97,86: MMCAreaBosenmoriBashoMarshalsHouse
+        -97,87: MMCAreaBosenmoriBashoMarshalsHouse
+        -97,88: MMCAreaBosenmoriBashoMarshalsHouse
+        -97,89: MMCAreaBosenmoriBashoMarshalsHouse
+        -97,90: MMCAreaBosenmoriBashoMarshalsHouse
+        -97,91: MMCAreaBosenmoriBashoMarshalsHouse
+        -97,92: MMCAreaBosenmoriBashoMarshalsHouse
+        -97,93: MMCAreaBosenmoriBashoMarshalsHouse
         -97,94: RMCAreaBosenmoriBashoMountainClearing
         -97,95: RMCAreaBosenmoriBashoMountainClearing
         -97,96: RMCAreaBosenmoriBashoMountainClearing
@@ -27646,8 +27646,8 @@ entities:
         -96,-67: RMCAreaBosenmoriBashoSouthEastSector
         -96,-66: RMCAreaBosenmoriBashoSouthEastSector
         -96,-65: RMCAreaBosenmoriBashoSouthEastSector
-        -96,-64: MRAreaBosenmoriBashoReportersOffice
-        -96,-63: MRAreaBosenmoriBashoReportersOffice
+        -96,-64: MMCAreaBosenmoriBashoReportersOffice
+        -96,-63: MMCAreaBosenmoriBashoReportersOffice
         -96,-62: RMCAreaBosenmoriBashoSouthEastSector
         -96,-61: RMCAreaBosenmoriBashoSouthEastSector
         -96,-60: RMCAreaBosenmoriBashoSouthEastSector
@@ -27789,21 +27789,21 @@ entities:
         -96,76: RMCAreaBosenmoriBashoNorthBarrens
         -96,77: RMCAreaBosenmoriBashoNorthBarrens
         -96,78: RMCAreaBosenmoriBashoNorthBarrens
-        -96,79: MRAreaBosenmoriBashoMarshalsHouse
-        -96,80: MRAreaBosenmoriBashoMarshalsHouse
-        -96,81: MRAreaBosenmoriBashoMarshalsHouse
-        -96,82: MRAreaBosenmoriBashoMarshalsHouse
-        -96,83: MRAreaBosenmoriBashoMarshalsHouse
-        -96,84: MRAreaBosenmoriBashoMarshalsHouse
-        -96,85: MRAreaBosenmoriBashoMarshalsHouse
-        -96,86: MRAreaBosenmoriBashoMarshalsHouse
-        -96,87: MRAreaBosenmoriBashoMarshalsHouse
-        -96,88: MRAreaBosenmoriBashoMarshalsHouse
-        -96,89: MRAreaBosenmoriBashoMarshalsHouse
-        -96,90: MRAreaBosenmoriBashoMarshalsHouse
-        -96,91: MRAreaBosenmoriBashoMarshalsHouse
-        -96,92: MRAreaBosenmoriBashoMarshalsHouse
-        -96,93: MRAreaBosenmoriBashoMarshalsHouse
+        -96,79: MMCAreaBosenmoriBashoMarshalsHouse
+        -96,80: MMCAreaBosenmoriBashoMarshalsHouse
+        -96,81: MMCAreaBosenmoriBashoMarshalsHouse
+        -96,82: MMCAreaBosenmoriBashoMarshalsHouse
+        -96,83: MMCAreaBosenmoriBashoMarshalsHouse
+        -96,84: MMCAreaBosenmoriBashoMarshalsHouse
+        -96,85: MMCAreaBosenmoriBashoMarshalsHouse
+        -96,86: MMCAreaBosenmoriBashoMarshalsHouse
+        -96,87: MMCAreaBosenmoriBashoMarshalsHouse
+        -96,88: MMCAreaBosenmoriBashoMarshalsHouse
+        -96,89: MMCAreaBosenmoriBashoMarshalsHouse
+        -96,90: MMCAreaBosenmoriBashoMarshalsHouse
+        -96,91: MMCAreaBosenmoriBashoMarshalsHouse
+        -96,92: MMCAreaBosenmoriBashoMarshalsHouse
+        -96,93: MMCAreaBosenmoriBashoMarshalsHouse
         -96,94: RMCAreaBosenmoriBashoNorthBarrens
         -96,95: RMCAreaBosenmoriBashoNorthBarrens
         -96,96: RMCAreaBosenmoriBashoNorthBarrens
@@ -28029,21 +28029,21 @@ entities:
         -95,76: RMCAreaBosenmoriBashoNorthBarrens
         -95,77: RMCAreaBosenmoriBashoNorthBarrens
         -95,78: RMCAreaBosenmoriBashoNorthBarrens
-        -95,79: MRAreaBosenmoriBashoMarshalsHouse
-        -95,80: MRAreaBosenmoriBashoMarshalsHouse
-        -95,81: MRAreaBosenmoriBashoMarshalsHouse
-        -95,82: MRAreaBosenmoriBashoMarshalsHouse
-        -95,83: MRAreaBosenmoriBashoMarshalsHouse
-        -95,84: MRAreaBosenmoriBashoMarshalsHouse
-        -95,85: MRAreaBosenmoriBashoMarshalsHouse
-        -95,86: MRAreaBosenmoriBashoMarshalsHouse
-        -95,87: MRAreaBosenmoriBashoMarshalsHouse
-        -95,88: MRAreaBosenmoriBashoMarshalsHouse
-        -95,89: MRAreaBosenmoriBashoMarshalsHouse
-        -95,90: MRAreaBosenmoriBashoMarshalsHouse
-        -95,91: MRAreaBosenmoriBashoMarshalsHouse
-        -95,92: MRAreaBosenmoriBashoMarshalsHouse
-        -95,93: MRAreaBosenmoriBashoMarshalsHouse
+        -95,79: MMCAreaBosenmoriBashoMarshalsHouse
+        -95,80: MMCAreaBosenmoriBashoMarshalsHouse
+        -95,81: MMCAreaBosenmoriBashoMarshalsHouse
+        -95,82: MMCAreaBosenmoriBashoMarshalsHouse
+        -95,83: MMCAreaBosenmoriBashoMarshalsHouse
+        -95,84: MMCAreaBosenmoriBashoMarshalsHouse
+        -95,85: MMCAreaBosenmoriBashoMarshalsHouse
+        -95,86: MMCAreaBosenmoriBashoMarshalsHouse
+        -95,87: MMCAreaBosenmoriBashoMarshalsHouse
+        -95,88: MMCAreaBosenmoriBashoMarshalsHouse
+        -95,89: MMCAreaBosenmoriBashoMarshalsHouse
+        -95,90: MMCAreaBosenmoriBashoMarshalsHouse
+        -95,91: MMCAreaBosenmoriBashoMarshalsHouse
+        -95,92: MMCAreaBosenmoriBashoMarshalsHouse
+        -95,93: MMCAreaBosenmoriBashoMarshalsHouse
         -95,94: RMCAreaBosenmoriBashoNorthBarrens
         -95,95: RMCAreaBosenmoriBashoNorthBarrens
         -95,96: RMCAreaBosenmoriBashoNorthBarrens
@@ -28269,21 +28269,21 @@ entities:
         -94,76: RMCAreaBosenmoriBashoNorthBarrens
         -94,77: RMCAreaBosenmoriBashoNorthBarrens
         -94,78: RMCAreaBosenmoriBashoNorthBarrens
-        -94,79: MRAreaBosenmoriBashoMarshalsHouse
-        -94,80: MRAreaBosenmoriBashoMarshalsHouse
-        -94,81: MRAreaBosenmoriBashoMarshalsHouse
-        -94,82: MRAreaBosenmoriBashoMarshalsHouse
-        -94,83: MRAreaBosenmoriBashoMarshalsHouse
-        -94,84: MRAreaBosenmoriBashoMarshalsHouse
-        -94,85: MRAreaBosenmoriBashoMarshalsHouse
-        -94,86: MRAreaBosenmoriBashoMarshalsHouse
-        -94,87: MRAreaBosenmoriBashoMarshalsHouse
-        -94,88: MRAreaBosenmoriBashoMarshalsHouse
-        -94,89: MRAreaBosenmoriBashoMarshalsHouse
-        -94,90: MRAreaBosenmoriBashoMarshalsHouse
-        -94,91: MRAreaBosenmoriBashoMarshalsHouse
-        -94,92: MRAreaBosenmoriBashoMarshalsHouse
-        -94,93: MRAreaBosenmoriBashoMarshalsHouse
+        -94,79: MMCAreaBosenmoriBashoMarshalsHouse
+        -94,80: MMCAreaBosenmoriBashoMarshalsHouse
+        -94,81: MMCAreaBosenmoriBashoMarshalsHouse
+        -94,82: MMCAreaBosenmoriBashoMarshalsHouse
+        -94,83: MMCAreaBosenmoriBashoMarshalsHouse
+        -94,84: MMCAreaBosenmoriBashoMarshalsHouse
+        -94,85: MMCAreaBosenmoriBashoMarshalsHouse
+        -94,86: MMCAreaBosenmoriBashoMarshalsHouse
+        -94,87: MMCAreaBosenmoriBashoMarshalsHouse
+        -94,88: MMCAreaBosenmoriBashoMarshalsHouse
+        -94,89: MMCAreaBosenmoriBashoMarshalsHouse
+        -94,90: MMCAreaBosenmoriBashoMarshalsHouse
+        -94,91: MMCAreaBosenmoriBashoMarshalsHouse
+        -94,92: MMCAreaBosenmoriBashoMarshalsHouse
+        -94,93: MMCAreaBosenmoriBashoMarshalsHouse
         -94,94: RMCAreaBosenmoriBashoNorthBarrens
         -94,95: RMCAreaBosenmoriBashoNorthBarrens
         -94,96: RMCAreaBosenmoriBashoNorthBarrens
@@ -28509,21 +28509,21 @@ entities:
         -93,76: RMCAreaBosenmoriBashoNorthBarrens
         -93,77: RMCAreaBosenmoriBashoNorthBarrens
         -93,78: RMCAreaBosenmoriBashoNorthBarrens
-        -93,79: MRAreaBosenmoriBashoMarshalsHouse
-        -93,80: MRAreaBosenmoriBashoMarshalsHouse
-        -93,81: MRAreaBosenmoriBashoMarshalsHouse
-        -93,82: MRAreaBosenmoriBashoMarshalsHouse
-        -93,83: MRAreaBosenmoriBashoMarshalsHouse
-        -93,84: MRAreaBosenmoriBashoMarshalsHouse
-        -93,85: MRAreaBosenmoriBashoMarshalsHouse
-        -93,86: MRAreaBosenmoriBashoMarshalsHouse
-        -93,87: MRAreaBosenmoriBashoMarshalsHouse
-        -93,88: MRAreaBosenmoriBashoMarshalsHouse
-        -93,89: MRAreaBosenmoriBashoMarshalsHouse
-        -93,90: MRAreaBosenmoriBashoMarshalsHouse
-        -93,91: MRAreaBosenmoriBashoMarshalsHouse
-        -93,92: MRAreaBosenmoriBashoMarshalsHouse
-        -93,93: MRAreaBosenmoriBashoMarshalsHouse
+        -93,79: MMCAreaBosenmoriBashoMarshalsHouse
+        -93,80: MMCAreaBosenmoriBashoMarshalsHouse
+        -93,81: MMCAreaBosenmoriBashoMarshalsHouse
+        -93,82: MMCAreaBosenmoriBashoMarshalsHouse
+        -93,83: MMCAreaBosenmoriBashoMarshalsHouse
+        -93,84: MMCAreaBosenmoriBashoMarshalsHouse
+        -93,85: MMCAreaBosenmoriBashoMarshalsHouse
+        -93,86: MMCAreaBosenmoriBashoMarshalsHouse
+        -93,87: MMCAreaBosenmoriBashoMarshalsHouse
+        -93,88: MMCAreaBosenmoriBashoMarshalsHouse
+        -93,89: MMCAreaBosenmoriBashoMarshalsHouse
+        -93,90: MMCAreaBosenmoriBashoMarshalsHouse
+        -93,91: MMCAreaBosenmoriBashoMarshalsHouse
+        -93,92: MMCAreaBosenmoriBashoMarshalsHouse
+        -93,93: MMCAreaBosenmoriBashoMarshalsHouse
         -93,94: RMCAreaBosenmoriBashoNorthBarrens
         -93,95: RMCAreaBosenmoriBashoNorthBarrens
         -93,96: RMCAreaBosenmoriBashoNorthBarrens
@@ -28749,21 +28749,21 @@ entities:
         -92,76: RMCAreaBosenmoriBashoNorthBarrens
         -92,77: RMCAreaBosenmoriBashoNorthBarrens
         -92,78: RMCAreaBosenmoriBashoNorthBarrens
-        -92,79: MRAreaBosenmoriBashoMarshalsHouse
-        -92,80: MRAreaBosenmoriBashoMarshalsHouse
-        -92,81: MRAreaBosenmoriBashoMarshalsHouse
-        -92,82: MRAreaBosenmoriBashoMarshalsHouse
-        -92,83: MRAreaBosenmoriBashoMarshalsHouse
-        -92,84: MRAreaBosenmoriBashoMarshalsHouse
-        -92,85: MRAreaBosenmoriBashoMarshalsHouse
-        -92,86: MRAreaBosenmoriBashoMarshalsHouse
-        -92,87: MRAreaBosenmoriBashoMarshalsHouse
-        -92,88: MRAreaBosenmoriBashoMarshalsHouse
-        -92,89: MRAreaBosenmoriBashoMarshalsHouse
-        -92,90: MRAreaBosenmoriBashoMarshalsHouse
-        -92,91: MRAreaBosenmoriBashoMarshalsHouse
-        -92,92: MRAreaBosenmoriBashoMarshalsHouse
-        -92,93: MRAreaBosenmoriBashoMarshalsHouse
+        -92,79: MMCAreaBosenmoriBashoMarshalsHouse
+        -92,80: MMCAreaBosenmoriBashoMarshalsHouse
+        -92,81: MMCAreaBosenmoriBashoMarshalsHouse
+        -92,82: MMCAreaBosenmoriBashoMarshalsHouse
+        -92,83: MMCAreaBosenmoriBashoMarshalsHouse
+        -92,84: MMCAreaBosenmoriBashoMarshalsHouse
+        -92,85: MMCAreaBosenmoriBashoMarshalsHouse
+        -92,86: MMCAreaBosenmoriBashoMarshalsHouse
+        -92,87: MMCAreaBosenmoriBashoMarshalsHouse
+        -92,88: MMCAreaBosenmoriBashoMarshalsHouse
+        -92,89: MMCAreaBosenmoriBashoMarshalsHouse
+        -92,90: MMCAreaBosenmoriBashoMarshalsHouse
+        -92,91: MMCAreaBosenmoriBashoMarshalsHouse
+        -92,92: MMCAreaBosenmoriBashoMarshalsHouse
+        -92,93: MMCAreaBosenmoriBashoMarshalsHouse
         -92,94: RMCAreaBosenmoriBashoNorthBarrens
         -92,95: RMCAreaBosenmoriBashoNorthBarrens
         -92,96: RMCAreaBosenmoriBashoNorthBarrens
@@ -28989,21 +28989,21 @@ entities:
         -91,76: RMCAreaBosenmoriBashoNorthBarrens
         -91,77: RMCAreaBosenmoriBashoNorthBarrens
         -91,78: RMCAreaBosenmoriBashoNorthBarrens
-        -91,79: MRAreaBosenmoriBashoMarshalsHouse
-        -91,80: MRAreaBosenmoriBashoMarshalsHouse
-        -91,81: MRAreaBosenmoriBashoMarshalsHouse
-        -91,82: MRAreaBosenmoriBashoMarshalsHouse
-        -91,83: MRAreaBosenmoriBashoMarshalsHouse
-        -91,84: MRAreaBosenmoriBashoMarshalsHouse
-        -91,85: MRAreaBosenmoriBashoMarshalsHouse
-        -91,86: MRAreaBosenmoriBashoMarshalsHouse
-        -91,87: MRAreaBosenmoriBashoMarshalsHouse
-        -91,88: MRAreaBosenmoriBashoMarshalsHouse
-        -91,89: MRAreaBosenmoriBashoMarshalsHouse
-        -91,90: MRAreaBosenmoriBashoMarshalsHouse
-        -91,91: MRAreaBosenmoriBashoMarshalsHouse
-        -91,92: MRAreaBosenmoriBashoMarshalsHouse
-        -91,93: MRAreaBosenmoriBashoMarshalsHouse
+        -91,79: MMCAreaBosenmoriBashoMarshalsHouse
+        -91,80: MMCAreaBosenmoriBashoMarshalsHouse
+        -91,81: MMCAreaBosenmoriBashoMarshalsHouse
+        -91,82: MMCAreaBosenmoriBashoMarshalsHouse
+        -91,83: MMCAreaBosenmoriBashoMarshalsHouse
+        -91,84: MMCAreaBosenmoriBashoMarshalsHouse
+        -91,85: MMCAreaBosenmoriBashoMarshalsHouse
+        -91,86: MMCAreaBosenmoriBashoMarshalsHouse
+        -91,87: MMCAreaBosenmoriBashoMarshalsHouse
+        -91,88: MMCAreaBosenmoriBashoMarshalsHouse
+        -91,89: MMCAreaBosenmoriBashoMarshalsHouse
+        -91,90: MMCAreaBosenmoriBashoMarshalsHouse
+        -91,91: MMCAreaBosenmoriBashoMarshalsHouse
+        -91,92: MMCAreaBosenmoriBashoMarshalsHouse
+        -91,93: MMCAreaBosenmoriBashoMarshalsHouse
         -91,94: RMCAreaBosenmoriBashoNorthBarrens
         -91,95: RMCAreaBosenmoriBashoNorthBarrens
         -91,96: RMCAreaBosenmoriBashoNorthBarrens
@@ -29229,21 +29229,21 @@ entities:
         -90,76: RMCAreaBosenmoriBashoNorthBarrens
         -90,77: RMCAreaBosenmoriBashoNorthBarrens
         -90,78: RMCAreaBosenmoriBashoNorthBarrens
-        -90,79: MRAreaBosenmoriBashoMarshalsHouse
-        -90,80: MRAreaBosenmoriBashoMarshalsHouse
-        -90,81: MRAreaBosenmoriBashoMarshalsHouse
-        -90,82: MRAreaBosenmoriBashoMarshalsHouse
-        -90,83: MRAreaBosenmoriBashoMarshalsHouse
-        -90,84: MRAreaBosenmoriBashoMarshalsHouse
-        -90,85: MRAreaBosenmoriBashoMarshalsHouse
-        -90,86: MRAreaBosenmoriBashoMarshalsHouse
-        -90,87: MRAreaBosenmoriBashoMarshalsHouse
-        -90,88: MRAreaBosenmoriBashoMarshalsHouse
-        -90,89: MRAreaBosenmoriBashoMarshalsHouse
-        -90,90: MRAreaBosenmoriBashoMarshalsHouse
-        -90,91: MRAreaBosenmoriBashoMarshalsHouse
-        -90,92: MRAreaBosenmoriBashoMarshalsHouse
-        -90,93: MRAreaBosenmoriBashoMarshalsHouse
+        -90,79: MMCAreaBosenmoriBashoMarshalsHouse
+        -90,80: MMCAreaBosenmoriBashoMarshalsHouse
+        -90,81: MMCAreaBosenmoriBashoMarshalsHouse
+        -90,82: MMCAreaBosenmoriBashoMarshalsHouse
+        -90,83: MMCAreaBosenmoriBashoMarshalsHouse
+        -90,84: MMCAreaBosenmoriBashoMarshalsHouse
+        -90,85: MMCAreaBosenmoriBashoMarshalsHouse
+        -90,86: MMCAreaBosenmoriBashoMarshalsHouse
+        -90,87: MMCAreaBosenmoriBashoMarshalsHouse
+        -90,88: MMCAreaBosenmoriBashoMarshalsHouse
+        -90,89: MMCAreaBosenmoriBashoMarshalsHouse
+        -90,90: MMCAreaBosenmoriBashoMarshalsHouse
+        -90,91: MMCAreaBosenmoriBashoMarshalsHouse
+        -90,92: MMCAreaBosenmoriBashoMarshalsHouse
+        -90,93: MMCAreaBosenmoriBashoMarshalsHouse
         -90,94: RMCAreaBosenmoriBashoNorthBarrens
         -90,95: RMCAreaBosenmoriBashoNorthBarrens
         -90,96: RMCAreaBosenmoriBashoNorthBarrens
@@ -29469,21 +29469,21 @@ entities:
         -89,76: RMCAreaBosenmoriBashoNorthBarrens
         -89,77: RMCAreaBosenmoriBashoNorthBarrens
         -89,78: RMCAreaBosenmoriBashoNorthBarrens
-        -89,79: MRAreaBosenmoriBashoMarshalsHouse
-        -89,80: MRAreaBosenmoriBashoMarshalsHouse
-        -89,81: MRAreaBosenmoriBashoMarshalsHouse
-        -89,82: MRAreaBosenmoriBashoMarshalsHouse
-        -89,83: MRAreaBosenmoriBashoMarshalsHouse
-        -89,84: MRAreaBosenmoriBashoMarshalsHouse
-        -89,85: MRAreaBosenmoriBashoMarshalsHouse
-        -89,86: MRAreaBosenmoriBashoMarshalsHouse
-        -89,87: MRAreaBosenmoriBashoMarshalsHouse
-        -89,88: MRAreaBosenmoriBashoMarshalsHouse
-        -89,89: MRAreaBosenmoriBashoMarshalsHouse
-        -89,90: MRAreaBosenmoriBashoMarshalsHouse
-        -89,91: MRAreaBosenmoriBashoMarshalsHouse
-        -89,92: MRAreaBosenmoriBashoMarshalsHouse
-        -89,93: MRAreaBosenmoriBashoMarshalsHouse
+        -89,79: MMCAreaBosenmoriBashoMarshalsHouse
+        -89,80: MMCAreaBosenmoriBashoMarshalsHouse
+        -89,81: MMCAreaBosenmoriBashoMarshalsHouse
+        -89,82: MMCAreaBosenmoriBashoMarshalsHouse
+        -89,83: MMCAreaBosenmoriBashoMarshalsHouse
+        -89,84: MMCAreaBosenmoriBashoMarshalsHouse
+        -89,85: MMCAreaBosenmoriBashoMarshalsHouse
+        -89,86: MMCAreaBosenmoriBashoMarshalsHouse
+        -89,87: MMCAreaBosenmoriBashoMarshalsHouse
+        -89,88: MMCAreaBosenmoriBashoMarshalsHouse
+        -89,89: MMCAreaBosenmoriBashoMarshalsHouse
+        -89,90: MMCAreaBosenmoriBashoMarshalsHouse
+        -89,91: MMCAreaBosenmoriBashoMarshalsHouse
+        -89,92: MMCAreaBosenmoriBashoMarshalsHouse
+        -89,93: MMCAreaBosenmoriBashoMarshalsHouse
         -89,94: RMCAreaBosenmoriBashoNorthBarrens
         -89,95: RMCAreaBosenmoriBashoNorthBarrens
         -89,96: RMCAreaBosenmoriBashoNorthBarrens
@@ -74976,11 +74976,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -170.5,22.5
-  - uid: 159663
-    components:
-    - type: Transform
-      parent: 1
-      pos: -169.5,22.5
   - uid: 159664
     components:
     - type: Transform
@@ -74991,11 +74986,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -167.5,22.5
-  - uid: 159666
-    components:
-    - type: Transform
-      parent: 1
-      pos: -166.5,22.5
   - uid: 159667
     components:
     - type: Transform
@@ -75346,11 +75336,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -170.5,23.5
-  - uid: 159782
-    components:
-    - type: Transform
-      parent: 1
-      pos: -169.5,23.5
   - uid: 159784
     components:
     - type: Transform
@@ -75361,11 +75346,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -166.5,23.5
-  - uid: 159786
-    components:
-    - type: Transform
-      parent: 1
-      pos: -165.5,23.5
   - uid: 159787
     components:
     - type: Transform
@@ -75616,11 +75596,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -170.5,24.5
-  - uid: 159884
-    components:
-    - type: Transform
-      parent: 1
-      pos: -169.5,24.5
   - uid: 159891
     components:
     - type: Transform
@@ -75831,11 +75806,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -170.5,25.5
-  - uid: 159987
-    components:
-    - type: Transform
-      parent: 1
-      pos: -169.5,25.5
   - uid: 159994
     components:
     - type: Transform
@@ -92446,36 +92416,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -146.5,106.5
-  - uid: 166765
-    components:
-    - type: Transform
-      parent: 1
-      pos: -145.5,106.5
-  - uid: 166766
-    components:
-    - type: Transform
-      parent: 1
-      pos: -144.5,106.5
-  - uid: 166767
-    components:
-    - type: Transform
-      parent: 1
-      pos: -143.5,106.5
-  - uid: 166768
-    components:
-    - type: Transform
-      parent: 1
-      pos: -142.5,106.5
-  - uid: 166769
-    components:
-    - type: Transform
-      parent: 1
-      pos: -141.5,106.5
-  - uid: 166770
-    components:
-    - type: Transform
-      parent: 1
-      pos: -140.5,106.5
   - uid: 166771
     components:
     - type: Transform
@@ -92781,36 +92721,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -146.5,107.5
-  - uid: 166863
-    components:
-    - type: Transform
-      parent: 1
-      pos: -145.5,107.5
-  - uid: 166864
-    components:
-    - type: Transform
-      parent: 1
-      pos: -144.5,107.5
-  - uid: 166865
-    components:
-    - type: Transform
-      parent: 1
-      pos: -143.5,107.5
-  - uid: 166866
-    components:
-    - type: Transform
-      parent: 1
-      pos: -142.5,107.5
-  - uid: 166867
-    components:
-    - type: Transform
-      parent: 1
-      pos: -141.5,107.5
-  - uid: 166868
-    components:
-    - type: Transform
-      parent: 1
-      pos: -140.5,107.5
   - uid: 166869
     components:
     - type: Transform
@@ -93256,36 +93166,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -146.5,108.5
-  - uid: 166977
-    components:
-    - type: Transform
-      parent: 1
-      pos: -145.5,108.5
-  - uid: 166978
-    components:
-    - type: Transform
-      parent: 1
-      pos: -144.5,108.5
-  - uid: 166979
-    components:
-    - type: Transform
-      parent: 1
-      pos: -143.5,108.5
-  - uid: 166980
-    components:
-    - type: Transform
-      parent: 1
-      pos: -142.5,108.5
-  - uid: 166981
-    components:
-    - type: Transform
-      parent: 1
-      pos: -141.5,108.5
-  - uid: 166982
-    components:
-    - type: Transform
-      parent: 1
-      pos: -140.5,108.5
   - uid: 166983
     components:
     - type: Transform
@@ -93886,36 +93766,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -146.5,109.5
-  - uid: 167115
-    components:
-    - type: Transform
-      parent: 1
-      pos: -145.5,109.5
-  - uid: 167116
-    components:
-    - type: Transform
-      parent: 1
-      pos: -144.5,109.5
-  - uid: 167117
-    components:
-    - type: Transform
-      parent: 1
-      pos: -143.5,109.5
-  - uid: 167118
-    components:
-    - type: Transform
-      parent: 1
-      pos: -142.5,109.5
-  - uid: 167119
-    components:
-    - type: Transform
-      parent: 1
-      pos: -141.5,109.5
-  - uid: 167120
-    components:
-    - type: Transform
-      parent: 1
-      pos: -140.5,109.5
   - uid: 167121
     components:
     - type: Transform
@@ -94701,36 +94551,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -146.5,110.5
-  - uid: 167287
-    components:
-    - type: Transform
-      parent: 1
-      pos: -145.5,110.5
-  - uid: 167288
-    components:
-    - type: Transform
-      parent: 1
-      pos: -144.5,110.5
-  - uid: 167289
-    components:
-    - type: Transform
-      parent: 1
-      pos: -143.5,110.5
-  - uid: 167290
-    components:
-    - type: Transform
-      parent: 1
-      pos: -142.5,110.5
-  - uid: 167291
-    components:
-    - type: Transform
-      parent: 1
-      pos: -141.5,110.5
-  - uid: 167292
-    components:
-    - type: Transform
-      parent: 1
-      pos: -140.5,110.5
   - uid: 167293
     components:
     - type: Transform
@@ -105461,25 +105281,10 @@ entities:
     - type: Transform
       pos: -168.5,24.5
       parent: 1
-  - uid: 202124
-    components:
-    - type: Transform
-      pos: -167.5,24.5
-      parent: 1
-  - uid: 202125
-    components:
-    - type: Transform
-      pos: -166.5,24.5
-      parent: 1
   - uid: 202126
     components:
     - type: Transform
       pos: -165.5,24.5
-      parent: 1
-  - uid: 202127
-    components:
-    - type: Transform
-      pos: -164.5,24.5
       parent: 1
   - uid: 202128
     components:
@@ -105496,30 +105301,10 @@ entities:
     - type: Transform
       pos: -166.5,25.5
       parent: 1
-  - uid: 202131
-    components:
-    - type: Transform
-      pos: -165.5,25.5
-      parent: 1
   - uid: 202132
     components:
     - type: Transform
       pos: -164.5,25.5
-      parent: 1
-  - uid: 202133
-    components:
-    - type: Transform
-      pos: -168.5,26.5
-      parent: 1
-  - uid: 202134
-    components:
-    - type: Transform
-      pos: -167.5,26.5
-      parent: 1
-  - uid: 202135
-    components:
-    - type: Transform
-      pos: -166.5,26.5
       parent: 1
   - uid: 202136
     components:
@@ -105555,6 +105340,162 @@ entities:
     components:
     - type: Transform
       pos: -164.5,27.5
+      parent: 1
+  - uid: 202189
+    components:
+    - type: Transform
+      pos: -166.5,24.5
+      parent: 1
+  - uid: 202282
+    components:
+    - type: Transform
+      parent: 1
+      pos: -144.5,106.5
+  - uid: 202283
+    components:
+    - type: Transform
+      parent: 1
+      pos: -143.5,106.5
+  - uid: 202285
+    components:
+    - type: Transform
+      parent: 1
+      pos: -141.5,106.5
+  - uid: 202286
+    components:
+    - type: Transform
+      parent: 1
+      pos: -140.5,106.5
+  - uid: 202288
+    components:
+    - type: Transform
+      pos: -144.5,107.5
+      parent: 1
+      rot: 3.141592653589793 rad
+  - uid: 202289
+    components:
+    - type: Transform
+      parent: 1
+      pos: -143.5,107.5
+  - uid: 202290
+    components:
+    - type: Transform
+      parent: 1
+      pos: -142.5,107.5
+  - uid: 202292
+    components:
+    - type: Transform
+      parent: 1
+      pos: -140.5,107.5
+  - uid: 202294
+    components:
+    - type: Transform
+      pos: -144.5,108.5
+      parent: 1
+  - uid: 202296
+    components:
+    - type: Transform
+      pos: -142.5,108.5
+      parent: 1
+  - uid: 202297
+    components:
+    - type: Transform
+      pos: -141.5,108.5
+      parent: 1
+  - uid: 202300
+    components:
+    - type: Transform
+      pos: -144.5,109.5
+      parent: 1
+  - uid: 202301
+    components:
+    - type: Transform
+      pos: -143.5,109.5
+      parent: 1
+  - uid: 202302
+    components:
+    - type: Transform
+      pos: -142.5,109.5
+      parent: 1
+  - uid: 202304
+    components:
+    - type: Transform
+      pos: -140.5,109.5
+      parent: 1
+  - uid: 202305
+    components:
+    - type: Transform
+      parent: 1
+      pos: -145.5,110.5
+  - uid: 202309
+    components:
+    - type: Transform
+      pos: -141.5,110.5
+      parent: 1
+  - uid: 202310
+    components:
+    - type: Transform
+      pos: -140.5,110.5
+      parent: 1
+  - uid: 202311
+    components:
+    - type: Transform
+      pos: -166.5,22.5
+      parent: 1
+  - uid: 202312
+    components:
+    - type: Transform
+      pos: -167.5,24.5
+      parent: 1
+  - uid: 202313
+    components:
+    - type: Transform
+      pos: -169.5,22.5
+      parent: 1
+  - uid: 202314
+    components:
+    - type: Transform
+      pos: -169.5,23.5
+      parent: 1
+  - uid: 202315
+    components:
+    - type: Transform
+      pos: -169.5,24.5
+      parent: 1
+  - uid: 202316
+    components:
+    - type: Transform
+      pos: -169.5,25.5
+      parent: 1
+  - uid: 202317
+    components:
+    - type: Transform
+      pos: -168.5,26.5
+      parent: 1
+  - uid: 202318
+    components:
+    - type: Transform
+      pos: -167.5,26.5
+      parent: 1
+  - uid: 202319
+    components:
+    - type: Transform
+      pos: -166.5,26.5
+      parent: 1
+  - uid: 202320
+    components:
+    - type: Transform
+      pos: -165.5,25.5
+      parent: 1
+  - uid: 202321
+    components:
+    - type: Transform
+      pos: -164.5,24.5
+      parent: 1
+  - uid: 202322
+    components:
+    - type: Transform
+      pos: -165.5,23.5
       parent: 1
 - proto: CMWallShuttleOrange
   entities:
@@ -130410,46 +130351,6 @@ entities:
       pos: -136.5,-74.5
       parent: 1
       rot: 1.5707963267948966 rad
-  - uid: 201950
-    components:
-    - type: Transform
-      pos: -139.5,-75.5
-      parent: 1
-      rot: 1.5707963267948966 rad
-  - uid: 201951
-    components:
-    - type: Transform
-      pos: -140.5,-76.5
-      parent: 1
-  - uid: 201952
-    components:
-    - type: Transform
-      pos: -140.5,-77.5
-      parent: 1
-  - uid: 201953
-    components:
-    - type: Transform
-      pos: -141.5,-78.5
-      parent: 1
-      rot: 4.71238898038469 rad
-  - uid: 201954
-    components:
-    - type: Transform
-      pos: -142.5,-79.5
-      parent: 1
-      rot: 3.141592653589793 rad
-  - uid: 201955
-    components:
-    - type: Transform
-      pos: -143.5,-80.5
-      parent: 1
-      rot: 1.5707963267948966 rad
-  - uid: 201956
-    components:
-    - type: Transform
-      pos: -144.5,-80.5
-      parent: 1
-      rot: 1.5707963267948966 rad
   - uid: 201957
     components:
     - type: Transform
@@ -130460,54 +130361,6 @@ entities:
     - type: Transform
       pos: -145.5,-82.5
       parent: 1
-  - uid: 201959
-    components:
-    - type: Transform
-      pos: -146.5,-83.5
-      parent: 1
-      rot: 4.71238898038469 rad
-  - uid: 201960
-    components:
-    - type: Transform
-      pos: -147.5,-84.5
-      parent: 1
-      rot: 3.141592653589793 rad
-  - uid: 201961
-    components:
-    - type: Transform
-      pos: -147.5,-85.5
-      parent: 1
-      rot: 3.141592653589793 rad
-  - uid: 201962
-    components:
-    - type: Transform
-      pos: -147.5,-86.5
-      parent: 1
-      rot: 3.141592653589793 rad
-  - uid: 201963
-    components:
-    - type: Transform
-      pos: -147.5,-87.5
-      parent: 1
-      rot: 3.141592653589793 rad
-  - uid: 201964
-    components:
-    - type: Transform
-      pos: -147.5,-88.5
-      parent: 1
-      rot: 3.141592653589793 rad
-  - uid: 201965
-    components:
-    - type: Transform
-      pos: -147.5,-89.5
-      parent: 1
-      rot: 3.141592653589793 rad
-  - uid: 201966
-    components:
-    - type: Transform
-      pos: -146.5,-91.5
-      parent: 1
-      rot: 3.141592653589793 rad
   - uid: 201968
     components:
     - type: Transform
@@ -130689,6 +130542,98 @@ entities:
       pos: -60.5,-109.5
       parent: 1
       rot: 3.141592653589793 rad
+  - uid: 202146
+    components:
+    - type: Transform
+      pos: -144.5,-79.5
+      parent: 1
+      rot: 3.141592653589793 rad
+  - uid: 202147
+    components:
+    - type: Transform
+      pos: -144.5,-78.5
+      parent: 1
+      rot: 3.141592653589793 rad
+  - uid: 202148
+    components:
+    - type: Transform
+      pos: -144.5,-77.5
+      parent: 1
+      rot: 3.141592653589793 rad
+  - uid: 202149
+    components:
+    - type: Transform
+      pos: -143.5,-76.5
+      parent: 1
+      rot: 1.5707963267948966 rad
+  - uid: 202150
+    components:
+    - type: Transform
+      pos: -142.5,-76.5
+      parent: 1
+      rot: 1.5707963267948966 rad
+  - uid: 202151
+    components:
+    - type: Transform
+      pos: -140.5,-75.5
+      parent: 1
+      rot: 1.5707963267948966 rad
+  - uid: 202152
+    components:
+    - type: Transform
+      pos: -139.5,-75.5
+      parent: 1
+      rot: 1.5707963267948966 rad
+  - uid: 202154
+    components:
+    - type: Transform
+      pos: -145.5,-83.5
+      parent: 1
+  - uid: 202155
+    components:
+    - type: Transform
+      pos: -145.5,-84.5
+      parent: 1
+  - uid: 202156
+    components:
+    - type: Transform
+      pos: -145.5,-85.5
+      parent: 1
+  - uid: 202157
+    components:
+    - type: Transform
+      pos: -145.5,-86.5
+      parent: 1
+  - uid: 202158
+    components:
+    - type: Transform
+      pos: -145.5,-87.5
+      parent: 1
+  - uid: 202159
+    components:
+    - type: Transform
+      pos: -145.5,-88.5
+      parent: 1
+  - uid: 202160
+    components:
+    - type: Transform
+      pos: -145.5,-89.5
+      parent: 1
+  - uid: 202161
+    components:
+    - type: Transform
+      pos: -145.5,-90.5
+      parent: 1
+  - uid: 202162
+    components:
+    - type: Transform
+      pos: -145.5,-91.5
+      parent: 1
+  - uid: 202163
+    components:
+    - type: Transform
+      pos: -145.5,-92.5
+      parent: 1
 - proto: RMCGirderDisplaced
   entities:
   - uid: 33071
@@ -154259,70 +154204,12 @@ entities:
       pos: -138.5,-75.5
       parent: 1
       rot: 4.71238898038469 rad
-  - uid: 201977
-    components:
-    - type: Transform
-      pos: -140.5,-75.5
-      parent: 1
-      rot: 1.5707963267948966 rad
-  - uid: 201978
-    components:
-    - type: Transform
-      pos: -140.5,-78.5
-      parent: 1
-      rot: 4.71238898038469 rad
-  - uid: 201979
-    components:
-    - type: Transform
-      pos: -142.5,-80.5
-      parent: 1
-      rot: 4.71238898038469 rad
-  - uid: 201980
-    components:
-    - type: Transform
-      pos: -142.5,-78.5
-      parent: 1
-      rot: 1.5707963267948966 rad
   - uid: 201981
     components:
     - type: Transform
       pos: -145.5,-80.5
       parent: 1
       rot: 1.5707963267948966 rad
-  - uid: 201982
-    components:
-    - type: Transform
-      pos: -147.5,-83.5
-      parent: 1
-      rot: 1.5707963267948966 rad
-  - uid: 201983
-    components:
-    - type: Transform
-      pos: -145.5,-83.5
-      parent: 1
-      rot: 4.71238898038469 rad
-  - uid: 201984
-    components:
-    - type: Transform
-      pos: -147.5,-90.5
-      parent: 1
-      rot: 3.141592653589793 rad
-  - uid: 201985
-    components:
-    - type: Transform
-      pos: -146.5,-92.5
-      parent: 1
-      rot: 3.141592653589793 rad
-  - uid: 201986
-    components:
-    - type: Transform
-      pos: -146.5,-90.5
-      parent: 1
-  - uid: 201987
-    components:
-    - type: Transform
-      pos: -145.5,-92.5
-      parent: 1
   - uid: 201988
     components:
     - type: Transform
@@ -154345,6 +154232,30 @@ entities:
     - type: Transform
       pos: -60.5,-103.5
       parent: 1
+  - uid: 202143
+    components:
+    - type: Transform
+      pos: -141.5,-76.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202144
+    components:
+    - type: Transform
+      pos: -144.5,-76.5
+      parent: 1
+      rot: 1.5707963267948966 rad
+  - uid: 202145
+    components:
+    - type: Transform
+      pos: -144.5,-80.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 202153
+    components:
+    - type: Transform
+      pos: -141.5,-75.5
+      parent: 1
+      rot: 1.5707963267948966 rad
 - proto: RMCBrazier
   entities:
   - uid: 157568
@@ -168528,7 +168439,7 @@ entities:
     - type: Transform
       pos: -84.5,-92.5
       parent: 1
-- proto: RMCATM
+- proto: MRATM
   entities:
   - uid: 200466
     components:
@@ -169152,5 +169063,67 @@ entities:
     components:
     - type: Transform
       pos: -120.5,-97.5
+      parent: 1
+- proto: CMWallSolarisRock
+  entities:
+  - uid: 202281
+    components:
+    - type: Transform
+      pos: -145.5,106.5
+      parent: 1
+  - uid: 202284
+    components:
+    - type: Transform
+      pos: -142.5,106.5
+      parent: 1
+  - uid: 202287
+    components:
+    - type: Transform
+      pos: -145.5,107.5
+      parent: 1
+  - uid: 202291
+    components:
+    - type: Transform
+      pos: -141.5,107.5
+      parent: 1
+  - uid: 202293
+    components:
+    - type: Transform
+      pos: -145.5,108.5
+      parent: 1
+  - uid: 202295
+    components:
+    - type: Transform
+      pos: -143.5,108.5
+      parent: 1
+  - uid: 202298
+    components:
+    - type: Transform
+      pos: -140.5,108.5
+      parent: 1
+  - uid: 202299
+    components:
+    - type: Transform
+      pos: -145.5,109.5
+      parent: 1
+  - uid: 202303
+    components:
+    - type: Transform
+      pos: -141.5,109.5
+      parent: 1
+  - uid: 202306
+    components:
+    - type: Transform
+      pos: -144.5,110.5
+      parent: 1
+  - uid: 202307
+    components:
+    - type: Transform
+      pos: -143.5,110.5
+      parent: 1
+  - uid: 202308
+    components:
+    - type: Transform
+      pos: -142.5,110.5
       parent: 1
 ...

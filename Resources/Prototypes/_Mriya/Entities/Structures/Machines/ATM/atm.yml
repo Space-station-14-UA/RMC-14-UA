@@ -1,6 +1,6 @@
 - type: entity
   parent: BaseStructure
-  id: RMCATM
+  id: MRATM
   name: банкомат
   description: Красива коробка з екраном, яка передбачає, що ви маєте гроші.
   placement:
@@ -30,15 +30,15 @@
 
 - type: entity
   parent: RMCGunCaseBase
-  id: RMCGunCase
+  id: MRGunCase
   name: кейс
   description: Портативний кейс для перевезення замовлення.
   components:
   - type: RemoveOnlyStorage
 
 - type: entity
-  parent: RMCGunCase
-  id: RMCGunCaseMachete
+  parent: MRGunCase
+  id: MRGunCaseMachete
   name: кейс з мачете
   description: Кейс із замовленим мачете та підсумком.
   components:
@@ -47,8 +47,8 @@
     - id: RMCPouchMacheteFilled
 
 - type: entity
-  parent: RMCGunCase
-  id: RMCGunCaseFlamer
+  parent: MRGunCase
+  id: MRGunCaseFlamer
   name: кейс з вогнеметом
   description: Кейс із замовленим вогнеметом.
   components:
@@ -57,8 +57,8 @@
     - id: RMCWeaponFlamer
 
 - type: entity
-  parent: RMCGunCase
-  id: RMCATMCaseM63
+  parent: MRGunCase
+  id: MRATMCaseM63
   name: кейс ПК М63
   description: Кейс із пістолетом-кулеметом М63 та трьома магазинами.
   components:
@@ -72,8 +72,8 @@
       amount: 3
 
 - type: entity
-  parent: RMCGunCase
-  id: RMCATMCaseM4SPR
+  parent: MRGunCase
+  id: MRATMCaseM4SPR
   name: кейс гвинтівки М4СПГ
   description: Кейс із бойовою гвинтівкою М4СПГ та чотирма магазинами.
   components:
