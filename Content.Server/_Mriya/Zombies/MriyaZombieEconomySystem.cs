@@ -176,7 +176,6 @@ public sealed class MriyaZombieEconomySystem : EntitySystem
 
         var account = EnsureComp<BankAccountComponent>(player);
         account.Balance += amount;
-        Dirty(player, account);
 
         if (_contactEconomy.TryGetUser(player, out var user))
             _contactEconomy.RecordEarned(user, amount);

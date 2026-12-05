@@ -119,7 +119,6 @@ public sealed class ATMSystem : EntitySystem
 
         var count = _stack.GetCount(args.Used, stack);
         account.Balance += count;
-        Dirty(args.User, account);
         QueueDel(args.Used);
         args.Handled = true;
         _popup.PopupEntity($"Внесено {count}$.", args.User, args.User);
@@ -149,7 +148,6 @@ public sealed class ATMSystem : EntitySystem
         }
 
         account.Balance -= order.Cost;
-        Dirty(args.Actor, account);
         _audio.PlayPvs(ent.Comp.PurchaseSound, ent.Owner);
 
         var crate = Spawn(order.Case, MapCoordinates.Nullspace);
@@ -175,7 +173,6 @@ public sealed class ATMSystem : EntitySystem
         }
 
         account.Balance -= amount;
-        Dirty(args.Actor, account);
 
         var cash = Spawn("RMCSpaceCash1", _transform.GetMapCoordinates(args.Actor));
         if (TryComp(cash, out StackComponent? stack))
@@ -553,7 +550,6 @@ public sealed class ATMSystem : EntitySystem
 
             account.NextGain = time + account.GainEvery;
             account.Balance += account.GainAmount;
-            Dirty(uid, account);
         }
 
         if (time < _nextShopUpdate)
