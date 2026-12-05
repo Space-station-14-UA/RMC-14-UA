@@ -1,0 +1,109 @@
+- type: entity
+  parent: RMCPouchFuelTank
+  id: MMCPouchFuelTankZombieFilled
+  suffix: Filled, Flamer
+  components:
+  - type: StorageFill
+    contents:
+    - id: RMCTankFlamer
+      amount: 2
+
+- type: entity
+  parent: RMCPouchMagazineLarge
+  id: MMCPouchMagazineLargeM54CFilled
+  suffix: Filled, M54C
+  components:
+  - type: StorageFill
+    contents:
+    - id: CMMagazineRifleM54C
+      amount: 4
+
+- type: entity
+  parent: RMCPouchMagazineLarge
+  id: MMCPouchMagazineLargeNailgunFilled
+  suffix: Filled, Nailgun
+  components:
+  - type: StorageFill
+    contents:
+    - id: RMCMagazineSMGNailgun
+      amount: 4
+
+- type: entity
+  parent: RMCBeltPMC
+  id: MMCBeltPMCMAR40Filled
+  suffix: Filled, MAR40
+  components:
+  - type: StorageFill
+    contents:
+    - id: RMCMagazineRifleMAR40
+      amount: 5
+
+- type: entity
+  parent: RMCPouchMagazineLargePMC
+  id: MMCPouchMagazineLargePMCMAR40Filled
+  suffix: Filled, MAR40
+  components:
+  - type: StorageFill
+    contents:
+    - id: RMCMagazineRifleMAR40
+      amount: 4
+
+- type: entity
+  parent: RMCPouchMagazineLargePMC
+  id: MMCPouchMagazineLargePMCSMGFilled
+  suffix: Filled, MP5
+  components:
+  - type: StorageFill
+    contents:
+    - id: CMMagazineSMGMP5
+      amount: 4
+
+- type: entity
+  parent: RMCPouchPistol
+  id: MMCPouchPistolMK45Filled
+  suffix: Filled, MK45
+  components:
+  - type: CMItemSlots
+    startingItem: RMCWeaponPistolMK45
+
+- type: entity
+  parent: RMCPouchMagazineLarge
+  id: MMCPouchMagazineLargeSniperMixedFilled
+  suffix: Filled, M96S Mixed
+  components:
+  - type: StorageFill
+    contents:
+    - id: CMMagazineSniperM96SIncendiary
+      amount: 2
+    - id: CMMagazineSniperM96SFlak
+      amount: 2
+
+- type: entity
+  parent: RMCPouchMagazineLarge
+  id: MMCPouchMagazineLargeSniperFilled
+  suffix: Filled, M96S
+  components:
+  - type: StorageFill
+    contents:
+    - id: CMMagazineSniperM96S
+      amount: 4
+
+- type: entity
+  parent: CMBeltMarine
+  id: MMCBeltMarineLMGFilled
+  suffix: Filled, MAR50
+  components:
+  - type: StorageFill
+    contents:
+    - id: RMCMagazineMar50LMG
+      amount: 5
+
+- type: entity
+  parent: RMCPouchMagazine
+  id: MMCPouchMagazineLMGFilled
+  suffix: Filled, MAR50
+  components:
+  - type: StorageFill
+    contents:
+    - id: RMCMagazineMar50LMG
+      amount: 3

@@ -67,7 +67,7 @@
 
 - type: entity
   parent: MarkerBase
-  id: MRZombieSpawner
+  id: MMCZombieSpawner
   name: зомбі
   components:
   - type: Sprite

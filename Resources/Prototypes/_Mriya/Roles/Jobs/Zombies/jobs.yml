@@ -1,121 +1,10 @@
-- type: entity
-  parent: RMCPouchFuelTank
-  id: MRPouchFuelTankZombieFilled
-  suffix: Filled, Flamer
-  components:
-  - type: StorageFill
-    contents:
-    - id: RMCTankFlamer
-      amount: 2
-
-- type: entity
-  parent: RMCPouchMagazineLarge
-  id: MRPouchMagazineLargeM54CFilled
-  suffix: Filled, M54C
-  components:
-  - type: StorageFill
-    contents:
-    - id: CMMagazineRifleM54C
-      amount: 4
-
-- type: entity
-  parent: RMCPouchMagazineLarge
-  id: MRPouchMagazineLargeNailgunFilled
-  suffix: Filled, Nailgun
-  components:
-  - type: StorageFill
-    contents:
-    - id: RMCMagazineSMGNailgun
-      amount: 4
-
-- type: entity
-  parent: RMCBeltPMC
-  id: MRBeltPMCMAR40Filled
-  suffix: Filled, MAR40
-  components:
-  - type: StorageFill
-    contents:
-    - id: RMCMagazineRifleMAR40
-      amount: 5
-
-- type: entity
-  parent: RMCPouchMagazineLargePMC
-  id: MRPouchMagazineLargePMCMAR40Filled
-  suffix: Filled, MAR40
-  components:
-  - type: StorageFill
-    contents:
-    - id: RMCMagazineRifleMAR40
-      amount: 4
-
-- type: entity
-  parent: RMCPouchMagazineLargePMC
-  id: MRPouchMagazineLargePMCSMGFilled
-  suffix: Filled, MP5
-  components:
-  - type: StorageFill
-    contents:
-    - id: CMMagazineSMGMP5
-      amount: 4
-
-- type: entity
-  parent: RMCPouchPistol
-  id: MRPouchPistolMK45Filled
-  suffix: Filled, MK45
-  components:
-  - type: CMItemSlots
-    startingItem: RMCWeaponPistolMK45
-
-- type: entity
-  parent: RMCPouchMagazineLarge
-  id: MRPouchMagazineLargeSniperMixedFilled
-  suffix: Filled, M96S Mixed
-  components:
-  - type: StorageFill
-    contents:
-    - id: CMMagazineSniperM96SIncendiary
-      amount: 2
-    - id: CMMagazineSniperM96SFlak
-      amount: 2
-
-- type: entity
-  parent: RMCPouchMagazineLarge
-  id: MRPouchMagazineLargeSniperFilled
-  suffix: Filled, M96S
-  components:
-  - type: StorageFill
-    contents:
-    - id: CMMagazineSniperM96S
-      amount: 4
-
-- type: entity
-  parent: CMBeltMarine
-  id: MRBeltMarineLMGFilled
-  suffix: Filled, MAR50
-  components:
-  - type: StorageFill
-    contents:
-    - id: RMCMagazineMar50LMG
-      amount: 5
-
-- type: entity
-  parent: RMCPouchMagazine
-  id: MRPouchMagazineLMGFilled
-  suffix: Filled, MAR50
-  components:
-  - type: StorageFill
-    contents:
-    - id: RMCMagazineMar50LMG
-      amount: 3
-
-#region Роботи
 - type: job
   parent: CMRifleman
-  id: MRZombieRifleman
+  id: MMCZombieRifleman
   name: Стрілець
   description: Боєць КМПОН. Тримайте стрій і цільте в голову.
-  playTimeTracker: MRJobZombieRifleman
-  startingGear: MRGearZombieRifleman
+  playTimeTracker: MMCJobZombieRifleman
+  startingGear: MMCGearZombieRifleman
   icon: "RMCJobIconRifleman"
   joinNotifyCrew: false
   requirements: []
@@ -137,11 +26,11 @@
 
 - type: job
   parent: CMHospitalCorpsman
-  id: MRZombieMedic
+  id: MMCZombieMedic
   name: Бойовий медик
   description: Медик КМПОН. Латай своїх, поки вони ще теплі.
-  playTimeTracker: MRJobZombieMedic
-  startingGear: MRGearZombieMedic
+  playTimeTracker: MMCJobZombieMedic
+  startingGear: MMCGearZombieMedic
   icon: "CMJobIconHospitalCorpsman"
   joinNotifyCrew: false
   requirements: []
@@ -158,11 +47,11 @@
 
 - type: job
   parent: CMSurvivor
-  id: MRZombieEngineer
+  id: MMCZombieEngineer
   name: Інженер
   description: Колоніальний інженер. Турель, цвяхомет і жодного плану.
-  playTimeTracker: MRJobZombieEngineer
-  startingGear: MRGearZombieEngineer
+  playTimeTracker: MMCJobZombieEngineer
+  startingGear: MMCGearZombieEngineer
   icon: "RMCJobIconGenericColonistEngi"
   joinNotifyCrew: false
   requirements: []
@@ -184,11 +73,11 @@
 
 - type: job
   parent: CMSurvivor
-  id: MRZombieChef
+  id: MMCZombieChef
   name: Кухар
   description: Кухар колонії. Сьогодні схоже в меню ви.
-  playTimeTracker: MRJobZombieChef
-  startingGear: MRGearZombieChef
+  playTimeTracker: MMCJobZombieChef
+  startingGear: MMCGearZombieChef
   icon: "RMCJobIconGenericColonist"
   joinNotifyCrew: false
   requirements: []
@@ -208,11 +97,11 @@
 
 - type: job
   parent: CMSurvivor
-  id: MRZombieCourier
+  id: MMCZombieCourier
   name: Кур'єр піци
   description: Доставка «Піца-Галаксі». Замовлення гаряче... ви поки що теж.
-  playTimeTracker: MRJobZombieCourier
-  startingGear: MRGearZombieCourier
+  playTimeTracker: MMCJobZombieCourier
+  startingGear: MMCGearZombieCourier
   icon: "RMCJobIconGenericColonist"
   joinNotifyCrew: false
   requirements: []
@@ -232,11 +121,11 @@
 
 - type: job
   parent: CMSurvivor
-  id: MRZombieSpecialAgent
+  id: MMCZombieSpecialAgent
   name: Спеціальний агент
   description: Колоніальний спецагент. Холоднокровність і пачка цигарок - усе, що потрібно, щоб пережити ніч.
-  playTimeTracker: MRJobZombieSpecialAgent
-  startingGear: MRGearZombieSpecialAgent
+  playTimeTracker: MMCJobZombieSpecialAgent
+  startingGear: MMCGearZombieSpecialAgent
   icon: "RMCJobIconGenericColonistMP"
   joinNotifyCrew: false
   requirements: []
@@ -258,11 +147,11 @@
 
 - type: job
   parent: CMSurvivor
-  id: MRZombieDoctor
+  id: MMCZombieDoctor
   name: Лікар
   description: Лікар колонії. Латайте поранених, поки вони ще не приєдналися до натовпу.
-  playTimeTracker: MRJobZombieDoctor
-  startingGear: MRGearZombieDoctor
+  playTimeTracker: MMCJobZombieDoctor
+  startingGear: MMCGearZombieDoctor
   icon: "RMCJobIconGenericColonistDoctor"
   joinNotifyCrew: false
   requirements: []
@@ -283,11 +172,11 @@
 
 - type: job
   parent: CMSurvivor
-  id: MRZombiePoliceOfficer
+  id: MMCZombiePoliceOfficer
   name: Офіцер поліції
   description: Офіцер колоніальної поліції. Підтримуйте порядок навіть тоді, коли порядок помер і почав кусатися.
-  playTimeTracker: MRJobZombiePoliceOfficer
-  startingGear: MRGearZombiePoliceOfficer
+  playTimeTracker: MMCJobZombiePoliceOfficer
+  startingGear: MMCGearZombiePoliceOfficer
   icon: "RMCJobIconTSEPAConstable"
   joinNotifyCrew: false
   requirements: []
@@ -309,11 +198,11 @@
 
 - type: job
   parent: CMRifleman
-  id: MRZombieSniper
+  id: MMCZombieSniper
   name: Снайпер
   description: Снайпер КМПОН. Один постріл - один мертвий зомбі... Зачекайте...
-  playTimeTracker: MRJobZombieSniper
-  startingGear: MRGearZombieSniper
+  playTimeTracker: MMCJobZombieSniper
+  startingGear: MMCGearZombieSniper
   icon: "CMJobIconWeaponsSpecialist"
   joinNotifyCrew: false
   requirements: []
@@ -338,11 +227,11 @@
 
 - type: job
   parent: CMRifleman
-  id: MRZombieHeavyGunner
+  id: MMCZombieHeavyGunner
   name: Кулеметник
   description: Кулеметник КМПОН. Тримайте кулемет гарячим, а натовп - подалі.
-  playTimeTracker: MRJobZombieHeavyGunner
-  startingGear: MRGearZombieHeavyGunner
+  playTimeTracker: MMCJobZombieHeavyGunner
+  startingGear: MMCGearZombieHeavyGunner
   icon: "CMJobIconSmartGunOperator"
   joinNotifyCrew: false
   requirements: []
@@ -366,11 +255,11 @@
 
 - type: job
   parent: CMSurvivor
-  id: MRZombieChaplain
+  id: MMCZombieChaplain
   name: Капелан
   description: Бог приймає усіх. Але іноді потрібно зробити повернення.
-  playTimeTracker: MRJobZombieChaplain
-  startingGear: MRGearZombieChaplain
+  playTimeTracker: MMCJobZombieChaplain
+  startingGear: MMCGearZombieChaplain
   icon: "RMCJobIconGenericColonist"
   joinNotifyCrew: false
   requirements: []
@@ -390,7 +279,7 @@
 
 #region Старт гір
 - type: startingGear
-  id: MRGearZombieRifleman
+  id: MMCGearZombieRifleman
   equipment:
     jumpsuit: JumpsuitMarine
     shoes: CMBootsBlackFilled
@@ -400,14 +289,14 @@
     id: CMDogtagRifleman
     ears: CMHeadsetAlpha
     belt: RMCBeltMarineMK2
-    pocket1: MRPouchMagazineLargeM54CFilled
+    pocket1: MMCPouchMagazineLargeM54CFilled
     pocket2: RMCPouchFirstAidERTFill
     back: CMBackpackMarine
   inhand:
   - RMCWeaponRifleM54CFilled
 
 - type: startingGear
-  id: MRGearZombieMedic
+  id: MMCGearZombieMedic
   equipment:
     jumpsuit: JumpsuitMarine
     shoes: CMBootsBlackFilled
@@ -418,14 +307,14 @@
     ears: CMHeadsetAlpha
     eyes: RMCGlassesMedicalHUDGlasses
     belt: RMCBeltMedicBagERTFilled
-    pocket1: MRPouchMagazineLargeM54CFilled
+    pocket1: MMCPouchMagazineLargeM54CFilled
     pocket2: RMCPouchFirstAidERTFill
     back: CMBackpackMarineMedic
   inhand:
   - RMCWeaponRifleM54CFilled
 
 - type: startingGear
-  id: MRGearZombieEngineer
+  id: MMCGearZombieEngineer
   equipment:
     jumpsuit: RMCJumpsuitVeteranPMCEngineer
     shoes: CMBootsBlack
@@ -434,7 +323,7 @@
     gloves: CMHandsBrown
     id: CMIDCardColonist
     belt: CMBeltUtilityFilled
-    pocket1: MRPouchMagazineLargeNailgunFilled
+    pocket1: MMCPouchMagazineLargeNailgunFilled
     pocket2: RMCFlashlight
     back: CMBackpackEngineer
   inhand:
@@ -449,14 +338,14 @@
     - RMCSentryLaptop
 
 - type: startingGear
-  id: MRGearZombieChef
+  id: MMCGearZombieChef
   equipment:
     jumpsuit: CMJumpsuitMessTech
     outerClothing: CMCoatMessTech
     head: ClothingHeadHatChef
     shoes: RMCShoesBlack
     id: CMIDCardColonist
-    pocket1: MRPouchFuelTankZombieFilled
+    pocket1: MMCPouchFuelTankZombieFilled
     pocket2: RMCFlashlight
     back: CMBackpack
   inhand:
@@ -467,14 +356,14 @@
     - RMCKitchenKnifeButcher
 
 - type: startingGear
-  id: MRGearZombieCourier
+  id: MMCGearZombieCourier
   equipment:
     jumpsuit: RMCJumpsuitPizzaGalaxy
     outerClothing: RMCDailyGrindApron
     head: RMCHeadCapTruckerRed
     shoes: RMCShoesWeYaStompers
     id: CMIDCardColonist
-    pocket1: MRPouchFuelTankZombieFilled
+    pocket1: MMCPouchFuelTankZombieFilled
     pocket2: RMCFlashlight
     back: CMSatchel
   inhand:
@@ -486,7 +375,7 @@
     - RMCFoodPizzaMeatFull
 
 - type: startingGear
-  id: MRGearZombieSpecialAgent
+  id: MMCGearZombieSpecialAgent
   equipment:
     jumpsuit: RMCSwatCMBUniform
     shoes: CMBootsBlack
@@ -494,16 +383,16 @@
     eyes: CMGlassesM42ScoutSight
     ears: RMCCameraGearPMC
     outerClothing: RMCArmorVestMP
-    belt: MRBeltPMCMAR40Filled
-    id: MriyaIDGSpecialAgentPVE
+    belt: MMCBeltPMCMAR40Filled
+    id: MMCIDGSpecialAgentPVE
     pocket1: CMCigarettePackLuckySlothsMini
-    pocket2: MRPouchMagazineLargePMCMAR40Filled
+    pocket2: MMCPouchMagazineLargePMCMAR40Filled
     back: CMSatchel
   inhand:
   - WeaponRifleMAR40
 
 - type: startingGear
-  id: MRGearZombieDoctor
+  id: MMCGearZombieDoctor
   equipment:
     jumpsuit: RMCScrubsLightBlue
     shoes: CMBootsUrban
@@ -513,7 +402,7 @@
     id: CMIDCardColonistDoctor
     ears: CMHeadsetColony
     belt: RMCBeltMedicalDefibAnalyzerFilled
-    pocket1: MRPouchPistolMK45Filled
+    pocket1: MMCPouchPistolMK45Filled
     pocket2: CMSurgicalCaseFilled
     back: CMSatchelMedical
   storage:
@@ -521,7 +410,7 @@
     - RMCStethoscope
 
 - type: startingGear
-  id: MRGearZombiePoliceOfficer
+  id: MMCGearZombiePoliceOfficer
   equipment:
     jumpsuit: RMCJumpsuitCivilianSecurity
     shoes: RMCShoesJackboots
@@ -532,13 +421,13 @@
     id: CMIDCardColonistSecurity
     ears: CMHeadsetColony
     belt: CMBeltSecurityMPFilled
-    pocket1: MRPouchMagazineLargePMCSMGFilled
+    pocket1: MMCPouchMagazineLargePMCSMGFilled
     pocket2: CMGlassesSecurity
   inhand: 
    - RMCWeaponSMGMP5Alt
 
 - type: startingGear
-  id: MRGearZombieSniper
+  id: MMCGearZombieSniper
   equipment:
     jumpsuit: CMJumpsuitOperations
     shoes: CMBootsBlack
@@ -548,30 +437,30 @@
     id: CMDogtagWeaponsSpecialist
     ears: RMCHeadsetMarineDistress
     belt: RMCMK80BeltFilled
-    pocket1: MRPouchMagazineLargeSniperMixedFilled
-    pocket2: MRPouchMagazineLargeSniperFilled
+    pocket1: MMCPouchMagazineLargeSniperMixedFilled
+    pocket2: MMCPouchMagazineLargeSniperFilled
   inhand:
   - CMM96SSniperRifle
 
 - type: startingGear
-  id: MRGearZombieHeavyGunner
+  id: MMCGearZombieHeavyGunner
   equipment:
     jumpsuit: JumpsuitMarine
     shoes: CMBootsBlack
     head: CMArmorHelmetM12
     outerClothing: RMCArmorM3LightPadded
     gloves: RMCHandsCombat
-    id: MriyaIDGHeavyGunnerPVE
+    id: MMCIDGHeavyGunnerPVE
     ears: RMCHeadsetMarineDistress
-    belt: MRBeltMarineLMGFilled
+    belt: MMCBeltMarineLMGFilled
     pocket1: RMCPouchFlareFilled
-    pocket2: MRPouchMagazineLMGFilled
+    pocket2: MMCPouchMagazineLMGFilled
     back: CMBackpackMarine
   inhand:
   - RMCWeaponMar50LMG
 
 - type: startingGear
-  id: MRGearZombieChaplain
+  id: MMCGearZombieChaplain
   equipment:
     jumpsuit: RMCJumpsuitChaplain
     outerClothing: RMCClothingPriestRobes
@@ -588,145 +477,145 @@
 
 #region Трекери
 - type: playTimeTracker
-  id: MRJobZombieRifleman
+  id: MMCJobZombieRifleman
 
 - type: playTimeTracker
-  id: MRJobZombieMedic
+  id: MMCJobZombieMedic
 
 - type: playTimeTracker
-  id: MRJobZombieEngineer
+  id: MMCJobZombieEngineer
 
 - type: playTimeTracker
-  id: MRJobZombieChef
+  id: MMCJobZombieChef
 
 - type: playTimeTracker
-  id: MRJobZombieCourier
+  id: MMCJobZombieCourier
 
 - type: playTimeTracker
-  id: MRJobZombieSpecialAgent
+  id: MMCJobZombieSpecialAgent
 
 - type: playTimeTracker
-  id: MRJobZombieDoctor
+  id: MMCJobZombieDoctor
 
 - type: playTimeTracker
-  id: MRJobZombiePoliceOfficer
+  id: MMCJobZombiePoliceOfficer
 
 - type: playTimeTracker
-  id: MRJobZombieSniper
+  id: MMCJobZombieSniper
 
 - type: playTimeTracker
-  id: MRJobZombieHeavyGunner
+  id: MMCJobZombieHeavyGunner
 
 - type: playTimeTracker
-  id: MRJobZombieChaplain
+  id: MMCJobZombieChaplain
 
 #region Поінти
 - type: entity
   parent: CMSpawnPointJobBase
-  id: MRSpawnRifleman
+  id: MMCSpawnRifleman
   name: стрілець
   components:
   - type: SpawnPoint
-    job_id: MRZombieRifleman
+    job_id: MMCZombieRifleman
   - type: Sprite
     state: marine_spawn
 
 - type: entity
   parent: CMSpawnPointJobBase
-  id: MRSpawnMedic
+  id: MMCSpawnMedic
   name: медик
   components:
   - type: SpawnPoint
-    job_id: MRZombieMedic
+    job_id: MMCZombieMedic
   - type: Sprite
     state: marine_spawn
 
 - type: entity
   parent: CMSpawnPointJobBase
-  id: MRSpawnEngineer
+  id: MMCSpawnEngineer
   name: інженер
   components:
   - type: SpawnPoint
-    job_id: MRZombieEngineer
+    job_id: MMCZombieEngineer
   - type: Sprite
     state: marine_spawn
 
 - type: entity
   parent: CMSpawnPointJobBase
-  id: MRSpawnChef
+  id: MMCSpawnChef
   name: кухар
   components:
   - type: SpawnPoint
-    job_id: MRZombieChef
+    job_id: MMCZombieChef
   - type: Sprite
     state: marine_spawn
 
 - type: entity
   parent: CMSpawnPointJobBase
-  id: MRSpawnCourier
+  id: MMCSpawnCourier
   name: кур'єр піци
   components:
   - type: SpawnPoint
-    job_id: MRZombieCourier
+    job_id: MMCZombieCourier
   - type: Sprite
     state: marine_spawn
 
 - type: entity
   parent: CMSpawnPointJobBase
-  id: MRSpawnSpecialAgent
+  id: MMCSpawnSpecialAgent
   name: спеціальний агент
   components:
   - type: SpawnPoint
-    job_id: MRZombieSpecialAgent
+    job_id: MMCZombieSpecialAgent
   - type: Sprite
     state: marine_spawn
 
 - type: entity
   parent: CMSpawnPointJobBase
-  id: MRSpawnDoctor
+  id: MMCSpawnDoctor
   name: лікар
   components:
   - type: SpawnPoint
-    job_id: MRZombieDoctor
+    job_id: MMCZombieDoctor
   - type: Sprite
     state: marine_spawn
 
 - type: entity
   parent: CMSpawnPointJobBase
-  id: MRSpawnPoliceOfficer
+  id: MMCSpawnPoliceOfficer
   name: офіцер поліції
   components:
   - type: SpawnPoint
-    job_id: MRZombiePoliceOfficer
+    job_id: MMCZombiePoliceOfficer
   - type: Sprite
     state: marine_spawn
 
 - type: entity
   parent: CMSpawnPointJobBase
-  id: MRSpawnSniper
+  id: MMCSpawnSniper
   name: снайпер
   components:
   - type: SpawnPoint
-    job_id: MRZombieSniper
+    job_id: MMCZombieSniper
   - type: Sprite
     state: marine_spawn
 
 - type: entity
   parent: CMSpawnPointJobBase
-  id: MRSpawnHeavyGunner
+  id: MMCSpawnHeavyGunner
   name: кулеметник
   components:
   - type: SpawnPoint
-    job_id: MRZombieHeavyGunner
+    job_id: MMCZombieHeavyGunner
   - type: Sprite
     state: marine_spawn
 
 - type: entity
   parent: CMSpawnPointJobBase
-  id: MRSpawnChaplain
+  id: MMCSpawnChaplain
   name: капелан
   components:
   - type: SpawnPoint
-    job_id: MRZombieChaplain
+    job_id: MMCZombieChaplain
   - type: Sprite
     state: marine_spawn

@@ -5,7 +5,7 @@ meta:
   forkId: rmc14
   forkVersion: 411bffbd0e444bdca64d9ab518e28006dd1595fa
   time: 10/27/2026 17:57:45
-  entityCount: 22379
+  entityCount: 22386
 maps:
 - 1
 grids:
@@ -17877,13 +17877,13 @@ entities:
         -137,4: RMCAreaBosenmoriBashoNorthSector
         -137,5: RMCAreaBosenmoriBashoNorthSector
         -137,6: RMCAreaBosenmoriBashoNorthSector
-        -137,7: RMCAreaBosenmoriBashoNorthSector
-        -137,8: RMCAreaBosenmoriBashoNorthSector
-        -137,9: RMCAreaBosenmoriBashoNorthSector
-        -137,10: RMCAreaBosenmoriBashoNorthSector
-        -137,11: RMCAreaBosenmoriBashoNorthSector
-        -137,12: RMCAreaBosenmoriBashoNorthSector
-        -137,13: RMCAreaBosenmoriBashoNorthSector
+        -137,7: RMCAreaBosenmoriBashoMining
+        -137,8: RMCAreaBosenmoriBashoMining
+        -137,9: RMCAreaBosenmoriBashoMining
+        -137,10: RMCAreaBosenmoriBashoMining
+        -137,11: RMCAreaBosenmoriBashoMining
+        -137,12: RMCAreaBosenmoriBashoMining
+        -137,13: RMCAreaBosenmoriBashoMining
         -137,14: RMCAreaBosenmoriBashoNorthSector
         -137,15: RMCAreaBosenmoriBashoNorthSector
         -137,16: RMCAreaBosenmoriBashoNorthSector
@@ -18117,13 +18117,13 @@ entities:
         -136,4: RMCAreaBosenmoriBashoNorthSector
         -136,5: RMCAreaBosenmoriBashoNorthSector
         -136,6: RMCAreaBosenmoriBashoNorthSector
-        -136,7: RMCAreaBosenmoriBashoNorthSector
-        -136,8: RMCAreaBosenmoriBashoNorthSector
-        -136,9: RMCAreaBosenmoriBashoNorthSector
-        -136,10: RMCAreaBosenmoriBashoNorthSector
-        -136,11: RMCAreaBosenmoriBashoNorthSector
-        -136,12: RMCAreaBosenmoriBashoNorthSector
-        -136,13: RMCAreaBosenmoriBashoNorthSector
+        -136,7: RMCAreaBosenmoriBashoMining
+        -136,8: RMCAreaBosenmoriBashoMining
+        -136,9: RMCAreaBosenmoriBashoMining
+        -136,10: RMCAreaBosenmoriBashoMining
+        -136,11: RMCAreaBosenmoriBashoMining
+        -136,12: RMCAreaBosenmoriBashoMining
+        -136,13: RMCAreaBosenmoriBashoMining
         -136,14: RMCAreaBosenmoriBashoNorthSector
         -136,15: RMCAreaBosenmoriBashoNorthSector
         -136,16: RMCAreaBosenmoriBashoNorthSector
@@ -18357,13 +18357,13 @@ entities:
         -135,4: RMCAreaBosenmoriBashoNorthSector
         -135,5: RMCAreaBosenmoriBashoNorthSector
         -135,6: RMCAreaBosenmoriBashoNorthSector
-        -135,7: RMCAreaBosenmoriBashoNorthSector
-        -135,8: RMCAreaBosenmoriBashoNorthSector
-        -135,9: RMCAreaBosenmoriBashoNorthSector
-        -135,10: RMCAreaBosenmoriBashoNorthSector
-        -135,11: RMCAreaBosenmoriBashoNorthSector
-        -135,12: RMCAreaBosenmoriBashoNorthSector
-        -135,13: RMCAreaBosenmoriBashoNorthSector
+        -135,7: RMCAreaBosenmoriBashoMining
+        -135,8: RMCAreaBosenmoriBashoMining
+        -135,9: RMCAreaBosenmoriBashoMining
+        -135,10: RMCAreaBosenmoriBashoMining
+        -135,11: RMCAreaBosenmoriBashoMining
+        -135,12: RMCAreaBosenmoriBashoMining
+        -135,13: RMCAreaBosenmoriBashoMining
         -135,14: RMCAreaBosenmoriBashoNorthSector
         -135,15: RMCAreaBosenmoriBashoNorthSector
         -135,16: RMCAreaBosenmoriBashoNorthSector
@@ -18598,12 +18598,12 @@ entities:
         -134,5: RMCAreaBosenmoriBashoNorthSector
         -134,6: RMCAreaBosenmoriBashoNorthSector
         -134,7: RMCAreaBosenmoriBashoNorthSector
-        -134,8: RMCAreaBosenmoriBashoNorthSector
-        -134,9: RMCAreaBosenmoriBashoNorthSector
-        -134,10: RMCAreaBosenmoriBashoNorthSector
-        -134,11: RMCAreaBosenmoriBashoNorthSector
-        -134,12: RMCAreaBosenmoriBashoNorthSector
-        -134,13: RMCAreaBosenmoriBashoNorthSector
+        -134,8: RMCAreaBosenmoriBashoMining
+        -134,9: RMCAreaBosenmoriBashoMining
+        -134,10: RMCAreaBosenmoriBashoMining
+        -134,11: RMCAreaBosenmoriBashoMining
+        -134,12: RMCAreaBosenmoriBashoMining
+        -134,13: RMCAreaBosenmoriBashoMining
         -134,14: RMCAreaBosenmoriBashoNorthSector
         -134,15: RMCAreaBosenmoriBashoNorthSector
         -134,16: RMCAreaBosenmoriBashoNorthSector
@@ -18838,12 +18838,12 @@ entities:
         -133,5: RMCAreaBosenmoriBashoNorthSector
         -133,6: RMCAreaBosenmoriBashoNorthSector
         -133,7: RMCAreaBosenmoriBashoNorthSector
-        -133,8: RMCAreaBosenmoriBashoNorthSector
-        -133,9: RMCAreaBosenmoriBashoNorthSector
-        -133,10: RMCAreaBosenmoriBashoNorthSector
-        -133,11: RMCAreaBosenmoriBashoNorthSector
-        -133,12: RMCAreaBosenmoriBashoNorthSector
-        -133,13: RMCAreaBosenmoriBashoNorthSector
+        -133,8: RMCAreaBosenmoriBashoMining
+        -133,9: RMCAreaBosenmoriBashoMining
+        -133,10: RMCAreaBosenmoriBashoMining
+        -133,11: RMCAreaBosenmoriBashoMining
+        -133,12: RMCAreaBosenmoriBashoMining
+        -133,13: RMCAreaBosenmoriBashoMining
         -133,14: RMCAreaBosenmoriBashoNorthSector
         -133,15: RMCAreaBosenmoriBashoNorthSector
         -133,16: RMCAreaBosenmoriBashoNorthSector
@@ -19078,12 +19078,12 @@ entities:
         -132,5: RMCAreaBosenmoriBashoNorthSector
         -132,6: RMCAreaBosenmoriBashoNorthSector
         -132,7: RMCAreaBosenmoriBashoNorthSector
-        -132,8: RMCAreaBosenmoriBashoNorthSector
-        -132,9: RMCAreaBosenmoriBashoNorthSector
-        -132,10: RMCAreaBosenmoriBashoNorthSector
-        -132,11: RMCAreaBosenmoriBashoNorthSector
-        -132,12: RMCAreaBosenmoriBashoNorthSector
-        -132,13: RMCAreaBosenmoriBashoNorthSector
+        -132,8: RMCAreaBosenmoriBashoMining
+        -132,9: RMCAreaBosenmoriBashoMining
+        -132,10: RMCAreaBosenmoriBashoMining
+        -132,11: RMCAreaBosenmoriBashoMining
+        -132,12: RMCAreaBosenmoriBashoMining
+        -132,13: RMCAreaBosenmoriBashoMining
         -132,14: RMCAreaBosenmoriBashoNorthSector
         -132,15: RMCAreaBosenmoriBashoNorthSector
         -132,16: RMCAreaBosenmoriBashoNorthSector
@@ -19318,12 +19318,12 @@ entities:
         -131,5: RMCAreaBosenmoriBashoNorthSector
         -131,6: RMCAreaBosenmoriBashoNorthSector
         -131,7: RMCAreaBosenmoriBashoNorthSector
-        -131,8: RMCAreaBosenmoriBashoNorthSector
-        -131,9: RMCAreaBosenmoriBashoNorthSector
-        -131,10: RMCAreaBosenmoriBashoNorthSector
-        -131,11: RMCAreaBosenmoriBashoNorthSector
-        -131,12: RMCAreaBosenmoriBashoNorthSector
-        -131,13: RMCAreaBosenmoriBashoNorthSector
+        -131,8: RMCAreaBosenmoriBashoMining
+        -131,9: RMCAreaBosenmoriBashoMining
+        -131,10: RMCAreaBosenmoriBashoMining
+        -131,11: RMCAreaBosenmoriBashoMining
+        -131,12: RMCAreaBosenmoriBashoMining
+        -131,13: RMCAreaBosenmoriBashoMining
         -131,14: RMCAreaBosenmoriBashoNorthSector
         -131,15: RMCAreaBosenmoriBashoNorthSector
         -131,16: RMCAreaBosenmoriBashoNorthSector
@@ -19558,12 +19558,12 @@ entities:
         -130,5: RMCAreaBosenmoriBashoNorthSector
         -130,6: RMCAreaBosenmoriBashoNorthSector
         -130,7: RMCAreaBosenmoriBashoNorthSector
-        -130,8: RMCAreaBosenmoriBashoNorthSector
-        -130,9: RMCAreaBosenmoriBashoNorthSector
-        -130,10: RMCAreaBosenmoriBashoNorthSector
-        -130,11: RMCAreaBosenmoriBashoNorthSector
-        -130,12: RMCAreaBosenmoriBashoNorthSector
-        -130,13: RMCAreaBosenmoriBashoNorthSector
+        -130,8: RMCAreaBosenmoriBashoMining
+        -130,9: RMCAreaBosenmoriBashoMining
+        -130,10: RMCAreaBosenmoriBashoMining
+        -130,11: RMCAreaBosenmoriBashoMining
+        -130,12: RMCAreaBosenmoriBashoMining
+        -130,13: RMCAreaBosenmoriBashoMining
         -130,14: RMCAreaBosenmoriBashoNorthSector
         -130,15: RMCAreaBosenmoriBashoNorthSector
         -130,16: RMCAreaBosenmoriBashoNorthSector
@@ -19798,12 +19798,12 @@ entities:
         -129,5: RMCAreaBosenmoriBashoNorthSector
         -129,6: RMCAreaBosenmoriBashoNorthSector
         -129,7: RMCAreaBosenmoriBashoNorthSector
-        -129,8: RMCAreaBosenmoriBashoNorthSector
-        -129,9: RMCAreaBosenmoriBashoNorthSector
-        -129,10: RMCAreaBosenmoriBashoNorthSector
-        -129,11: RMCAreaBosenmoriBashoNorthSector
-        -129,12: RMCAreaBosenmoriBashoNorthSector
-        -129,13: RMCAreaBosenmoriBashoNorthSector
+        -129,8: RMCAreaBosenmoriBashoMining
+        -129,9: RMCAreaBosenmoriBashoMining
+        -129,10: RMCAreaBosenmoriBashoMining
+        -129,11: RMCAreaBosenmoriBashoMining
+        -129,12: RMCAreaBosenmoriBashoMining
+        -129,13: RMCAreaBosenmoriBashoMining
         -129,14: RMCAreaBosenmoriBashoNorthSector
         -129,15: RMCAreaBosenmoriBashoNorthSector
         -129,16: RMCAreaBosenmoriBashoNorthSector
@@ -28087,10 +28087,10 @@ entities:
         -94,-106: RMCAreaBosenmoriBashoSouthEastSector
         -94,-105: RMCAreaBosenmoriBashoSouthEastSector
         -94,-104: RMCAreaBosenmoriBashoDrowningCrow
-        -94,-103: RMCAreaBosenmoriBashoDrowningCrow
-        -94,-102: RMCAreaBosenmoriBashoDrowningCrow
-        -94,-101: RMCAreaBosenmoriBashoDrowningCrow
-        -94,-100: RMCAreaBosenmoriBashoDrowningCrow
+        -94,-103: RMCAreaBosenmoriBashoSouthEastSector
+        -94,-102: RMCAreaBosenmoriBashoSouthEastSector
+        -94,-101: RMCAreaBosenmoriBashoSouthEastSector
+        -94,-100: RMCAreaBosenmoriBashoSouthEastSector
         -94,-99: RMCAreaBosenmoriBashoDrowningCrow
         -94,-98: RMCAreaBosenmoriBashoSouthEastSector
         -94,-97: RMCAreaBosenmoriBashoSouthEastSector
@@ -29375,10 +29375,10 @@ entities:
         -89,-18: RMCAreaBosenmoriBashoSouthEastSector
         -89,-17: RMCAreaBosenmoriBashoSouthEastSector
         -89,-16: RMCAreaBosenmoriBashoSouthEastSector
-        -89,-15: RMCAreaBosenmoriBashoDrowningCrow
-        -89,-14: RMCAreaBosenmoriBashoDrowningCrow
-        -89,-13: RMCAreaBosenmoriBashoDrowningCrow
-        -89,-12: RMCAreaBosenmoriBashoDrowningCrow
+        -89,-15: RMCAreaBosenmoriBashoSouthEastSector
+        -89,-14: RMCAreaBosenmoriBashoSouthEastSector
+        -89,-13: RMCAreaBosenmoriBashoSouthEastSector
+        -89,-12: RMCAreaBosenmoriBashoSouthEastSector
         -89,-11: RMCAreaBosenmoriBashoSouthEastSector
         -89,-10: RMCAreaBosenmoriBashoSouthEastSector
         -89,-9: RMCAreaBosenmoriBashoSouthEastSector
@@ -29615,10 +29615,10 @@ entities:
         -88,-18: RMCAreaBosenmoriBashoSouthEastSector
         -88,-17: RMCAreaBosenmoriBashoSouthEastSector
         -88,-16: RMCAreaBosenmoriBashoSouthEastSector
-        -88,-15: RMCAreaBosenmoriBashoDrowningCrow
-        -88,-14: RMCAreaBosenmoriBashoDrowningCrow
-        -88,-13: RMCAreaBosenmoriBashoDrowningCrow
-        -88,-12: RMCAreaBosenmoriBashoDrowningCrow
+        -88,-15: RMCAreaBosenmoriBashoSouthEastSector
+        -88,-14: RMCAreaBosenmoriBashoSouthEastSector
+        -88,-13: RMCAreaBosenmoriBashoSouthEastSector
+        -88,-12: RMCAreaBosenmoriBashoSouthEastSector
         -88,-11: RMCAreaBosenmoriBashoSouthEastSector
         -88,-10: RMCAreaBosenmoriBashoSouthEastSector
         -88,-9: RMCAreaBosenmoriBashoSouthEastSector
@@ -29855,10 +29855,10 @@ entities:
         -87,-18: RMCAreaBosenmoriBashoSouthEastSector
         -87,-17: RMCAreaBosenmoriBashoSouthEastSector
         -87,-16: RMCAreaBosenmoriBashoSouthEastSector
-        -87,-15: RMCAreaBosenmoriBashoDrowningCrow
-        -87,-14: RMCAreaBosenmoriBashoDrowningCrow
-        -87,-13: RMCAreaBosenmoriBashoDrowningCrow
-        -87,-12: RMCAreaBosenmoriBashoDrowningCrow
+        -87,-15: RMCAreaBosenmoriBashoSouthEastSector
+        -87,-14: RMCAreaBosenmoriBashoSouthEastSector
+        -87,-13: RMCAreaBosenmoriBashoSouthEastSector
+        -87,-12: RMCAreaBosenmoriBashoSouthEastSector
         -87,-11: RMCAreaBosenmoriBashoSouthEastSector
         -87,-10: RMCAreaBosenmoriBashoSouthEastSector
         -87,-9: RMCAreaBosenmoriBashoSouthEastSector
@@ -30095,10 +30095,10 @@ entities:
         -86,-18: RMCAreaBosenmoriBashoSouthEastSector
         -86,-17: RMCAreaBosenmoriBashoSouthEastSector
         -86,-16: RMCAreaBosenmoriBashoSouthEastSector
-        -86,-15: RMCAreaBosenmoriBashoDrowningCrow
-        -86,-14: RMCAreaBosenmoriBashoDrowningCrow
-        -86,-13: RMCAreaBosenmoriBashoDrowningCrow
-        -86,-12: RMCAreaBosenmoriBashoDrowningCrow
+        -86,-15: RMCAreaBosenmoriBashoSouthEastSector
+        -86,-14: RMCAreaBosenmoriBashoSouthEastSector
+        -86,-13: RMCAreaBosenmoriBashoSouthEastSector
+        -86,-12: RMCAreaBosenmoriBashoSouthEastSector
         -86,-11: RMCAreaBosenmoriBashoSouthEastSector
         -86,-10: RMCAreaBosenmoriBashoSouthEastSector
         -86,-9: RMCAreaBosenmoriBashoSouthEastSector
@@ -30335,10 +30335,10 @@ entities:
         -85,-18: RMCAreaBosenmoriBashoSouthEastSector
         -85,-17: RMCAreaBosenmoriBashoSouthEastSector
         -85,-16: RMCAreaBosenmoriBashoSouthEastSector
-        -85,-15: RMCAreaBosenmoriBashoDrowningCrow
-        -85,-14: RMCAreaBosenmoriBashoDrowningCrow
-        -85,-13: RMCAreaBosenmoriBashoDrowningCrow
-        -85,-12: RMCAreaBosenmoriBashoDrowningCrow
+        -85,-15: RMCAreaBosenmoriBashoSouthEastSector
+        -85,-14: RMCAreaBosenmoriBashoSouthEastSector
+        -85,-13: RMCAreaBosenmoriBashoSouthEastSector
+        -85,-12: RMCAreaBosenmoriBashoSouthEastSector
         -85,-11: RMCAreaBosenmoriBashoSouthEastSector
         -85,-10: RMCAreaBosenmoriBashoSouthEastSector
         -85,-9: RMCAreaBosenmoriBashoSouthEastSector
@@ -30575,10 +30575,10 @@ entities:
         -84,-18: RMCAreaBosenmoriBashoDrowningCrow
         -84,-17: RMCAreaBosenmoriBashoSouthEastSector
         -84,-16: RMCAreaBosenmoriBashoSouthEastSector
-        -84,-15: RMCAreaBosenmoriBashoDrowningCrow
-        -84,-14: RMCAreaBosenmoriBashoDrowningCrow
-        -84,-13: RMCAreaBosenmoriBashoDrowningCrow
-        -84,-12: RMCAreaBosenmoriBashoDrowningCrow
+        -84,-15: RMCAreaBosenmoriBashoSouthEastSector
+        -84,-14: RMCAreaBosenmoriBashoSouthEastSector
+        -84,-13: RMCAreaBosenmoriBashoSouthEastSector
+        -84,-12: RMCAreaBosenmoriBashoSouthEastSector
         -84,-11: RMCAreaBosenmoriBashoSouthEastSector
         -84,-10: RMCAreaBosenmoriBashoSouthEastSector
         -84,-9: RMCAreaBosenmoriBashoSouthEastSector
@@ -30815,10 +30815,10 @@ entities:
         -83,-18: RMCAreaBosenmoriBashoSouthEastSector
         -83,-17: RMCAreaBosenmoriBashoSouthEastSector
         -83,-16: RMCAreaBosenmoriBashoSouthEastSector
-        -83,-15: RMCAreaBosenmoriBashoDrowningCrow
-        -83,-14: RMCAreaBosenmoriBashoDrowningCrow
-        -83,-13: RMCAreaBosenmoriBashoDrowningCrow
-        -83,-12: RMCAreaBosenmoriBashoDrowningCrow
+        -83,-15: RMCAreaBosenmoriBashoSouthEastSector
+        -83,-14: RMCAreaBosenmoriBashoSouthEastSector
+        -83,-13: RMCAreaBosenmoriBashoSouthEastSector
+        -83,-12: RMCAreaBosenmoriBashoSouthEastSector
         -83,-11: RMCAreaBosenmoriBashoSouthEastSector
         -83,-10: RMCAreaBosenmoriBashoSouthEastSector
         -83,-9: RMCAreaBosenmoriBashoSouthEastSector
@@ -31055,8 +31055,8 @@ entities:
         -82,-18: RMCAreaBosenmoriBashoSouthEastSector
         -82,-17: RMCAreaBosenmoriBashoSouthEastSector
         -82,-16: RMCAreaBosenmoriBashoSouthEastSector
-        -82,-15: RMCAreaBosenmoriBashoDrowningCrow
-        -82,-14: RMCAreaBosenmoriBashoDrowningCrow
+        -82,-15: RMCAreaBosenmoriBashoSouthEastSector
+        -82,-14: RMCAreaBosenmoriBashoSouthEastSector
         -82,-13: RMCAreaBosenmoriBashoSouthEastSector
         -82,-12: RMCAreaBosenmoriBashoSouthEastSector
         -82,-11: RMCAreaBosenmoriBashoSouthEastSector
@@ -31295,10 +31295,10 @@ entities:
         -81,-18: RMCAreaBosenmoriBashoSouthEastSector
         -81,-17: RMCAreaBosenmoriBashoSouthEastSector
         -81,-16: RMCAreaBosenmoriBashoSouthEastSector
-        -81,-15: RMCAreaBosenmoriBashoDrowningCrow
-        -81,-14: RMCAreaBosenmoriBashoDrowningCrow
+        -81,-15: RMCAreaBosenmoriBashoSouthEastSector
+        -81,-14: RMCAreaBosenmoriBashoSouthEastSector
         -81,-13: RMCAreaBosenmoriBashoSouthEastSector
-        -81,-12: RMCAreaBosenmoriBashoDrowningCrow
+        -81,-12: RMCAreaBosenmoriBashoSouthEastSector
         -81,-11: RMCAreaBosenmoriBashoSouthEastSector
         -81,-10: RMCAreaBosenmoriBashoSouthEastSector
         -81,-9: RMCAreaBosenmoriBashoSouthEastSector
@@ -31786,11 +31786,11 @@ entities:
         -79,-7: RMCAreaBosenmoriBashoSouthEastSector
         -79,-6: RMCAreaBosenmoriBashoFiltration
         -79,-5: RMCAreaBosenmoriBashoFiltration
-        -79,-4: RMCAreaBosenmoriBashoFiltration
-        -79,-3: RMCAreaBosenmoriBashoFiltration
-        -79,-2: RMCAreaBosenmoriBashoFiltration
-        -79,-1: RMCAreaBosenmoriBashoFiltration
-        -79,0: RMCAreaBosenmoriBashoFiltration
+        -79,-4: RMCAreaBosenmoriBashoFiltrationInside
+        -79,-3: RMCAreaBosenmoriBashoFiltrationInside
+        -79,-2: RMCAreaBosenmoriBashoFiltrationInside
+        -79,-1: RMCAreaBosenmoriBashoFiltrationInside
+        -79,0: RMCAreaBosenmoriBashoFiltrationInside
         -79,1: RMCAreaBosenmoriBashoFiltration
         -79,2: RMCAreaBosenmoriBashoFiltration
         -79,3: RMCAreaBosenmoriBashoFiltration
@@ -31927,7 +31927,7 @@ entities:
         -78,-106: RMCAreaBosenmoriBashoSouthEastSector
         -78,-105: RMCAreaBosenmoriBashoSouthEastSector
         -78,-104: RMCAreaBosenmoriBashoSouthEastSector
-        -78,-103: RMCAreaBosenmoriBashoDrowningCrow
+        -78,-103: RMCAreaBosenmoriBashoSouthEastSector
         -78,-102: RMCAreaBosenmoriBashoSouthEastSector
         -78,-101: RMCAreaBosenmoriBashoSouthEastSector
         -78,-100: RMCAreaBosenmoriBashoSouthEastSector
@@ -32026,15 +32026,15 @@ entities:
         -78,-7: RMCAreaBosenmoriBashoSouthEastSector
         -78,-6: RMCAreaBosenmoriBashoFiltration
         -78,-5: RMCAreaBosenmoriBashoFiltration
-        -78,-4: RMCAreaBosenmoriBashoFiltration
-        -78,-3: RMCAreaBosenmoriBashoFiltration
-        -78,-2: RMCAreaBosenmoriBashoFiltration
-        -78,-1: RMCAreaBosenmoriBashoFiltration
-        -78,0: RMCAreaBosenmoriBashoFiltration
-        -78,1: RMCAreaBosenmoriBashoFiltration
-        -78,2: RMCAreaBosenmoriBashoFiltration
-        -78,3: RMCAreaBosenmoriBashoFiltration
-        -78,4: RMCAreaBosenmoriBashoFiltration
+        -78,-4: RMCAreaBosenmoriBashoFiltrationInside
+        -78,-3: RMCAreaBosenmoriBashoFiltrationInside
+        -78,-2: RMCAreaBosenmoriBashoFiltrationInside
+        -78,-1: RMCAreaBosenmoriBashoFiltrationInside
+        -78,0: RMCAreaBosenmoriBashoFiltrationInside
+        -78,1: RMCAreaBosenmoriBashoFiltrationInside
+        -78,2: RMCAreaBosenmoriBashoFiltrationInside
+        -78,3: RMCAreaBosenmoriBashoFiltrationInside
+        -78,4: RMCAreaBosenmoriBashoFiltrationInside
         -78,5: RMCAreaBosenmoriBashoFiltration
         -78,6: RMCAreaBosenmoriBashoFiltration
         -78,7: RMCAreaBosenmoriBashoFiltration
@@ -32167,7 +32167,7 @@ entities:
         -77,-106: RMCAreaBosenmoriBashoSouthEastSector
         -77,-105: RMCAreaBosenmoriBashoSouthEastSector
         -77,-104: RMCAreaBosenmoriBashoSouthEastSector
-        -77,-103: RMCAreaBosenmoriBashoDrowningCrow
+        -77,-103: RMCAreaBosenmoriBashoSouthEastSector
         -77,-102: RMCAreaBosenmoriBashoSouthEastSector
         -77,-101: RMCAreaBosenmoriBashoSouthEastSector
         -77,-100: RMCAreaBosenmoriBashoSouthEastSector
@@ -32266,8 +32266,8 @@ entities:
         -77,-7: RMCAreaBosenmoriBashoSouthEastSector
         -77,-6: RMCAreaBosenmoriBashoFiltration
         -77,-5: RMCAreaBosenmoriBashoFiltration
-        -77,-4: RMCAreaBosenmoriBashoFiltration
-        -77,-3: RMCAreaBosenmoriBashoFiltration
+        -77,-4: RMCAreaBosenmoriBashoFiltrationInside
+        -77,-3: RMCAreaBosenmoriBashoFiltrationInside
         -77,-2: RMCAreaBosenmoriBashoFiltrationInside
         -77,-1: RMCAreaBosenmoriBashoFiltrationInside
         -77,0: RMCAreaBosenmoriBashoFiltrationInside
@@ -32506,8 +32506,8 @@ entities:
         -76,-7: RMCAreaBosenmoriBashoSouthEastSector
         -76,-6: RMCAreaBosenmoriBashoFiltration
         -76,-5: RMCAreaBosenmoriBashoFiltration
-        -76,-4: RMCAreaBosenmoriBashoFiltration
-        -76,-3: RMCAreaBosenmoriBashoFiltration
+        -76,-4: RMCAreaBosenmoriBashoFiltrationInside
+        -76,-3: RMCAreaBosenmoriBashoFiltrationInside
         -76,-2: RMCAreaBosenmoriBashoFiltrationInside
         -76,-1: RMCAreaBosenmoriBashoFiltrationInside
         -76,0: RMCAreaBosenmoriBashoFiltrationInside
@@ -32747,7 +32747,7 @@ entities:
         -75,-6: RMCAreaBosenmoriBashoFiltration
         -75,-5: RMCAreaBosenmoriBashoFiltration
         -75,-4: RMCAreaBosenmoriBashoFiltration
-        -75,-3: RMCAreaBosenmoriBashoFiltration
+        -75,-3: RMCAreaBosenmoriBashoFiltrationInside
         -75,-2: RMCAreaBosenmoriBashoFiltrationInside
         -75,-1: RMCAreaBosenmoriBashoFiltrationInside
         -75,0: RMCAreaBosenmoriBashoFiltrationInside
@@ -33852,8 +33852,8 @@ entities:
         -70,-101: RMCAreaBosenmoriBashoSouthEastSector
         -70,-100: RMCAreaBosenmoriBashoSouthEastSector
         -70,-99: RMCAreaBosenmoriBashoSouthEastSector
-        -70,-98: RMCAreaBosenmoriKitchen
-        -70,-97: RMCAreaBosenmoriKitchen
+        -70,-98: RMCAreaBosenmoriBashoSouthEastSector
+        -70,-97: RMCAreaBosenmoriBashoSouthEastSector
         -70,-96: RMCAreaBosenmoriKitchen
         -70,-95: RMCAreaBosenmoriKitchen
         -70,-94: RMCAreaBosenmoriKitchen
@@ -34092,8 +34092,8 @@ entities:
         -69,-101: RMCAreaBosenmoriBashoShipment
         -69,-100: RMCAreaBosenmoriBashoShipment
         -69,-99: RMCAreaBosenmoriBashoShipment
-        -69,-98: RMCAreaBosenmoriKitchen
-        -69,-97: RMCAreaBosenmoriKitchen
+        -69,-98: RMCAreaBosenmoriBashoSouthEastSector
+        -69,-97: RMCAreaBosenmoriBashoSouthEastSector
         -69,-96: RMCAreaBosenmoriKitchen
         -69,-95: RMCAreaBosenmoriKitchen
         -69,-94: RMCAreaBosenmoriKitchen
@@ -35393,24 +35393,24 @@ entities:
         -64,0: RMCAreaBosenmoriBashoFiltrationInside
         -64,1: RMCAreaBosenmoriBashoFiltrationInside
         -64,2: RMCAreaBosenmoriBashoFiltrationInside
-        -64,3: RMCAreaBosenmoriBashoFiltrationInside
-        -64,4: RMCAreaBosenmoriBashoFiltrationInside
-        -64,5: RMCAreaBosenmoriBashoFiltrationInside
-        -64,6: RMCAreaBosenmoriBashoFiltrationInside
-        -64,7: RMCAreaBosenmoriBashoFiltrationInside
-        -64,8: RMCAreaBosenmoriBashoFiltrationInside
-        -64,9: RMCAreaBosenmoriBashoFiltrationInside
-        -64,10: RMCAreaBosenmoriBashoFiltrationInside
-        -64,11: RMCAreaBosenmoriBashoFiltration
-        -64,12: RMCAreaBosenmoriBashoFiltration
-        -64,13: RMCAreaBosenmoriBashoFiltration
-        -64,14: RMCAreaBosenmoriBashoFiltration
-        -64,15: RMCAreaBosenmoriBashoFiltration
-        -64,16: RMCAreaBosenmoriBashoFiltration
-        -64,17: RMCAreaBosenmoriBashoFiltration
-        -64,18: RMCAreaBosenmoriBashoFiltration
-        -64,19: RMCAreaBosenmoriBashoFiltration
-        -64,20: RMCAreaBosenmoriBashoFiltration
+        -64,3: RMCAreaBosenmoriBashoRuinsInternal
+        -64,4: RMCAreaBosenmoriBashoRuinsInternal
+        -64,5: RMCAreaBosenmoriBashoRuinsInternal
+        -64,6: RMCAreaBosenmoriBashoRuinsInternal
+        -64,7: RMCAreaBosenmoriBashoRuinsInternal
+        -64,8: RMCAreaBosenmoriBashoRuinsInternal
+        -64,9: RMCAreaBosenmoriBashoRuinsInternal
+        -64,10: RMCAreaBosenmoriBashoRuinsInternal
+        -64,11: RMCAreaBosenmoriBashoRuinsInternal
+        -64,12: RMCAreaBosenmoriBashoRuinsInternal
+        -64,13: RMCAreaBosenmoriBashoRuinsInternal
+        -64,14: RMCAreaBosenmoriBashoRuinsInternal
+        -64,15: RMCAreaBosenmoriBashoRuinsInternal
+        -64,16: RMCAreaBosenmoriBashoRuinsInternal
+        -64,17: RMCAreaBosenmoriBashoRuinsInternal
+        -64,18: RMCAreaBosenmoriBashoRuinsInternal
+        -64,19: RMCAreaBosenmoriBashoRuinsInternal
+        -64,20: RMCAreaBosenmoriBashoRuinsInternal
         -64,21: RMCAreaBosenmoriBashoNorthSector
         -64,22: RMCAreaBosenmoriBashoNorthSector
         -64,23: RMCAreaBosenmoriBashoNorthSector
@@ -35632,25 +35632,25 @@ entities:
         -63,-1: RMCAreaBosenmoriBashoFiltrationInside
         -63,0: RMCAreaBosenmoriBashoFiltrationInside
         -63,1: RMCAreaBosenmoriBashoFiltrationInside
-        -63,2: RMCAreaBosenmoriBashoFiltrationInside
-        -63,3: RMCAreaBosenmoriBashoFiltrationInside
-        -63,4: RMCAreaBosenmoriBashoFiltrationInside
-        -63,5: RMCAreaBosenmoriBashoFiltrationInside
-        -63,6: RMCAreaBosenmoriBashoFiltrationInside
-        -63,7: RMCAreaBosenmoriBashoFiltrationInside
-        -63,8: RMCAreaBosenmoriBashoFiltrationInside
-        -63,9: RMCAreaBosenmoriBashoFiltrationInside
-        -63,10: RMCAreaBosenmoriBashoFiltrationInside
-        -63,11: RMCAreaBosenmoriBashoFiltration
-        -63,12: RMCAreaBosenmoriBashoFiltration
-        -63,13: RMCAreaBosenmoriBashoFiltration
-        -63,14: RMCAreaBosenmoriBashoFiltration
-        -63,15: RMCAreaBosenmoriBashoFiltration
-        -63,16: RMCAreaBosenmoriBashoFiltration
-        -63,17: RMCAreaBosenmoriBashoFiltration
-        -63,18: RMCAreaBosenmoriBashoFiltration
-        -63,19: RMCAreaBosenmoriBashoFiltration
-        -63,20: RMCAreaBosenmoriBashoFiltration
+        -63,2: RMCAreaBosenmoriBashoRuinsInternal
+        -63,3: RMCAreaBosenmoriBashoRuinsInternal
+        -63,4: RMCAreaBosenmoriBashoRuinsInternal
+        -63,5: RMCAreaBosenmoriBashoRuinsInternal
+        -63,6: RMCAreaBosenmoriBashoRuinsInternal
+        -63,7: RMCAreaBosenmoriBashoRuinsInternal
+        -63,8: RMCAreaBosenmoriBashoRuinsInternal
+        -63,9: RMCAreaBosenmoriBashoRuinsInternal
+        -63,10: RMCAreaBosenmoriBashoRuinsInternal
+        -63,11: RMCAreaBosenmoriBashoRuinsInternal
+        -63,12: RMCAreaBosenmoriBashoRuinsInternal
+        -63,13: RMCAreaBosenmoriBashoRuinsInternal
+        -63,14: RMCAreaBosenmoriBashoRuinsInternal
+        -63,15: RMCAreaBosenmoriBashoRuinsInternal
+        -63,16: RMCAreaBosenmoriBashoRuinsInternal
+        -63,17: RMCAreaBosenmoriBashoRuinsInternal
+        -63,18: RMCAreaBosenmoriBashoRuinsInternal
+        -63,19: RMCAreaBosenmoriBashoRuinsInternal
+        -63,20: RMCAreaBosenmoriBashoRuinsInternal
         -63,21: RMCAreaBosenmoriBashoNorthSector
         -63,22: RMCAreaBosenmoriBashoNorthSector
         -63,23: RMCAreaBosenmoriBashoNorthSector
@@ -38514,21 +38514,21 @@ entities:
         -51,1: RMCAreaBosenmoriBashoNorthSector
         -51,2: RMCAreaBosenmoriBashoNorthSector
         -51,3: RMCAreaBosenmoriBashoNorthSector
-        -51,4: RMCAreaBosenmoriBashoNorthSector
-        -51,5: RMCAreaBosenmoriBashoNorthSector
-        -51,6: RMCAreaBosenmoriBashoNorthSector
-        -51,7: RMCAreaBosenmoriBashoNorthSector
-        -51,8: RMCAreaBosenmoriBashoNorthSector
-        -51,9: RMCAreaBosenmoriBashoNorthSector
-        -51,10: RMCAreaBosenmoriBashoNorthSector
-        -51,11: RMCAreaBosenmoriBashoNorthSector
-        -51,12: RMCAreaBosenmoriBashoNorthSector
-        -51,13: RMCAreaBosenmoriBashoNorthSector
-        -51,14: RMCAreaBosenmoriBashoNorthSector
-        -51,15: RMCAreaBosenmoriBashoNorthSector
-        -51,16: RMCAreaBosenmoriBashoNorthSector
-        -51,17: RMCAreaBosenmoriBashoNorthSector
-        -51,18: RMCAreaBosenmoriBashoNorthSector
+        -51,4: RMCAreaBosenmoriBashoRuinsInternal
+        -51,5: RMCAreaBosenmoriBashoRuinsInternal
+        -51,6: RMCAreaBosenmoriBashoRuinsInternal
+        -51,7: RMCAreaBosenmoriBashoRuinsInternal
+        -51,8: RMCAreaBosenmoriBashoRuinsInternal
+        -51,9: RMCAreaBosenmoriBashoRuinsInternal
+        -51,10: RMCAreaBosenmoriBashoRuinsInternal
+        -51,11: RMCAreaBosenmoriBashoRuinsInternal
+        -51,12: RMCAreaBosenmoriBashoRuinsInternal
+        -51,13: RMCAreaBosenmoriBashoRuinsInternal
+        -51,14: RMCAreaBosenmoriBashoRuinsInternal
+        -51,15: RMCAreaBosenmoriBashoRuinsInternal
+        -51,16: RMCAreaBosenmoriBashoRuinsInternal
+        -51,17: RMCAreaBosenmoriBashoRuinsInternal
+        -51,18: RMCAreaBosenmoriBashoRuinsInternal
         -51,19: RMCAreaBosenmoriBashoNorthSector
         -51,20: RMCAreaBosenmoriBashoNorthSector
         -51,21: RMCAreaBosenmoriBashoNorthSector
@@ -42817,9 +42817,9 @@ entities:
         -32,16: RMCAreaBosenmoriBashoRuinsInternal
         -32,17: RMCAreaBosenmoriBashoRuinsInternal
         -32,18: RMCAreaBosenmoriBashoRuinsInternal
-        -32,19: RMCAreaBosenmoriBashoRuinsInternal
-        -32,20: RMCAreaBosenmoriBashoRuinsInternal
-        -32,21: RMCAreaBosenmoriBashoRuinsInternal
+        -32,19: RMCAreaBosenmoriBashoEastSector
+        -32,20: RMCAreaBosenmoriBashoEastSector
+        -32,21: RMCAreaBosenmoriBashoEastSector
         -32,22: RMCAreaBosenmoriBashoEastSector
         -32,23: RMCAreaBosenmoriBashoEastSector
         -32,24: RMCAreaBosenmoriBashoEastSector
@@ -43041,9 +43041,9 @@ entities:
         -31,16: RMCAreaBosenmoriBashoRuinsInternal
         -31,17: RMCAreaBosenmoriBashoRuinsInternal
         -31,18: RMCAreaBosenmoriBashoRuinsInternal
-        -31,19: RMCAreaBosenmoriBashoRuinsInternal
-        -31,20: RMCAreaBosenmoriBashoRuinsInternal
-        -31,21: RMCAreaBosenmoriBashoRuinsInternal
+        -31,19: RMCAreaBosenmoriBashoEastSector
+        -31,20: RMCAreaBosenmoriBashoEastSector
+        -31,21: RMCAreaBosenmoriBashoEastSector
         -31,22: RMCAreaBosenmoriBashoEastSector
         -31,23: RMCAreaBosenmoriBashoEastSector
         -31,24: RMCAreaBosenmoriBashoEastSector
@@ -43265,9 +43265,9 @@ entities:
         -30,16: RMCAreaBosenmoriBashoRuinsInternal
         -30,17: RMCAreaBosenmoriBashoRuinsInternal
         -30,18: RMCAreaBosenmoriBashoRuinsInternal
-        -30,19: RMCAreaBosenmoriBashoRuinsInternal
-        -30,20: RMCAreaBosenmoriBashoRuinsInternal
-        -30,21: RMCAreaBosenmoriBashoRuinsInternal
+        -30,19: RMCAreaBosenmoriBashoEastSector
+        -30,20: RMCAreaBosenmoriBashoEastSector
+        -30,21: RMCAreaBosenmoriBashoEastSector
         -30,22: RMCAreaBosenmoriBashoEastSector
         -30,23: RMCAreaBosenmoriBashoEastSector
         -30,24: RMCAreaBosenmoriBashoEastSector
@@ -43489,9 +43489,9 @@ entities:
         -29,16: RMCAreaBosenmoriBashoRuinsInternal
         -29,17: RMCAreaBosenmoriBashoRuinsInternal
         -29,18: RMCAreaBosenmoriBashoRuinsInternal
-        -29,19: RMCAreaBosenmoriBashoRuinsInternal
-        -29,20: RMCAreaBosenmoriBashoRuinsInternal
-        -29,21: RMCAreaBosenmoriBashoRuinsInternal
+        -29,19: RMCAreaBosenmoriBashoEastSector
+        -29,20: RMCAreaBosenmoriBashoEastSector
+        -29,21: RMCAreaBosenmoriBashoEastSector
         -29,22: RMCAreaBosenmoriBashoEastSector
         -29,23: RMCAreaBosenmoriBashoEastSector
         -29,24: RMCAreaBosenmoriBashoEastSector
@@ -43713,9 +43713,9 @@ entities:
         -28,16: RMCAreaBosenmoriBashoRuinsInternal
         -28,17: RMCAreaBosenmoriBashoRuinsInternal
         -28,18: RMCAreaBosenmoriBashoRuinsInternal
-        -28,19: RMCAreaBosenmoriBashoRuinsInternal
-        -28,20: RMCAreaBosenmoriBashoRuinsInternal
-        -28,21: RMCAreaBosenmoriBashoRuinsInternal
+        -28,19: RMCAreaBosenmoriBashoEastSector
+        -28,20: RMCAreaBosenmoriBashoEastSector
+        -28,21: RMCAreaBosenmoriBashoEastSector
         -28,22: RMCAreaBosenmoriBashoEastSector
         -28,23: RMCAreaBosenmoriBashoEastSector
         -28,24: RMCAreaBosenmoriBashoEastSector
@@ -43937,9 +43937,9 @@ entities:
         -27,16: RMCAreaBosenmoriBashoRuinsInternal
         -27,17: RMCAreaBosenmoriBashoRuinsInternal
         -27,18: RMCAreaBosenmoriBashoRuinsInternal
-        -27,19: RMCAreaBosenmoriBashoRuinsInternal
-        -27,20: RMCAreaBosenmoriBashoRuinsInternal
-        -27,21: RMCAreaBosenmoriBashoRuinsInternal
+        -27,19: RMCAreaBosenmoriBashoEastSector
+        -27,20: RMCAreaBosenmoriBashoEastSector
+        -27,21: RMCAreaBosenmoriBashoEastSector
         -27,22: RMCAreaBosenmoriBashoEastSector
         -27,23: RMCAreaBosenmoriBashoEastSector
         -27,24: RMCAreaBosenmoriBashoEastSector
@@ -44161,9 +44161,9 @@ entities:
         -26,16: RMCAreaBosenmoriBashoRuinsInternal
         -26,17: RMCAreaBosenmoriBashoRuinsInternal
         -26,18: RMCAreaBosenmoriBashoRuinsInternal
-        -26,19: RMCAreaBosenmoriBashoRuinsInternal
-        -26,20: RMCAreaBosenmoriBashoRuinsInternal
-        -26,21: RMCAreaBosenmoriBashoRuinsInternal
+        -26,19: RMCAreaBosenmoriBashoEastSector
+        -26,20: RMCAreaBosenmoriBashoEastSector
+        -26,21: RMCAreaBosenmoriBashoEastSector
         -26,22: RMCAreaBosenmoriBashoEastSector
         -26,23: RMCAreaBosenmoriBashoEastSector
         -26,24: RMCAreaBosenmoriBashoEastSector
@@ -44387,7 +44387,7 @@ entities:
         -25,18: RMCAreaBosenmoriBashoRuinsInternal
         -25,19: RMCAreaBosenmoriBashoRuinsInternal
         -25,20: RMCAreaBosenmoriBashoRuinsInternal
-        -25,21: RMCAreaBosenmoriBashoRuinsInternal
+        -25,21: RMCAreaBosenmoriBashoEastSector
         -25,22: RMCAreaBosenmoriBashoEastSector
         -25,23: RMCAreaBosenmoriBashoEastSector
         -25,24: RMCAreaBosenmoriBashoEastSector
@@ -150780,6 +150780,18 @@ entities:
       pos: -93.5,-42.5
       parent: 1
       rot: 1.5707963267948966 rad
+  - uid: 202329
+    components:
+    - type: Transform
+      pos: -71.5,3.5
+      parent: 1
+      rot: 3.141592653589793 rad
+  - uid: 202330
+    components:
+    - type: Transform
+      pos: -70.5,-96.5
+      parent: 1
+      rot: 3.141592653589793 rad
 - proto: CMCatwalkShiva
   entities:
   - uid: 157002
@@ -153494,15 +153506,6 @@ entities:
       fixtures: {}
 - proto: CMIntercomColony
   entities:
-  - uid: 157299
-    components:
-    - type: MetaData
-      name: General Listening Channel
-    - type: Transform
-      parent: 1
-      pos: -76.5,0.5
-    - type: Sprite
-      offset: -0.8125,-0.0625
   - uid: 200498
     components:
     - type: MetaData
@@ -153510,6 +153513,15 @@ entities:
     - type: Transform
       parent: 1
       pos: -186.5,19.5
+    - type: Sprite
+      offset: -0.8125,-0.0625
+  - uid: 202328
+    components:
+    - type: MetaData
+      name: General Listening Channel
+    - type: Transform
+      parent: 1
+      pos: -77.5,0.5
     - type: Sprite
       offset: -0.8125,-0.0625
 - proto: CMWelder
@@ -156281,6 +156293,33 @@ entities:
     components:
     - type: Transform
       pos: -54.5,-53.5
+      parent: 1
+      rot: 3.141592653589793 rad
+  - uid: 202323
+    components:
+    - type: Transform
+      pos: -68.5,-2.5
+      parent: 1
+  - uid: 202324
+    components:
+    - type: Transform
+      pos: -98.5,-73.5
+      parent: 1
+      rot: 3.141592653589793 rad
+  - uid: 202325
+    components:
+    - type: Transform
+      pos: -98.5,-83.5
+      parent: 1
+  - uid: 202326
+    components:
+    - type: Transform
+      pos: -104.5,-83.5
+      parent: 1
+  - uid: 202327
+    components:
+    - type: Transform
+      pos: -108.5,-73.5
       parent: 1
       rot: 3.141592653589793 rad
 - proto: RMCContainerApocraphyMiddle
@@ -167779,7 +167818,7 @@ entities:
     - type: Transform
       pos: -28.5,44.5
       parent: 1
-- proto: MRZombieSpawner
+- proto: MMCZombieSpawner
   entities:
   - uid: 200067
     components:
@@ -168007,7 +168046,7 @@ entities:
     - type: Transform
       pos: -98.5,-25.5
       parent: 1
-- proto: MRSpawnMedic
+- proto: MMCSpawnMedic
   entities:
   - uid: 200236
     components:
@@ -168049,7 +168088,7 @@ entities:
     - type: Transform
       pos: -120.5,-25.5
       parent: 1
-- proto: MRSpawnChef
+- proto: MMCSpawnChef
   entities:
   - uid: 200244
     components:
@@ -168066,7 +168105,7 @@ entities:
     - type: Transform
       pos: -68.5,-89.5
       parent: 1
-- proto: MRSpawnEngineer
+- proto: MMCSpawnEngineer
   entities:
   - uid: 200249
     components:
@@ -168093,7 +168132,7 @@ entities:
     - type: Transform
       pos: -104.5,-107.5
       parent: 1
-- proto: MRSpawnRifleman
+- proto: MMCSpawnRifleman
   entities:
   - uid: 200255
     components:
@@ -168140,7 +168179,7 @@ entities:
     - type: Transform
       pos: -135.5,-54.5
       parent: 1
-- proto: MRSpawnCourier
+- proto: MMCSpawnCourier
   entities:
   - uid: 200266
     components:
@@ -168322,7 +168361,7 @@ entities:
       rot: 4.71238898038469 rad
     - type: RMCPodDoor
       id: pers_arm
-- proto: MRSpawnHeavyGunner
+- proto: MMCSpawnHeavyGunner
   entities:
   - uid: 200440
     components:
@@ -168354,7 +168393,7 @@ entities:
     - type: Transform
       pos: -136.5,-53.5
       parent: 1
-- proto: MRSpawnDoctor
+- proto: MMCSpawnDoctor
   entities:
   - uid: 200446
     components:
@@ -168376,14 +168415,14 @@ entities:
     - type: Transform
       pos: -115.5,-21.5
       parent: 1
-- proto: MRSpawnChaplain
+- proto: MMCSpawnChaplain
   entities:
   - uid: 200451
     components:
     - type: Transform
       pos: -40.5,-55.5
       parent: 1
-- proto: MRSpawnSniper
+- proto: MMCSpawnSniper
   entities:
   - uid: 200452
     components:
@@ -168405,7 +168444,7 @@ entities:
     - type: Transform
       pos: -132.5,-53.5
       parent: 1
-- proto: MRSpawnSpecialAgent
+- proto: MMCSpawnSpecialAgent
   entities:
   - uid: 200456
     components:
@@ -168417,7 +168456,7 @@ entities:
     - type: Transform
       pos: -55.5,94.5
       parent: 1
-- proto: MRSpawnPoliceOfficer
+- proto: MMCSpawnPoliceOfficer
   entities:
   - uid: 200458
     components:

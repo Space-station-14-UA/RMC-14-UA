@@ -1,6 +1,6 @@
 - type: entity
   parent: CMIDCardStandardDogtag
-  id: MriyaIDGHeavyGunnerPVE
+  id: MMCIDGHeavyGunnerPVE
   name: Жетони Кулеметника
   components:
   - type: PresetIdCard
@@ -8,7 +8,7 @@
 
 - type: entity
   parent: CMIDCardStandardDogtag
-  id: MriyaIDGSpecialAgentPVE
+  id: MMCIDGSpecialAgentPVE
   name: Жетони Спеціального Агента
   components:
   - type: PresetIdCard
