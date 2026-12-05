@@ -1,0 +1,27 @@
+- type: entity
+  parent: RMCShutterHybrisa
+  id: MRShutterHybrisaZombie
+  suffix: Зомбі
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: RMCShutterHybrisaWindow
+  id: MRShutterHybrisaWindowZombie
+  suffix: Зомбі
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

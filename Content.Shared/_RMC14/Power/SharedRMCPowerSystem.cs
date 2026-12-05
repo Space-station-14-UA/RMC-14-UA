@@ -1,3 +1,4 @@
+using Content.Shared._Mriya.RoundEnd; // Mriya. Гроші за ремонт генератора
 using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared._RMC14.Sprite;
@@ -521,6 +522,10 @@ public abstract class SharedRMCPowerSystem : EntitySystem
         Dirty(ent);
         UpdateAppearance(ent);
         ReactorUpdated(ent);
+
+        // Mriya start. Трекер овнера що поремонтував
+        RaiseLocalEvent(new PlayerRepairedGeneratorEvent(args.User, ent.Owner));
+        // Mriya end
     }
 
     private void OnFusionReactorInteractHand(Entity<RMCFusionReactorComponent> ent, ref InteractHandEvent args)
