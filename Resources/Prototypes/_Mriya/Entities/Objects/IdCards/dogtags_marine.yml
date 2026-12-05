@@ -4,7 +4,7 @@
   name: Жетони Кулеметника
   components:
   - type: PresetIdCard
-    job: MRZombieHeavyGunner
+    job: MMCZombieHeavyGunner
 
 - type: entity
   parent: CMIDCardStandardDogtag
@@ -12,4 +12,4 @@
   name: Жетони Спеціального Агента
   components:
   - type: PresetIdCard
-    job: MRZombieSpecialAgent
+    job: MMCZombieSpecialAgent
