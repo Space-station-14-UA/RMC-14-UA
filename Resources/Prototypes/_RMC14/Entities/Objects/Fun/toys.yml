@@ -29,64 +29,72 @@
 - type: entity
   parent: PlushieMoth
   id: RMCPlushieMoth
+  name: плюшева міль # Mriya
+  description: Мила і пухнаста плюшева міль. Насолоджуйтеся, бзззз! # Mriya
   suffix: RMC
   components:
   - type: UseDelay
     delay: 5 # Mriya. 120 в оригіналі
-  - type: EmitSoundOnLand
-    sound:
-      collection: ToyFall
-  - type: EmitSoundOnCollide
-    sound:
-      collection: ToyFall
+  #- type: EmitSoundOnLand – Mriya
+  #  sound:
+  #    collection: ToyFall
+  #- type: EmitSoundOnCollide
+  #  sound:
+  #    collection: ToyFall
 
 - type: entity
   parent: PlushieSharkGrey
   id: RMCPlushieSharkGrey
+  name: плюшева сіра акула # Mriya
+  description: Тиха, стримана окула. Любить кататися на сірій хвилі. # Mriya
   suffix: RMC
   components:
   - type: UseDelay
     delay: 5 # Mriya. 120 в оригіналі
-  - type: EmitSoundOnLand
-    sound:
-      collection: ToyFall
-  - type: EmitSoundOnCollide
-    sound:
-      collection: ToyFall
+  #- type: EmitSoundOnLand – Mriya
+  #  sound:
+  #    collection: ToyFall
+  #- type: EmitSoundOnCollide
+  #  sound:
+  #    collection: ToyFall
 
 - type: entity
   parent: PlushieSharkBlue
   id: RMCPlushieSharkBlue
+  name: плюшева блакитна акула # Mriya
+  description: Велика і безпечна, якщо ви хочете відкрити для себе світ під поверхнею океану. # Mriya
   suffix: RMC
   components:
   - type: UseDelay
     delay: 5 # Mriya. 120 в оригіналі
-  - type: EmitSoundOnLand
-    sound:
-      collection: ToyFall
-  - type: EmitSoundOnCollide
-    sound:
-      collection: ToyFall
+  #- type: EmitSoundOnLand – Mriya
+  #  sound:
+  #    collection: ToyFall
+  #- type: EmitSoundOnCollide
+  #  sound:
+  #    collection: ToyFall
 
 - type: entity
   parent: PlushieSharkPink
   id: RMCPlushieSharkPink
+  name: плюшева рожева акула # Mriya
+  description: Хе-хе, окула :) # Mriya
   suffix: RMC
   components:
   - type: UseDelay
     delay: 5 # Mriya. 120 в оригіналі
-  - type: EmitSoundOnLand
-    sound:
-      collection: ToyFall
-  - type: EmitSoundOnCollide
-    sound:
-      collection: ToyFall
+  #- type: EmitSoundOnLand – Mriya
+  #  sound:
+  #    collection: ToyFall
+  #- type: EmitSoundOnCollide
+  #  sound:
+  #    collection: ToyFall
 
 - type: entity
   parent: RMCPlushieSharkBlue
   id: RMCShorkMedicalOfficer
   name: плюшка акулячого лікаря
-  description: Акулячий лікар здивована, що далеко не в перше бачить тебе на хірургійному столі за час цієї операції. Ти пробував бути обережніше?
+  description: Акулячий лікар здивована, що далеко не в перше бачить тебе на хірургічному столі за час цієї операції. Ти пробував бути обережніше?
   suffix: RMC
   components:
   - type: Sprite
@@ -102,7 +110,7 @@
 - type: entity
   parent: CMPlushieBase
   id: CMPlushieFarwa
-  name: плюшева Фарва 
+  name: плюшева Фарва
   description: Плюшева іграшка Фарва. Вона м'якенька й гарненька!
   components:
   - type: Sprite
