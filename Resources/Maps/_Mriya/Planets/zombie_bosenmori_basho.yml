@@ -165371,7 +165371,7 @@ entities:
   - uid: 165648
     components:
     - type: MetaData
-      name: LZ3
+      name: "ПЗ №3"
     - type: Transform
       parent: 1
       pos: -39.5,91.5
@@ -165380,13 +165380,12 @@ entities:
   - uid: 165649
     components:
     - type: MetaData
-      name: LZ3
+      name: "ПЗ №3"
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: -39.5,91.5
     - type: DropshipDestination
-      forceOnForceFaction: opfor
       canBePrimary: False
 - proto: Ash
   entities:
@@ -168319,7 +168318,7 @@ entities:
     - type: Transform
       pos: -38.5,-4.5
       parent: 1
-- proto: MRShutterHybrisaZombie
+- proto: MMCShutterHybrisaZombie
   entities:
   - uid: 200428
     components:

@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCPouchFuelTank
   id: MMCPouchFuelTankZombieFilled
-  suffix: Filled, Flamer
+  suffix: Мрія. Зомбі. Заповнено,  Вогнемет
   components:
   - type: StorageFill
     contents:
@@ -11,7 +11,7 @@
 - type: entity
   parent: RMCPouchMagazineLarge
   id: MMCPouchMagazineLargeM54CFilled
-  suffix: Filled, M54C
+  suffix: Мрія. Зомбі. Заповнено,  М54С
   components:
   - type: StorageFill
     contents:
@@ -21,7 +21,7 @@
 - type: entity
   parent: RMCPouchMagazineLarge
   id: MMCPouchMagazineLargeNailgunFilled
-  suffix: Filled, Nailgun
+  suffix: Мрія. Зомбі. Заповнено,  Цвяхомет
   components:
   - type: StorageFill
     contents:
@@ -31,7 +31,7 @@
 - type: entity
   parent: RMCBeltPMC
   id: MMCBeltPMCMAR40Filled
-  suffix: Filled, MAR40
+  suffix: Мрія. Зомбі. Заповнено,  МАР-40
   components:
   - type: StorageFill
     contents:
@@ -41,7 +41,7 @@
 - type: entity
   parent: RMCPouchMagazineLargePMC
   id: MMCPouchMagazineLargePMCMAR40Filled
-  suffix: Filled, MAR40
+  suffix: Мрія. Зомбі. Заповнено,  МАР-40
   components:
   - type: StorageFill
     contents:
@@ -51,7 +51,7 @@
 - type: entity
   parent: RMCPouchMagazineLargePMC
   id: MMCPouchMagazineLargePMCSMGFilled
-  suffix: Filled, MP5
+  suffix: Мрія. Зомбі. Заповнено,  МП-5
   components:
   - type: StorageFill
     contents:
@@ -61,7 +61,7 @@
 - type: entity
   parent: RMCPouchPistol
   id: MMCPouchPistolMK45Filled
-  suffix: Filled, MK45
+  suffix: Мрія. Зомбі. Заповнено,  МК-45
   components:
   - type: CMItemSlots
     startingItem: RMCWeaponPistolMK45
@@ -69,7 +69,7 @@
 - type: entity
   parent: RMCPouchMagazineLarge
   id: MMCPouchMagazineLargeSniperMixedFilled
-  suffix: Filled, M96S Mixed
+  suffix: Мрія. Зомбі. Заповнено,  М96С змішане
   components:
   - type: StorageFill
     contents:
@@ -81,7 +81,7 @@
 - type: entity
   parent: RMCPouchMagazineLarge
   id: MMCPouchMagazineLargeSniperFilled
-  suffix: Filled, M96S
+  suffix: Мрія. Зомбі. Заповнено,  М96С
   components:
   - type: StorageFill
     contents:
@@ -91,7 +91,7 @@
 - type: entity
   parent: CMBeltMarine
   id: MMCBeltMarineLMGFilled
-  suffix: Filled, MAR50
+  suffix: Мрія. Зомбі. Заповнено,  МАР-50
   components:
   - type: StorageFill
     contents:
@@ -101,7 +101,7 @@
 - type: entity
   parent: RMCPouchMagazine
   id: MMCPouchMagazineLMGFilled
-  suffix: Filled, MAR50
+  suffix: Мрія. Зомбі. Заповнено,  МАР-50
   components:
   - type: StorageFill
     contents:

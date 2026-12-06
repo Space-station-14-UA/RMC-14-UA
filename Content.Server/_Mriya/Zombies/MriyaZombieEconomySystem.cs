@@ -32,18 +32,18 @@ public sealed class MriyaZombieEconomySystem : EntitySystem
 
     private static readonly ProtoId<JobPrototype>[] MedicJobs =
     {
-        "MMCZombieMedic",
-        "MMCZombieDoctor",
+        "MRZombieMedic",
+        "MRZombieDoctor",
     };
 
     private static readonly ProtoId<JobPrototype>[] EngineerJobs =
     {
-        "MMCZombieEngineer",
+        "MRZombieEngineer",
     };
 
     private static readonly ProtoId<JobPrototype>[] SpecialAgentJobs =
     {
-        "MMCZombieSpecialAgent",
+        "MRZombieSpecialAgent",
     };
 
     public override void Initialize()

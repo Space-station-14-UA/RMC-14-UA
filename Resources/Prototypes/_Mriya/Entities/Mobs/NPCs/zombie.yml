@@ -2,7 +2,8 @@
   parent: RMCBaseMobSpeciesOrganic
   id: MRZombie
   name: мрець
-  description: Мутоване понівенчене створіння.
+  description: Мутоване понівечене створіння.
+  suffix: Мрія
   components:
   - type: HTN
     rootTask:
@@ -68,7 +69,8 @@
 - type: entity
   parent: MarkerBase
   id: MMCZombieSpawner
-  name: зомбі
+  name: точка появи зомбі
+  suffix: Мрія
   components:
   - type: Sprite
     sprite: _RMC14/Markers/landmarks.rsi

@@ -38,9 +38,10 @@
 
 - type: entity
   parent: MRGunCase
-  id: MRGunCaseMachete
+  id: MRATMCaseMachete
   name: кейс з мачете
   description: Кейс із замовленим мачете та підсумком.
+  suffix: Мрія. Банкомат
   components:
   - type: StorageFill
     contents:
@@ -48,9 +49,10 @@
 
 - type: entity
   parent: MRGunCase
-  id: MRGunCaseFlamer
+  id: MRATMCaseFlamer
   name: кейс з вогнеметом
   description: Кейс із замовленим вогнеметом.
+  suffix: Мрія. Банкомат
   components:
   - type: StorageFill
     contents:
@@ -61,6 +63,7 @@
   id: MRATMCaseM63
   name: кейс ПК М63
   description: Кейс із пістолетом-кулеметом М63 та трьома магазинами.
+  suffix: Мрія. Банкомат
   components:
   - type: Storage
     grid:
@@ -76,6 +79,7 @@
   id: MRATMCaseM4SPR
   name: кейс гвинтівки М4СПГ
   description: Кейс із бойовою гвинтівкою М4СПГ та чотирма магазинами.
+  suffix: Мрія. Банкомат
   components:
   - type: Storage
     grid:
@@ -85,5 +89,3 @@
     - id: WeaponRifleM4SPR
     - id: CMMagazineRifleM4SPR
       amount: 4
-
-

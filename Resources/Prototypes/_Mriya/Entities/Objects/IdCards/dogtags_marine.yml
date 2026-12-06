@@ -2,14 +2,16 @@
   parent: CMIDCardStandardDogtag
   id: MMCIDGHeavyGunnerPVE
   name: Жетони Кулеметника
+  suffix: Мрія. Зомбі
   components:
   - type: PresetIdCard
-    job: MMCZombieHeavyGunner
+    job: MRZombieHeavyGunner
 
 - type: entity
   parent: CMIDCardStandardDogtag
   id: MMCIDGSpecialAgentPVE
   name: Жетони Спеціального Агента
+  suffix: Мрія. Зомбі
   components:
   - type: PresetIdCard
-    job: MMCZombieSpecialAgent
+    job: MRZombieSpecialAgent

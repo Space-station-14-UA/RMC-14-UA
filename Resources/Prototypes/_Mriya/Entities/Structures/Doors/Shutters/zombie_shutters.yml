@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCShutterHybrisa
-  id: MRShutterHybrisaZombie
-  suffix: Зомбі
+  id: MMCShutterHybrisaZombie
+  suffix: Мрія. Зомбі
   components:
   - type: Destructible
     thresholds:
@@ -14,8 +14,8 @@
 
 - type: entity
   parent: RMCShutterHybrisaWindow
-  id: MRShutterHybrisaWindowZombie
-  suffix: Зомбі
+  id: MMCShutterHybrisaWindowZombie
+  suffix: Мрія. Зомбі
   components:
   - type: Destructible
     thresholds:

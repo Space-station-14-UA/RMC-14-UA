@@ -5,7 +5,7 @@
     entries:
     - name: Мачете M2132
       cost: 200
-      case: MRGunCaseMachete
+      case: MRATMCaseMachete
       preview: RMCPouchMacheteFilled
     - name: ПК М63
       cost: 300
@@ -21,7 +21,7 @@
       preview: WeaponRifleM4SPR
     - name: Вогнемет M34
       cost: 500
-      case: MRGunCaseFlamer
+      case: MRATMCaseFlamer
       preview: RMCWeaponFlamer
     - name: Важка гвинтівка ТМГ-88
       cost: 700
