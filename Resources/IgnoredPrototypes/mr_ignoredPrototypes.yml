@@ -1,0 +1,24 @@
+# А нахіба нам ці мапи
+## Ванільні
+- /Prototypes/Maps/amber.yml
+- /Prototypes/Maps/arenas.yml
+- /Prototypes/Maps/bagel.yml
+- /Prototypes/Maps/box.yml
+- /Prototypes/Maps/centcomm.yml
+- /Prototypes/Maps/debug.yml
+- /Prototypes/Maps/elkridge.yml
+- /Prototypes/Maps/exo.yml
+- /Prototypes/Maps/fland.yml
+- /Prototypes/Maps/marathon.yml
+- /Prototypes/Maps/oasis.yml
+- /Prototypes/Maps/packed.yml
+- /Prototypes/Maps/plasma.yml
+- /Prototypes/Maps/reach.yml
+- /Prototypes/Maps/relic.yml
+- /Prototypes/Maps/saltern.yml
+## РМСні
+- /Prototypes/_RMC14/Maps/almayer.yml # Проп
+- /Prototypes/_RMC14/Maps/savannah.yml # У нас власна
+- /Prototypes/_RMC14/Maps/PVE/ssv_deyneka.yml # У нас власна (Наполеон)
+- /Prototypes/_RMC14/Maps/PVE/hms_pratchett.yml # У нас власна (Гладіус)
+- /Prototypes/_RMC14/Maps/PVE/weya_haurchefant.yml # У нас власна (Епсілон)
