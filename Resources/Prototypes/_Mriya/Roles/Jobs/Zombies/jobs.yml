@@ -478,37 +478,37 @@
 
 # Трекери часу
 - type: playTimeTracker
-  id: MMCJobZombieRifleman
+  id: MRJobZombieRifleman
 
 - type: playTimeTracker
-  id: MMCJobZombieMedic
+  id: MRJobZombieMedic
 
 - type: playTimeTracker
-  id: MMCJobZombieEngineer
+  id: MRJobZombieEngineer
 
 - type: playTimeTracker
-  id: MMCJobZombieChef
+  id: MRJobZombieChef
 
 - type: playTimeTracker
-  id: MMCJobZombieCourier
+  id: MRJobZombieCourier
 
 - type: playTimeTracker
-  id: MMCJobZombieSpecialAgent
+  id: MRJobZombieSpecialAgent
 
 - type: playTimeTracker
-  id: MMCJobZombieDoctor
+  id: MRJobZombieDoctor
 
 - type: playTimeTracker
-  id: MMCJobZombiePoliceOfficer
+  id: MRJobZombiePoliceOfficer
 
 - type: playTimeTracker
-  id: MMCJobZombieSniper
+  id: MRJobZombieSniper
 
 - type: playTimeTracker
-  id: MMCJobZombieHeavyGunner
+  id: MRJobZombieHeavyGunner
 
 - type: playTimeTracker
-  id: MMCJobZombieChaplain
+  id: MRJobZombieChaplain
 
 # Точки спавну
 - type: entity
