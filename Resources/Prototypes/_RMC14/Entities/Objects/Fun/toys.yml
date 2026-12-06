@@ -264,7 +264,21 @@
   description: гнарп-гнарп.
   components:
   - type: Sprite
+    sprite: _Mriya/Objects/Fun/gnarp.rsi # Mriya. Потужніша версія з СМів
     state: gnarp
+  # Mriya start
+  - type: EmitSoundOnUse
+    sound: &PlushieGnarpSound
+      path: /Audio/_Mriya/Items/Toys/gnarp.ogg
+  - type: EmitSoundOnLand
+    sound: *PlushieGnarpSound
+  - type: EmitSoundOnActivate
+    sound: *PlushieGnarpSound
+  - type: EmitSoundOnTrigger
+    sound: *PlushieGnarpSound
+  - type: MeleeWeapon
+    soundHit: *PlushieGnarpSound
+  # Mriya end
 
 - type: entity
   parent: RMCPlushieGnarpGnarp
@@ -274,7 +288,20 @@
   description: гнарп-гнарп.
   components:
   - type: Sprite
+    sprite: _Mriya/Objects/Fun/gnarp.rsi # Mriya. Потужніша версія з СМів
     state: gnarp_alt
+  # Mriya start
+  - type: EmitSoundOnUse
+    sound: *PlushieGnarpSound
+  - type: EmitSoundOnLand
+    sound: *PlushieGnarpSound
+  - type: EmitSoundOnActivate
+    sound: *PlushieGnarpSound
+  - type: EmitSoundOnTrigger
+    sound: *PlushieGnarpSound
+  - type: MeleeWeapon
+    soundHit: *PlushieGnarpSound
+  # Mriya end
 
 - type: entity
   parent: RMCPlushieBaseAdmin
