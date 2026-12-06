@@ -32,6 +32,9 @@
         - MRFlareBox
       whitelist: null
       count: 3
+  - type: HeldSpeedModifier
+    walkModifier: 0.600
+    sprintModifier: 0.600
   - type: RemoveComponents
     components:
       - type: ClothingSpeedModifier

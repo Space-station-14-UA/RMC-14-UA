@@ -1,4 +1,30 @@
-- files: ["moth_flap.ogg"] 
+- files: ["moth_flap.ogg"]
   license: "CC0-1.0"
   copyright: "Перенесено з Губа (https://github.com/Goob-Station/Goob-Station/pull/1117). Taken from https://freesound.org/people/Godowan/sounds/240476/"
   source: "https://freesound.org/people/Godowan/sounds/240476/"
+
+- files: ["moth_cough.ogg"]
+  license: "CC-BY-NC-4.0"
+  copyright: "Перенесено з Старлайта (https://github.com/ss14Starlight/space-station-14). Recorded by elim Guerrero Ruz on iNaturalist.org, modified by Squamatic (Github) and honeyed-lemons (Github)."
+  source: "https://www.inaturalist.org/observations/99285950"
+
+- files: ["moth_cry.ogg"]
+  license: "CC-BY-NC-4.0"
+  copyright: "Перенесено з Старлайта (https://github.com/ss14Starlight/space-station-14). Recorded by Tobias Gratzer on iNaturalist.org, modified by Entings (Github) and honeyed-lemons (Github)."
+  source: "https://www.inaturalist.org/observations/246194812"
+
+- files: ["moth_gasp.ogg"]
+  license: "CC-BY-NC-4.0"
+  copyright: "Перенесено з Старлайта (https://github.com/ss14Starlight/space-station-14). Recorded by Shumik A on iNaturalist.org; modified by Squamatic (Github) and honeyed-lemons (Github)."
+  source: "https://www.inaturalist.org/observations/244114635"
+
+- files: ["moth_sigh.ogg"]
+  license: "CC-BY-NC-4.0"
+  copyright: "Перенесено з Старлайта (https://github.com/ss14Starlight/space-station-14). Recorded by Brad Walker on iNaturalist.org, modified by Squamatic (Github) and honeyed-lemons (Github)."
+  source: "https://www.inaturalist.org/observations/64873292"
+
+- files: ["moth_yawn.ogg"]
+  license: "CC-BY-NC-4.0"
+  copyright: "Перенесено з Старлайта (https://github.com/ss14Starlight/space-station-14). Recorded by Jonathan Fréchette on iNaturalist.org, modified by Squamatic (Github) and honeyed-lemons (Github)."
+  source: "https://www.inaturalist.org/observations/32944727"
+
