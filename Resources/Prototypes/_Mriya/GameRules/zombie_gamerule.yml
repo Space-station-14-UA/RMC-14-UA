@@ -6,3 +6,8 @@
   - type: GameRule
     minPlayers: 1 # Тимчасово
   - type: MriyaZombieOutbreakRule
+  - type: MriyaPlanetOnlyRule
+    disableShipMap: true
+    planetMap: /Maps/_Mriya/Planets/zombie_bosenmori_basho.yml
+    stationPrototype: MRZombieOutbreakStation
+    stationName: Колонія Бошенморі Башо

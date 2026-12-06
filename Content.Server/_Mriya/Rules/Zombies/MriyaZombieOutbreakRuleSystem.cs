@@ -2,7 +2,9 @@ using System.Linq;
 using System.Numerics;
 using Content.Server._Mriya.Zombies;
 using Content.Server._RMC14.GameStates;
+using Content.Server._Mriya.Rules.PlanetOnly;
 using Content.Server.GameTicking;
+using Content.Server.GameTicking.Events;
 using Content.Server.GameTicking.Rules;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Server.RoundEnd;
@@ -29,12 +31,9 @@ namespace Content.Server._Mriya.Rules.Zombies;
 public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOutbreakRuleComponent>
 {
     [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly RoundEndSystem _roundEnd = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
     [Dependency] private readonly StationJobsSystem _stationJobs = default!;
-    [Dependency] private readonly StationSystem _station = default!;
     [Dependency] private readonly MriyaDayNightCycleSystem _dayNight = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
@@ -44,31 +43,35 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
 
     private const string ToriiPrototypeId = "RMCTorii";
 
-    private static readonly ResPath OutbreakMap = new("/Maps/_Mriya/Planets/zombie_bosenmori_basho.yml");
-
-    protected override void Started(EntityUid uid, MriyaZombieOutbreakRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    public override void Initialize()
     {
-        base.Started(uid, component, gameRule, args);
+        base.Initialize();
 
-        if (!_mapLoader.TryLoadMap(OutbreakMap, out var map, out var grids) || grids.Count == 0)
+        SubscribeLocalEvent<RoundStartingEvent>(OnRoundStarting);
+    }
+
+    private void OnRoundStarting(RoundStartingEvent ev)
+    {
+        var query = EntityQueryEnumerator<MriyaZombieOutbreakRuleComponent>();
+        while (query.MoveNext(out var uid, out var component))
+        {
+            SetupOutbreak(uid, component);
+            return;
+        }
+    }
+
+    private void SetupOutbreak(EntityUid uid, MriyaZombieOutbreakRuleComponent component)
+    {
+        if (!TryComp(uid, out MriyaPlanetOnlyRuleComponent? planetOnly) ||
+            planetOnly.PlanetGrid is not { } planetGrid ||
+            planetOnly.PlanetStation is not { } station)
         {
             Log.Error("При завантаженні мапи спалаху відбулася помилка. Завершення раунду.");
             _roundEnd.EndRound();
             return;
         }
 
-        EnsureComp<RMCPlanetComponent>(map.Value);
-        EnsureComp<TacticalMapComponent>(map.Value);
-
-        _mapSystem.InitializeMap(map.Value.Comp.MapId);
-
-        var planetGrid = grids.First().Owner;
         component.PlanetGrid = planetGrid;
-
-        var station = _station.InitializeNewStation(
-            new StationConfig { StationPrototype = "MRZombieOutbreakStation" },
-            new[] { planetGrid },
-            "Колонія Бошенморі Башо");
         component.Station = station;
 
         var jobs = EnsureComp<StationJobsComponent>(station);
