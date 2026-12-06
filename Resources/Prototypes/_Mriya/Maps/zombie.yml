@@ -6,3 +6,16 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Transform
+  - type: StationJobs
+    availableJobs:
+      MRZombieRifleman: [-1, -1]
+      MRZombieMedic: [3, 3]
+      MRZombieDoctor: [2, 2]
+      MRZombieEngineer: [3, 3]
+      MRZombieChef: [2, 2]
+      MRZombieCourier: [3, 3]
+      MRZombiePoliceOfficer: [2, 2]
+      MRZombieSpecialAgent: [1, 1]
+      MRZombieSniper: [2, 2]
+      MRZombieHeavyGunner: [1, 1]
+      MRZombieChaplain: [1, 1]
