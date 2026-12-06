@@ -25,9 +25,9 @@
     soundsId: MRMothBodyEmotes
   - type: Vocal
     sounds:
-      Male: UnisexMoth
-      Female: UnisexMoth
-      Unsexed: UnisexMoth
+      Male: MRMaleMoth
+      Female: MRFemaleMoth
+      Unsexed: MRMaleMoth
   - type: Inventory
     templateId: MRmothroach
   - type: UserIFF
