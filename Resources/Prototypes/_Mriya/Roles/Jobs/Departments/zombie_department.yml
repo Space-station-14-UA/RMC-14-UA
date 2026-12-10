@@ -1,0 +1,20 @@
+- type: department
+  parent: CMDepartmentBase
+  id: MRZombieColonists
+  name: mriya-department-zombie-colonists
+  description: mriya-department-zombie-colonists-description
+  color: "#C38312"
+  roles:
+  - MRZombieRifleman
+  - MRZombieMedic
+  - MRZombieDoctor
+  - MRZombieEngineer
+  - MRZombieChef
+  - MRZombieCourier
+  - MRZombieSpecialAgent
+  - MRZombiePoliceOfficer
+  - MRZombieSniper
+  - MRZombieHeavyGunner
+  - MRZombieChaplain
+  departmentRadio: null
+  headOfDepartment: null
