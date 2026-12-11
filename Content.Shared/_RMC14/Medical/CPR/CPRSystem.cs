@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._Mriya.Medical.CPR; // Mriya. Маркер СЛР
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared._RMC14.Medical.Unrevivable;
@@ -111,13 +112,18 @@ public sealed class CPRSystem : EntitySystem
         var heal = -FixedPoint2.Min(damage, HealAmount);
         var healSpecifier = new DamageSpecifier();
         healSpecifier.DamageDict.Add(HealType, heal);
-        _damageable.TryChangeDamage(target, healSpecifier, true);
-
+        // Mriya start. Трекер овнера СЛР
+        AddComp<CPRHealInProgressComponent>(target);
+        _damageable.TryChangeDamage(target, healSpecifier, true, origin: performer);
+        RemComp<CPRHealInProgressComponent>(target);
+        // Mriya end
         var received = EnsureComp<CPRReceivedComponent>(target);
         received.Last = _timing.CurTime;
 
         if (_net.IsClient)
             return;
+
+        RaiseLocalEvent(new Content.Shared._Mriya.RoundEnd.PlayerPerformedCprEvent(performer, target)); // Mriya. Окремий івент СЛР
 
         var selfPopup = Loc.GetString("cm-cpr-self-perform", ("target", target), ("seconds", (int)CPRCooldownSeconds.TotalSeconds));
         _popups.PopupEntity(selfPopup, target, performer, PopupType.Medium);

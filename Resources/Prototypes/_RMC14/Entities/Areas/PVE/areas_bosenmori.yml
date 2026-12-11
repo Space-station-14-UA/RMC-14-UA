@@ -43,6 +43,17 @@
   - type: Sprite
     state: noop
   - type: Area
+  # Mriya start. Корегування зон
+    CAS: true
+    fulton: true
+    mortarPlacement: true
+    mortarFire: true
+    lasing: true
+    medevac: true
+    paradropping: true
+    OB: true
+    supplyDrop: true
+  # Mriya end
     landingZone: true
     minimapColor: '#EBE5E5E3'
     linkedLz: dropship_lz1
@@ -178,6 +189,18 @@
   components:
   - type: Sprite
     state: red
+  # Mriya start. Корегування зон
+  - type: Area
+    CAS: true
+    fulton: true
+    mortarPlacement: true
+    mortarFire: true
+    lasing: true
+    medevac: true
+    paradropping: false
+    OB: true
+    supplyDrop: true
+  # Mriya end
 
 - type: entity
   parent: RMCAreaBosenmoriBasho
@@ -219,6 +242,17 @@
   - type: Sprite
     state: west
   - type: Area
+  # Mriya start. Корегування зон
+    CAS: true
+    fulton: true
+    mortarPlacement: true
+    mortarFire: true
+    lasing: true
+    medevac: true
+    paradropping: true
+    OB: true
+    supplyDrop: true
+  # Mriya end
     linkedLz: dropship_lz2
 
 - type: entity
@@ -229,6 +263,17 @@
   - type: Sprite
     state: west
   - type: Area
+  # Mriya start. Корегування зон
+    CAS: true
+    fulton: true
+    mortarPlacement: true
+    mortarFire: true
+    lasing: true
+    medevac: true
+    paradropping: true
+    OB: true
+    supplyDrop: true
+  # Mriya end
     linkedLz: dropship_lz2, dropship_lz1
 
 - type: entity
@@ -249,6 +294,17 @@
   - type: Sprite
     state: southwest
   - type: Area
+  # Mriya start. Корегування зон
+    CAS: true
+    fulton: true
+    mortarPlacement: true
+    mortarFire: true
+    lasing: true
+    medevac: true
+    paradropping: true
+    OB: true
+    supplyDrop: true
+  # Mriya end
     linkedLz: dropship_lz2
 
 - type: entity
@@ -259,6 +315,17 @@
   - type: Sprite
     state: southeast
   - type: Area
+  # Mriya start. Корегування зон
+    CAS: true
+    fulton: true
+    mortarPlacement: true
+    mortarFire: true
+    lasing: true
+    medevac: true
+    paradropping: true
+    OB: true
+    supplyDrop: true
+  # Mriya end
     linkedLz: dropship_lz1
 
 - type: entity
@@ -269,6 +336,17 @@
   - type: Sprite
     state: east
   - type: Area
+  # Mriya start. Корегування зон
+    CAS: true
+    fulton: true
+    mortarPlacement: true
+    mortarFire: true
+    lasing: true
+    medevac: true
+    paradropping: true
+    OB: true
+    supplyDrop: true
+  # Mriya end
     linkedLz: dropship_lz1
 
 - type: entity
@@ -279,6 +357,17 @@
   - type: Sprite
     state: north
   - type: Area
+  # Mriya start. Корегування зон
+    CAS: true
+    fulton: true
+    mortarPlacement: true
+    mortarFire: true
+    lasing: true
+    medevac: true
+    paradropping: true
+    OB: true
+    supplyDrop: true
+  # Mriya end
     linkedLz: dropship_lz2
 
 - type: entity
