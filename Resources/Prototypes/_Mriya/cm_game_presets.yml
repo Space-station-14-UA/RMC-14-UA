@@ -59,3 +59,15 @@
   - MRContactRule
   - MRContactDistress
   - MRRespawnRule
+
+# Зроблено Roct, як окремий режим ПВЕ-типу тавер дефенс проти зомбі. Активний
+- type: gamePreset
+  id: MRZombieOutbreak
+  alias:
+  - zombieoutbreak
+  name: mriya-zombie-outbreak-title
+  description: mriya-zombie-outbreak-description
+  showInVote: true
+  minPlayers: 1 # Тимчасово
+  rules:
+  - MRZombieOutbreak

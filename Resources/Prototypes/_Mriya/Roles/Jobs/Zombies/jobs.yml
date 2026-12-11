@@ -1,0 +1,622 @@
+# Ролі
+- type: job
+  parent: CMRifleman
+  id: MRZombieRifleman
+  name: Стрілець
+  description: Боєць КМПОН. Тримайте стрій і цільте в голову.
+  playTimeTracker: MRJobZombieRifleman
+  startingGear: MRGearZombieRifleman
+  icon: "RMCJobIconRifleman"
+  joinNotifyCrew: false
+  requirements: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Skills
+      skills:
+        RMCSkillEndurance: 1
+        RMCSkillFirearms: 1
+        RMCSkillMedical: 1
+    - type: SquadArmorWearer
+    - type: JobPrefix
+      prefix: cm-job-prefix-rifleman
+    - type: TacticalMapIcon
+      icon:
+        sprite: /Textures/_RMC14/Interface/map_blips.rsi
+        state: private
+
+- type: job
+  parent: CMHospitalCorpsman
+  id: MRZombieMedic
+  name: Бойовий медик
+  description: Медик КМПОН. Латай своїх, поки вони ще теплі.
+  playTimeTracker: MRJobZombieMedic
+  startingGear: MRGearZombieMedic
+  icon: "CMJobIconHospitalCorpsman"
+  joinNotifyCrew: false
+  requirements: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Skills
+      skills:
+        RMCSkillEndurance: 1
+        RMCSkillFirearms: 1
+        RMCSkillMedical: 2
+        RMCSkillSurgery: 1
+    - type: SquadArmorWearer
+
+- type: job
+  parent: CMSurvivor
+  id: MRZombieEngineer
+  name: Інженер
+  description: Колоніальний інженер. Турель, цвяхомет і жодного плану.
+  playTimeTracker: MRJobZombieEngineer
+  startingGear: MRGearZombieEngineer
+  icon: "RMCJobIconGenericColonistEngi"
+  joinNotifyCrew: false
+  requirements: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Skills
+      skills:
+        RMCSkillEndurance: 1
+        RMCSkillFirearms: 1
+        RMCSkillMedical: 1
+        RMCSkillConstruction: 1
+        RMCSkillEngineer: 2
+    - type: NpcFactionMember
+      factions:
+      - Civilian
+    - type: RMCSurvivor
+    - type: RMCAllowSuitStorage
+
+- type: job
+  parent: CMSurvivor
+  id: MRZombieChef
+  name: Кухар
+  description: Кухар колонії. Сьогодні схоже в меню ви.
+  playTimeTracker: MRJobZombieChef
+  startingGear: MRGearZombieChef
+  icon: "RMCJobIconGenericColonist"
+  joinNotifyCrew: false
+  requirements: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Skills
+      skills:
+        RMCSkillEndurance: 1
+        RMCSkillFirearms: 1
+        RMCSkillMedical: 1
+    - type: NpcFactionMember
+      factions:
+      - Civilian
+    - type: RMCSurvivor
+    - type: RMCAllowSuitStorage
+
+- type: job
+  parent: CMSurvivor
+  id: MRZombieCourier
+  name: Кур'єр піци
+  description: Доставка «Піца-Галаксі». Замовлення гаряче... ви поки що теж.
+  playTimeTracker: MRJobZombieCourier
+  startingGear: MRGearZombieCourier
+  icon: "RMCJobIconGenericColonist"
+  joinNotifyCrew: false
+  requirements: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Skills
+      skills:
+        RMCSkillEndurance: 1
+        RMCSkillFirearms: 1
+        RMCSkillMedical: 1
+    - type: NpcFactionMember
+      factions:
+      - Civilian
+    - type: RMCSurvivor
+    - type: RMCAllowSuitStorage
+
+- type: job
+  parent: CMSurvivor
+  id: MRZombieSpecialAgent
+  name: Спеціальний агент
+  description: Колоніальний спецагент. Холоднокровність і пачка цигарок - усе, що потрібно, щоб пережити ніч.
+  playTimeTracker: MRJobZombieSpecialAgent
+  startingGear: MRGearZombieSpecialAgent
+  icon: "RMCJobIconGenericColonistMP"
+  joinNotifyCrew: false
+  requirements: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Skills
+      skills:
+        RMCSkillCqc: 2
+        RMCSkillEndurance: 1
+        RMCSkillFirearms: 3
+        RMCSkillMedical: 1
+        RMCSkillPolice: 2
+    - type: NpcFactionMember
+      factions:
+      - Civilian
+    - type: RMCSurvivor
+    - type: RMCAllowSuitStorage
+
+- type: job
+  parent: CMSurvivor
+  id: MRZombieDoctor
+  name: Лікар
+  description: Лікар колонії. Латайте поранених, поки вони ще не приєдналися до натовпу.
+  playTimeTracker: MRJobZombieDoctor
+  startingGear: MRGearZombieDoctor
+  icon: "RMCJobIconGenericColonistDoctor"
+  joinNotifyCrew: false
+  requirements: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Skills
+      skills:
+        RMCSkillEndurance: 1
+        RMCSkillFirearms: 1
+        RMCSkillMedical: 2
+        RMCSkillSurgery: 1
+    - type: NpcFactionMember
+      factions:
+      - Civilian
+    - type: RMCSurvivor
+    - type: RMCAllowSuitStorage
+
+- type: job
+  parent: CMSurvivor
+  id: MRZombiePoliceOfficer
+  name: Офіцер поліції
+  description: Офіцер колоніальної поліції. Підтримуйте порядок навіть тоді, коли порядок помер і почав кусатися.
+  playTimeTracker: MRJobZombiePoliceOfficer
+  startingGear: MRGearZombiePoliceOfficer
+  icon: "RMCJobIconTSEPAConstable"
+  joinNotifyCrew: false
+  requirements: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Skills
+      skills:
+        RMCSkillCqc: 1
+        RMCSkillEndurance: 1
+        RMCSkillFirearms: 1
+        RMCSkillMedical: 1
+        RMCSkillPolice: 2
+    - type: NpcFactionMember
+      factions:
+      - Civilian
+    - type: RMCSurvivor
+    - type: RMCAllowSuitStorage
+
+- type: job
+  parent: CMRifleman
+  id: MRZombieSniper
+  name: Снайпер
+  description: Снайпер КМПОН. Один постріл - один мертвий зомбі... Зачекайте...
+  playTimeTracker: MRJobZombieSniper
+  startingGear: MRGearZombieSniper
+  icon: "CMJobIconWeaponsSpecialist"
+  joinNotifyCrew: false
+  requirements: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Skills
+      skills:
+        RMCSkillCqc: 1
+        RMCSkillEndurance: 1
+        RMCSkillFirearms: 2
+        RMCSkillMedical: 1
+        RMCSkillSpecialistWeapons: 1
+    - type: SquadArmorWearer
+    - type: SniperWhitelist
+    - type: JobPrefix
+      prefix: cm-job-prefix-rifleman
+    - type: TacticalMapIcon
+      icon:
+        sprite: /Textures/_RMC14/Interface/map_blips.rsi
+        state: spec
+
+- type: job
+  parent: CMRifleman
+  id: MRZombieHeavyGunner
+  name: Кулеметник
+  description: Кулеметник КМПОН. Тримайте кулемет гарячим, а натовп - подалі.
+  playTimeTracker: MRJobZombieHeavyGunner
+  startingGear: MRGearZombieHeavyGunner
+  icon: "CMJobIconSmartGunOperator"
+  joinNotifyCrew: false
+  requirements: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Skills
+      skills:
+        RMCSkillEndurance: 2
+        RMCSkillFirearms: 2
+        RMCSkillMedical: 1
+        RMCSkillSpecialistWeapons: 1
+    - type: SquadArmorWearer
+    - type: SniperWhitelist
+    - type: JobPrefix
+      prefix: cm-job-prefix-rifleman
+    - type: TacticalMapIcon
+      icon:
+        sprite: /Textures/_RMC14/Interface/map_blips.rsi
+        state: spec
+
+- type: job
+  parent: CMSurvivor
+  id: MRZombieChaplain
+  name: Капелан
+  description: Бог приймає усіх. Але іноді потрібно зробити повернення.
+  playTimeTracker: MRJobZombieChaplain
+  startingGear: MRGearZombieChaplain
+  icon: "RMCJobIconGenericColonist"
+  joinNotifyCrew: false
+  requirements: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Skills
+      skills:
+        RMCSkillEndurance: 1
+        RMCSkillFirearms: 1
+        RMCSkillMedical: 1
+    - type: NpcFactionMember
+      factions:
+      - Civilian
+    - type: RMCSurvivor
+    - type: RMCAllowSuitStorage
+
+# Спорядження
+- type: startingGear
+  id: MRGearZombieRifleman
+  equipment:
+    jumpsuit: JumpsuitMarine
+    shoes: CMBootsBlackFilled
+    head: ArmorHelmetM10
+    outerClothing: RMCArmorM3LightCarrier
+    gloves: CMHandsBlackMarine
+    id: CMDogtagRifleman
+    ears: CMHeadsetAlpha
+    belt: RMCBeltMarineMK2
+    pocket1: MMCPouchMagazineLargeM54CFilled
+    pocket2: RMCPouchFirstAidERTFill
+    back: CMBackpackMarine
+  inhand:
+  - RMCWeaponRifleM54CFilled
+
+- type: startingGear
+  id: MRGearZombieMedic
+  equipment:
+    jumpsuit: JumpsuitMarine
+    shoes: CMBootsBlackFilled
+    head: ArmorHelmetM10
+    outerClothing: RMCArmorM3LightCarrier
+    gloves: CMHandsBlackMarine
+    id: CMDogtagHospitalCorpsman
+    ears: CMHeadsetAlpha
+    eyes: RMCGlassesMedicalHUDGlasses
+    belt: RMCBeltMedicBagERTFilled
+    pocket1: MMCPouchMagazineLargeM54CFilled
+    pocket2: RMCPouchFirstAidERTFill
+    back: CMBackpackMarineMedic
+  inhand:
+  - RMCWeaponRifleM54CFilled
+
+- type: startingGear
+  id: MRGearZombieEngineer
+  equipment:
+    jumpsuit: RMCJumpsuitVeteranPMCEngineer
+    shoes: CMBootsBlack
+    head: RMCHardHat
+    eyes: RMCWeldingGoggles
+    gloves: CMHandsBrown
+    id: CMIDCardColonist
+    belt: CMBeltUtilityFilled
+    pocket1: MMCPouchMagazineLargeNailgunFilled
+    pocket2: RMCFlashlight
+    back: CMBackpackEngineer
+  inhand:
+  - WeaponNailgun
+  storage:
+    back:
+    - RMCMagazineSMGNailgun
+    - RMCMagazineSMGNailgun
+    - RMCMagazineSMGNailgun
+    - RMCMagazineSMGNailgun
+    - RMCSentry
+    - RMCSentryLaptop
+
+- type: startingGear
+  id: MRGearZombieChef
+  equipment:
+    jumpsuit: CMJumpsuitMessTech
+    outerClothing: CMCoatMessTech
+    head: ClothingHeadHatChef
+    shoes: RMCShoesBlack
+    id: CMIDCardColonist
+    pocket1: MMCPouchFuelTankZombieFilled
+    pocket2: RMCFlashlight
+    back: CMBackpack
+  inhand:
+  - RMCWeaponFlamer
+  storage:
+    back:
+    - RMCTankFlamer
+    - RMCKitchenKnifeButcher
+
+- type: startingGear
+  id: MRGearZombieCourier
+  equipment:
+    jumpsuit: RMCJumpsuitPizzaGalaxy
+    outerClothing: RMCDailyGrindApron
+    head: RMCHeadCapTruckerRed
+    shoes: RMCShoesWeYaStompers
+    id: CMIDCardColonist
+    pocket1: MMCPouchFuelTankZombieFilled
+    pocket2: RMCFlashlight
+    back: CMSatchel
+  inhand:
+  - RMCWeaponFlamer
+  storage:
+    back:
+    - RMCTankFlamer
+    - RMCFoodPizzaMargheritaFull
+    - RMCFoodPizzaMeatFull
+
+- type: startingGear
+  id: MRGearZombieSpecialAgent
+  equipment:
+    jumpsuit: RMCSwatCMBUniform
+    shoes: CMBootsBlack
+    gloves: RMCHandsCombat
+    eyes: CMGlassesM42ScoutSight
+    ears: RMCCameraGearPMC
+    outerClothing: RMCArmorVestMP
+    belt: MMCBeltPMCMAR40Filled
+    id: MMCIDGSpecialAgentPVE
+    pocket1: CMCigarettePackLuckySlothsMini
+    pocket2: MMCPouchMagazineLargePMCMAR40Filled
+    back: CMSatchel
+  inhand:
+  - WeaponRifleMAR40
+
+- type: startingGear
+  id: MRGearZombieDoctor
+  equipment:
+    jumpsuit: RMCScrubsLightBlue
+    shoes: CMBootsUrban
+    gloves: CMHandsLatex
+    eyes: RMCGlassesMedicalHUDGlasses
+    outerClothing: RMCLabcoatShortOpened
+    id: CMIDCardColonistDoctor
+    ears: CMHeadsetColony
+    belt: RMCBeltMedicalDefibAnalyzerFilled
+    pocket1: MMCPouchPistolMK45Filled
+    pocket2: CMSurgicalCaseFilled
+    back: CMSatchelMedical
+  storage:
+    back:
+    - RMCStethoscope
+
+- type: startingGear
+  id: MRGearZombiePoliceOfficer
+  equipment:
+    jumpsuit: RMCJumpsuitCivilianSecurity
+    shoes: RMCShoesJackboots
+    head: RMCHeadCapTSEPAPeaked
+    gloves: CMHandsBlackMarine
+    eyes: RMCGlassesHUDSecurity
+    outerClothing: RMCCoatTSEPA
+    id: CMIDCardColonistSecurity
+    ears: CMHeadsetColony
+    belt: CMBeltSecurityMPFilled
+    pocket1: MMCPouchMagazineLargePMCSMGFilled
+    pocket2: CMGlassesSecurity
+  inhand:
+   - RMCWeaponSMGMP5Alt
+
+- type: startingGear
+  id: MRGearZombieSniper
+  equipment:
+    jumpsuit: CMJumpsuitOperations
+    shoes: CMBootsBlack
+    head: RMCHeadBeretAgentIvan
+    outerClothing: RMCArmorM3PVERidged
+    gloves: RMCHandsCombat
+    id: CMDogtagWeaponsSpecialist
+    ears: RMCHeadsetMarineDistress
+    belt: RMCMK80BeltFilled
+    pocket1: MMCPouchMagazineLargeSniperMixedFilled
+    pocket2: MMCPouchMagazineLargeSniperFilled
+  inhand:
+  - CMM96SSniperRifle
+
+- type: startingGear
+  id: MRGearZombieHeavyGunner
+  equipment:
+    jumpsuit: JumpsuitMarine
+    shoes: CMBootsBlack
+    head: CMArmorHelmetM12
+    outerClothing: RMCArmorM3LightPadded
+    gloves: RMCHandsCombat
+    id: MMCIDGHeavyGunnerPVE
+    ears: RMCHeadsetMarineDistress
+    belt: MMCBeltMarineLMGFilled
+    pocket1: RMCPouchFlareFilled
+    pocket2: MMCPouchMagazineLMGFilled
+    back: CMBackpackMarine
+  inhand:
+  - RMCWeaponMar50LMG
+
+- type: startingGear
+  id: MRGearZombieChaplain
+  equipment:
+    jumpsuit: RMCJumpsuitChaplain
+    outerClothing: RMCClothingPriestRobes
+    shoes: RMCShoesLaceup
+    pocket1: RMCHelmetGarbRosary
+    id: CMIDCardColonist
+    belt: CMBeltMarineBuckshot
+    back: CMSatchel
+  inhand:
+  - WeaponShotgunCustomBuilt
+  storage:
+    back:
+    - RMCBible
+
+# Трекери часу
+- type: playTimeTracker
+  id: MRJobZombieRifleman
+
+- type: playTimeTracker
+  id: MRJobZombieMedic
+
+- type: playTimeTracker
+  id: MRJobZombieEngineer
+
+- type: playTimeTracker
+  id: MRJobZombieChef
+
+- type: playTimeTracker
+  id: MRJobZombieCourier
+
+- type: playTimeTracker
+  id: MRJobZombieSpecialAgent
+
+- type: playTimeTracker
+  id: MRJobZombieDoctor
+
+- type: playTimeTracker
+  id: MRJobZombiePoliceOfficer
+
+- type: playTimeTracker
+  id: MRJobZombieSniper
+
+- type: playTimeTracker
+  id: MRJobZombieHeavyGunner
+
+- type: playTimeTracker
+  id: MRJobZombieChaplain
+
+# Точки спавну
+- type: entity
+  parent: CMSpawnPointJobBase
+  id: MMCSpawnRifleman
+  name: точка спавну стрільця
+  components:
+  - type: SpawnPoint
+    job_id: MRZombieRifleman
+  - type: Sprite
+    state: marine_spawn
+
+- type: entity
+  parent: CMSpawnPointJobBase
+  id: MMCSpawnMedic
+  name: точка спавну медика
+  components:
+  - type: SpawnPoint
+    job_id: MRZombieMedic
+  - type: Sprite
+    state: marine_spawn
+
+- type: entity
+  parent: CMSpawnPointJobBase
+  id: MMCSpawnEngineer
+  name: точка спавну інженера
+  components:
+  - type: SpawnPoint
+    job_id: MRZombieEngineer
+  - type: Sprite
+    state: marine_spawn
+
+- type: entity
+  parent: CMSpawnPointJobBase
+  id: MMCSpawnChef
+  name: точка спавну кухаря
+  components:
+  - type: SpawnPoint
+    job_id: MRZombieChef
+  - type: Sprite
+    state: marine_spawn
+
+- type: entity
+  parent: CMSpawnPointJobBase
+  id: MMCSpawnCourier
+  name: точка спавну кур'єра піци
+  components:
+  - type: SpawnPoint
+    job_id: MRZombieCourier
+  - type: Sprite
+    state: marine_spawn
+
+- type: entity
+  parent: CMSpawnPointJobBase
+  id: MMCSpawnSpecialAgent
+  name: точка спавну спеціального агента
+  components:
+  - type: SpawnPoint
+    job_id: MRZombieSpecialAgent
+  - type: Sprite
+    state: marine_spawn
+
+- type: entity
+  parent: CMSpawnPointJobBase
+  id: MMCSpawnDoctor
+  name: точка спавну лікаря
+  components:
+  - type: SpawnPoint
+    job_id: MRZombieDoctor
+  - type: Sprite
+    state: marine_spawn
+
+- type: entity
+  parent: CMSpawnPointJobBase
+  id: MMCSpawnPoliceOfficer
+  name: точка спавну офіцера поліції
+  components:
+  - type: SpawnPoint
+    job_id: MRZombiePoliceOfficer
+  - type: Sprite
+    state: marine_spawn
+
+- type: entity
+  parent: CMSpawnPointJobBase
+  id: MMCSpawnSniper
+  name: точка спавну снайпера
+  components:
+  - type: SpawnPoint
+    job_id: MRZombieSniper
+  - type: Sprite
+    state: marine_spawn
+
+- type: entity
+  parent: CMSpawnPointJobBase
+  id: MMCSpawnHeavyGunner
+  name: точка спавну кулеметника
+  components:
+  - type: SpawnPoint
+    job_id: MRZombieHeavyGunner
+  - type: Sprite
+    state: marine_spawn
+
+- type: entity
+  parent: CMSpawnPointJobBase
+  id: MMCSpawnChaplain
+  name: точка спавну капелана
+  components:
+  - type: SpawnPoint
+    job_id: MRZombieChaplain
+  - type: Sprite
+    state: marine_spawn
