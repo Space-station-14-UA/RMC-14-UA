@@ -21,9 +21,9 @@ public sealed class MRSherpaRiflemanSystem : EntitySystem
             return;
 
         if (args.EquipTarget == args.Equipee)
-            _popup.PopupClient(Loc.GetString("rmc-bulky-backpack-user-unable"), args.Equipee, args.Equipee, PopupType.MediumCaution);
+            _popup.PopupClient(Loc.GetString("mriya-bulky-backpack-user-unable"), args.Equipee, args.Equipee, PopupType.MediumCaution);
         else
-            _popup.PopupEntity(Loc.GetString("rmc-bulky-backpack-target-unable", ("target", args.EquipTarget)), args.Equipee, args.Equipee, PopupType.MediumCaution);
+            _popup.PopupEntity(Loc.GetString("mriya-bulky-backpack-target-unable", ("target", args.EquipTarget)), args.Equipee, args.Equipee, PopupType.MediumCaution);
 
         args.Cancel();
     }

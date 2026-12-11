@@ -15,3 +15,6 @@ MRDefibrillatorCabinet: MMCDefibrillatorCabinet
 MRDefibrillatorCabinetFilled: MMCDefibrillatorCabinetFilled
 MRDefibrillatorCabinetFilledUnlocked: MMCDefibrillatorCabinetFilledUnlocked
 MRDefibrillatorCabinetOpen: MMCDefibrillatorCabinetOpen
+
+# 2026-12-06. Свиня.
+RMCWallGold: MRPamyiatnykSvyni # Подібна стіна є лише на ЛВ, тож це заміна її на свиню

@@ -9,7 +9,7 @@
 - type: entity
   parent: RMCDropshipDoorAftBase
   id: CMNormandyDoorAft
-  name: Вантажний шлюз Нормандії
+  name: вантажний шлюз Нормандії
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Dropships/Airlocks/normandy_cargo.rsi
@@ -33,6 +33,7 @@
 - type: entity
   parent: RMCDropshipCockpitBase
   id: CMNormandyCockpit
+  description: Шлюз, який веде до кабіни пілотів. Його можуть відкрити лише пілоти, лідер загону чи хтось з вищим рівнем доступів. # Mriya
   suffix: Normandy
   components:
   - type: Sprite

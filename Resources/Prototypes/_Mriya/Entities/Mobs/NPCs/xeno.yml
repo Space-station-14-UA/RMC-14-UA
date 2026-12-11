@@ -24,3 +24,4 @@
     blackboard:
         NavSmash: !type:Bool
           true
+  - type: XenoHidden

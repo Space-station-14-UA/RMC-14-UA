@@ -15,7 +15,7 @@
     startARESAnnouncements: true
     doJobSlotScaling: false
     lastMarineEffects: false
- 
+
 - type: entity
   id: MRContactRule
   parent: BaseGameRule
@@ -53,7 +53,7 @@
     planets:
     - MRPlanetChancesContact
     - MRPlanetFiorinaContact
-    - MRPlanetSolaris
+    - MRPlanetSolarisContact
   - type: ContactCleanup
   - type: ContactLoadout
     basePoints: 16

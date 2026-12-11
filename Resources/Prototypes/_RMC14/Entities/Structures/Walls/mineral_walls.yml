@@ -98,6 +98,7 @@
   id: RMCWallGold
   name: gold wall
   description:  A wall with gold plating. Swag!
+  suffix: Мрія. Заміниться на свиню # Mriya. Дивіться mriyamigration.yml
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/gold.rsi

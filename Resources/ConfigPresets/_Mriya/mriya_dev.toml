@@ -15,5 +15,5 @@ boons_live_marine_requirement = 0
 communication_tower_xeno_takeover_minutes = 0
 
 [chat]
-#Безінформаційне повідомлення дня
+# Безінформаційне повідомлення дня
 motd = ""

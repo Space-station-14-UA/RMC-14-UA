@@ -21,11 +21,11 @@
     soundsId: MRMothBodyEmotes
   - type: TypingIndicator
     proto: moth
-  - type: Vocal
+  - type: Vocal # Mriya
     sounds:
-      Male: RMCMaleMoth
-      Female: RMCFemaleMoth
-      Unsexed: RMCMaleMoth
+      Male: MRMaleMoth
+      Female: MRFemaleMoth
+      Unsexed: MRMaleMoth
   - type: DamageVisuals
     damageOverlayGroups:
       Brute:

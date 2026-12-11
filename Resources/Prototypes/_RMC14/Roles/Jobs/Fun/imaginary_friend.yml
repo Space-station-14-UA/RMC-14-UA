@@ -69,6 +69,24 @@
     - map: [ "pocket2" ]
   - type: HumanoidAppearance
     species: Human
+  # Mriya start. Чому ні
+  - type: Language
+    spokenLanguages:
+      - English
+      - French
+      - Japanese
+      - Russian
+      - Scandinavian
+      - German
+      - Chinese
+      - Spanish
+      - MREnglish
+      - Xeno
+    understoodLanguages:
+      - Xeno
+    currentLanguage: English
+    defaultLanguage: English
+    # Mriya end
 
 - type: entity
   parent: RMCImaginaryFriend
@@ -91,6 +109,16 @@
   - type: Language
     spokenLanguages:
       - English
+      # Mriya start. Чому ні
+      - French
+      - Japanese
+      - Russian
+      - Scandinavian
+      - German
+      - Chinese
+      - Spanish
+      - MREnglish
+      # Mriya end
       - Xeno
     understoodLanguages:
       - Xeno

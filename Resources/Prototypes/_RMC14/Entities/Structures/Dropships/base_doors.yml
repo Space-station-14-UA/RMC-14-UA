@@ -3,6 +3,7 @@
   id: RMCDropshipDoorBase
   abstract: true
   name: шлюз для пасажирів
+  description: Герметичний шлюз, який заблокується після початку польоту. Може використовуватися як на виходах, так й всередині шатлу. Через нього максимум пройде невеликий вантаж чи пасажири. # Mriya
   placement:
     mode: SnapgridCenter
   components:
@@ -54,7 +55,8 @@
   parent: RMCDropshipDoorBase
   id: RMCDropshipCockpitBase
   abstract: true
-  name: кабіна пілота
+  name: шлюз кабіни пілота
+  description: Герметичний шлюз, який веде до кабіни пілотів. Ймовірно, його може відкрити лише пілот чи хтось з вищим рівнем доступів. # Mriya
   components:
   - type: Sprite
     layers:
@@ -92,6 +94,7 @@
   parent: RMCDropshipDoorBase
   id: RMCDropshipDoorAftBase
   abstract: true
+  description: Величезний та потужний шлюз шатла, який опускається вниз при відкриванні. Зазвичай використовується на виходах, через які будуть проходити великі вантажі чи транспортні засоби. # Mriya
   suffix: Aft
   components:
   - type: Sprite
@@ -115,6 +118,7 @@
   parent: RMCDropshipDoorBase
   id: RMCDropshipDoorPortBase
   abstract: true
+  description: Великий та потужний шлюз шатла, який розсувається в бока при відкриванні. Зазвичай використовується на виходах, через які будуть проходити невеликий транспорт, вантажі чи пасажири. # Mriya
   suffix: Port
   components:
   - type: Sprite
@@ -139,6 +143,7 @@
   parent: RMCDropshipDoorBase
   id: RMCDropshipDoorStarboardBase
   abstract: true
+  description: Великий та потужний шлюз, який розсувається в бока при відкриванні. Зазвичай використовується на виходах, через які будуть проходити невеликі вантажі чи пасажири. # Mriya
   suffix: Starboard
   components:
   - type: Sprite
