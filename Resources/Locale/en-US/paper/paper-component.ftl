@@ -21,8 +21,11 @@ paper-ui-save-button = Зберегти ({$keybind})
 # Form and signature buttons
 paper-form-fill-button = Заповнити
 paper-signature-sign-button = Підписати
+paper-date-button = Дата
+paper-time-button = Час
 paper-form-dialog-ok = ОК
 paper-form-dialog-cancel = Скасувати
 paper-signature-unknown = Невідомо
 
 paper-tamper-proof-modified-message = Цю сторінку було написано чорнилом, стійким до несанкціонованого втручання.
+paper-component-someone-editing = Хтось вже пише тут.

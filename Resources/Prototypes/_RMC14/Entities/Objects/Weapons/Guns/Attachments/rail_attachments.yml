@@ -76,7 +76,7 @@
       sprite: _RMC14/Objects/Weapons/Guns/Attachments/rail.rsi
       state: flashlight-on
     actionName: Toggle Rail Flashlight
-    actionDesc: Can be toggled on and off. A better light source than standard M3 pattern armor lights.
+    actionDesc: Toggle on and off the Rail Flashlight.
   - type: AttachableVisuals
     showActive: true
   - type: AttachableToggleableSimpleActivate
@@ -253,8 +253,8 @@
     - RMCAttachmentS84xTelescopicScope
   - type: AttachableVisuals
   - type: AttachableToggleable
-    actionName: Подивитись крізь телескопічний приціл S8
-    actionDesc: Телескопічний приціл AEGIS S8. Фіксоване 4-кратне збільшення.
+    actionName: Look through the S8 4x Telescopic Scope
+    actionDesc: Look through the scope to see further ahead of yourself and fire more accurately. You cannot move while looking through this scope, and will pull your eye away if you take a step.
   - type: AttachableToggleableSimpleActivate
   - type: Scope
     zoomLevels:
@@ -304,8 +304,8 @@
     icon:
       sprite: _RMC14/Objects/Weapons/Guns/Attachments/rail.rsi
       state: slavicscope
-    actionName: Подивитись крізь 4-кратний телескопічний приціл
-    actionDesc: "Слов'янський приціл. Фіксується на 4-кратному збільшенні."
+    actionName: Look through the 4x Telescopic Scope
+    actionDesc: Look through the scope to see further ahead of yourself and fire more accurately. You cannot move while looking through this scope, and will pull your eye away if you take a step.
 
 - type: entity
   parent: RMCAttachmentScopeBase
@@ -325,8 +325,8 @@
     icon:
       sprite: _RMC14/Objects/Weapons/Guns/Attachments/rail.rsi
       state: miniscope
-    actionName: Подивитись крізь міні-телескопічний приціл S4 2x
-    actionDesc: Телескопічний приціл S4 від AEGIS із фіксованим збільшенням у 2x.
+    actionName: Look through the S4 2x Telescopic Mini-Scope
+    actionDesc: Look through the scope to see further ahead of yourself and fire more accurately. You can move slowly while looking through this scope.
   - type: AttachableToggleableSimpleActivate
   - type: Scope
     zoomLevels:
@@ -376,7 +376,7 @@
       sprite: _RMC14/Objects/Weapons/Guns/Attachments/rail.rsi
       state: miniscope_fp9000
     actionName: Look through the FP9000 2x telescopic mini-scope
-    actionDesc: Fixed at a modest 2x zoom.
+    actionDesc: Look through the scope to see further ahead of yourself and fire more accurately. You can move slowly while looking through this scope.
   - type: AttachableToggleableSimpleActivate
 
 - type: entity
@@ -408,8 +408,8 @@
     icon:
       sprite: _RMC14/Objects/Weapons/Guns/Attachments/rail.rsi
       state: miniscope-nsg23
-    actionName: Подивитись крізь покращений міні-оптичний приціл S4 2x
-    actionDesc: Телескопічний приціл AEGIS S4, спеціально налаштований вченими ВеЯ, щоб бути настільки ергономічним, наскільки це можливо.
+    actionName: Look through WeYa S4 2x Advanced Telescopic Mini-Scope
+    actionDesc: Look through the scope to see further ahead of yourself and fire more accurately. You can move freely while looking through this scope.
   - type: Scope
     zoomLevels:
     - zoom: 1
@@ -437,14 +437,14 @@
     icon:
       sprite: _RMC14/Objects/Weapons/Guns/Attachments/rail.rsi
       state: huntingscope
-    actionName: Подивитись крізь 2-кратний мисливський міні-приціл
-    actionDesc: Цивільний приціл, популярний на мисливських гвинтівках завдяки низькій ціні та чудовій оптиці. Забезпечує скромне 2x збільшення.
+    actionName: Look through 2x Hunting Mini-Scope
+    actionDesc: Look through the scope to see further ahead of yourself and fire more accurately. You can move slowly while looking through this scope.
 
 - type: entity
   parent: RMCAttachmentS42xTelescopicMiniscope
   id: RMCAttachmentB8SmartScope
   name: Б8 розумний приціл
-  description: Експериментальний приціл Б8. Базується на технологіях СмартГан від ЕГІДА, має вбудовані системи розпізнавання 'свій-чужий' (УДВ). Може кріпитися тільки на бойову гвинтівку М4СПГ та бойовий револьвер М44. Якщо ти впевнений у своїй здатності не рострілювати спини побратимів або просто хочеш стояти позаду – це гарний вибір.
+  description: Експериментальний приціл Б8. Базується на технологіях СмартГан від ЕГІДА, має вбудовані системи розпізнавання 'свій-чужий' (УДВ). Може кріпитися тільки на бойову гвинтівку М4СПГ та бойовий револьвер М44. Якщо ти впевнений у своїй здатності не розстрілювати спини побратимів або просто хочеш стояти позаду – це гарний вибір.
   components:
   - type: Sprite
     state: iffbarrel
@@ -453,12 +453,12 @@
     - RMCAttachmentRail
     - RMCAttachmentB8SmartScope
   - type: AttachableToggleable
-    doAfter: 0.8
+    doAfter: 0.4
     icon:
       sprite: _RMC14/Objects/Weapons/Guns/Attachments/rail.rsi
       state: huntingscope
-    actionName: Подивитись крізь розумний приціл B8
-    actionDesc: Дозволяє бачити вам далі, та стріляти крізь побратимів, не завдаючи їм шкоди.
+    actionName: Look through B8 Smart-Scope
+    actionDesc: Look through the scope to see further ahead of yourself and fire more accurately. You can move slowly while looking through this scope.
   - type: AttachableIFF
   - type: AttachableWeaponRangedMods
     modifiers:
@@ -490,8 +490,8 @@
     icon:
       sprite: _RMC14/Objects/Weapons/Guns/Attachments/rail.rsi
       state: m96s-scope
-    actionName: Подивитись крізь інтегрований приціл M96S
-    actionDesc: Дозволяє бачити далі
+    actionName: Look through M96S Integrated Scope
+    actionDesc: Look through the scope to see further ahead of yourself and fire more accurately. In 2x mode you can move slowly while looking through the scope, but in 4x mode you will pull your eye away before moving.
   - type: AttachableSpeedMods
     modifiers:
     - conditions:
@@ -540,7 +540,7 @@
       sprite: _RMC14/Objects/Weapons/Guns/Attachments/rail.rsi
       state: xm43e1_scope
     actionName: Look through the XM43E1's Integrated Scope
-    actionDesc: Lets you see further.
+    actionDesc: Look through the scope to see further ahead of yourself and fire more accurately. In 2x mode you can move slowly while looking through the scope, but in 4x mode you will pull your eye away before moving.
 
 - type: entity
   parent: RMCM96SIntegratedScope
@@ -559,7 +559,7 @@
       sprite: _RMC14/Objects/Weapons/Guns/Attachments/rail.rsi
       state: type88_scope
     actionName: Look through the Type 88's Integrated Scope
-    actionDesc: Lets you see further.
+    actionDesc: Look through the scope to see further ahead of yourself and fire more accurately. In 2x mode you can move slowly while looking through the scope, but in 4x mode you will pull your eye away before moving.
 
 - type: entity
   parent: RMCM96SIntegratedScope
@@ -580,6 +580,25 @@
       sprite: _RMC14/Objects/Weapons/Guns/Attachments/rmc_rail.rsi
       state: l112_scope
     actionName: Look through the L112 Integrated Scope
+    actionDesc: Look through the scope to see further ahead of yourself and fire more accurately. In 2x mode you can move slowly while looking through the scope, but in 4x mode you will pull your eye away before moving.
+
+- type: entity
+  parent: RMCM96SIntegratedScope
+  id: RMCTR76SIntegratedScope
+  name: TR76S integrated scope
+  description: This isn't supposed to come off the gun. How did you get it?
+  components:
+  - type: Sprite
+    state: tr76s_scope
+  - type: Tag
+    tags:
+    - RMCAttachmentRail
+    - RMCTR76SIntegratedScope
+  - type: AttachableToggleable
+    icon:
+      sprite: _RMC14/Objects/Weapons/Guns/Attachments/rail.rsi
+      state: tr76s_scope
+    actionName: Look through the TR76s' Integrated Scope
     actionDesc: Lets you see further.
 
 - type: entity
@@ -601,8 +620,8 @@
     icon:
       sprite: _RMC14/Objects/Weapons/Guns/Attachments/rail.rsi
       state: d_boomslang-scope
-    actionName: Подивитись крізь приціл XS-9
-    actionDesc: Хоча більшість функцій XS-9 вимкнено, він усе ще виконує роль прицілу.
+    actionName: Look through the XS-9 Scope
+    actionDesc: Look through the scope to see further ahead of yourself and fire more accurately. You can move slowly while looking through this scope.
   - type: AttachableToggleableSimpleActivate
   - type: Scope
     zoomLevels:
@@ -656,7 +675,7 @@
       sprite: _RMC14/Objects/Weapons/Guns/Attachments/rmc_rail.rsi
       state: sasos
     actionName: Look through SASOS
-    actionDesc: Lets you see further and shoot through your fellow marines without harming them.
+    actionDesc: Look through the scope to see further ahead of yourself and fire more accurately. You can move slowly while looking through this scope.
   - type: AttachableToggleableSimpleActivate
   - type: Scope
     zoomLevels:
@@ -700,7 +719,7 @@
       sprite: _RMC14/Objects/Weapons/Guns/Attachments/rail.rsi
       state: collisight
     actionName: Look through collimator sight
-    actionDesc: Lets you see further and rain down explosives on the enemy without hitting your fellow Marines.
+    actionDesc: Look through the scope to see further ahead of yourself and fire more accurately. You can move slowly while looking through this scope.
   - type: Scope
     zoomLevels:
     - zoom: 1
@@ -790,6 +809,9 @@
 
 - type: Tag
   id: RMCAttachmentFP9000Scope
+
+- type: Tag
+  id: RMCTR76SIntegratedScope
 
 - type: Tag
   id: RMCAttachmentSASOS

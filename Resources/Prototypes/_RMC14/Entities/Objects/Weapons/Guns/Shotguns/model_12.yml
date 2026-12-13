@@ -35,11 +35,14 @@
       - RMCShellShotgunIncendiaryBuckshot
       - RMCShellShotgunIncendiary
       - RMCShellShotgunBeanbag
-    capacity: 8
+    capacity: 4
+  - type: RMCDualTube
   - type: RMCWeaponAccuracy
     accuracyMultiplier: 1.15
     accuracyMultiplierUnwielded: 0.5
   - type: PumpAction
+    sound:
+      path: /Audio/_RMC14/Weapons/Guns/Pump/shotgunpump3.ogg
   - type: AttachableHolder
     slots:
       rmc-aslot-barrel:

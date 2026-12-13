@@ -1,10 +1,11 @@
-role-timer-human-roles = будь-яка не роль ксено
+﻿role-timer-human-roles = будь-яка не роль ксено
 role-timer-medical-roles = будь-яка медична роль
 role-timer-engineering-roles = будь-яка інженерна роль
 role-timer-dropship-roles = будь-яка шатлова роль
 role-timer-dropship-pilot-roles = будь-яка роль пілота шатла
 role-timer-corporate-roles = будь-яка корпоратська роль
 role-timer-survivor-roles = будь-яка роль вцілілого
+role-time-whitelist-roles = будь-яка вайтлістна роль
 
 role-timer-total-department-insufficient = Потрібно на [color=yellow]{TOSTRING($time, "0")}[/color] більше хвилин за [color={$rolesColor}]{$roles}[/color] щоб зіграти цю роль.
 role-timer-total-department-too-high = Потрібно на [color=yellow]{TOSTRING($time, "0")}[/color] менше хвилин за [color={$departmentColor}]{$rolesColor}[/color] щоб зіграти цю роль. (Ви реально намагаєтеся зіграти роль стажера?)

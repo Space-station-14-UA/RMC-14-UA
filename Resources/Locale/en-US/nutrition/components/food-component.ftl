@@ -20,10 +20,21 @@ food-system-wrong-utensil = Ви не можете з'їсти {$food} з {$uten
 food-system-cant-digest = Ви не зможете перетравити {$entity}!
 food-system-cant-digest-other = {CAPITALIZE(SUBJECT($target))} не зможе перетравити {$entity}!
 
-food-system-verb-eat = Eat
+food-system-verb-eat = З'їсти
 
 ## Force feeding
 
 food-system-force-feed = {CAPITALIZE($user)} намагається чимось нагодувати вас!
 food-system-force-feed-success = {CAPITALIZE($user)} змусив вас щось з'їсти! {$flavors}
 food-system-force-feed-success-user = Ви успішно нагодували {$target}
+
+# Organs
+
+organ-start-self = Ви не повинні це їсти!
+organ-nom-self = Ви думаєте, що це погано закінчиться...
+
+food-system-force-feed-organ-user = Ви намагаєтеся нагодувати {$target} з {$food}...
+food-system-force-feed-organ-victim = {CAPITALIZE($user)} намагається згодувати вам {$food}!
+
+food-system-force-feed-organ-success-user = Ви змусили {$target} з'їсти {$food}.
+food-system-force-feed-organ-success-victim = {CAPITALIZE($user)} змусив вам з'їсти {$food}!

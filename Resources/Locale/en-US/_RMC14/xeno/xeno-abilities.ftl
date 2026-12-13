@@ -22,7 +22,6 @@ rmc-xeno-psychic-radiance-message = Транслювати психічне по
 rmc-xeno-psychic-radiance-no-targets = Поруч жодних розумів для транслювання повідомлення.
 rmc-xeno-psychic-radiance-sent = Ми транслюємо наші думки до {$count} розумів поруч.
 rmc-xeno-psychic-give-order-message = Віддати наказ {$target}.
-rmc-xeno-psychic-give-order-must-watch = Ми повинні спостерігати за сестрою щоб віддати наказ.
 rmc-xeno-psychic-give-order-sent = Ми віддаємо наказ {$target}.
 rmc-xeno-psychic-target-invalid = Цей розум поза зоною нашої досяжності.
 rmc-xeno-psychic-message-xeno = [color=#921992][font size=14][bold]Голос {$queen} відлунює у вашій голові:[/bold] "{$message}"[/font][/color]
@@ -76,9 +75,24 @@ rmc-xeno-evolution-failed-early-weeds = Вулик ще недостатньо �
 rmc-xeno-evolution-failed-bad-location = Ви не можете еволюціонувати тут.
 rmc-xeno-evolution-failed-marines-dropped = Небесені інкубатори вже приземлилися, ми більше не можемо еволюціонувати в цю форму.
 rmc-xeno-evolution-failed-queen-exists = Вулик вже має королеву!
+rmc-xeno-evolution-failed-queen-requirement-minutes = We have not yet proven ourselves worthy to lead the hive. Anyone will be able to answer the call in {$minutes} minutes and {$seconds} seconds if no one else does.
+rmc-xeno-evolution-failed-queen-requirement-seconds = We have not yet proven ourselves worthy to lead the hive. Anyone will be able to answer the call in {$seconds} seconds if no one else does.
 rmc-xeno-evolution-failed-not-enough-points = Нам треба більше матеріалу для еволюції.
 rmc-xeno-evolution-start-self = Ми починаємо викручуватись і корчитись.
 rmc-xeno-evolution-start-others = {$xeno} починає викручуватись і корчитись.
+rmc-xeno-evolution-raffle-entered = We put ourselves forward to become a {$caste}. The hive will decide when a slot opens.
+rmc-xeno-evolution-raffle-won = The hive has chosen us!
+rmc-xeno-evolution-raffle-grace-health = A slot has opened for us, but we must be at full health! We have {$seconds} seconds.
+rmc-xeno-evolution-raffle-grace-location = A slot has opened for us, but we cannot evolve here! We have {$seconds} seconds.
+rmc-xeno-evolution-raffle-grace-weeds = A slot has opened for us, but we must be on weeds! We have {$seconds} seconds.
+rmc-xeno-evolution-raffle-missed = We were not ready in time. The hive passes over us for this slot, but we remain in the raffle.
+rmc-xeno-evolution-raffle-out-of-line = That caste is no longer within our evolution line. We lose our place in the raffle.
+rmc-xeno-evolution-raffle-left-changed = Our new form cannot become that caste. We lose our place in the raffle.
+rmc-xeno-evolution-raffle-left-closed = The hive has made its choice without us. We must evolve the usual way.
+rmc-xeno-evolution-raffle-left-crit = We are too wounded to be chosen. We lose our place in the raffle.
+rmc-xeno-evolution-raffle-progress = {$name} - {$progress}/{$cost}
+rmc-xeno-evolution-tab-evolve = Evolve
+rmc-xeno-evolution-tab-raffle = Raffle
 
 # Insight
 rmc-xeno-insight-empower = Ми отримали достатнє уявлення про нашу здобич, щоб успішно розставити посилені Пастки!
@@ -106,6 +120,7 @@ cm-xeno-fortify-cant-headbutt = Не можна битися головою пі
 cm-xeno-fortify-cant-rest = Під час укріплення не можна відпочивати!
 cm-xeno-fortify-cant-tail-sweep = Не можна махати хвостом під час укріплення!
 cm-xeno-fortify-cant-toggle-crest = Не можна опустити гребінь під час укріплення!
+cm-xeno-fortify-cant-vehicle = Транспорт не дає нам укріпитися
 
 # Headbutt
 rmc-xeno-headbutt-too-far = Ми не можемо таранити головою з такої відстані, коли гребінь опущено!
@@ -153,13 +168,14 @@ rmc-xeno-pheromones-help =
 
     Захист (Зелений) - В критичному стані, збільшується максимальна отримувана шкода і сповільнюється кисловтрата.
 
-    Відновлення (Синій) - Пришвидшена регенерація плазми й здоров'я.
+    Відновлення (Блакитний) - Пришвидшена регенерація плазми й здоров'я.
 cm-xeno-choose-pheromones = Обрати Феромони
 cm-pheromones-recovery = Відновлення
 cm-pheromones-warding = Захист
 cm-pheromones-frenzy = Лють
 cm-xeno-pheromones-start = Ви починаєте виділяти {$pheromones} феромони
 cm-xeno-pheromones-stop = Ви перестаєте виділяти феромони
+rmc-xeno-pheromones-already = Ви вже виділяєте феромони типу {$pheromones}!
 
 # Regurgitate
 cm-xeno-none-devoured = Ви нікого не піймали!
@@ -184,6 +200,8 @@ rmc-xeno-rest-cant = Не можна цього робити під час ві�
 cm-xeno-toggle-crest-cant-fortify = Ви не можете укріплюватися, поки ваш гребінь опущений!
 cm-xeno-toggle-crest-cant-rest = Ви не можете відпочивати, поки ваш гребінь опущений!
 cm-xeno-toggle-crest-cant-tail-sweep = Ви не можете бити хвостом, поки ваш гребінь опущений!
+rmc-alert-xeno-crest-lowered = Гребінь Опущений
+rmc-alert-xeno-crest-lowered-desc = Ваша броня [color=green]посилена[/color], але швидкість руху [color=red]зменшена[/color].
 
 # Transfer Plasma
 cm-xeno-plasma-transferred-to-other = Ви перемістили {$plasma} плазми в {$target}. У вас залишилося {$total} плазми.
@@ -214,6 +232,8 @@ cm-xeno-retrieve-egg-too-many-eggs = Ви не можете нести біль�
 cm-xeno-retrieve-egg-stash-egg = Ви кладете яйце в сховище. Тепер утримується: {$cur_eggs}/{$max_eggs}.
 cm-xeno-retrieve-egg-unstash-egg = Ви берете яйце зі сховища. Тепер утримується: {$cur_eggs}/{$max_eggs}.
 rmc-xeno-retrieve-egg-current = {CAPITALIZE(SUBJECT($xeno))} {CONJUGATE-BE($xeno)} утримує: {$cur_eggs}/{$max_eggs} яєць.
+rmc-xeno-retrieve-egg-fill = Ви починаєте заповнювати {$morpher} своїми дітьми.
+rmc-xeno-retrieve-egg-fill-finish = Ви переносите ваших дітей з яєць до {$morpher}. Тепер утримується: {$cur_eggs}/{$max_eggs}.
 
 # Throw Parasite
 cm-xeno-throw-parasite-no-parasites = У нас немає дітей на зберіганні!
@@ -225,6 +245,12 @@ rmc-xeno-throw-parasite-reserves = {CAPITALIZE(SUBJECT($xeno))} {CONJUGATE-HAVE(
    [one] роль
    *[other] ролей
 } доступний.
+rmc-xeno-throw-parasite-empty = We take children from {THE($morpher)} and carry them for safekeeping. Now sheltering: {$cur_parasites}/{$max_parasites}.
+rmc-xeno-throw-parasite-empty-on-fire = Touching {THE($morpher)} while you're on fire would burn the children in it!
+rmc-xeno-throw-parasite-throw-cooldown = We must wait before throwing another child.
+rmc-xeno-throw-parasite-retrieve-cooldown = We must wait before retrieving another child.
+
+rmc-xeno-parasite-drop-cooldown = We must wait before dropping another child.
 
 # Defensive Shield
 rmc-xeno-defensive-shield-end = Ви відчуваєте що більше не захищені!
@@ -243,10 +269,9 @@ rmc-xeno-retrieve-anchored = Ця сестра не може рухатися!
 rmc-xeno-retrieve-too-big = {$target} занадто великий, щоб отримати його стоячи!
 rmc-xeno-retrieve-dead = {$target} вже мертвий!
 rmc-xeno-retrieve-blocked = Ми не можемо дістатися до {$target} нашим гаком для вилучення смоли!
-rmc-xeno-retrieve-start-self = Готуємося вистрілити гаком для вилучення смоли в {$target}!
-rmc-xeno-retrieve-start-others = {$user} готується вистрілити своїм гаком для вилучення смоли у {$target}!
-rmc-xeno-retrieve-finish-user = Перекидаємо {$target} над головою за допомогою нашого смоляного гачка!
+rmc-xeno-retrieve-finish-self = Перекидаємо {$target} над головою за допомогою нашого смоляного гачка!
 rmc-xeno-retrieve-finish-target = Нас тягне до {$user}!
+rmc-xeno-retrieve-finish-others = {$target} is pulled over {$user}'s head!
 
 # Aid
 rmc-xeno-aid-self = Ми не можемо зцілити себе!
@@ -476,3 +501,29 @@ rmc-xeno-swift-steps-others = {CAPITALIZE($user)} відскакує в стор
 rmc-xeno-marked-critical-apply = Ти відчуваєш, як страх пробігає по твоїй спині… ти можеш стати наступним!
 rmc-xeno-marked-critical-disappear = Ти заспокоюєшся і приходиш до тями.
 rmc-xeno-marked-critical-consumed = Ти нарешті прийшов до тями!
+
+# Massacre
+rmc-xeno-massacre-no-targets = There's no dead to tear apart!
+rmc-xeno-massacre-start-self = We start ripping apart the dead!
+rmc-xeno-massacre-start-others = {CAPITALIZE(THE($user))} starts tearing apart the nearby bodies!
+rmc-xeno-massacre-end-self = We tear the dead apart!
+rmc-xeno-massacre-end-others = {CAPITALIZE(THE($user))} tears the nearby bodies apart!
+
+# Blood Drain
+rmc-xeno-blood-drain-target = {CAPITALIZE(THE($user))} is biting into you!
+rmc-xeno-blood-drain-no-blood = {CAPITALIZE(THE($target))} has no blood left!
+rmc-xeno-blood-drain-bad-blood = {CAPITALIZE(THE($target))} has terrible tasting blood!
+rmc-xeno-blood-drain-infected-blood = {CAPITALIZE(THE($target))} has sister blood flowing through them!
+rmc-xeno-blood-drain-pull = We need to pull {CAPITALIZE(THE($target))} to drain blood!
+rmc-xeno-blood-drain-down = We need to keep {CAPITALIZE(THE($target))} down to drain blood!
+
+# Paratoxin Slashes
+rmc-xeno-paratoxin-slashes-apply = Our next {$number ->
+[1] slash
+*[other] {$number} slashes
+} will apply paratoxin!
+rmc-xeno-paratoxin-slashes-expire = We have waited too long, our slashes will no longer apply paratoxin!
+
+# Catalytic Tail Stab
+rmc-xeno-catalytic-tail-stab-buff = We are faster and more armored for a short time!
+rmc-xeno-catalytic-tail-stab-buff-expire = We feel our speed and armor dissipate!

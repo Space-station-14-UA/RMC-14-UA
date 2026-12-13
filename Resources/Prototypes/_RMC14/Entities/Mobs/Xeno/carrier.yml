@@ -12,8 +12,6 @@
   abstract: true
   components:
   - type: CanBuildThickFromConstructNode
-  - type: GhostRole
-    name: cm-job-name-xeno-carrier
   - type: MobState
     allowedStates:
     - Alive
@@ -29,6 +27,8 @@
     tier: 2
     hudOffset: 0,0.19
     oldHudOffset: 0,0.35 # Mriya. Старі/наші версії спрайтів
+    hudRankIconScale: 0.95
+    hudRankIconOffset: 0,0.15
     unlockAt: 300 # 5 minutes
   - type: XenoHeavy
   - type: XenoDevolve
@@ -97,7 +97,7 @@
     prefix: carrier
   - type: TacticalMapIcon
     icon:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_RMC14/Interface/map_blips/Xeno/castes.rsi
       state: carrier
   - type: XenoInhands
     prefix: carrier
@@ -207,6 +207,8 @@
     name: rmc-xeno-eggsac-name
     description: rmc-xeno-eggsac-description
     popup: rmc-xeno-eggsac-popup
+  - type: XenoDestrain
+    destrainTo: CMXenoCarrier
   - type: XenoPheromones
     pheromonesMultiplier: 3
     pheroSuffix: strong

@@ -4,6 +4,7 @@
   name: переносна композитна барикада
   description: Розгорнута розкладна барикада MБ-6. Вона достатньо легка, щоб її можна було знову скласти, але достатньо міцна, щоб утримувати лінію оборони.
   components:
+  - type: VehicleSmashable
   - type: Transform
     anchored: true
   - type: MeleeSound

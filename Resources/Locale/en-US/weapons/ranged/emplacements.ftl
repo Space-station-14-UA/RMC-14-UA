@@ -12,6 +12,8 @@ emplacement-mount-need-hands-free = Щоб використовувати цю �
 emplacement-mount-too-far = Ви занадто далеко, щоб використовувати {$mount}!
 emplacement-mount-rotate-fail = Ви не можете повернути кулемет сюди!
 
+emplacement-no-construction-area = Ви не можете поставити це тут!
+
 mountable-weapon-no-free-hands = Для керування цією зброєю треба мати обидві руки вільними.
 
 emplacement-mount-RMCSmartGunMounted-name = МЛ66Д встановлений

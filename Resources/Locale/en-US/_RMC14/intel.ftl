@@ -4,8 +4,8 @@ rmc-intel-label-name = {$baseName} {$label}
 rmc-intel-label-name-parenthetical = {$baseName} ({$label})
 rmc-intel-serial-name = {$baseName} #{$serial}
 rmc-intel-serial-examine = Серійний номер {$serial}.
-rmc-intel-announcement = ТЕХНІЧНИЙ ЗВІТ: {$points} очків доступно.
-rmc-intel-announcement-gain = ТЕХНІЧНИЙ ЗВІТ: {$points} очків доступно (+{$change}).
+rmc-intel-announcement = ТЕХНІЧНИЙ ЗВІТ: {$points} очок доступно.
+rmc-intel-announcement-gain = ТЕХНІЧНИЙ ЗВІТ: {$points} очок доступно (+{$change}).
 rmc-intel-reports = Звіти
 rmc-intel-folders = Папки
 rmc-intel-manuals = Посібники
@@ -94,6 +94,10 @@ rmc-ui-intel-recover-corpses = [color=#5B88B0]Відновлені трупи:[/
 rmc-ui-intel-colony-comms = [color=#5B88B0]Зв'язок Колонії:[/color]
 rmc-ui-intel-colony-power = [color=#5B88B0]Енергопостачання Колонії:[/color]
 rmc-ui-intel-clues = [bold]Підказки[/bold]
+rmc-ui-intel-search-placeholder = Пошук підказок...
+rmc-ui-intel-hide-areas = Сховати Зони
+rmc-ui-intel-show-areas = Показати Зони
+rmc-ui-intel-clue-area-preposition = в
 rmc-ui-intel-points-value = { $value }
 rmc-ui-intel-tier-value = { $value }
 rmc-ui-intel-total-credits = Всього зароблено очок: { $value }
@@ -107,8 +111,8 @@ rmc-ui-intel-colony-status =
 
 ## Tech Control Console
 rmc-ui-tech-tier-header = [font size=14][bold]Рівень: { $tier }[/bold][/font]
-rmc-ui-tech-points = [font size=14][bold]Очків: { $points }[/bold][/font]
-rmc-ui-tech-points-value = Тех. Очків: { $value }
+rmc-ui-tech-points = [font size=14][bold]очок: { $points }[/bold][/font]
+rmc-ui-tech-points-value = Тех. очок: { $value }
 rmc-ui-tech-repurchasable = Повторно Купляється
 rmc-ui-tech-incremental-price = Збільшення ціни: +{ $increase } за покупку
 rmc-ui-tech-purchase-button = Купити
@@ -125,8 +129,8 @@ rmc-intel-tech-unlock-tier-2-name = Розблокувати Рівень 2
 rmc-intel-tech-unlock-tier-3-name = Розблокувати Рівень 3
 rmc-intel-tech-unlock-tier-4-name = Розблокувати Рівень 4
 rmc-intel-tech-unlock-tier-description = Підвищує рівень авторизації активів.
-rmc-intel-tech-requisition-arc-name = БТР-Р Хамві
-rmc-intel-tech-requisition-arc-description = Розблоковує БТР Хамві в розвідницькій модифікації, як транспорт.
+rmc-intel-tech-requisition-arc-name = Бронетранспортер М540-Б
+rmc-intel-tech-requisition-arc-description = Придбати Розвідувальний Бронетранспортер М540-Б. Призначений для використанням персоналом БІЦ чи Розвідки в зоні операції.
 rmc-intel-tech-requisition-budget-name = Додатковий бюджет для Логістики
 rmc-intel-tech-requisition-budget-description = Збільшує бюджет логістики для закупівлі оснащення. Додаткові 10000 доларів.
 rmc-intel-tech-dropship-budget-name = Додатковий бюджет для Шатлів
@@ -147,7 +151,8 @@ rmc-intel-tech-nuclear-device-description = Purchase a nuclear device. Only purc
 ## Tech Tree Announcements
 rmc-intel-tech-announcement-special-assets-author = СПЕЦІАЛЬНІ АКТИВИ САВАННИ АВТОРИЗОВАНО
 rmc-intel-tech-announcement-defcon-author = ПІДВИЩЕННЯ РІВНЯ ГОТОВНОСТІ ЗАХИСТУ САВАННИ
-rmc-intel-tech-announcement-arc = Розгортання БТР-Р Хамві в розвідницькій модифікації було авторизована для цієї операції.
+rmc-intel-tech-announcement-arc-author = БТР М540-Б ПРИДБАНО
+rmc-intel-tech-announcement-arc = Бронетранспортер М540-Б був авторизований і буде доставлений до транспортного відсіку.
 rmc-intel-tech-announcement-requisition-budget = На цю операцію було виділено додатковий бюджет для логістики.
 rmc-intel-tech-announcement-dropship-budget = Для цієї операції надано додаткові ресурси фабрикатора деталей шатлів.
 rmc-intel-tech-announcement-tier-2 = РІВЕНЬ ОЦІНКИ ЗАГРОЗИ ПІДВИЩЕНО ДО ДРУГОГО РІВНЯ. Активи ДРУГОГО РІВНЯ були авторизовані для врегулювання ситуації.
@@ -159,3 +164,10 @@ rmc-intel-tech-announcement-wake-troops = З кріогенного сну ви�
 rmc-intel-tech-announcement-wake-specialist = З кріогенного сну виводиться додатковий Спеціаліст.
 rmc-intel-tech-announcement-tier-4 = РІВЕНЬ ОЦІНКИ ЗАГРОЗИ ПІДВИЩЕНО ДО ЧЕТВЕРТОГО РІВНЯ. Активи ЧЕТВЕРТОГО РІВНЯ були авторизовані для врегулювання ситуації.
 rmc-intel-tech-announcement-nuclear-device = The deployment of Nuclear Ordnance has been authorized and will be delivered to the Requisitions Department via ASRS.
+
+# RMC Intel Detector
+rmc-intel-detector-not-on = Спочатку увімкніть детектор даних.
+rmc-intel-detector-has-intel = Детектор даних реєструє наявність у вас даних.
+rmc-intel-detector-no-intel = Детектор даних не реагує.
+rmc-intel-detector-cooldown = Детектор даних повинен охолонути перед новим скануванням.
+rmc-intel-detector-self-check-examine = Використовуйте детектор даних, щоб перевірити самого себе на наявність даних.

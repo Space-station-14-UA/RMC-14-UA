@@ -4,6 +4,19 @@ rmc-ui-options-cassettes-volume = Гучність касет:
 rmc-ui-options-hijack-song-volume = Гучність музики хайджеку:
 rmc-ui-options-xeno-ability-previews = Показувати попередній перегляд здібностей ксено
 rmc-ui-options-marine-equipment-previews = Показувати попередній перегляд спорядження морпіхів
+rmc-ui-options-post-death-chat-mute = Mute chat briefly after death
+rmc-ui-options-post-death-chat-mute-confirmation-title = Disable post-death chat mute?
+rmc-ui-options-post-death-chat-mute-confirmation-text = Disabling this mute means you may immediately see the reaction of other characters after your character dies.
+  Remember to separate character interactions from player interactions, comments about your character are not necessarily directed at you.
+
+  If something upsets you, step away before responding, and use admin help for rule-breaking behavior.
+  Read the "Roleplay Setting Disclaimer" in the "Don't Antagonize/Harass Others" section of the rules.
+
+  By continuing, you acknowledge that you may see potentially upsetting post-death reactions and agree not to get upset at other players over in-character interactions.
+rmc-ui-options-post-death-chat-mute-confirmation-accept = I understand, disable
+rmc-ui-options-post-death-chat-mute-confirmation-deny = Keep chat mute enabled
+rmc-ui-options-tacmap-xeno-click-watch = Tactical map: watch a xeno by clicking their blip
+rmc-ui-options-tacmap-ghost-click-teleport = Tactical map: teleport as a ghost by clicking the map
 
 rmc-ui-voicelines = Репліки
 rmc-ui-options-tab-voicelines = Репліки
@@ -91,14 +104,22 @@ rmc-ui-patreon = Донателло
 
 rmc-other-credits-tab = Інше
 
+rmc-ui-chat-preview = Show typed messages as a centred preview in the middle of the screen
 rmc-ui-auto-punctuate = Автоматично ставити розділові знаки в IC-повідомленнях
 rmc-ui-auto-eject-magazines = Автоматично виймати магазини зі зброї
+rmc-ui-options-repeating-food-doafter = Automatically repeat eating and drinking
 rmc-ui-damage-yourself = Увімкнути можливість нашкодити самому собі власною зброєю
+rmc-ui-hive-leader-tackle-xenos = Tackle other xenos as hive leader.
 rmc-ui-show-new-player-icons = Показувати значки нових гравців будучи на ролі інструктора або керівників відділів
+rmc-ui-larva-queue-victim-priority = Get priority to burst your own larva when nested
 rmc-ui-xeno-night-vision-default = Тип нічного бачення ксено за замовченням
 rmc-ui-xeno-night-vision-default-off = Вимкнуто
 rmc-ui-xeno-night-vision-default-half = На половину
 rmc-ui-xeno-night-vision-default-full = Повне
+rmc-ui-akimbo-mode = Akimbo firing mode
+rmc-ui-akimbo-mode-both = Fire both
+rmc-ui-akimbo-mode-alternate = Alternate hands
+rmc-ui-akimbo-mode-keep = Keep active hand
 rmc-night-vision-mode-verb = Встановити режим нічного бачення: {$mode}
 
 rmc-area-info = {$area}{$restrictions}
@@ -114,7 +135,46 @@ rmc-tacmap-alert-no-area = Невідома зона
 rmc-ui-options-alternate-sprites = Використовувати спрайти, що не викликають тріпофобію
 
 rmc-ui-options-chat-squad-color-mode = Розфарбовувати імена морпіхів відповідно до їх загону
-# mriya port start
+rmc-ui-options-crt-theme = Use the CRT interface theme
+rmc-ui-options-crt-effects = Use CRT visual effects
+
+rmc-ui-options-announcements-max-visible = Simultaneous announcements
+rmc-ui-options-announcements-layout = Announcement layout
+rmc-ui-options-announcements-layout-open-editor = Open layout editor
+rmc-ui-options-announcements-layout-reset-all = Reset all layout overrides
+rmc-ui-options-announcements-layout-window = Announcement Layout
+rmc-ui-options-announcements-layout-preview = Preview preset
+rmc-ui-options-announcements-layout-target-global = Global default
+rmc-ui-options-announcements-layout-target-preset = This preset override
+rmc-ui-options-announcements-layout-target-global-check = Edit global override instead of this preset
+rmc-ui-options-announcements-layout-position-x = Position X
+rmc-ui-options-announcements-layout-position-y = Position Y
+rmc-ui-options-announcements-layout-scale = Scale
+rmc-ui-options-announcements-layout-scale-input = Scale value
+rmc-ui-options-announcements-layout-body-scale = Body text scale
+rmc-ui-options-announcements-layout-title-scale = Title text scale
+rmc-ui-options-announcements-layout-show = Show announcement
+rmc-ui-options-announcements-layout-show-title = Show title
+rmc-ui-options-announcements-layout-show-portrait = Show portrait
+rmc-ui-options-announcements-layout-body-color = Body color hex
+rmc-ui-options-announcements-layout-title-color = Title color hex
+rmc-ui-options-announcements-layout-speaker-color = Speaker name color hex
+rmc-ui-options-announcements-layout-sprite-box-color = Sprite box bg hex
+rmc-ui-options-announcements-layout-sprite-box-border-color = Sprite box border hex
+rmc-ui-options-announcements-layout-crt-glow-color = CRT glow color hex
+rmc-ui-options-announcements-layout-background-color = Background color hex
+rmc-ui-options-announcements-layout-scale-value = Scale: {$value}
+rmc-ui-options-announcements-layout-position-value = Position: {$x}, {$y}
+rmc-ui-options-announcements-layout-position-default = Position: preset default
+rmc-ui-options-announcements-layout-reset-target = Reset current target
+rmc-ui-options-announcements-layout-help = Drag the announcement on the screen to reposition it. Use the slider, mouse wheel, or fields to edit the selected preset. Tick the global override box only when you want to change the default fallback used by presets without their own override.
+rmc-ui-options-announcements-layout-summary = Global layout: {$global}. Preset overrides: {$count}.
+rmc-ui-options-announcements-layout-summary-default = preset default
+rmc-ui-options-announcements-layout-summary-custom = custom
+rmc-ui-options-announcements-layout-preview-line-1 = {$name} preview
+rmc-ui-options-announcements-layout-preview-line-2 = Drag to reposition. Scale is local.
+rmc-ui-options-announcements-layout-preview-speaker = Speaker
+rmc-ui-options-announcements-layout-no-presets = No announcement presets are available for layout editing.
 rmc-ui-options-night-vision-color = Колір зображення ПНБ
 rmc-ui-options-night-vision-color-green = Зелений
 rmc-ui-options-night-vision-color-orange = Помаранчевий
@@ -122,7 +182,6 @@ rmc-ui-options-night-vision-color-white = Білий
 rmc-ui-options-night-vision-color-yellow = Жовтий
 rmc-ui-options-night-vision-color-red = Червоний
 rmc-ui-options-night-vision-color-blue = Синій
-# mrya port end
 
 # Dialog input
 rmc-dialog-input-placeholder-default = Введіть текст

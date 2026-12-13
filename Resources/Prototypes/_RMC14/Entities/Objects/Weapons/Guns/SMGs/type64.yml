@@ -4,6 +4,8 @@
   id: RMCWeaponSMGType64
   description: Стандартний пістолет-кулемет СПН з незвичайним гвинтовим магазином на 64 патрони. Має високу скорострільність та точність. Ергономіка цієї моделі жахлива та тримати її не зручно, схоже це якась цивільна версія чи прототип. Комуняцьке лайно...
   components:
+  - type: GunDamageModifier
+    multiplier: 1.15
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/SMGs/type64.rsi
     layers:
@@ -97,7 +99,7 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineSMGType64
-  name: Тип 64 магазин (10х20 мм)
+  name: Тип 64 магазин (7.62х19 мм)
   components:
   - type: Tag
     tags:
@@ -129,7 +131,7 @@
 - type: entity
   parent: RMCMagazineSMGType64
   id: RMCMagazineSMGType64Rubber
-  name: Тип 64 гумовий магазин (10х20 мм)
+  name: Тип 64 гумовий магазин (7.62х19 мм)
   components:
   - type: Tag
     tags:
@@ -154,7 +156,7 @@
 - type: entity
   parent: CMCartridgeSMGBase
   id: RMCCartridgeType64
-  name: набій тип 64 (10х20 мм)
+  name: набій тип 64 (7.62х19 мм)
   components:
   - type: Tag
     tags:
@@ -166,7 +168,7 @@
 - type: entity
   parent: CMCartridgeSMGBase
   id: RMCCartridgeType64Rubber
-  name: гумовий набій тип 64 (10х20 мм)
+  name: гумовий набій тип 64 (7.62х19 мм)
   components:
   - type: Tag
     tags:

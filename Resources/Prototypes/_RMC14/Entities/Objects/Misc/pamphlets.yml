@@ -3,6 +3,7 @@
   id: CMPamphlet
   name: загальний довідник
   description: Тут написано те, як щось там зробити.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/pamphlets.rsi
@@ -10,7 +11,7 @@
   - type: Item
     size: Tiny
   - type: SkillPamphlet
-    bypassLimit: true # Mriya. Дайте читати довідники скільки лізе
+    bypassLimit: true
     whitelists:
     - popup: rmc-pamphlets-cant-use
       restrictions:
@@ -35,8 +36,155 @@
     tags:
     - RMCSkillPamphlet
 
-# SKILLS
+# Job/Role pamphlets
 
+# Spotter
+# gives spotter skill / bypasses limit
+- type: entity
+  parent: CMPamphlet
+  id: CMPamphletSpotter
+  name: довідник навідника
+  description: Тут описується, як правильно дивитися в бінокль та наводити постріли снайпера. Такі важкі матерії зможе обробити лише мозок справжнього стрільця.
+  components:
+  - type: Sprite
+    state: pamphlet_spotter
+  - type: SkillPamphlet
+    bypassSkill: true
+    bypassLimit: false
+    addComps:
+    - type: SpotterWhitelist
+    addSkills:
+      RMCSkillJtac: 2 # Mriya. 1 в оригіналі
+    skillCap:
+      RMCSkillJtac: 3 # Mriya. 2 в оригіналі. RMC14: QOL incase rfn used jtac pamphlet first; as Spotter into Jtac pamphlet = 2, but Jtac into spotter pamphlet = 1.
+    giveJobTitle: rmc-job-name-spotter
+    givePrefix: rmc-job-prefix-spotter
+    isAppendPrefix: false
+    giveIcon:
+      sprite: _RMC14/Interface/job_icons/UNMC/marine.rsi
+      state: hudsquad_ass
+    giveMapBlip:
+      sprite: /Textures/_RMC14/Interface/map_blips/UNMC/marine.rsi
+      state: spotter
+    bypassLimit: false # Mriya. Особливі ролі лише один раз
+    jobWhitelists:
+    - popup: rmc-pamphlets-rifleman-warning
+      jobProto: CMRifleman
+    - popup: rmc-pamphlets-rifleman-warning
+      jobProto: CMPVERifleman
+
+# Loader
+- type: entity
+  parent: CMPamphlet
+  id: RMCPamphletLoader
+  name: довідник заряджаючого
+  description: Тут описується, як правильно запхати ракету в гранатомет, щоб вона не вибухнула. Такі важкі матерії зможе обробити лише мозок справжнього стрільця.
+  components:
+  - type: Sprite
+    state: pamphlet_loader
+  - type: SkillPamphlet
+    bypassSkill: true
+    bypassLimit: false
+    addSkills:
+      RMCSkillEngineer: 1
+    giveJobTitle: rmc-job-name-loader
+    givePrefix: rmc-job-prefix-loader
+    isAppendPrefix: false
+    giveIcon:
+      sprite: _RMC14/Interface/job_icons/UNMC/marine.rsi
+      state: hudsquad_load
+    giveMapBlip:
+      sprite: /Textures/_RMC14/Interface/map_blips/UNMC/marine.rsi
+      state: loader
+    bypassLimit: false # Mriya. Особливі ролі лише один раз
+    jobWhitelists:
+    - popup: rmc-pamphlets-rifleman-warning
+      jobProto: CMRifleman
+    - popup: rmc-pamphlets-rifleman-warning
+      jobProto: CMPVERifleman
+
+# Mortar Operator
+- type: entity
+  parent: CMPamphlet
+  id: RMCPamphletMortarOperator
+  name: довідник оператора міномета
+  description: Тут описується, як користуватися мінометом та в процесі не втратити декілька пальців. Такі важкі матерії зможе обробити лише мозок справжнього стрільця.
+  components:
+  - type: Sprite
+    state: pamphlet_mortar
+  - type: SkillPamphlet
+    bypassSkill: true
+    bypassLimit: false
+    addSkills:
+      RMCSkillEngineer: 1
+      RMCSkillJtac: 3 # Mriya. 2 в оригіналі
+    giveJobTitle: rmc-job-name-mortar-operator
+    givePrefix: rmc-job-prefix-mortar-operator
+    isAppendPrefix: false
+    giveIcon:
+      sprite: _RMC14/Interface/job_icons/UNMC/marine.rsi
+      state: hudsquad_mortar
+    giveMapBlip:
+      sprite: /Textures/_RMC14/Interface/map_blips/UNMC/marine.rsi
+      state: mortar
+    bypassLimit: false # Mriya. Особливі ролі лише один раз
+    jobWhitelists:
+    - popup: rmc-pamphlets-rifleman-warning
+      jobProto: CMRifleman
+    - popup: rmc-pamphlets-rifleman-warning
+      jobProto: CMPVERifleman
+  - type: GuideHelp
+    guides:
+    - RMCGuideRoleMortar
+
+# Honor Guard
+- type: entity
+  parent: CMPamphlet
+  id: RMCPamphletHonorGuard
+  name: довідник почесного вартового
+  description: Навчить вас завжди бути поряд з Командувачем та красиво виглядати на спільних знімках. В обов'язки Почесного Вартового входить захист життя Командувача операції, можливо, навіть ціною свого.
+  components:
+  - type: Sprite
+    state: pamphlet_honorguard
+  - type: SkillPamphlet
+    bypassSkill: true
+    bypassLimit: false
+    giveJobTitle: rmc-job-name-honor-guard
+    givePrefix: rmc-job-prefix-honor-guard
+    isAppendPrefix: false
+    giveIcon:
+      sprite: _RMC14/Interface/job_icons/UNMC/military_police.rsi
+      state: hudsquad_hgmp
+    giveMapBlip:
+      sprite: /Textures/_RMC14/Interface/map_blips/UNMC/military_police.rsi
+      state: honorguard
+    jobWhitelists:
+    - popup: rmc-pamphlets-mp-warning
+      jobProto: CMMilitaryPolice
+
+# K9 Handler - not implemented yet
+- type: entity
+  parent: CMPamphlet
+  id: RMCPamphletCanine
+  name: довідник кінолога К9
+  description: Тут описується, як поводитися та доглядати за юнітами К9, навіть, якщо вони не дуже собаки. Тут є зображення юніта К9!
+  components:
+  - type: Sprite
+    state: pamphlet_k9_handler
+  - type: SkillPamphlet
+    bypassSkill: true
+    bypassLimit: false
+    addSkills:
+      RMCSkillJtac: 1
+      RMCSkillEngineer: 1
+    # TODO: custom icon and title dependent on if they are a medic or MP
+    jobWhitelists:
+    - popup: rmc-pamphlets-k9-warning
+      jobProto: CMHospitalCorpsman
+    - popup: rmc-pamphlets-k9-warning
+      jobProto: CMMilitaryPolice
+
+#Skill Pamphlets
 
 # gives medical skill
 - type: entity
@@ -52,25 +200,21 @@
       RMCSkillMedical: 1
     skillCap:
       RMCSkillMedical: 1
-    bypassLimit: true
 
 # gives science skill
 - type: entity
   parent: CMPamphlet
   id: RMCPamphletScience
   name: scientific instructional pamphlet
-  description: A pamphlet used to quickly impart vital knowledge of science, and how to operate its various egg-headed machineries and other research-qualitative practices.
+  description: "Used to quickly impart vital knowledge.\nThis one has an image of scientific equipment on it."
   components:
   - type: Sprite
     state: pamphlet_science
   - type: SkillPamphlet
     addSkills:
       RMCSkillResearch: 1
-    skillCap:
-      RMCSkillResearch: 1
-    bypassLimit: true
 
-# gives miniengie skill
+# gives engi/construction skills
 - type: entity
   parent: CMPamphlet
   id: CMPamphletEngineer
@@ -83,12 +227,8 @@
     addSkills:
       RMCSkillEngineer: 1
       RMCSkillConstruction: 1
-    skillCap:
-      RMCSkillEngineer: 2 # RMC14: In case they read another one first.
-      RMCSkillConstruction: 1
-    bypassLimit: true
 
-# gives jtac skill
+# gives jtac skill - if user's skill = 1 will upgrade to 2.
 - type: entity
   parent: CMPamphlet
   id: CMPamphletJTAC
@@ -102,58 +242,23 @@
       RMCSkillJtac: 2 # Mriya. 1 в оригіналі
     skillCap:
       RMCSkillJtac: 3 # Mriya. 2 в оригіналі
-    bypassLimit: true
 
-# gives spotter skill / bypasses limit
-- type: entity
-  parent: CMPamphlet
-  id: CMPamphletSpotter
-  name: довідник навідника
-  description: Тут описується, як правильно дивитися в бінокль та наводити постріли снайпера. Такі важкі матерії зможе обробити лише мозок справжнього стрільця.
-  components:
-  - type: Sprite
-    state: pamphlet_spotter
-  - type: SkillPamphlet
-    bypassSkill: true
-    addComps:
-    - type: SpotterWhitelist
-    addSkills:
-      RMCSkillJtac: 2 # Mriya. 1 в оригіналі
-    skillCap:
-      RMCSkillJtac: 3 # Mriya. 2 в оригіналі. RMC14: In case they read another one first.
-    giveJobTitle: rmc-job-name-spotter
-    givePrefix: rmc-job-prefix-spotter
-    isAppendPrefix: false
-    giveIcon:
-      sprite: _RMC14/Interface/job_icons/UNMC/marine.rsi
-      state: hudsquad_ass
-    giveMapBlip:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
-      state: spotter
-    bypassLimit: false # Mriya. Особливі ролі лише один раз
-    jobWhitelists:
-    - popup: rmc-pamphlets-rifleman-warning
-      jobProto: CMRifleman
-    - popup: rmc-pamphlets-rifleman-warning
-      jobProto: CMPVERifleman
-
-# gives powerloader skill / bypasses limit
+# gives powerloader skill - if user's skill = 1 will upgrade to 2.
 - type: entity
   parent: CMPamphlet
   id: CMPamphletPowerloader
   name: довідник по навантажувачу
   description: На обгордці довідника написано 'Перевезення вантажів і розчавлювання голів – практичний посібник для оператора навантажувача'.
   components:
-    - type: Sprite
-      state: pamphlet_powerloader
-    - type: SkillPamphlet
-      addSkills:
-        RMCSkillPowerLoader: 1
-      skillCap:
-        RMCSkillPowerLoader: 2
-      bypassLimit: true
+  - type: Sprite
+    state: pamphlet_powerloader
+  - type: SkillPamphlet
+    addSkills:
+      RMCSkillPowerLoader: 1
+    skillCap:
+      RMCSkillPowerLoader: 2
 
-# gives police skill / bypasses limit
+# gives police skill
 - type: entity
   parent: CMPamphlet
   id: CMPamphletPolice
@@ -165,27 +270,8 @@
   - type: SkillPamphlet
     addSkills:
       RMCSkillPolice: 1
-    skillCap:
-      RMCSkillPolice: 1
-    bypassLimit: true
 
-# gives surgery skill / bypasses limit
-- type: entity
-  parent: CMPamphlet
-  id: CMPamphletSurgery
-  name: довідник хірурга
-  description: Бути хірургом легко, ось, прочитайте. Тут описується, як проводити базові хірургічні маніпуляції.
-  components:
-  - type: Sprite
-    state: pamphlet_medical
-  - type: SkillPamphlet
-    addSkills:
-      RMCSkillSurgery: 1
-    skillCap:
-      RMCSkillSurgery: 2
-    bypassLimit: true
-
-# gives intel skill / bypasses limit
+# gives intel skill - if user's skill = 1 will upgrade to 2.
 - type: entity
   parent: CMPamphlet
   id: CMPamphletIntel
@@ -200,74 +286,9 @@
     skillCap:
       RMCSkillIntel: 2
     addComps:
-      - type: ViewIntelObjectives
-    bypassLimit: true
+    - type: ViewIntelObjectives
 
-- type: entity
-  parent: CMPamphlet
-  id: RMCPamphletLoader
-  name: довідник заряджаючого
-  description: Тут описується, як правильно запхати ракету в гранатомет, щоб вона не вибухнула. Такі важкі матерії зможе обробити лише мозок справжнього стрільця.
-  components:
-  - type: Sprite
-    state: pamphlet_loader
-  - type: SkillPamphlet
-    bypassSkill: true
-    addSkills:
-      RMCSkillEngineer: 1
-    skillCap:
-      RMCSkillEngineer: 2 # RMC14: In case they read another one first.
-    giveJobTitle: rmc-job-name-loader
-    givePrefix: rmc-job-prefix-loader
-    isAppendPrefix: false
-    giveIcon:
-      sprite: _RMC14/Interface/job_icons/UNMC/marine.rsi
-      state: hudsquad_load
-    giveMapBlip:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
-      state: loader
-    bypassLimit: false # Mriya. Особливі ролі лише один раз
-    jobWhitelists:
-    - popup: rmc-pamphlets-rifleman-warning
-      jobProto: CMRifleman
-    - popup: rmc-pamphlets-rifleman-warning
-      jobProto: CMPVERifleman
-
-- type: entity
-  parent: CMPamphlet
-  id: RMCPamphletMortarOperator
-  name: довідник оператора міномета
-  description: Тут описується, як користуватися мінометом та в процесі не втратити декілька пальців. Такі важкі матерії зможе обробити лише мозок справжнього стрільця.
-  components:
-  - type: Sprite
-    state: pamphlet_mortar
-  - type: SkillPamphlet
-    bypassSkill: true
-    addSkills:
-      RMCSkillEngineer: 1
-      RMCSkillJtac: 3 # Mriya. 2 в оригіналі
-    skillCap:
-      RMCSkillEngineer: 2 # RMC14: In case they read another one first.
-      RMCSkillJtac: 3 # Mriya. 2 в оригіналі
-    giveJobTitle: rmc-job-name-mortar-operator
-    givePrefix: rmc-job-prefix-mortar-operator
-    isAppendPrefix: false
-    giveIcon:
-      sprite: _RMC14/Interface/job_icons/UNMC/marine.rsi
-      state: hudsquad_mortar
-    giveMapBlip:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
-      state: mortar
-    bypassLimit: false # Mriya. Особливі ролі лише один раз
-    jobWhitelists:
-    - popup: rmc-pamphlets-rifleman-warning
-      jobProto: CMRifleman
-    - popup: rmc-pamphlets-rifleman-warning
-      jobProto: CMPVERifleman
-  - type: GuideHelp
-    guides:
-    - RMCGuideRoleMortar
-
+# M2C Kit
 - type: entity
   parent: CMPamphlet
   id: RMCPamphletHeavyMachineGunner
@@ -279,10 +300,23 @@
   - type: SkillPamphlet
     addSkills:
       RMCSkillEngineer: 1
-    skillCap:
-      RMCSkillEngineer: 2
-    bypassLimit: true
 
+# gives surgery skill - if user's skill = 1 will upgrade to 2.
+- type: entity
+  parent: CMPamphlet
+  id: CMPamphletSurgery
+  name: довідник хірурга
+  description: Бути хірургом легко, ось, прочитайте. Тут описується, як проводити базові хірургічні маніпуляції.
+  components:
+  - type: Sprite
+    state: pamphlet_medical
+  - type: SkillPamphlet
+    addSkills:
+      RMCSkillSurgery: 1
+    skillCap:
+      RMCSkillSurgery: 2
+
+# give vehicle skill
 - type: entity
   parent: CMPamphlet
   id: RMCPamphletVehicles
@@ -294,10 +328,8 @@
   - type: SkillPamphlet
     addSkills:
       RMCSkillVehicles: 1
-    skillCap:
-      RMCSkillVehicles: 1
-    bypassLimit: true
 
+# gives overwatch skill
 - type: entity
   parent: CMPamphlet
   id: RMCPamphletOverwatch
@@ -307,33 +339,8 @@
   - type: SkillPamphlet
     addSkills:
       RMCSkillOverwatch: 1
-    skillCap:
-      RMCSkillOverwatch: 1
-    bypassLimit: true
 
-- type: entity
-  parent: CMPamphlet
-  id: RMCPamphletCanine
-  name: довідник кінолога К9
-  description: Тут описується, як поводитися та доглядати за юнітами К9, навіть, якщо вони не дуже собаки. Тут є зображення юніта К9!
-  components:
-  - type: Sprite
-    state: pamphlet_k9_handler
-  - type: SkillPamphlet
-    bypassSkill: true
-    addSkills:
-      RMCSkillJtac: 1
-      RMCSkillEngineer: 1
-    skillCap:
-      RMCSkillJtac: 2     # RMC14: In case they read another one first.
-      RMCSkillEngineer: 2 # RMC14: In case they read another one first.
-    # TODO: custom icon and title dependent on if they are a medic or MP
-    jobWhitelists:
-    - popup: rmc-pamphlets-k9-warning
-      jobProto: CMHospitalCorpsman
-    - popup: rmc-pamphlets-k9-warning
-      jobProto: CMMilitaryPolice
-
+# TODO: See if this is still needed. Not used in CM.
 - type: entity
   parent: CMPamphlet
   id: RMCPamphletVehicleCrewman
@@ -347,16 +354,13 @@
     addSkills:
       RMCSkillVehicles: 3
       RMCSkillEngineer: 2
-    skillCap:
-      RMCSkillVehicles: 3
-      RMCSkillEngineer: 2
-    bypassLimit: true
 
+# not implemented yet
 - type: entity
   parent: CMPamphlet
   id: RMCPamphletVulture
   name: vulture instructional pamphlet
-  description: A pamphlet used to quickly impart vital knowledge of how to shoot big guns and spot for them.
+  description: "Used to quickly impart vital knowledge of how to shoot big guns and spot for them."
   components:
   - type: Sprite
     state: pamphlet_vulture
@@ -367,31 +371,21 @@
     skillCap:
       RMCSkillVulture: 1
 
-# OTHER
-
-# Honor Guard
+# gives fireman skill
 - type: entity
   parent: CMPamphlet
-  id: RMCPamphletHonorGuard
-  name: довідник почесного вартового
-  description: Навчить вас завжди бути поряд з Командувачем та красиво виглядати на спільних знімках. В обов'язки Почесного Вартового входить захист життя Командувача операції, можливо, навіть ціною свого.
+  id: CMPamphletFireman
+  name: fireman carry instructional pamphlet
+  description: A pamphlet used to quickly impart vital knowledge. This one has the image of a figure carrying another person on their shoulders on it.
   components:
   - type: Sprite
-    state: pamphlet_honorguard
+    state: pamphlet_fireman_carry
   - type: SkillPamphlet
-    bypassSkill: true
-    giveJobTitle: rmc-job-name-honor-guard
-    givePrefix: rmc-job-prefix-honor-guard
-    isAppendPrefix: false
-    giveIcon:
-      sprite: _RMC14/Interface/job_icons/UNMC/military_police.rsi
-      state: hudsquad_hgmp
-    giveMapBlip:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
-      state: honorguard
-    jobWhitelists:
-    - popup: rmc-pamphlets-mp-warning
-      jobProto: CMMilitaryPolice
+    addSkills:
+      RMCSkillFireman: 1
+    skillCap:
+      RMCSkillFireman: 2
+    bypassLimit: true
 
 # LANGUAGE / bypasses limit
 
@@ -404,12 +398,12 @@
   abstract: true
   components:
   - type: SkillPamphlet
-    bypassLimit: true
 
 # gives japanese language
 - type: entity
   parent: CMPamphletLanguage
   id: CMPamphletLanguageJapanese
+  suffix: JPN
   name: сторінки з «Пристойно непристойна Японія»
   description: Це кілька вирваних сторінок відомої ісекайної манги 'Пристойно непристойна Японія' про світ де розпуста під забороною. Звідки я взагалі це знаю? Тут є досить гарні ілюстрації, тож вона дасть вам кріпку основу розуміння японської мови!
   components:
@@ -420,6 +414,7 @@
 - type: entity
   parent: CMPamphletLanguage
   id: CMPamphletLanguageChinese
+  suffix: CHI
   name: сторінки з «Маленька Червона Книга»
   description: Сторінки з книги, яка навчить вас, як заморити голодом 100 мільйонів людей. Все як обожнюють в СПН! Звісно, що це допоможе вам вивчити китайську.
   components:
@@ -431,6 +426,7 @@
 - type: entity
   parent: CMPamphletLanguage
   id: CMPamphletLanguageGerman
+  suffix: GER
   name: Переклад пісні «99 Luftballons»
   description: Це збірка нашвидкоруч зроблених перекладів пісні 99 Luftballons, іконічного німецького хіта вісімдесятих. Не мрія, але це допоможе вам вивчити німецьку до того рівня, що з вас посміються, але зрозуміють!
   components:
@@ -441,6 +437,7 @@
 - type: entity
   parent: CMPamphletLanguage
   id: CMPamphletLanguageSpanish
+  suffix: SPA
   name: Латинська Америка – Малий Довідник Перекладача
   description: Цей довідник призначений для розвідників ОН, що працюють з місцевими. Але лише тим, хто спав на курсах та тепер хоче піти в найближчий колумбійський бар.
   components:
@@ -451,6 +448,7 @@
 - type: entity
   parent: CMPamphletLanguage
   id: CMPamphletLanguageFrench
+  suffix: FRE
   name: Пошарпані сторінки «Маленький Принц»
   description: Кілька пошарпаних сторінок із модного журналу початку 2100-х років. Вони навчають вас якраз достатньої кількості лексики вищого суспільства, щоб звучати вишукано, або принаймні як зарозумілий турист. Справжній француз, йо!
   components:
@@ -472,7 +470,8 @@
 - type: entity
   parent: CMPamphletLanguage
   id: CMPamphletLanguageSign
-  name: Ілюстрований посібник з Мови Жестів
+  suffix: SIGN
+  name: Ілюстрований посібник з Жестової Мови
   description: Ламінований посібник КМПОН «Тактичні жести руками». Він охоплює основні жести руками, що використовуються для координації, коли будь-який шум є смертним вироком, а також кілька неофіційних жестів для жартів над КО без його відома.
   components:
   - type: SkillPamphlet
@@ -482,14 +481,24 @@
 - type: entity
   parent: CMPamphletLanguage
   id: CMPamphletLanguageScandinavian
-  name: Трактат про Cкандинавські Фронтири
+  name: Трактат про Скандинавські Фронтири
   description: Схоже, це літопис скандинавських фронтирів, тіньового регіону, який є предметом багатьох суперечок через конфлікт між СПН та національно-визвольними рухами на їх територіях.
   components:
   - type: SkillPamphlet
     language: Scandinavian
 
-# RESTRICTED LANGUAGES
+# gives hindi language
+- type: entity
+  parent: CMPamphletLanguage
+  id: CMPamphletLanguageHindi
+  suffix: HIN
+  name: Уривки з Санскритського Епосу
+  description: Розмічені сторінки з передруку давньої великої поеми мовою Гінді. Культурне значення здебільшого незрозуміле, але перекладених анотацій достатньо, щоб зрозуміти основи мови.
+  components:
+  - type: SkillPamphlet
+    language: Hindi
 
+# RESTRICTED LANGUAGES
 
 #№ gives sainja language. MR, щоб не загубити переклад
 #- type: entity
@@ -502,6 +511,7 @@
 - type: entity
   parent: CMPamphletLanguage
   id: CMPamphletLanguageXenonid
+  suffix: XENO
   name: записи ксенобіолога
   description: Сильно відредаговані дослідження Вестон-Ямада. Документ ксенобіолога, де записані деталі спілкування ксеноморфів у неволі, а також намагання людей їх відтворити. При спробі імітувати ці звуки у вас болить горло, а по шкірі йдуть мурашки.
   components:
@@ -512,6 +522,7 @@
 - type: entity
   parent: CMPamphletLanguage
   id: CMPamphletLanguagePrimitive
+  suffix: PRIM
   name: мальовані каракулі
   description: Шматок паперу розмальований бананами і приматами різних видів. Напевно його намалювала трирічна дитина... або ж не обділений розумом морпіх.
   components:

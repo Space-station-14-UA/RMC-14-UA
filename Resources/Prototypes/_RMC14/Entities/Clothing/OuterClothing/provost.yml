@@ -26,7 +26,7 @@
 
 - type: entity
   parent: RMCArmorProvost
-  id: RMCArmorProvostSenior
+  id: RMCArmorProvostPauldron
   name: броня старшого провосту зразка М3
   description: Поліпшена нагрудна броня Провосту зразка М3 для старших офіцерів. Захищає тіло від куль, ударів й кислоти. Має невелику нагрудну сумку.
   components:
@@ -34,8 +34,9 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/Provost/senior.rsi
 
 - type: entity
-  parent: RMCArmorProvostSenior
-  id: RMCArmorProvostSeniorFilled
+  parent: RMCArmorProvostPauldron
+  id: RMCArmorProvostPauldronFilled
+  suffix: Filled, TL
   components:
   - type: StorageFill
     contents:

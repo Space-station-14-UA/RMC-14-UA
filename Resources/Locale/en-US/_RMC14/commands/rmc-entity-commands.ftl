@@ -2,7 +2,11 @@ cmd-fixpower-desc = Примусити RMCPowerSystem перерахувати �
 cmd-fixpower-help = Використання: fixpower
 
 cmd-nukemap-desc = Вбиває і знищує все на мапі!
-cmd-nukemap-help = nukemap <mapID>
+cmd-nukemap-help = nukemap <mapID> [spareShelters=true]
 
-cmd-orbitaldrop-desc = Кладе сутність в скидальну капсулу і скидує її на вказані координати.
-cmd-orbitaldrop-help = orbitaldrop <entity> <x> <y> <mapId> [dropDelay=5] [dropDuration=3] [timeToOpen=2] [scatter=0] [useParachute=true]
+cmd-shakemap-desc = Shakes the camera of all players on a provided map.
+cmd-shakemap-help = shakemap [mapID] [number of shakes] [shake strength]
+
+cmd-unlockvehicle-desc = Adds the vehicle to the vehicle lift.
+cmd-unlockvehicle-help = unlockvehicle <entity>
+cmd-unlockvehicle-hint = Entities that are valid vehicles.

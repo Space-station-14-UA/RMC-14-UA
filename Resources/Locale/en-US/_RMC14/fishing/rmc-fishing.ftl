@@ -24,3 +24,8 @@ rmc-fishing-spear-start = Ви готуєтеся зловити щось у в�
 rmc-fishing-spear-fail = Ви нічого не зловили!
 rmc-fishing-spear-success-hand = Ви швидко витягуєте {$item} вільною рукою!
 rmc-fishing-spear-success-water = Ви швидко встромлюєте спис у воду, {$item} прибило до дна!
+
+rmc-fishing-spear-fail-xeno = Нам не вдалось нічого зловити.
+rmc-fishing-spear-success-hand-xeno = Ми швидко витягаємо {$item} за допомогою хвоста!
+rmc-fishing-spear-success-water-xeno = Ми б'ємо по поверхні води {$item} випливає на поверхню!
+

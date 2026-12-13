@@ -1,6 +1,6 @@
 using Content.Shared.Alert;
 using Robust.Shared.GameStates;
-using Robust.Shared.Maths; // mriya port
+using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -43,6 +43,7 @@ public enum NightVisionState
 {
     Off,
     Half,
+    ThreeQuarters,
     Full,
 }
 
@@ -57,18 +58,18 @@ public enum NightVisionColor
     Blue,
 }
 
-public static class NightVisionColorExtensions // mriya port start
+public static class NightVisionColorExtensions
 {
     public static Color ToColor(this NightVisionColor color)
     {
         return color switch
         {
-            NightVisionColor.Orange => new Color(1.0f, 0.5f, 0.08f), 
-            NightVisionColor.White => new Color(0.5f, 0.9f, 1.0f),
-            NightVisionColor.Yellow => new Color(1.0f, 0.92f, 0.08f),
-            NightVisionColor.Red => new Color(1.0f, 0.2f, 0.2f),
-            NightVisionColor.Blue => new Color(0.1f, 0.55f, 1.0f),
-            _ => new Color(0.22f, 1.0f, 0.08f), 
+            NightVisionColor.Orange => new Color(0.6f, 0.42f, 0.05f), // #9d6c0994
+            NightVisionColor.White => new Color(0.35f, 0.35f, 0.35f),  // #595959
+            NightVisionColor.Yellow => new Color(1.0f, 1.0f, 0.08f),    // #FFFF14
+            NightVisionColor.Red => new Color(1.0f, 0.08f, 0.08f),     // #FF1414
+            NightVisionColor.Blue => new Color(0.08f, 0.45f, 0.42f),    // #14736B
+            _ => new Color(0.22f, 1.0f, 0.08f),                        // #39FF14 (Green/Default)
         };
     }
-} // mriya portend
+}

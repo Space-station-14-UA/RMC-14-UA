@@ -29,4 +29,14 @@ rmc-storage-hand-eject-first-item = Тепер натискання на {$stora
 rmc-storage-hand-eject-unequips = Тепер натискання на {$storage} зніматиме його.
 rmc-storage-hand-eject-open = Тепер натискання на {$storage} відкриватиме це.
 
-rmc-hijack-cabinet-locked = Цей сейф буде розблоковано автоматично під час процедури евакуації.
+rmc-hijack-cabinet-locked = Цей сейф буде розблоковано автоматично після початку процедури евакуації.
+
+rmc-storage-shake = Струсити
+rmc-storage-shake-fail-self = Ви трусите {$target}, але нічого не стається.
+rmc-storage-shake-fail-self-empty = Ви трусите {$target}, але нічого не стається. {CAPITALIZE($target)} відчувається порожнім...
+rmc-storage-shake-fail-others = {CAPITALIZE($user)} трусить {$target}, але нічого не стається.
+rmc-storage-shake-success-self = Ви трусите {$target} й {$item} випадає до вас.
+rmc-storage-shake-success-others = {CAPITALIZE($user)} трусить {$target} й {$item} випадає.
+
+rmc-storage-equipped-otheraccessible-self-opening = Ви починаєте відкривати {$item} на {$target}.
+rmc-storage-equipped-otheraccessible-other-opening = {CAPITALIZE($user)} пробує відкрити {$item} на вас.

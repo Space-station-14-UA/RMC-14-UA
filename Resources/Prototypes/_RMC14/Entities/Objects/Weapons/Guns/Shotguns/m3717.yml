@@ -2,7 +2,7 @@
   parent: [ RMCBaseWeaponShotgun, RMCBaseAttachableHolder ]
   name: М37-17 помповий дробовик
   id: RMCWeaponShotgunM3717
-  description: Військова версія культового ХГ37-12, ця модель може вмістити один додатковий снаряд у кожен з її внутрішніх трубчастих магазинів та стріляє снарядами зі збільшеною швидкістю, що призводить до більшої шкоди. Випускається для окремих кораблів та станцій КМПОН у зовнішних секторах. # TODO RMC14 : A button on the side toggles the internal tubes.
+  description: Військова версія культового ХГ37-12, ця модель може вмістити один додатковий снаряд у кожен з її внутрішніх трубчастих магазинів та стріляє снарядами зі збільшеною швидкістю, що призводить до більшої шкоди. Випускається для окремих кораблів та станцій КМПОН у зовнішніх секторах.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Shotguns/m3717/m3717_inhands.rsi
@@ -15,7 +15,7 @@
   - type: Gun
     shotsPerBurst: 1
     soundGunshot:
-      path: /Audio/_RMC14/Weapons/Guns/Gunshots/gun_shotgun_small.ogg
+      path: /Audio/_RMC14/Weapons/Guns/Gunshots/gun_shotgun_small_alt.ogg
   - type: ShootUseDelay
   - type: RMCSelectiveFire
     baseFireModes:
@@ -36,11 +36,14 @@
       - RMCShellShotgunIncendiaryBuckshot
       - RMCShellShotgunIncendiary
       - RMCShellShotgunBeanbag
-    capacity: 10
+    capacity: 5
+  - type: RMCDualTube
   - type: RMCWeaponAccuracy
     accuracyMultiplier: 1.15
     accuracyMultiplierUnwielded: 0.5
   - type: PumpAction
+    sound:
+      path: //Audio/_RMC14/Weapons/Guns/Pump/shotgunpump3.ogg
   - type: GunDamageModifier
     multiplier: 1.15
   - type: AttachableHolder

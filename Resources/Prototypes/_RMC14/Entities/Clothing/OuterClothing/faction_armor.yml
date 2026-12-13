@@ -288,16 +288,12 @@
     bio: 20
     explosionArmor: 20 # CLOTHING_ARMOR_MEDIUM
   - type: RMCArmorSpeedTier
-    speedTier: light      #Mriya
-  - type: ClothingSpeedModifier # SLOWDOWN_ARMOR_LIGHT
-    walkModifier: 0.725   #Mriya Змінено рівень сповільнення броні на легкий, щоб морпіхи постійно в неї не перевдягалися й порушували тим самим СОП
-    sprintModifier: 0.725 #Mriya
-  - type: ClothingRequireEquipped
-    autoUnequip: true
-    denyReason: rmc-armor-not-un-security-jumpsuit
-    whitelist:
-      tags:
-      - RMCUniformUNSecurity
+  # Mriya. Щоб не крали зайвий раз
+    speedTier: light # very light в оригіналі
+  - type: ClothingSpeedModifier # SLOWDOWN_ARMOR_LIGHT – SLOWDOWN_ARMOR_VERY_LIGHT в оригіналі
+    walkModifier: 0.725
+    sprintModifier: 0.725
+  # Mriya end
 
 - type: entity
   parent: RMCArmorPMCRiot
@@ -318,6 +314,12 @@
   - type: Storage
     grid:
     - 0,0,5,1 # 3 slots
+  - type: Tag
+    tags:
+    - RMCSynthAllowedArmor
+  - type: RemoveComponents
+    components:
+    - type: MoveOrderArmor
 
 # CBRN
 - type: entity

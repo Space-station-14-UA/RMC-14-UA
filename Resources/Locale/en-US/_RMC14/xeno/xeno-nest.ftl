@@ -10,4 +10,7 @@ cm-xeno-nest-failed = {$target} неможливо прикріпити в гн�
 cm-xeno-nest-failed-target-resisting = {$target} чинить опір - притисніть його до землі!
 cm-xeno-nest-failed-cant-there = Ми не можемо створити гніздо тут!
 cm-xeno-nest-failed-cant-already-there = Тут вже когось прикріплено!
-rmc-xeno-nest-failed-dead = Цей інкубатор мертвий.
+
+rmc-xeno-nest-failed-dead = {$target} мертве, ми не можемо прикріпити труп.
+rmc-xeno-nest-unnest-verb = Звільнити інкубатора
+rmc-xeno-nest-unnest-start = Ми починаємо звільняти {$target} з смоли...

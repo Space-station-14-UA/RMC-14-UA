@@ -4,6 +4,9 @@ reagent-desc-rmc-cherry-jelly = Солодке желе зроблене з ви
 reagent-name-rmc-peanut-butter = арахісова паста
 reagent-desc-rmc-peanut-butter = Кремова паста зроблена з арахісу.
 
+reagent-name-rmc-chocolate-syrup = шоколадний сироп
+reagent-desc-rmc-chocolate-syrup = Нектар богів.
+
 reagent-name-rmc-batter = Тісто
 reagent-desc-rmc-batter = Суміш борошна та інших елементів, таких як сіль, яйце та молоко.
 
