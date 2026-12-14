@@ -33,7 +33,7 @@
     map: /Maps/_Mriya/Planets/contact_chances_ablock.yml
     inRotation: false
     announcements:
-    - text: announcement-planet-chances
+    - text: mriya-announcement-planet-chances
 
 - type: entity
   parent: RMCPlanetFiorina

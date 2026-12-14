@@ -114,8 +114,8 @@
   price: 75
 
 - type: contactStoreEntry
-  id: MRContactStoreKP71C
-  proto: RMCWeaponRifleKP71C
+  id: MRContactStoreKP71K
+  proto: RMCWeaponRifleKP71K
   category: MRContactStoreLongArms
   price: 75
 
@@ -153,7 +153,7 @@
 
 - type: contactStoreEntry
   id: MRContactStoreCR16
-  proto: WeaponRifleCR16
+  proto: RMCWeaponRifleCR16
   category: MRContactStoreLongArms
   price: 25
 
