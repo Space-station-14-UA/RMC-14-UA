@@ -5,6 +5,7 @@
   description: Used for growing plants.
   components:
   - type: VehicleSmashable
+    minDestroyWeightClass: Light
   # Mriya start. Прибирання колізії
   #  - type: Fixtures
   #    fixtures:

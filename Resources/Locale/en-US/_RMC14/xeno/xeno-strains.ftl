@@ -1,4 +1,4 @@
-rmc-xeno-strain-specialized-into = Мутувала в {$strain}.
+rmc-xeno-strain-specialized-into = Вона мутувала в {$strain}.
 
 rmc-xeno-trapper-name = Сапер
 rmc-xeno-trapper-description = Ви жертвуєте бомбардуванням, нейротоксином, кислотну завісу, розбризкуванням кислоти, трохи швидкості та трохи здоров'я, зменшення броні щоб отримати здатність створювати кислотні міни та пастки.
@@ -119,7 +119,7 @@ rmc-xeno-vampire-description = Ви втрачаєте усі попередні
   - Використовувати "Лють - швидку серію ударів перед собою, яка може вразити до трьох ворогів, сповільнити їх і зцілити тебе за кожне влучання.
   - Завдати спеціального розмаху хвостом, що відкидає ворогів. Прямі влучання завдають більше шкоди, а якщо ціль вдаряється об стіну - ще більше шкоди та оглушення.
   - Добивати непритомних ворогів укусом у голову, відновлюючи своє здоров'я.
-rmc-xeno-vampire-popup = Жодної милості! Необхідно вбити їх усіх!
+rmc-xeno-vampire-popup = Жодної милості! Вбийте всіх!
 
 rmc-xeno-eggsac-name = Яйцетворча
 rmc-xeno-eggsac-description = Ви жертвуєте здатністю зберігати паразитів та робити пастки зі смоли на сильніші феромони, більше місця для зберігання яєць та здатність виробляти яйця.
@@ -200,3 +200,51 @@ rmc-xeno-designer-popup = Ти дизайнер вулика, тож розши�
 rmc-xeno-magicalgirl-name = Магічна Дівчинка
 rmc-xeno-magicalgirl-description = Отримай свою Плазмову паличку від Королеви-Матері та перетворися на Чарівну Дівчинку, щоб боротися із силами зла!
 rmc-xeno-magicalgirl-popup = З силою Плазми та Смоли. Трансформуюся!
+
+rmc-xeno-destrain-choice = Демутувати з {$caste}
+rmc-xeno-destrain-success = Ми відмовляємося від своєї мутації та повертаємося до своєї первісної форми.
+rmc-xeno-destrain-cooldown = Нам не вистачає сил, щоб демутувати. Треба зачекати ще {$minutes} {$minutes ->
+    [one] хвилину
+    [two] хвилини
+    [three] хвилини
+    [four] хвилини
+   *[other] хвилин
+}.
+
+rmc-xeno-witch-name = Witch
+rmc-xeno-witch-description = You shall make a stew so wicked and shrew! Command your army of cursed children to turn talls into your greatest brew!
+rmc-xeno-witch-popup = Muwahahahah!
+
+rmc-xeno-bloodqueen-name = Blood Queen
+rmc-xeno-bloodqueen-description = You lose:
+  - Your queen level pheromones are replaced with strong pheromones.
+  - The ability to attach an ovipositor.
+  - Your screech, order construction, secrete resin, plant weeds and spit-based abilities.
+  - Your normal acid is replaced with weak acid.
+  You gain:
+  - Increased speed, damage, health, and armor.
+  - Your slashes now do a slight AOE to enemies surrounding the target.
+  - Brace: Gives you a temporary shield for 5 seconds that reduces damage taken slightly.
+  - Doom: A terrifying roar that removes helpful chemicals and darkens lights.
+  - Massacre: Guts multiple dead bodies in an area. Gives a burrowed larva for each body gibbed.
+  - Blood Drain: Drain a pulled, downed, living target of blood, doing damage and giving your hive evolution points.
+rmc-xeno-bloodqueen-popup = This is no time to sit idle; The hive hungers for blood.
+
+rmc-xeno-christmasqueen-name = Christmas
+rmc-xeno-christmasqueen-description = Become a beacon of festive cheer and grant gifts of children to all the talls who have been good this year.
+rmc-xeno-christmasqueen-popup = My star upon the tree, lay your gifts, for there is hugs to spread in the morning.
+
+rmc-xeno-dissolver-name = Кислотна
+rmc-xeno-dissolver-description = Ви втрачаєте:
+    - Трохи здоров'я.
+    - Трохи гостроти пазурів.
+    - Ваші здібності до удару корозійним хвостом, розпилення кислоти та заряду кислоти.
+    Ви отримуєте:
+    - Багато броні.
+    - Швидше відновлення плазми.
+    - 3 нові здібності плювка, які мають спільний час відновлення та можуть бути перенацілені під час їхнього завершення
+        - Їдкий плювок пронизує ворогів і покриває їх кислотою. Може навіть пройти крізь ваших союзників і вразити лежачі цілі.
+        - Кислотна крапля розділяється на кілька снарядів, досягаючи місця призначення, та покращує ваш слабкий кислотний ефект на цілях, приголомшуючи їх.
+        - Ензиматичне дихання випускає концентровано 5 плювків, які уповільнюють ворогів.
+    - Ви можете накопичувати кислоту, зменшуючи вашу броню, але також час відновлення ваших здібностей. Деякі здібності отримують додаткові ефекти з більшим запасом кислоти.
+rmc-xeno-dissolver-popup = Твоя кислота пече так само сильно, як і моя лють, нехай твоя кислота затьмарить сонце, нехай вони задихнуться від власного горя!

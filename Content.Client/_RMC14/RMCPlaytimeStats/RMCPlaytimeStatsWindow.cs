@@ -69,7 +69,7 @@ public sealed partial class RMCPlaytimeStatsWindow : FancyWindow
     {
         if (playtime >= _prismaticTime)
             return RMCPlaytimeMedalType.Prismatic;
-        else if (playtime >= _emeraldTime) // Mriya. Посунуто, бо багфікс
+        else if (playtime >= _emeraldTime)
             return RMCPlaytimeMedalType.Emerald;
         else if (playtime >= _amethystTime)
             return RMCPlaytimeMedalType.Amethyst;
@@ -112,7 +112,7 @@ public sealed partial class RMCPlaytimeStatsWindow : FancyWindow
                 RMCPlaytimeMedalType.Silver => "hudxenoupgrade3-ui",
                 RMCPlaytimeMedalType.Gold => "hudxenoupgrade4-ui",
                 RMCPlaytimeMedalType.Platinum => "hudxenoupgrade5-ui",
-                RMCPlaytimeMedalType.Ruby => "hudxenoupgrade6-ui", // Mriya. Шеврони від Міюгі. До кінця
+                RMCPlaytimeMedalType.Ruby => "hudxenoupgrade6-ui", // Mriya. Старі шеврони (міюгівські)
                 RMCPlaytimeMedalType.Amethyst => "hudxenoupgrade7-ui",
                 _ => "hudxenoupgrade8-ui"
             };

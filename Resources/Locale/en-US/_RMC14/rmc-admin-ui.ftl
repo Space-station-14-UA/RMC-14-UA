@@ -17,6 +17,7 @@ rmc-ui-humanoid = Гуманоїди
 rmc-ui-tier = Рівень {$tier}
 
 rmc-ui-admin = Адмін Інтерфейс РМС
+rmc-ui-ert-requests = Запити на ГШР
 rmc-ui-rejuvenate-nearby-marines = Відродити всіх морпіхів поруч
 rmc-ui-chat-bans = ЧатБан
 rmc-ui-delay-round-end = Відкласти кінець раунду

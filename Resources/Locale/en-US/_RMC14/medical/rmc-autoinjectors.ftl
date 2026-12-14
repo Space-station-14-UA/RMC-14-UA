@@ -1,15 +1,19 @@
-rmc-autoinjector-ez-1 = Автоін'єктор (л-u) (1x1)
-rmc-autoinjector-ez-5 = Автоін'єктор (л-t) (5x1)
-rmc-autoinjector-ez-10 = Автоін'єктор (л-xxs) (10x1)
-rmc-autoinjector-ez-15 = Автоін'єктор (л-xs) (15x1)
-rmc-autoinjector-ez-30 = Автоін'єктор (л-s) (30x1)
-rmc-autoinjector-ez-45 = Автоін'єктор (л-m) (45x1)
-rmc-autoinjector-ez-60 = Автоін'єктор (л-l) (60x1)
+rmc-autoinjector-ez-1 = ЕЗ (1 од) Автоін'єктор
+rmc-autoinjector-ez-5 = ЕЗ (5 од) Автоін'єктор
+rmc-autoinjector-ez-10 = ЕЗ (10 од) Автоін'єктор
+rmc-autoinjector-ez-15 = ЕЗ (15 од) Автоін'єктор
+rmc-autoinjector-ez-30 = ЕЗ (30 од) Автоін'єктор
+rmc-autoinjector-ez-45 = ЕЗ (45 од) Автоін'єктор
+rmc-autoinjector-ez-60 = ЕЗ (60 од) Автоін'єктор
 
-rmc-autoinjector-medic-15 = Автоін'єктор (м-xl) (15x6)
-rmc-autoinjector-medic-30 = Автоін'єктор (м-xxl) (30x6)
+rmc-autoinjector-medic-1 = Медичний (6х1 од) Автоін'єктор
+rmc-autoinjector-medic-5 = Медичний (6х5 од) Автоін'єктор
+rmc-autoinjector-medic-10 = Медичний (6х10 од) Автоін'єктор
+rmc-autoinjector-medic-15 = Медичний (6х15 од) Автоін'єктор
+rmc-autoinjector-medic-20 = Медичний (6х20 од) Автоін'єктор
+rmc-autoinjector-medic-30 = Медичний (6х30 од) Автоін'єктор
 
-rmc-autoinjector-custom-5 = Автоін'єктор (к-xs) (5x3)
-rmc-autoinjector-custom-15 = Автоін'єктор (к-m) (15x3)
-rmc-autoinjector-custom-30 = Автоін'єктор (к-xl) (30x3)
-rmc-autoinjector-custom-60 = Автоін'єктор (к-xxl) (60x3)
+rmc-autoinjector-custom-5 = Кастомний (3х5 од) Автоін'єктор
+rmc-autoinjector-custom-15 = Кастомний (3х15 од) Автоін'єктор
+rmc-autoinjector-custom-30 = Кастомний (3х30 од) Автоін'єктор
+rmc-autoinjector-custom-60 = Кастомний (3х60 од) Автоін'єктор

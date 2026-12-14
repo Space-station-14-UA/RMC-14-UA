@@ -11,6 +11,9 @@ rmc-health-analyzer-permadead = Мертвий назавжди
 
 rmc-health-analyzer-healthy = {$percent} здоровий
 
+rmc-health-analyzer-reagent-listing = [color={$reagentColor}]█[/color] {$amount}од {$reagentName}
+    .overdose = [color={$reagentColor}]█[/color] [bold][color=orange]{$amount}од {$reagentName} ПД[/color][/bold]
+    .critical-overdose = [color={$reagentColor}]█[/color] [bold][color=red]{$amount}од {$reagentName} ПД[/color][/bold]
 rmc-health-analyzer-unknown-reagents = [color=white][italic]Виявлено невідомі речовини.[/italic][/color]
 
 rmc-health-analyzer-advice-epinephrine = [color=#6bd43c][font="Emoji"]💉[/font][/color] Введіть одну дозу Епінефрину.

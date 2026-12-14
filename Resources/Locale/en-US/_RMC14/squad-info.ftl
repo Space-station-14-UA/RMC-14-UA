@@ -27,13 +27,15 @@ rmc-squad-info-ChiefMedicalOfficer = Головний Лікар
 rmc-squad-info-SeniorEnlistedAdvisor = Інструктор
 rmc-squad-info-Quartermaster = Офіцер Логістики
 rmc-squad-info-MilitaryWarden = Військовий Наглядач
-rmc-squad-info-SectionSergeant = Сержант Відділення
+rmc-squad-info-PlatoonCommander = Platoon Commander
+rmc-squad-info-SectionSergeant = Section Sergeant
 rmc-squad-info-PVESquadLeader = Лідер Загону
 rmc-squad-info-SquadLeader = Лідер Загону
 rmc-squad-info-FireteamLeader = Лідер Вогневої Групи
 rmc-squad-info-Rifleman = Стрілець
 
 rmc-squad-info-DirectorPmc = Директор
+rmc-squad-info-CommandPmcPVE = Force Command
 rmc-squad-info-LeaderPmcPVE = Force Leader
 rmc-squad-info-TeamLeaderPmcPVE = Team Leader
 rmc-squad-info-LeaderPmc = Лідер Команди
@@ -48,15 +50,20 @@ rmc-squad-info-SupervisorWeYaSpecialist = Спеціаліст з Корпора
 
 rmc-squad-info-ProvostMarshal = Маршал Провосту
 rmc-squad-info-ProvostDeputyMarshal = Заступник Маршала Провосту
-rmc-squad-info-ProvostChiefInspector = Головний Інспектор Провосту
 rmc-squad-info-ProvostInspector = Інспектор Провосту
 rmc-squad-info-ProvostTeamLeader = Лідер Групи Провосту
 rmc-squad-info-ProvostAdvisor = Радник Провосту
 
 rmc-squad-info-LeaderSpp = Лідер
+rmc-squad-info-PlatoonCommanderSPP = Platoon Commander
+rmc-squad-info-SectionSergeantSPP = Section Sergeant
+rmc-squad-info-SquadLeaderSPP = Squad Leader
+
 rmc-squad-info-LeaderFreelancer = Лідер
 
 rmc-squad-info-FORECONCommandingOfficer = Командуючий Офіцер
+rmc-squad-info-FORECONSquadLeaderPVE = Squad Leader
+rmc-squad-info-FORECONAssistantSquadLeader = Assistant Squad Leader
 
 rmc-squad-info-InspectorTSEPA = Інспектор ІТСПА
 rmc-squad-info-SeniorConstableTSEPA = ІТСПА Старший Констебль

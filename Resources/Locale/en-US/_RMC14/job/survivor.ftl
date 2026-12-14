@@ -180,19 +180,55 @@ rmc-job-greeting-corporate-dome-goon-engi = Ви є Техніком Корпо�
 
 # Виживші Нью-Варадеро
 
+rmc-job-greeting-varadero = It's been days since the military's retreat from the naval base. Unable to make it to the rendezvous point, the tunnel to New Varadero City was blown, and you were sealed inside with the xenonids. With no way off this island, you've had to run, hide, fight and band together with whoever you could to stay alive this long. You may have held the horde at bay for now, but it's only a matter of time before they come back.
+
+   You are aware of the xenonid threat.
+
+   Your primary objective is to survive the outbreak.
+
+   You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
+
+rmc-job-prefix-survivor-varadero-rifleman = UNMC RFN
+
 rmc-job-name-survivor-commander-new-varadero = Командир КМПОН
+rmc-job-prefix-survivor-varadero-commander = UNMC CDR
 
-cm-job-name-surivor-beach-bum = Пляжний Тусовщик
+rmc-job-name-survivor-varadero-synth = Support Synthetic
+rmc-job-prefix-survivor-varadero-synth = UNMC SYN
 
-cm-job-name-survivor-cargo-technician = Вантажник Нью-Варадеро
+rmc-job-name-surivor-beach-bum = Пляжний Тусовщик
 
-cm-job-name-survivor-medical-technician = Медичний Технік Нью-Варадеро
+rmc-job-name-survivor-varadero-radio-operator = Radio Operator
+rmc-job-prefix-survivor-varadero-radio-operator = UNMC RO
 
-cm-job-name-survivor-technician = Технік Нью-Варадеро
+rmc-job-name-survivor-varadero-un-asst-rep = UN Assistant Representative
+rmc-job-prefix-survivor-varadero-un-asst-rep = UN AST REP
 
-cm-job-name-survivor-un-peacekeeper = Миротворець Об'єднаних Націй
+rmc-job-name-survivor-varadero-firefighter = Airport Firefighter
+rmc-job-prefix-survivor-varadero-firefighter = UNMC ARFPS
 
-cm-job-name-survivor-new-varadero-researcher = Дослідник Нью-Варадеро
+rmc-job-name-survivor-ground-crew = Ground Crewman
+rmc-job-prefix-survivor-ground-crew = UNMC GCM
+
+rmc-job-name-survivor-pilot = Fighter Pilot
+rmc-job-prefix-survivor-pilot = UNMC PO
+
+rmc-job-name-survivor-medical-technician = Медичний Технік
+rmc-job-prefix-survivor-medical-technician = UNMC MEDTECH
+
+rmc-job-name-survivor-new-varadero-researcher = New Varadero Researcher
+rmc-job-prefix-survivor-new-varadero-researcher = WY RSR
+
+rmc-job-name-survivor-new-varadero-xenoarchaeologist = New Varadero Xenoarchaeologist
+rmc-job-prefix-survivor-new-varadero-xenoarchaeologist = WY XARC
+
+rmc-job-name-survivor-new-varadero-xenobiologist = New Varadero Xenobiologist
+rmc-job-prefix-survivor-new-varadero-xenobiologist = WY XBIO
+
+rmc-job-name-survivor-new-varadero-rd = New Varadero Research Director
+rmc-job-prefix-survivor-new-varadero-rd = WY RD
+
+rmc-job-name-survivor-new-varadero-contractor = UN Civilian Contractor
 
 # Виживші Процвітаючої Гібріси
 
@@ -281,11 +317,15 @@ rmc-job-prefix-fire-protection-specialist = FPPB
 
 rmc-job-name-survivor-soro-miner = Jùtóu Combine - Shakhtyor
 
-rmc-job-name-survivor-halcyon-dynamics-liaison = Halcyon Dynamics - Corporate Liaison
+rmc-job-name-survivor-halcyon-liaison = Halcyon - Corporate Liaison
 
-# Sorokyne SOF insert survs
+# Sorokyne SPP special forces insert survs
 
-rmc-job-greeting-soro-sof = You are a member of an SPP SOF QRF team! Your primary objective is to survive. You believe a second dropship crashed somewhere to the south west, which was carrying additional weapons. You are part of an SOF QRF team of the Socialist Progressive Peoples, deployed alongside the Ministry of Space Colonization to build garrisons on distant worlds. On the return trip from the frontier, you receive a distress signal from the Peoples' colony of 'Sorokyne Strata' on the planet 'Thermae I' (LV-976). Your team is sent to investigate. Intel suggests CLF separatists or a UN/TSE incursion, but as you touch down in the hangar, something feels wrong. No welcome party. No usual hustle of a working colony. Nothing to suggest an incursion of any kind. Your mission is clear—find out what happened to your supply ship and comrades, retrieve your equipment, and uncover the truth of what really happened to the colony.
+rmc-job-greeting-soro-spetsnaz = You are a member of the SPP Spetsnaz Reconnaissance Unit!
+
+  Your primary objective is to survive. You believe a second dropship crashed somewhere to the south west, which was carrying additional weapons.
+
+  You are part of the Group 'B' Spetsnaz Reconnaissance Unit of the SPP, deployed alongside the Ministry of Space Colonization to perform forward reconnaissance on distant worlds. On the return trip from the frontier, you receive a distress signal from the Peoples' colony of 'Sorokyne Strata' on the planet 'Thermae I' (LV-976). Your team is sent to investigate. Intel suggests CLF separatists or a UN/TSE incursion, but as you touch down in the hangar, something feels wrong. No welcome party. No usual hustle of a working colony. Nothing to suggest an incursion of any kind. Your mission is clear—find out what happened to your supply ship and comrades, retrieve your equipment, and uncover the truth of what really happened to the colony.
 
   You are fully aware of the xenonid threat and are able to use this knowledge as you see fit.
 
@@ -293,27 +333,32 @@ rmc-job-greeting-soro-sof = You are a member of an SPP SOF QRF team! Your primar
 
   You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
 
-rmc-job-name-soro-sof-base = SPP SOF Survivor
+rmc-job-name-spetsnaz = SPP SRU Survivor
 
-rmc-job-description-soro-sof = You are a stranded SPP SOF marine. Your team was sent to investigate a distress signal. Find out what happened to the colony.
+rmc-job-description-soro-spetsnaz = You are a stranded SPP Group 'B' SRU marine. Your team was sent to investigate a distress signal. Find out what happened to the colony.
 
-rmc-job-name-soro-sof-sapper = SOF Sapper
-rmc-job-prefix-soro-sof-sapper = 121/RECON SAP
+rmc-job-name-spetsnaz-sapper = Spetsnaz Sapper
+rmc-job-prefix-soro-spetsnaz-sapper = B/SRU SAP
 
-rmc-job-name-soro-sof-medic = SOF Medic
-rmc-job-prefix-soro-sof-medic = 121/RECON MED
+rmc-job-name-spetsnaz-medic = Spetsnaz Medic
+rmc-job-prefix-soro-spetsnaz-medic = B/SRU MED
 
-rmc-job-name-soro-sof-sl = SOF Squad Leader
-rmc-job-prefix-soro-sof-sl = 121/RECON SL
+rmc-job-name-spetsnaz-sl = Spetsnaz Squad Leader
+rmc-job-prefix-soro-spetsnaz-sl = B/SRU SL
 
-rmc-job-name-soro-sof-spec = SOF Specialist
-rmc-job-prefix-soro-sof-spec = 121/RECON SPEC
+rmc-job-name-spetsnaz-spec = Spetsnaz Specialist
+rmc-job-prefix-soro-spetsnaz-spec = B/SRU SPEC
 
-rmc-job-name-soro-sof-soldier = SOF Soldier
-rmc-job-prefix-soro-sof-soldier = 121/RECON SOL
+rmc-job-name-spetsnaz-operator = Spetsnaz Operator
+rmc-job-prefix-soro-spetsnaz-operator = B/SRU OPR
+
+rmc-job-name-spetsnaz-synth = Spetsnaz SRU Synthetic
+rmc-job-prefix-soro-spetsnaz-synth = B/SRU SYN
 
 # КОМУНЯКИ ЗАКІНЧИЛИСЬ, ОТ БИ Й В РЕАЛЬНОСТІ ТАК
 # Trijent survs
+
+rmc-job-name-survivor-trijent-roughneck = Оператор Бурової Установки
 
 rmc-job-name-survivor-trijent-chaplain = Священик Дамби Тріджент
 
@@ -332,10 +377,15 @@ cm-job-name-survivor-trijent-dam-tech = Технік з Обслуговуван
 cm-job-name-survivor-trijent-corporate = Представник Корпорації на Трідженті
 CMSurvivorTrijentCorporate = Представник Корпорації на Трідженті
 
-# ЗНОВУ БІСОВІ КОМУНЯКИ, НЕ ЗАСТОСОВУЮТЬСЯ ТА НЕ ПЕРЕКЛАДАЮТЬСЯ
-# Trijent crashland insert survs
+# Mriya. Лайно (комуністи) нижче
 
-rmc-job-greeting-crashland = You are a member of an SPP recon force! Your primary objective is to survive. You believe a second dropship crashed somewhere to the south east, which was carrying additional weapons. Your orders were simple, recon the site, ascertain if there is a biological weapons program in the area, and if so to secure the colony and retrieve a sample. However your team failed to account for an active anti-air battery near the area. Both your craft and your sister ship crashed. Barely having a chance to catch your breath, you found yourself being assailed by vile xenonids! You and your team have barely held your ground, at the cost of four of your own, but more are coming and ammo is low. You believe a United Nations rescue force is en route.
+# Trijent SPP special forces insert survs
+
+rmc-job-greeting-trijent-spetsnaz = You are a member of the SPP Spetsnaz Reconnaissance Unit!
+
+  Your primary objective is to survive. You believe a second dropship crashed somewhere to the south east, which was carrying additional weapons.
+
+  You are part of the Group 'D' Spetsnaz Reconnaissance Unit of the SPP. Your orders were simple, recon the site, ascertain if there is a biological weapons program in the area, and if so to secure the colony and retrieve a sample. However your team failed to account for an active anti-air battery near the area. Both your craft and your sister ship crashed. Barely having a chance to catch your breath, you found yourself being assailed by vile xenonids! You and your team have barely held your ground, at the cost of four of your own, but more are coming and ammo is low. You believe a United Nations rescue force is en route.
 
   You are fully aware of the xenonid threat and are able to use this knowledge as you see fit.
 
@@ -343,26 +393,25 @@ rmc-job-greeting-crashland = You are a member of an SPP recon force! Your primar
 
   You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
 
-rmc-job-name-crashland-base = SPP Airborne Survivor
+rmc-job-description-trijent-spetsnaz = You are a stranded SPP Group 'D' SRU marine. Your Mi-220 assault gunship crashed and you are stranded on the planet. Do what it takes to survive!
 
-rmc-job-description-crashland = You are a stranded SPP Airborne marine. Your Mi-220 assault gunship crashed and you are stranded on the planet. Do what it takes to survive!
+rmc-job-prefix-trijent-spetsnaz-sapper = D/SRU SAP
 
-rmc-job-name-crashland-sapper = Airborne Sapper
-rmc-job-prefix-crashland-sapper = 173/RECON SAP
+rmc-job-prefix-trijent-spetsnaz-medic = D/SRU MED
 
-rmc-job-name-crashland-medic = Airborne Medic
-rmc-job-prefix-crashland-medic = 173/RECON MED
+rmc-job-prefix-trijent-spetsnaz-sl = D/SRU SL
 
-rmc-job-name-crashland-sl = Airborne Squad Leader
-rmc-job-prefix-crashland-sl = 173/RECON SL
+rmc-job-prefix-trijent-spetsnaz-spec = D/SRU SPEC
 
-rmc-job-name-crashland-spec = Airborne Specialist
-rmc-job-prefix-crashland-spec = 173/RECON SPEC
+rmc-job-prefix-trijent-spetsnaz-operator = D/SRU OPR
 
-rmc-job-name-crashland-soldier = Airborne Soldier
-rmc-job-prefix-crashland-soldier = 173/RECON SOL
+rmc-job-prefix-trijent-spetsnaz-synth = D/SRU SYN
 
-# І ЗНОВУ ЗАКІНЧИЛИСЬ
+rmc-job-name-trijent-spetsnaz-commander = Spetsnaz Commander
+rmc-job-prefix-trijent-spetsnaz-commander = D/SRU CDR
+
+# Mriya. Лайно (комуністи) вище
+
 # Fiorina Science Annex Survs
 
 cm-job-name-survivor-fiorina-corporate-liaison = Представник Корпорації на Фіоріні
@@ -382,25 +431,54 @@ cm-job-name-survivor-riot-officer = Офіцер Поліцейського Сп
 CMSurvivorFiorinaRiotOfficer = Офіцер Поліцейського Спецназу БКМ
 cm-job-prefix-survivor-riot-officer = ОПС БКМ
 
+rmc-job-name-survivor-riot-TL = CMB Riot Control Team Leader
+rmc-job-prefix-survivor-riot-TL = CMB RCTL
+
+cm-job-name-survivor-fiorina-cmb-synth = CMB Support Synthetic
+cm-job-prefix-survivor-fiorina-cmb-synth = CMB Syn
+
+cm-job-name-survivor-fiorina-cmb-riot-control-synth = CMB Riot Control Synthetic
+cm-job-prefix-survivor-fiorina-cmb-riot-control-synth = CMB RC Syn
+
 CMSurvivorFiorinaPrisonGuard = Корпоративний Охоронець Ве-Я
 
-rmc-job-greeting-riot-in-progress-CMB-RCTL = Ви - Лідер Групи Придушення Заворушень БКМ!
+rmc-job-greeting-riot-in-progress-CMB-TL = You are a CMB Riot Control Team Leader!
 
   Ви знаєте про загрозу з боку ксеноїдів.
 
   Ваша головна ціль - пережити це все.
 
-  Ви - Лідер Групи Придушення Заворушень БКМ, ви керували групою Придушення Заворушень на колоніях БКМ. Ваш диспетчер отримав сигнал лиха з сумнозвісної орбітальної в'язниці "Фіоріна". Ти вирішив, що це черговий випадок придушення бунту, з яким перевантажена тюремна служба безпеки не впоралась, тим більше що все більше її персоналу перекидають на інші точки в галактиці. Це не перший раз, коли офіцерів БКМ залучають як підкріплення, але, на жаль, цього разу це виявилось зовсім не "незначним бунтом", на який ти розраховував. Озброєні лише травматичними боєприпасами, ви висадились на Зону Посадки і не зустріли жодного опору - і взагалі нікого. Разом із командою ви рушили до збройової, щоб знайти інтенданта, але дорогою натрапили лише на тіла ув'язнених і охоронців, розкидані по коридорах. Побоюючись озброєних в'язнів, ваша група саме переозброювалась у збройовій на бойові набої, коли з темряви раптово вискочила якась величезна істота й схопила Джеррі просто тоді, коли він відійшов помолитись. Вона потягла його з такою швидкістю, що наздогнати було неможливо, і його крики швидко стихли десь у глибині коридорів - бідолаха. Тепер вам доведеться вирішити: шукати більше слідів того, що тут сталося, вистежити цю істоту або зайняти оборону й сподіватися, що хтось відповість на сигнал лиха, перш ніж стане надто пізно...
+  You are a CMB Riot Control Team Leader, running a team as part of the Riot Control Unit of the Colony Marshal Bureau. Your dispatcher received a distress signal from the infamous Fiorina Orbital Penitentiary. You figured it was just another typical case of the prison dealing with a riot their understaffed security force couldn't handle, with more and more of its personnel getting dispatched elsewhere in the galaxy. This wasn't the first time your team was called in to assist, but unfortunately for you, this time it also wasn't the 'minor riot' you expected it to be. Loaded up with only beanbags and finding nobody to greet you on the LZ after being dropped off, you led your team towards the armory to speak to the Quartermaster, but only found corpses of both prisoners and security littered around on the way. Worried about armed prisoners, your team was in the process of switching to lethals in the armory when some sort of huge alien jumped out from the shadows and snatched Jerry away while he was off praying. The thing dragged him off too fast to catch and his screams faded away down the halls, poor bastard. Now, you'll need to decide whether to look for more clues about what the hell happened here, hunt whatever's out there, or hold a position and hope someone else will respond to the distress signal before it's too late...
 
-  Ви [bold][color=#51A16C][font size=16]НЕ ВОРОЖІ до КМПОН![/font][/color][/bold]
 
 rmc-job-greeting-riot-in-progress-CMB-RCO = Ви - Офіцер Придушення Заворушень БКМ!
+rmc-job-greeting-riot-in-progress-CMB = Ви - Офіцер Придушення Заворушень БКМ!
 
   Ви знаєте про загрозу з боку ксеноїдів.
 
   Ваша головна ціль - пережити це все.
 
-  Ви - Офіцер Придушення Заворушень БКМ, боєць групи по Придушенню Заворушень на колоніях БКМ. Твій командир повідомив про сигнал лиха з сумнозвісної орбітальної в'язниці "Фіоріна" - скоріш за все, черговий бунт, що швидко вийшов з-під контролю. Тюрма була недоукомплектованим хаосом, тож тебе не здивувало, що вони викликали підмогу, знову змушуючи вас виконувати їхню роботу. На жаль, цього разу це виявилось зовсім не "незначним бунтом", на який ти розраховував. Озброєні лише гумовими набоями, ви висадились у зоні посадки й не зустріли жодного персоналу. Разом із командою ви рушили до збройової, щоб знайти інтенданта, але дорогою натрапили лише на тіла охоронців і ув'язнених, розкидані по коридорах. Побоюючись озброєних в'язнів, ви саме переозброювались на бойові набої в збройовій, коли з темряви раптово вискочила величезна істота й схопила Джеррі просто в момент, коли він відійшов помолитись. Вона потягла його так швидко, що наздогнати було неможливо, і його крики швидко стихли в коридорах - бідолаха. Тепер вам доведеться вирішити: шукати докази того, що тут сталося, вистежити цю істоту або зайняти оборонну позицію й сподіватися, що хтось відповість на сигнал лиха, перш ніж стане запізно...
+  You are a CMB Riot Control Officer, a part of the Riot Control Unit of the Colony Marshal Bureau. Your team leader briefed you on a distress signal coming in from the infamous Fiorina Orbital Penitentiary, probably another minor riot going sour fast. The prison was an understaffed mess so you weren't too surprised they had sent out a distress signal, calling you in to do their jobs yet again. Unfortunately for you, this time it also wasn't the 'minor riot' you expected it to be. Loaded up with only beanbags and finding nobody to greet you on the LZ after being dropped off, you and the rest of your team had gone towards the armory to speak to the Quartermaster, but only found corpses of both prisoners and security littered around on the way. Worried about armed prisoners, your team was in the process of switching to lethals in the armory when some sort of huge alien jumped out from the shadows and snatched Jerry away while he was off praying. The thing dragged him off too fast to catch and his screams faded away down the halls, poor bastard. Now, you'll need to decide whether to look for more clues about what the hell happened here, hunt whatever's out there, or hold a position and hope someone else will respond to the distress signal before it's too late...
+
+  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
+
+rmc-job-greeting-riot-in-progress-CMB-synth = You are a CMB Support Synthetic!
+
+  You are aware of the xenonid threat.
+
+  Your primary objective is to survive the outbreak.
+
+  You are a CMB Support Synthetic attached to a Riot Control Unit of the Colony Marshal Bureau. Your team leader briefed you on a distress signal coming in from the infamous Fiorina Orbital Penitentiary, probably another minor riot going sour fast. The prison was an understaffed mess so you weren't too surprised they had sent out a distress signal, calling you in to do their jobs yet again. Unfortunately for you, this time it also wasn't the 'minor riot' you expected it to be. Loaded up with only beanbags and finding nobody to greet you on the LZ after being dropped off, you and the rest of your team had gone towards the armory to speak to the Quartermaster, but only found corpses of both prisoners and security littered around on the way. Worried about armed prisoners, your team was in the process of switching to lethals in the armory when some sort of huge alien jumped out from the shadows and snatched Jerry away while he was off praying. The thing dragged him off too fast to catch and his screams faded away down the halls, poor bastard. Now, you'll need to decide whether to look for more clues about what the hell happened here, hunt whatever's out there, or hold a position and hope someone else will respond to the distress signal before it's too late...
+
+  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
+
+rmc-job-greeting-riot-in-progress-CMB-riot-synth = You are a CMB Riot Control Synthetic!
+
+  You are aware of the xenonid threat.
+
+  Your primary objective is to survive the outbreak.
+
+  You are a CMB Riot Control Synthetic, a part of the Riot Control Unit of the Colony Marshal Bureau. Your team leader briefed you on a distress signal coming in from the infamous Fiorina Orbital Penitentiary, probably another minor riot going sour fast. The prison was an understaffed mess so you weren't too surprised they had sent out a distress signal, calling you in to do their jobs yet again. Unfortunately for you, this time it also wasn't the 'minor riot' you expected it to be. Loaded up with only beanbags and finding nobody to greet you on the LZ after being dropped off, you and the rest of your team had gone towards the armory to speak to the Quartermaster, but only found corpses of both prisoners and security littered around on the way. Worried about armed prisoners, your team was in the process of switching to lethals in the armory when some sort of huge alien jumped out from the shadows and snatched Jerry away while he was off praying. The thing dragged him off too fast to catch and his screams faded away down the halls, poor bastard. Now, you'll need to decide whether to look for more clues about what the hell happened here, hunt whatever's out there, or hold a position and hope someone else will respond to the distress signal before it's too late...
 
   Ви [bold][color=#51A16C][font size=16]НЕ ВОРОЖІ до КМПОН![/font][/color][/bold]
 
@@ -435,6 +513,8 @@ rmc-job-name-survivor-solaris-scientist = Науковець Солярісу
 rmc-job-name-survivor-solaris-trucker = Водій Важкого Транспорту Солярісу
 
 rmc-job-name-survivor-unmc-recruiter = Рекрутер КМПОН
+
+cm-job-name-survivor-un-peacekeeper = ILRC Peacekeeper
 
 rmc-job-name-survivor-solaris-corporate-supervisor = Colony Supervisor
 rmc-job-prefix-survivor-solaris-corporate-supervisor = Supervisor
@@ -558,3 +638,25 @@ rmc-job-greeting-shivas-panic-room-engineer = You are an Engineer on the Colony!
   You are an Engineer working on 'Ifrit' for Weston-Yamada. This whole outbreak has been a giant mess, you and all other Company personnel ran to the Operations Panic Room, until you heard shooting outside and closed the shutters. You are running low on food, water and ammunition for the weapons. You remember that the xenonids seem to be able to see in the dark, as you saw one grab a co-worker trying to fix the generators after the power went out. In their attempts at trying to breach in, the so called 'xenonids' have tried attacking the shutters, but to no avail. They will soon try again. You must survive and find a way to contact Weston-Yamada.
 
   You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
+
+rmc-job-name-survivor-corpse-colonial-division-manager = Colonial Division Manager
+
+# Tyrargo Rift survs
+
+rmc-job-greeting-tyrargo = You are a UNMC Marine. What began as a training exercise on this planet turned into a nightmare, the unexpected arrival of a massive xenonid hive has turned this world into a warzone. You and your battalion have been tasked to defend the city of Tyrargo Rift to give time for the tens of thousands of civilians to be evacuated to a safe zone. It's been two weeks since the siege of the city began. The last few thousand civilians are held up at the museum evacuation site. You and your squad have been holding this trench line by yourselves for the last week, but your ammo is almost gone and the bugs are making the largest push soon. It's time to prepare for the final fight.
+
+  You are fully aware of the xenonid threat and are able to use this knowledge as you see fit.
+
+  You are NOT aware of the marines or their intentions.
+
+  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
+
+rmc-job-name-tyrargo = UNMC Tyrargo Survivor
+rmc-job-description-tyrargo = You are a UNMC Marine. Your training exercises have turned into a massive battle against the xenonids. Do what it takes to survive!
+
+rmc-job-name-tyrargo-cmt = Combat Medical Technician
+rmc-job-prefix-tyrargo-cmt = CMT
+rmc-job-name-tyrargo-cet = Combat Engineering Technician
+rmc-job-prefix-tyrargo-cet = CET
+rmc-job-name-tyrargo-heavy-gunner = Heavy Gunner
+rmc-job-prefix-tyrargo-heavy-gunner = HVG

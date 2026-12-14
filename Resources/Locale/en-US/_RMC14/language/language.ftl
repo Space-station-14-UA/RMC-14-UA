@@ -14,6 +14,7 @@ language-Chinese-name = Китайська
 language-Russian-name = лайняна
 language-German-name = Німецька
 language-Scandinavian-name = Скандинавська
+language-Hindi-name = Гінді
 language-SignLanguage-name = Жестова мова
 language-Primitive-name = Примітивна
 
@@ -28,6 +29,7 @@ language-Chinese-description = Стара мова планети Земля. Н
 language-Russian-description = Мертва мова.
 language-German-description = Стара мова планети Земля. Хало, Мадхен!
 language-Scandinavian-description = Стара мова планети Земля. Хей, Фрун!
+language-Hindi-description = Стара мова планети Земля. Намскар, Маедм!
 language-SignLanguage-description = Універсальна мова, яка використовує замість звуків жести.
 language-Primitive-description = Примітивна мова тварин, що складається з вереску, ухання та виразних жестів.
 

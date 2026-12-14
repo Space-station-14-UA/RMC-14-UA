@@ -11,6 +11,7 @@
     - AllowXenoConstruction
   # Mriya end
   - type: VehicleSmashable
+    minDestroyWeightClass: Light
   - type: Transform
     anchored: true
   - type: Physics

@@ -5,5 +5,12 @@
   components:
   - type: GameRule
     minPlayers: 1
+  - type: RandomMetadata
+    nameSegments:
+    - MROperationPrefixes # Mriya
+    - MROperationNames # Mriya
+    - MROperationSuffixes # Mriya
+    nameFormat: name-format-rmc-operation
   - type: CMDistressSignalRule
     roundEndCheckDelay: 300 # Mriya. 60 в оригіналі
+  - type: RMCFirstDeployment

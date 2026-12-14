@@ -199,7 +199,7 @@ public sealed class RadioSystem : EntitySystem
                 // RMC14
                 ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
                 ("channel", $"\\[{channel.LocalizedName}\\]"),
-                ("name", FormattedMessage.EscapeText(name)),
+                ("name", _chat.GetNameLink(name, messageSource, channel.Color)), // RMC14
                 ("message", content));
 
             var sendAttemptEv = new RadioSendAttemptEvent(channel, radioSource);
@@ -211,6 +211,7 @@ public sealed class RadioSystem : EntitySystem
             var hasActiveServer = HasActiveServer(sourceMapId, channel.ID);
             var sourceServerExempt = _exemptQuery.HasComp(radioSource);
 
+            var speakerRelays = new List<EntityUid>(); // RMC14
             var radioQuery = EntityQueryEnumerator<ActiveRadioComponent, TransformComponent>();
             while (canSend && radioQuery.MoveNext(out var receiver, out var radio, out var transform))
             {
@@ -256,7 +257,7 @@ public sealed class RadioSystem : EntitySystem
                         ("fontSize", radioFontSize),
                         ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
                         ("channel", $"\\[{channel.LocalizedName}\\]"),
-                        ("name", FormattedMessage.EscapeText(actualName)),
+                        ("name", _chat.GetNameLink(actualName, messageSource, channel.Color)),
                         ("message", escapeMarkup ? FormattedMessage.EscapeText(obfuscatedMessage) : obfuscatedMessage));
                 }
                 else if (listenerEntity.HasValue)
@@ -268,7 +269,7 @@ public sealed class RadioSystem : EntitySystem
                         ("fontSize", radioFontSize),
                         ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
                         ("channel", $"\\[{channel.LocalizedName}\\]"),
-                        ("name", FormattedMessage.EscapeText(actualName)),
+                        ("name", _chat.GetNameLink(actualName, messageSource, channel.Color)),
                         ("message", escapeMarkup ? FormattedMessage.EscapeText(actualMessage) : actualMessage));
                 }
 
@@ -282,10 +283,17 @@ public sealed class RadioSystem : EntitySystem
                     repeatCheckSender: !HasComp<ChatRepeatIgnoreSenderComponent>(radioSource));
 
                 var chatMsg = new MsgChatMessage { Message = chat };
-                var ev = new RadioReceiveEvent(actualMessage, messageSource, channel, radioSource, chatMsg, currentLanguage);
                 // RMC14
+                var ev = new RadioReceiveEvent(actualMessage, messageSource, channel, radioSource, chatMsg, currentLanguage)
+                {
+                    SpeakerRelays = speakerRelays,
+                };
                 RaiseLocalEvent(receiver, ref ev);
             }
+
+            if (speakerRelays.Count > 0)
+                _chat.SendRadioSpeakersWhisperWithLanguage(speakerRelays, message, currentLanguage, name, messageSource);
+            // RMC14
 
             if (canSend &&
                 !HasComp<XenoComponent>(messageSource) &&

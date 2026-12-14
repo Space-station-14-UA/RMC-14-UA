@@ -10,10 +10,6 @@ rmc-ghost-name-corp-provost-advisor = Радник Провосту (Дружн�
 rmc-job-name-corp-provost-advisor = Радник Провосту
 rmc-job-prefix-provost-advisor = ПвР
 
-rmc-ghost-name-corp-provost-chief = Головний Інспектор Провосту (Дружні)
-rmc-job-name-corp-provost-chief = Головний Інспектор Провосту
-rmc-job-prefix-provost-chief = ПвГІ
-
 rmc-ghost-name-corp-provost-deputy-marshal = Заступник Маршала Провосту (Дружні)
 rmc-job-name-corp-provost-deputy-marshal = Заступник Маршала Провосту
 rmc-job-prefix-provost-deputy-marshal = ПвЗМ

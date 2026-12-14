@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   id: RMCRotaryPhone
   name: дисковий телефон
   description: Класичний стаціонарний телефонний апарат, у якому для набору номера використовується спеціальний обертовий диск із отворами для цифр (від 0 до 9). Пластина цього конкретного диску не дуже приємна на дотик.
@@ -24,6 +24,10 @@
     interfaces:
       enum.RMCTelephoneUiKey.Key:
         type: RMCTelephoneBui
+  - type: InteractedBlacklist
+    blacklist:
+      components:
+      - Xeno
   - type: ActivatableUIBlacklist
     blacklist:
       components:

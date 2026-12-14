@@ -7,36 +7,36 @@ rmc-ghost-role-information-rcm-description = Забезпечте виживан
 
 rmc-ghost-name-rcm-sgo = Оператор СмартГана Королівської Морпіхоти (Дружній)
 rmc-job-name-rcm-sgo = Оператор СмартГана Королівської Морпіхоти
-rmc-job-prefix-rcm-sgo = КМП ОСГ
+rmc-job-prefix-rcm-sgo = ОСГ
 
 rmc-ghost-name-rcm-commando = Стрілець Королівської Морпіхоти (Дружній)
 rmc-job-name-rcm-commando = Стрілець
-rmc-job-prefix-rcm-commando = КМ СТЛ
+rmc-job-prefix-rcm-commando = СТЛ
 
 rmc-ghost-name-rcm-marksman = Снайпер Королівської Морпіхоти (Дружній)
 rmc-job-name-rcm-marksman = Снайпер
-rmc-job-prefix-rcm-marksman = КМ СНП
+rmc-job-prefix-rcm-marksman = СНП
 
 rmc-ghost-name-rcm-breacher = Штурмовик Королівської Морпіхоти (Дружній)
 rmc-job-name-rcm-breacher = Штурмовик
-rmc-job-prefix-rcm-breacher = КМ ШТР
+rmc-job-prefix-rcm-breacher = ШТР
 
 rmc-ghost-name-rcm-medic = Мед-Тех Королівської Морпіхоти (Дружній)
 rmc-job-name-rcm-medic = Медичний Технік
-rmc-job-prefix-rcm-medic = КМ МЕД
+rmc-job-prefix-rcm-medic = МЕД ТЕХ
 
 rmc-ghost-name-rcm-teamlead = Лідер Групи Королівської Морпіхоти (Дружній)
 rmc-job-name-rcm-teamlead = Лідер Групи
-rmc-job-prefix-rcm-teamlead = КМ ЛГ
+rmc-job-prefix-rcm-teamlead = ЛГ
 
 rmc-job-name-rcm-lieutenant = Лейтенант
-rmc-job-prefix-rcm-lieutenant = КМ ЛТ
+rmc-job-prefix-rcm-lieutenant = ЛТ
 
 rmc-job-name-rcm-captain = Капітан
-rmc-job-prefix-rcm-captain = КМ КН
+rmc-job-prefix-rcm-captain = КН
 
 rmc-job-name-rcm-major = Майор
-rmc-job-prefix-rcm-major = КМ МАЙ
+rmc-job-prefix-rcm-major = МАЙ
 
 rmc-job-name-rcm-pve-rifleman = Стрілець
 rmc-job-prefix-rcm-pve-rifleman = СТЛ
@@ -46,15 +46,6 @@ rmc-job-prefix-rcm-pve-troop-sergeant = Серж
 
 rmc-job-name-rcm-pve-section-leader = Лідер Секції
 rmc-job-prefix-rcm-pve-section-leader = ЛС
-
-rmc-job-name-rcm-pve-team-leader = Лідер Групи
-rmc-job-prefix-rcm-pve-team-leader = ЛГ
-
-rmc-job-name-rcm-pve-gpmg-gunner = Кулеметник
-rmc-job-prefix-rcm-pve-gpmg-gunner = КЛМТ
-
-rmc-job-name-rcm-pve-medical-assistant = Медичний Асистент
-rmc-job-prefix-rcm-pve-medical-assistant = МА
 
 rmc-job-name-rcm-pve-assault-engineer = Бойовий Інженер
 rmc-job-prefix-rcm-pve-assault-engineer = БІ

@@ -46,8 +46,10 @@
     - ActionXenoChooseStructure
     - ActionXenoSecreteStructure
     tier: 0
-    hudOffset: -0.15,-0.03
+    hudOffset: -0.45,-0.03
     oldHudOffset: -0.2,-0.03 # Mriya. Старі/наші версії спрайтів
+    #hudRankIconScale: 0.85 – Mriya
+    #hudRankIconOffset: 0.06,0.15 – Mriya
     contributesToVictory: false
     countedInSlots: false
     unlockAt: 0
@@ -118,7 +120,7 @@
     prefix: lesser
   - type: TacticalMapIcon
     icon:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_RMC14/Interface/map_blips/Xeno/castes.rsi
       state: lesser_drone
   - type: AcidTrap
     trapLevel: 1

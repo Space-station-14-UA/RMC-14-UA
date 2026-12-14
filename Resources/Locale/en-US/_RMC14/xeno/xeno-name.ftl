@@ -1,4 +1,4 @@
-﻿rmc-xeno-name-number = {$baseName} ({$prefix}-{$number}{$postfix})
+rmc-xeno-name-number = {$baseName} ({$prefix}-{$number}{$postfix})
 rmc-xeno-name-leader = Лідер
 
 rmc-xeno-name = {$baseName} ({$prefix}{$postfix})
@@ -22,10 +22,8 @@ rmc-xeno-prime-parasite = Безжальний {$baseName}
 # Only 1 because getting king multiple times will be rare
 rmc-xeno-mature-king = Безжальна {$baseName}
 
-# Only 3 because it's a larva
 rmc-xeno-young-larva = Мала {$baseName}
 rmc-xeno-mature-larva = Зріла {$baseName}
-rmc-xeno-elder-larva = Велика {$baseName}
-
-mriya-xeno-forever-queen = Імператриця
-mriya-xeno-forever-bloody-queen = Кривава Імператриця
+rmc-xeno-elder-larva = Довга {$baseName}
+rmc-xeno-ancient-larva = Велика {$baseName}
+rmc-xeno-prime-larva = Товста {$baseName}

@@ -28,6 +28,7 @@ tiles-cm-dirt = земляна плитка
 tiles-cm-desert = пустельна плитка
 tiles-cm-sand = піскова плитка
 tiles-cm-grass = трав'яна плитка
+tiles-cm-grass-weedable = трав'яна плитка (росте ксено трава)
 tiles-cm-dirt-grass = земляна трав'яна плитка
 tiles-cm-rock = кам'яниста плитка
 tiles-rmc-red-desert = червона пустельна плитка

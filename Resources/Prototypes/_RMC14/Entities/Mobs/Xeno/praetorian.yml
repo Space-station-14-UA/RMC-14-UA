@@ -37,8 +37,10 @@
     - ActionXenoSprayAcidPraetorian
     - ActionXenoDevolve
     tier: 3
-    hudOffset: -0.15,0.16
+    hudOffset: -0.2,0.16
     oldHudOffset: -0.1,0.25 # Mriya. Старі/наші версії спрайтів
+    #hudRankIconScale: 0.95 – Mriya
+    #hudRankIconOffset: 0,0.15 – Mriya
     unlockAt: 1200 # Mriya. 20 хвилин. 15 (900) в оригіналі
   - type: XenoHeavy
   - type: XenoDevolve
@@ -93,11 +95,11 @@
   - type: XenoSprayAcid
     barricadeDamage:
       types:
-        Heat: 5
+        Heat: 4
     range: 7
   - type: TacticalMapIcon
     icon:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_RMC14/Interface/map_blips/Xeno/castes.rsi
       state: praetorian
   - type: SlowOnPull
     slowdowns:
@@ -132,9 +134,6 @@
     guides:
     - RMCGuideRolePraetorian
   - type: XenoSprayAcid
-    barricadeDamage:
-      types:
-        Heat: 5
     acid: XenoAcidSprayAcidStacks
     plasmaCost: 80
   - type: XenoLeap
@@ -149,7 +148,6 @@
         Blunt: 50
     #Mriya end
   - type: XenoShield
-    shield: Praetorian
   - type: XenoAcidBall
   - type: XenoEvolution
     strains:
@@ -194,6 +192,8 @@
     name: rmc-xeno-valkyrie-name
     description: rmc-xeno-valkyrie-description
     popup: rmc-xeno-valkyrie-popup
+  - type: XenoDestrain
+    destrainTo: CMXenoPraetorian
   - type: XenoPheromones
     pheromonesMultiplier: 3
     pheroSuffix: strong
@@ -273,8 +273,11 @@
     name: rmc-xeno-dancer-name
     description: rmc-xeno-dancer-description
     popup: rmc-xeno-dancer-popup
+  - type: XenoDestrain
+    destrainTo: CMXenoPraetorian
   - type: CMArmor
     xenoArmor: 20
+  - type: MovementSpeedModifier # This is not actually faster in 13 at base if you test it
   - type: XenoClaws
     clawType: Sharp
   - type: XenoFinesse
@@ -327,6 +330,8 @@
     name: rmc-xeno-vanguard-name
     description: rmc-xeno-vanguard-description
     popup: rmc-xeno-vanguard-popup
+  - type: XenoDestrain
+    destrainTo: CMXenoPraetorian
   - type: XenoClaws
     clawType: Sharp
   - type: XenoShield
@@ -387,6 +392,8 @@
     name: rmc-xeno-oppressor-name
     description: rmc-xeno-oppressor-description
     popup: rmc-xeno-oppressor-popup
+  - type: XenoDestrain
+    destrainTo: CMXenoPraetorian
   - type: MovementSpeedModifier
     baseWalkSpeed: 2.2
     baseSprintSpeed: 3.5
@@ -423,6 +430,8 @@
     damage:
       groups:
         Brute: 15
+  - type: XenoFishing
+    failChance: 0.3 # Fish fear her
   - type: XenoHidden
   - type: RMCActionOrder
     id: RMCXenoPraetorianOppressor

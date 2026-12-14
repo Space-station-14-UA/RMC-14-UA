@@ -1,0 +1,308 @@
+﻿- type: entity
+  parent: CMBaseWeaponSMG
+  id: RMCWeaponSMGPCAC5A4
+  name: АКПК5А4 пістолет-кулемет
+  description: Автоматичний Карабін Пістолетного Калібру, Модель 5 в варіації А4 – це безсмертна класика, яку ви певно знаєте під назвою МП5. Німецька розробка, яка була одним із найпоширеніших пістолетів-кулеметів у світі. І досі цю вогнепальну зброю можна зустріти в руках колекціонерів або шанувальників стрілецької справи.
+  suffix: Filled
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/Weapons/Guns/SMGs/pcac5.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _RMC14/Objects/Weapons/Guns/SMGs/pcac5.rsi
+  - type: Gun
+    shotsPerBurst: 3
+    soundGunshot:
+      path: /Audio/_RMC14/Weapons/Guns/Gunshots/smg_light.ogg
+  - type: RMCSelectiveFire
+    baseFireModes:
+    - SemiAuto
+    - Burst
+    - FullAuto
+    recoilWielded: 1
+    recoilUnwielded: 1
+    scatterWielded: 6
+    scatterUnwielded: 12
+    baseFireRate: 4
+    burstScatterMult: 3
+    modifiers:
+      Burst:
+        fireDelay: 0.0999
+        maxScatterModifier: 10
+        useBurstScatterMult: true
+        unwieldedScatterMultiplier: 2
+        shotsToMaxScatter: 6
+      FullAuto:
+        maxScatterModifier: 3
+        useBurstScatterMult: true
+        unwieldedScatterMultiplier: 2
+        shotsToMaxScatter: 4
+  - type: RMCWeaponAccuracy
+    accuracyMultiplier: 1.2
+    accuracyMultiplierUnwielded: 0.8
+  - type: MagazineAmmoProvider
+    autoEject: false
+    soundAutoEject: null
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: RMCMagazineSMGPCAC5
+        insertSound: /Audio/_RMC14/Weapons/Guns/Reload/smg_reload.ogg
+        ejectSound: /Audio/_RMC14/Weapons/Guns/Reload/smg_unload.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - RMCMagazineSMGPCAC5
+          - RMCMagazineSMGPCAC5AP
+          - RMCMagazineSMGPCAC5Rubber
+  - type: AttachableHolder
+    randomAttachmentChance: 0.1
+    slots:
+      rmc-aslot-barrel:
+        whitelist:
+          tags:
+          - RMCAttachmentBarrelCharger
+          - RMCAttachmentExtendedBarrel
+          - RMCAttachmentRecoilCompensator
+          - RMCAttachmentExtendedCompensator
+          - RMCAttachmentSuppressor
+          - RMCAttachmentSuppressorCompact
+          - RMCM5Bayonet
+      rmc-aslot-rail:
+        whitelist:
+          tags:
+          - RMCAttachmentRailFlashlight
+          - RMCAttachmentMagneticHarness
+          - RMCAttachmentS5RedDotSight
+          - RMCAttachmentS5MicroRedDotSight
+          - RMCAttachmentS6ReflexSight
+          - RMCAttachmentS42xTelescopicMiniscope
+      rmc-aslot-underbarrel:
+        whitelist:
+          tags:
+          - RMCAttachmentFlashlightGrip
+          - RMCAttachmentGyroscopicStabilizer
+          - RMCAttachmentLaserSight
+          - RMCAttachmentBipod
+          - RMCAttachmentM203GrenadeLauncher
+          - RMCAttachmentUnderbarrelExtinguisher
+        random:
+        - RMCAttachmentM203GrenadeLauncher
+      rmc-aslot-stock:
+        locked: true
+        startingAttachable: RMCAttachmentStockPCAC5Solid
+        whitelist:
+          tags:
+          - RMCAttachmentStockPCAC5Solid
+  - type: AttachableHolderVisuals
+    offsets:
+      rmc-aslot-barrel: 0.715, 0
+      rmc-aslot-rail: -0.16, 0.09
+      rmc-aslot-underbarrel: 0.25, -0.34
+      rmc-aslot-stock: -0.525, 0
+  - type: GunDamageModifier
+    multiplier: 1.2
+
+- type: entity
+  parent: RMCWeaponSMGPCAC5A4
+  id: RMCWeaponSMGPCAC5A5
+  name: АКПК5А5 пістолет-кулемет
+  description: Автоматичний Карабін Пістолетного Калібру, Модель 5 в варіації А5 – це безсмертна класика, яку ви певно знаєте під назвою МП5. Відрізняється від варіації А4 наявністю складного прикладу та подібні зазвичай використовуються силами БКМ. Німецька розробка, яка була одним із найпоширеніших пістолетів-кулеметів у світі. І досі цю вогнепальну зброю можна зустріти в руках колекціонерів або шанувальників стрілецької справи.
+  suffix: Filled
+  components:
+  - type: AttachableHolder
+    randomAttachmentChance: 0.1
+    slots:
+      rmc-aslot-barrel:
+        whitelist:
+          tags:
+          - RMCAttachmentBarrelCharger
+          - RMCAttachmentExtendedBarrel
+          - RMCAttachmentRecoilCompensator
+          - RMCAttachmentExtendedCompensator
+          - RMCAttachmentSuppressor
+          - RMCAttachmentSuppressorCompact
+          - RMCM5Bayonet
+      rmc-aslot-rail:
+        whitelist:
+          tags:
+          - RMCAttachmentRailFlashlight
+          - RMCAttachmentMagneticHarness
+          - RMCAttachmentS5RedDotSight
+          - RMCAttachmentS5MicroRedDotSight
+          - RMCAttachmentS6ReflexSight
+          - RMCAttachmentS42xTelescopicMiniscope
+      rmc-aslot-underbarrel:
+        whitelist:
+          tags:
+          - RMCAttachmentFlashlightGrip
+          - RMCAttachmentGyroscopicStabilizer
+          - RMCAttachmentLaserSight
+          - RMCAttachmentBipod
+          - RMCAttachmentM203GrenadeLauncher
+          - RMCAttachmentUnderbarrelExtinguisher
+        random:
+        - RMCAttachmentM203GrenadeLauncher
+      rmc-aslot-stock:
+        locked: true
+        startingAttachable: RMCAttachmentStockPCAC5Collapsible
+        whitelist:
+          tags:
+          - RMCAttachmentStockPCAC5Collapsible
+
+# MAGAZINES
+
+- type: entity
+  parent: CMMagazineRifleBase
+  id: RMCMagazineSMGPCAC5
+  name: АКПК5 магазин (9 мм)
+  description: Магазин з 9-мм набоями для АКПК5.
+  components:
+  - type: Tag
+    tags:
+    - CMMagazineSmg
+    - RMCMagazineSMGPCAC5
+  - type: BallisticAmmoProvider
+    mayTransfer: True
+    whitelist:
+      tags:
+      - CMCartridge9mmSMG
+    proto: CMCartridge9mmSMG
+    capacity: 30
+  - type: Sprite
+    sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/pcac5.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+  - type: Appearance
+
+- type: entity
+  parent: RMCMagazineSMGPCAC5
+  id: RMCMagazineSMGPCAC5AP
+  name: АКПК5 ББ магазин (9 мм)
+  suffix: PVE # TODO RMC14: Remove PVE suffix when the 9mm cartridge situation is fixed.
+  description: Магазин з 9-мм набоями для АКПК5. Заряджений бронебійними кулями.
+  components:
+  - type: Tag
+    tags:
+    - CMMagazineSmg
+    - RMCMagazineSMGPCAC5AP
+  - type: BallisticAmmoProvider
+    mayTransfer: True
+    whitelist:
+      tags:
+      - RMCCartridge9mmSMGAP
+    proto: RMCCartridge9mmSMGAP
+    capacity: 30
+  - type: Sprite
+    sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/pcac5.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+    - state: ammo_band
+      color: "#1F951F"
+
+- type: entity
+  parent: RMCMagazineSMGPCAC5
+  id: RMCMagazineSMGPCAC5Rubber
+  name: АКПК5 гумовий магазин (9 мм)
+  suffix: PVE # TODO RMC14: Remove PVE suffix when the 9mm cartridge situation is fixed.
+  description: Магазин з 9-мм набоями для АКПК5. Заряджений гумовими кулями.
+  components:
+  - type: Tag
+    tags:
+    - CMMagazineSmg
+    - RMCMagazineSMGPCAC5AP
+  - type: BallisticAmmoProvider
+    mayTransfer: True
+    whitelist:
+      tags:
+      - RMCCartridge9mmSMGRubber
+    proto: RMCCartridge9mmSMGRubber
+    capacity: 30
+  - type: Sprite
+    sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/pcac5.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+    - state: ammo_band
+      color: "#0A00C8"
+
+# CARTRIDGES        # TODO RMC14: Fix having a half-dozen duplicate 9mm cartridges.
+
+- type: entity
+  parent: CMCartridge10x20mm
+  id: CMCartridge9mmSMG
+  name: набій (9 мм)
+  description: 9-мм набій для пістолета-кулемета АКПК5.
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+    - CMCartridge9mmSMG
+  - type: CartridgeAmmo
+    proto: CMBullet9mmSMG
+
+- type: entity
+  parent: CMCartridge9mmSMG
+  id: RMCCartridge9mmSMGAP
+  name: ББ набій (9 мм)
+  description:  9-мм бронебійний набій для пістолета-кулемета АКПК5.
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+    - RMCCartridge9mmSMGAP
+  - type: CartridgeAmmo
+    proto: CMBulletPistolM77AP
+
+- type: entity
+  parent: CMCartridge9mmSMG
+  id: RMCCartridge9mmSMGRubber
+  name: гумовий набій (9 мм)
+  description: 9-мм малолетальний гумовий набій для пістолета-кулемета АКПК5.
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+    - RMCCartridge9mmSMGRubber
+  - type: CartridgeAmmo
+    proto: RMCBulletPistol9mmRubber
+
+# BULLETS
+
+- type: entity
+  parent: Bullet10x20mm
+  id: CMBullet9mmSMG
+  categories: [ HideSpawnMenu ]
+
+- type: Tag
+  id: RMCMagazineSMGPCAC5
+
+- type: Tag
+  id: RMCMagazineSMGPCAC5AP
+
+- type: Tag
+  id: RMCMagazineSMGPCAC5Rubber
+
+- type: Tag
+  id: CMCartridge9mmSMG
+
+- type: Tag
+  id: RMCCartridge9mmSMGAP
+
+- type: Tag
+  id: RMCCartridge9mmSMGRubber

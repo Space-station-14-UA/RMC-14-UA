@@ -112,7 +112,7 @@
   proto: RMCMagazineRifleM5SPRHVHIP
   category: MRContactStoreAmmo
   price: 8
-  
+
 # m1984
 
 - type: contactStoreEntry
@@ -358,16 +358,16 @@
   category: MRContactStoreAmmo
   price: 8
 
-# RMCWeaponRifleType71Flamer
+# RMCWeaponRifleKP71Flamer
 - type: contactStoreEntry
-  id: MRContactStoreMagazineRifleType71AP
-  proto: RMCMagazineRifleType71AP
+  id: MRContactStoreMagazineRifleKP71AP
+  proto: RMCMagazineRifleKP71AP
   category: MRContactStoreAmmo
   price: 6
 
 - type: contactStoreEntry
-  id: MRContactStoreMagazineRifleType71HEAP
-  proto: RMCMagazineRifleType71HEAP
+  id: MRContactStoreMagazineRifleKP71HEAP
+  proto: RMCMagazineRifleKP71HEAP
   category: MRContactStoreAmmo
   price: 10
 
@@ -562,7 +562,7 @@
   proto: RMCMagazineM2C
   category: MRContactStoreAmmo
   price: 15
-  
+
 # ml66d
 
 - type: contactStoreEntry

@@ -26,12 +26,7 @@
   prefix: ПвЗМ.
   paygrade: O6
 
-- type: rank
-  id: RMCRankProvostChiefInspector
-  name: Головний Інспектор
-  prefix: ГІПв.
-  paygrade: O6
-
+# Whitelisted
 - type: rank
   id: RMCRankProvostInspector
   name: Інспектор Провосту
@@ -45,21 +40,18 @@
   prefix: ОфКом
   paygrade: O2
 
-# Any player with low law understanding, with guidance
 - type: rank
   id: RMCRankProvostAdvisor
   name: Сержант-Майор
   prefix: С-нтМ-р.
   paygrade: E9E
 
-# Any player with given objective, possible team leader
 - type: rank
   id: RMCRankProvostProvostTeamLeader
   name: Майстер-Сержант
   prefix: М.С-нт.
   paygrade: E8
 
-# Any player with given objective, squad member
 - type: rank
   id: RMCRankProvostProvostEnforcer
   name: Штаб-Сержант

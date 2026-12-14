@@ -11,6 +11,11 @@
   prefix: Ст. Кнст.
 
 - type: rank
+  id: RMCRankTSEPAMarksman
+  name: Marksman
+  prefix: Mark.
+
+- type: rank
   id: RMCRankTSEPASergeant
   name: Сержант
   prefix: С-нт.

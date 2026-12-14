@@ -1,14 +1,15 @@
-using System.Numerics;
 using Content.Shared._RMC14.Deafness;
 using Content.Shared._RMC14.Explosion;
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Pulling;
 using Content.Shared._RMC14.Slow;
 using Content.Shared._RMC14.Stamina;
+using Content.Shared._RMC14.Xenonids.Rest;
 using Content.Shared.Coordinates;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Flash;
 using Content.Shared.Interaction;
+using Content.Shared.Pointing;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Content.Shared.Speech.Muting;
@@ -19,13 +20,13 @@ using Content.Shared.Throwing;
 using Content.Shared.Whitelist;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
-using Content.Shared.Pointing;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using System.Numerics;
 
 namespace Content.Shared._RMC14.Stun;
 
@@ -67,9 +68,10 @@ public sealed class RMCSizeStunSystem : EntitySystem
         SubscribeLocalEvent<RMCStunOnTriggerComponent, RMCTriggerEvent>(OnStunOnTrigger);
 
         SubscribeLocalEvent<RMCUnconsciousComponent, ComponentStartup>(OnUnconsciousStart);
-        SubscribeLocalEvent<RMCUnconsciousComponent, ComponentShutdown>(OnUnconsciousEnd);
+        SubscribeLocalEvent<RMCUnconsciousComponent, ComponentRemove>(OnUnconsciousEnd);
         SubscribeLocalEvent<RMCUnconsciousComponent, StatusEffectEndedEvent>(OnUnconsciousUpdate);
         SubscribeLocalEvent<RMCUnconsciousComponent, PointAttemptEvent>(OnUnconsciousPointAttempt);
+        SubscribeLocalEvent<RMCUnconsciousComponent, StandAttemptEvent>(OnUnconsciousStandAttempt);
 
         SubscribeLocalEvent<RMCKnockOutOnCollideComponent, ProjectileHitEvent>(OnKnockOutCollideProjectileHit);
         SubscribeLocalEvent<RMCKnockOutOnCollideComponent, ThrowDoHitEvent>(OnKnockOutCollideThrowHit);
@@ -124,7 +126,7 @@ public sealed class RMCSizeStunSystem : EntitySystem
                 continue;
 
             var distance = (_transform.GetMoverCoordinates(args.Target).Position - bullet.Comp.ShotFrom.Value.Position).Length();
-            if (distance > stun.MaxRange || _stand.IsDown(args.Target))
+            if (distance > stun.MaxRange || _stand.IsDown(args.Target) || HasComp<XenoRestingComponent>(args.Target))
                 return;
 
             if (!TryComp<RMCSizeComponent>(args.Target, out var size))
@@ -332,7 +334,7 @@ public sealed class RMCSizeStunSystem : EntitySystem
         EnsureComp<DeafComponent>(ent);
     }
 
-    private void OnUnconsciousEnd(Entity<RMCUnconsciousComponent> ent, ref ComponentShutdown args)
+    private void OnUnconsciousEnd(Entity<RMCUnconsciousComponent> ent, ref ComponentRemove args)
     {
         var time = _timing.CurTime;
         if (!_status.TryGetTime(ent, "Stun", out var statusTime) || statusTime.Value.Item2 < time)
@@ -366,6 +368,12 @@ public sealed class RMCSizeStunSystem : EntitySystem
             return;
 
         args.Cancel();
+    }
+
+    private void OnUnconsciousStandAttempt(Entity<RMCUnconsciousComponent> ent, ref StandAttemptEvent args)
+    {
+        if (ent.Comp.Running)
+            args.Cancel();
     }
 
     private void OnKnockOutCollideProjectileHit(Entity<RMCKnockOutOnCollideComponent> ent, ref ProjectileHitEvent args)

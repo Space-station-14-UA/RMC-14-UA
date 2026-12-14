@@ -56,6 +56,8 @@
     - FullAuto
     soundGunshot:
       path: /Audio/_RMC14/Weapons/Guns/Gunshots/gun_ml66a_2.ogg
+      params:
+        volume: -2
     soundEmpty:
       path: /Audio/Weapons/Guns/Empty/lmg_empty.ogg
   - type: RMCSelectiveFire
@@ -154,6 +156,11 @@
   - type: GuideHelp
     guides:
     - RMCGuideRoleSGO
+  - type: FixedIdentity
+    name: cm-chatsan-replacement-smartgun
+    whitelist:
+      components:
+      - Xeno
 
 - type: entity
   parent: RMCSmartGunNoCamo
@@ -280,6 +287,8 @@
   - type: Gun
     soundGunshot:
       path: /Audio/_RMC14/Weapons/Guns/Gunshots/gun_ml66a.ogg
+      params:
+        volume: -3
   - type: ItemSlots
     slots:
       gun_magazine:

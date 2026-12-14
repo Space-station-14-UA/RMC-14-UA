@@ -43,6 +43,9 @@
                                                 StyleClasses="ButtonBig" MinWidth="137" />
                                         <!-- End Harmony - ready manifest button -->
                                         <!-- RMC14 -->
+                                        <Button Name="JoinFaxResponderButton" Access="Public"
+                                                Text="{Loc 'rmc-lobby-join-fax-responder'}"
+                                                StyleClasses="ButtonBig" MinWidth="137" Visible="False" />
                                         <Button Name="JoinXenoButton" Access="Public"
                                                 Text="{Loc 'rmc-lobby-join-xeno'}"
                                                 StyleClasses="ButtonBig" MinWidth="137" Visible="False" />

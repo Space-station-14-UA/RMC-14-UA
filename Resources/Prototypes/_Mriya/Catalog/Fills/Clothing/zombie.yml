@@ -51,11 +51,11 @@
 - type: entity
   parent: RMCPouchMagazineLargePMC
   id: MMCPouchMagazineLargePMCSMGFilled
-  suffix: Мрія. Зомбі. Заповнено,  МП-5
+  suffix: Мрія. Зомбі. Заповнено,  АКПК5
   components:
   - type: StorageFill
     contents:
-    - id: CMMagazineSMGMP5
+    - id: RMCMagazineSMGPCAC5
       amount: 4
 
 - type: entity

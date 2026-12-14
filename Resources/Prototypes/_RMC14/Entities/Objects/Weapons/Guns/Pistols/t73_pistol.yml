@@ -31,7 +31,7 @@
     - Burst
     scatterWielded: 5
     scatterUnwielded: 5
-    baseFireRate: 2.5
+    baseFireRate: 4
     burstScatterMult: 5
     modifiers:
       Burst:
@@ -80,7 +80,7 @@
   parent: CMWeaponPistolBase
   id: RMCWeaponPistolT74
   name: Тип 74 пістолет
-  description: Тип 74 – це модифікація пістолету Тип 73 з інтегрованою системою лазерного прицілу та зміненою рукояткою задля покращення ергономіки та зменшення ваги. Через перехід на НП92 цю модель виробляють у дуже обмежених кількостях та зазвичай видають високопоставленим офіцерам. Офіцерське комуняцьке лайно...
+  description: Тип 74 – це модифікація пістолету Тип 73 з інтегрованою системою лазерного прицілу та зміненим руків'ям задля покращення ергономіки та зменшення ваги. Через перехід на НП92 цю модель виробляють у дуже обмежених кількостях та зазвичай видають високопоставленим офіцерам. Офіцерське комуняцьке лайно...
   components:
   - type: Tag
     tags:
@@ -106,7 +106,7 @@
     - SemiAuto
     scatterWielded: 4
     scatterUnwielded: 4
-    baseFireRate: 2.5
+    baseFireRate: 4
     burstScatterMult: 5
   - type: ItemSlots
     slots:
