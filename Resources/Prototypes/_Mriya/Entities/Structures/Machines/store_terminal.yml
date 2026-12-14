@@ -36,6 +36,6 @@
     factions: [UNMC, RMCXeno]
   - type: TacticalMapIcon
     icon:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_RMC14/Interface/map_blips/Other/objects.rsi
       state: asrs
   - type: ContactCasino

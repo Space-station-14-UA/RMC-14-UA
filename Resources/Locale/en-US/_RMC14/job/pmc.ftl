@@ -87,8 +87,13 @@ rmc-job-name-pmc-corporate-goon-leader = Корпоративний Лідер-�
 rmc-job-name-pmc-corporate-goon-secguard = Корпоративний Охоронець-Безпековець Ве-Я
 rmc-job-name-pmc-corporate-goon-synth = Корпоративний Синтетик-Безпековець Ве-Я
 
+rmc-job-name-pmc-pve-team-leader = Team Leader
+rmc-job-prefix-pmc-pve-team-leader = TL
+rmc-job-description-pmc-pve-team-leader = Lighten the burden on the Force Leader. Ensure your team effectively carries out orders.
+
 rmc-job-name-pmc-pve-force-leader = Лідер Сил
 rmc-job-prefix-pmc-pve-force-leader = ЛС
+rmc-job-description-pmc-pve-force-leader = Command the Force groundside. Represent the will and needs of Force Command.
 
 rmc-job-name-pmc-pve-force-command = Командир Сил
 rmc-job-prefix-pmc-pve-force-command = КС

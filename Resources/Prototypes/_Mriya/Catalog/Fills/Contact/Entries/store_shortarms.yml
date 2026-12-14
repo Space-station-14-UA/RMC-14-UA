@@ -25,8 +25,8 @@
   price: 100
 
 - type: contactStoreEntry
-  id: MRContactStoreHandcannonWinterWyvern
-  proto: RMCWeaponPistolHandcannonWinterWyvern
+  id: MRContactStoreHandcannonCustom
+  proto: RMCWeaponPistolHandcannonCustom
   category: MRContactStoreShortArms
   price: 150
 
@@ -36,7 +36,7 @@
   category: MRContactStoreShortArms
   price: 150
 
-# bad 
+# bad
 
 - type: contactStoreEntry
   id: MRContactStoreFP9000
@@ -51,14 +51,14 @@
   price: 50
 
 - type: contactStoreEntry
-  id: MRContactStoreMP5
-  proto: WeaponSMGMP5
+  id: MRContactStoreSMGPCAC5A4
+  proto: RMCWeaponSMGPCAC5A4
   category: MRContactStoreShortArms
   price: 50
 
 - type: contactStoreEntry
-  id: MRContactStoreMP5Alt
-  proto: RMCWeaponSMGMP5Alt
+  id: MRContactStoreSMGPCAC5SD
+  proto: RMCWeaponSMGPCAC5SD
   category: MRContactStoreShortArms
   price: 50
 

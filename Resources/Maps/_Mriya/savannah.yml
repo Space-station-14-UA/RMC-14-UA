@@ -128626,7 +128626,7 @@ entities:
     - type: Transform
       pos: -43.5,13.5
       parent: 1
-- proto: RMCPlatformKutjevoMMCorner
+- proto: RMCPlatformKutjevoSMCorner
   entities:
   - uid: 14504
     components:

@@ -22,7 +22,7 @@
       prefix: cm-job-prefix-rifleman
     - type: TacticalMapIcon
       icon:
-        sprite: /Textures/_RMC14/Interface/map_blips.rsi
+        sprite: /Textures/_RMC14/Interface/map_blips/UNMC/marine.rsi
         state: private
 
 - type: job
@@ -223,7 +223,7 @@
       prefix: cm-job-prefix-rifleman
     - type: TacticalMapIcon
       icon:
-        sprite: /Textures/_RMC14/Interface/map_blips.rsi
+        sprite: /Textures/_RMC14/Interface/map_blips/UNMC/marine.rsi
         state: spec
 
 - type: job
@@ -251,7 +251,7 @@
       prefix: cm-job-prefix-rifleman
     - type: TacticalMapIcon
       icon:
-        sprite: /Textures/_RMC14/Interface/map_blips.rsi
+        sprite: /Textures/_RMC14/Interface/map_blips/UNMC/marine.rsi
         state: spec
 
 - type: job
@@ -425,7 +425,7 @@
     pocket1: MMCPouchMagazineLargePMCSMGFilled
     pocket2: CMGlassesSecurity
   inhand:
-   - RMCWeaponSMGMP5Alt
+   - RMCWeaponSMGPCAC5SD
 
 - type: startingGear
   id: MRGearZombieSniper

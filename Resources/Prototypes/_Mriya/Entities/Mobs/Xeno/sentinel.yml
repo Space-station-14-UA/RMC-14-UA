@@ -85,7 +85,7 @@
     prefix: sentinel
   - type: TacticalMapIcon
     icon:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_RMC14/Interface/map_blips/Xeno/castes.rsi
       state: sentinel
   - type: AcidTrap
     trapLevel: 1
@@ -136,7 +136,7 @@
   id: MRXenoSentinelToxic
   name: Вартова
   description: Невеличка зелено-жовта чужопланетна істота з кислотною залозою на шиї. Кажуть, чим менше розмір, тим більше агресії... Це схоже приклад цього.
-  Suffix: Мрія. Мантикора
+  suffix: Мрія. Мантикора
   components:
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _Mriya/Mobs/Xenonids/Sentinel/sentinel_toxic.rsi
