@@ -1,0 +1,203 @@
+# Власна версія Вартових:
+# По факту тут стара версія Вартової (до переробки) виступає в якості базової.
+# А версія після переробки стала мутацією з назвою "Мантикора".
+# Все для того, щоб задіяти зроблені завчасно спрайти, плюс, комусь може більше подобається стара вартова.
+- type: entity
+  parent:
+  - CMXenoDeveloped
+  - CMXenoTail
+  - CMXenoFlammable
+  - RMCXenoSpeechSounds
+  - RMCXenoCommendationReceiver
+  - RMCXenoMobCollision
+  - RMCXenoVentCrawler
+  id: MRXenoSentinelBase
+  name: Вартова
+  description: Невеличка жовта чужопланетна істота з кислотною залозою на шиї.
+  abstract: True
+  components:
+  - type: GuideHelp
+    guides:
+    - RMCGuideRoleSentinel
+  - type: Sprite
+    sprite: _RMC14/Mobs/Xenonids/Sentinel/sentinel.rsi
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Critical
+    - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      500: Critical
+      600: Dead
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - RMCSynthGrabbable
+  - type: Butcherable # Mriya
+    spawned:
+    - id: MRFoodMeatXeno
+      amount: 5
+    - id: MRXenoClaw
+      amount: 2
+  - type: Xeno
+    role: CMXenoSentinel
+    tier: 1
+    hudOffset: -0.15,0.157
+    oldHudOffset: -0.15,0.25 # Mriya. Старі/наші версії спрайтів
+    unlockAt: 300 # 5 minutes
+  - type: XenoLight
+  - type: XenoDevolve
+    devolvesTo:
+    - CMXenoLarva
+    canBeDevolvedByOther: false
+  - type: XenoDevour
+  - type: XenoPlasma
+    plasma: 400
+    maxPlasma: 400
+    plasmaRegenOnWeeds: 3
+  - type: CMArmor
+    explosionArmor: 10
+  - type: XenoEvolution
+    canEvolveWithoutGranter: true
+    max: 200
+    evolvesTo:
+    - CMXenoSpitter
+    evolvesToWithoutPoints:
+    - CMXenoQueen
+  - type: XenoAcid
+  - type: MeleeWeapon
+    damage:
+      groups:
+        Brute: 22.5
+  - type: XenoTailStab
+    tailDamage:
+      groups:
+        Brute: 30
+  - type: Tackle
+    min: 4
+    max: 4
+    chance: 0.5
+    stunMin: 4
+    stunMax: 4
+  - type: RMCXenoDamageVisuals
+    prefix: sentinel
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      state: sentinel
+  - type: AcidTrap
+    trapLevel: 1
+    cost: 70
+    spray: XenoAcidSprayTrapWeak
+  - type: IntelRecoverCorpseObjectiveOnDeath
+    value: 0.4 # 0.1 в оригіналі
+  - type: FixedIdentity
+    name: cm-job-name-xeno-sentinel
+  - type: RMCSurgeryXenoHeart
+    item: RMCOrganXenoHeartT1
+  - type: VentCrawler
+    ventCrawlIcon: sentinel
+
+- type: entity
+  parent: MRXenoSentinelBase
+  id: MRXenoSentinel
+  name: Вартова
+  description: Невеличка жовта чужопланетна істота з кислотною залозою на шиї. Виглядає вкрай підступно.
+  suffix: Мрія
+  components:
+  - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
+    normalSprite: _RMC14/Mobs/Xenonids/Sentinel/sentinel.rsi
+    oldSprite: _Mriya/Mobs/OldXenonids/Sentinel/sentinel.rsi
+  - type: Xeno
+    role: CMXenoSentinel
+    actionIds:
+    - ActionXenoRest
+    - ActionXenoRegurgitate
+    - ActionXenoWatch
+    - ActionXenoTailStab
+    - ActionXenoAcidWeak
+    - ActionXenoSlowingSpit
+    - ActionXenoScatteredSpit
+    - ActionXenoParalyzingSlash
+    - ActionXenoDevolve
+  - type: XenoParalyzingSlash
+  - type: XenoSlowingSpit
+  - type: XenoScatteredSpit
+  - type: XenoEvolution
+    strains:
+    - MRXenoSentinelToxic
+  - type: RMCActionOrder
+    id: MRXenoSentinel
+
+- type: entity
+  parent: MRXenoSentinelBase
+  id: MRXenoSentinelToxic
+  name: Вартова
+  description: Невеличка зелено-жовта чужопланетна істота з кислотною залозою на шиї. Кажуть, чим менше розмір, тим більше агресії... Це схоже приклад цього.
+  Suffix: Мрія. Мантикора
+  components:
+  - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
+    normalSprite: _Mriya/Mobs/Xenonids/Sentinel/sentinel_toxic.rsi
+    oldSprite: _Mriya/Mobs/OldXenonids/Sentinel/sentinel_toxic.rsi
+  - type: Sprite
+    sprite: _Mriya/Mobs/Xenonids/Sentinel/sentinel_toxic.rsi
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      550: Critical
+      650: Dead
+  - type: Xeno
+    role: CMXenoSentinel
+    actionIds:
+    - ActionXenoRest
+    - ActionXenoRegurgitate
+    - ActionXenoWatch
+    - ActionXenoTailStabSentinel
+    - ActionXenoAcidWeak
+    - ActionXenoParatoxinSpit
+    - ActionXenoParatoxinSlash
+    - ActionXenoDrainingBite
+    - ActionXenoDevolve
+  - type: XenoAcid
+  - type: XenoSlowingSpit
+    plasmaCost: 30
+    projectileId: XenoParatoxinSpitProjectile
+  - type: XenoTailStab
+    bonusDamageMult: 1
+    tailDamage:
+      groups:
+        Brute: 25
+  - type: CatalyticTailStab
+    damagePerStack:
+      types:
+        Heat: 1.2
+  - type: XenoParatoxinSlashApply
+  - type: XenoDrainingBite
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.7
+    baseSprintSpeed: 5
+  - type: SlowOnPull
+    slowdowns:
+    - multiplier: 0.53
+      whitelist:
+        components:
+        - Marine
+    - multiplier: 0.59
+      whitelist:
+        components:
+        - XenoLight
+    - multiplier: 0.375
+      whitelist:
+        components:
+        - XenoHeavy
+  - type: XenoStrain
+    name: mriya-xeno-toxic-name
+    description: mriya-xeno-toxic-description
+    popup: mriya-xeno-toxic-popup
+  - type: XenoDestrain
+    destrainTo: MRXenoSentinel
+  - type: RMCActionOrder
+    id: MRXenoSentinelToxic
+  - type: XenoHidden

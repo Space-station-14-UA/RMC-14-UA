@@ -12,6 +12,7 @@ using Content.Shared._RMC14.Sentry;
 using Content.Shared._RMC14.Xenonids.Announce;
 using Content.Shared._RMC14.Xenonids.Construction.Events;
 using Content.Shared._RMC14.Xenonids.Construction.Nest;
+using Content.Shared._RMC14.Xenonids.Egg; // Mriya. Для черги будівництва
 using Content.Shared._RMC14.Xenonids.Evolution;
 using Content.Shared._RMC14.Xenonids.Eye;
 using Content.Shared._RMC14.Vehicle;
@@ -825,7 +826,6 @@ public sealed class SharedXenoConstructionSystem : EntitySystem
             var deleteDesignNodePlasmaCost = GetDeleteDesignNodePlasmaCost(xeno);
             if (!_xenoPlasma.TryRemovePlasmaPopup(xeno.Owner, cost + deleteDesignNodePlasmaCost))
                 return;
-            }
         }
 
         args.Handled = true;

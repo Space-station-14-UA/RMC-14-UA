@@ -33,13 +33,13 @@
     tier: 2
     hudOffset: -0.15,0.025
     oldHudOffset: -0.15,0.2 # Mriya. Старі/наші версії спрайтів
-    hudRankIconScale: 0.95
-    hudRankIconOffset: 0,0.15
+    #hudRankIconScale: 0.95 – Mriya
+    #hudRankIconOffset: 0,0.15 – Mriya
     unlockAt: 540 # 9 minutes
   - type: XenoHeavy
   - type: XenoDevolve
     devolvesTo:
-    - CMXenoSentinel
+    - MRXenoSentinel # Mriya
   - type: XenoAcid
   - type: XenoDevour
   - type: XenoPlasma
@@ -113,6 +113,8 @@
 - type: entity
   parent: RMCXenoSpitterBase
   id: CMXenoSpitter
+  name: Плювака # Mriya
+  description: Огидна жовта чужопланетна істота з якої сочиться кислота. # Mriya
   components:
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Spitter/spitter.rsi
@@ -134,8 +136,9 @@
     - ActionXenoDevolve
     tier: 2
     hudOffset: -0.15,0.025
-    hudRankIconScale: 0.95
-    hudRankIconOffset: 0,0.15
+    oldHudOffset: -0.15,0.2 # Mriya. Старі/наші версії спрайтів
+    #hudRankIconScale: 0.95 – Mriya
+    #hudRankIconOffset: 0,0.15 – Mriya
   - type: XenoSpit
   - type: XenoChargeSpit
   - type: XenoScatteredSpit
@@ -149,13 +152,15 @@
 - type: entity
   parent: RMCXenoSpitterBase
   id: RMCXenoSpitterDissolver
+  name: Плювака # Mriya
+  description: Огидна темно-жовта чужопланетна істота з якої сочиться кислота. # Mriya
   suffix: Dissolver
   components:
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
-    normalSprite: _RMC14/Mobs/Xenonids/Spitter/dissolver_spitter.rsi
-    oldSprite: _Mriya/Mobs/OldXenonids/Spitter/spitter.rsi # Наші відсутні
+    normalSprite: _Mriya/Mobs/Xenonids/Spitter/spitter_dissolver.rsi
+    oldSprite: _Mriya/Mobs/OldXenonids/Spitter/spitter_dissolver.rsi
   - type: Sprite
-    sprite: _RMC14/Mobs/Xenonids/Spitter/dissolver_spitter.rsi
+    sprite: _Mriya/Mobs/Xenonids/Spitter/spitter_dissolver.rsi # Mriya. Версія Міюгі
   - type: Xeno
     actionIds:
     - ActionXenoRest

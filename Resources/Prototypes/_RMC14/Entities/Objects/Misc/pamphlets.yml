@@ -66,7 +66,6 @@
     giveMapBlip:
       sprite: /Textures/_RMC14/Interface/map_blips/UNMC/marine.rsi
       state: spotter
-    bypassLimit: false # Mriya. Особливі ролі лише один раз
     jobWhitelists:
     - popup: rmc-pamphlets-rifleman-warning
       jobProto: CMRifleman
@@ -96,7 +95,6 @@
     giveMapBlip:
       sprite: /Textures/_RMC14/Interface/map_blips/UNMC/marine.rsi
       state: loader
-    bypassLimit: false # Mriya. Особливі ролі лише один раз
     jobWhitelists:
     - popup: rmc-pamphlets-rifleman-warning
       jobProto: CMRifleman
@@ -127,7 +125,6 @@
     giveMapBlip:
       sprite: /Textures/_RMC14/Interface/map_blips/UNMC/marine.rsi
       state: mortar
-    bypassLimit: false # Mriya. Особливі ролі лише один раз
     jobWhitelists:
     - popup: rmc-pamphlets-rifleman-warning
       jobProto: CMRifleman

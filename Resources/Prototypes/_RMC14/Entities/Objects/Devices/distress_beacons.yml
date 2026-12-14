@@ -124,12 +124,12 @@
   parent: RMCHandheldDistressBeaconBase
   id: RMCHandheldDistressBeaconForeign
   name: foreign distress beacon
-  suffix: SPP, TSE
+  suffix: TSE # Mriya. Тільки ІТС
   components:
   - type: RMCERTDistressBeacon
     recipient: allied response command
     allowedCalls:
-    - RMCERTCallSPPFriendly
+    #- RMCERTCallSPPFriendly – Mriya
     - RMCERTCallTSE
 
 - type: entity

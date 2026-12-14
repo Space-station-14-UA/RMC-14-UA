@@ -41,8 +41,8 @@
     tier: 2
     hudOffset: -0.15,0.05
     oldHudOffset: -0.05,0.2 # Mriya. Старі/наші версії спрайтів
-    hudRankIconScale: 0.9
-    hudRankIconOffset: 0,0.15
+    #hudRankIconScale: 0.9 – Mriya
+    #hudRankIconOffset: 0,0.15 – Mriya
     unlockAt: 540 # 9 minutes
   - type: XenoRegen
     restHealMultiplier:  1.5

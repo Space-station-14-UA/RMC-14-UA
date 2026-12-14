@@ -234,17 +234,17 @@ rmc-xeno-christmasqueen-name = Christmas
 rmc-xeno-christmasqueen-description = Become a beacon of festive cheer and grant gifts of children to all the talls who have been good this year.
 rmc-xeno-christmasqueen-popup = My star upon the tree, lay your gifts, for there is hugs to spread in the morning.
 
-rmc-xeno-dissolver-name = Dissolver
-rmc-xeno-dissolver-description = You lose:
-    - Some health.
-    - Some slash damage.
-    - Your corrosive tail stab, spray acid, and charge acid abilities.
-    You gain:
-    - Lots of armor.
-    - More plasma regen.
-    - 3 new spit abilities that share a cooldown and can be re-aimed during their windups
-        - Corrosive spit pierces through enemies and covers them with acid. Can even go over your own allies and hit lying down targets.
-        - Acid Blob splits into multiple projectiles once reaching its destination, and upgrades your weak acid effect on targets, stunning them.
-        - Enzymatic Breath shoots out 5 spit in a thin cone that slow enemies, and root slowed enemies.
-    - You can store acid, which reduces your armor but also your ability cooldowns. Some abilities gain additional effects with higher stored acid.
-rmc-xeno-dissolver-popup = Your acid burns as much as my fury, let your acid blot out the sun, let them choke on their own misery.
+rmc-xeno-dissolver-name = Кислотна
+rmc-xeno-dissolver-description = Ви втрачаєте:
+    - Трохи здоров'я.
+    - Трохи гостроти пазурів.
+    - Ваші здібності до удару корозійним хвостом, розпилення кислоти та заряду кислоти.
+    Ви отримуєте:
+    - Багато броні.
+    - Швидше відновлення плазми.
+    - 3 нові здібності плювка, які мають спільний час відновлення та можуть бути перенацілені під час їхнього завершення
+        - Їдкий плювок пронизує ворогів і покриває їх кислотою. Може навіть пройти крізь ваших союзників і вразити лежачі цілі.
+        - Кислотна крапля розділяється на кілька снарядів, досягаючи місця призначення, та покращує ваш слабкий кислотний ефект на цілях, приголомшуючи їх.
+        - Ензиматичне дихання випускає концентровано 5 плювків, які уповільнюють ворогів.
+    - Ви можете накопичувати кислоту, зменшуючи вашу броню, але також час відновлення ваших здібностей. Деякі здібності отримують додаткові ефекти з більшим запасом кислоти.
+rmc-xeno-dissolver-popup = Твоя кислота пече так само сильно, як і моя лють, нехай твоя кислота затьмарить сонце, нехай вони задихнуться від власного горя!

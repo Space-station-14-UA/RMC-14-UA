@@ -65,7 +65,7 @@
   id: HindiLanguage
   name: rmc-trait-hindi-language-name
   description: rmc-trait-hindi-language-desc
-  category: SpeechTraits
+  category: MRLanguageTraits # Mriya. SpeechTraits в оригіналі
   cost: 1
   components: []
   language: Hindi

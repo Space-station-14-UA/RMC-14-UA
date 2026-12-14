@@ -46,8 +46,8 @@
     unlockAt: 0
     hudOffset: -0.1,0
     oldHudOffset: -0.15,0.25 # Mriya. Старі/наші версії спрайтів
-    hudRankIconScale: 0.95
-    hudRankIconOffset: 0,0.15
+    #hudRankIconScale: 0.95 – Mriya
+    #hudRankIconOffset: 0,0.15 – Mriya
   - type: XenoHeavy
   - type: XenoDevour
   - type: XenoPheromones

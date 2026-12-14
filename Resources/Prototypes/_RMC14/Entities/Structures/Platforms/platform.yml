@@ -119,14 +119,6 @@
   components:
   - type: Damageable
     damageContainer: Inorganic
-  - type: Destructible
-    thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 90
-        behaviors:
-          - !type:DoActsBehavior
-            acts: ["Destruction"]
   - type: Physics
   - type: Fixtures
     fixtures:
@@ -320,7 +312,7 @@
 
 - type: entity
   parent: CMPlatformCorner
-  id: RMCPlatformKutjevoMMCorner
+  id: RMCPlatformKutjevoSMCorner
   name: raised metal edge
   description: A raised level of metal, often used to elevate areas above others, or construct bridges. You could probably climb it.
   components:

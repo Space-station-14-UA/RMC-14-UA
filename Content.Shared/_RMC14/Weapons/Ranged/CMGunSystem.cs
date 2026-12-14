@@ -351,7 +351,7 @@ public sealed class CMGunSystem : EntitySystem
             if (!TryComp(args.FiredProjectiles[t], out RMCProjectileAccuracyComponent? accuracyComponent))
                 continue;
 
-            var accuracyMultiplier = weapon.Comp.ModifiedAccuracyMultiplier;
+            // var accuracyMultiplier = weapon.Comp.ModifiedAccuracyMultiplier; – Mriya. Нам треба раніше
             if (TryComp(weapon.Owner, out GunDualWieldingComponent? dualWielding) &&
                 IsDualWieldPenalized((weapon.Owner, dualWielding)))
             {

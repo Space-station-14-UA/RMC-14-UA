@@ -38,8 +38,8 @@
     - ActionXenoHide
     hudOffset: -0.1,0.25
     oldHudOffset: -0.15,0.1 # Mriya. Старі/наші версії спрайтів
-    hudRankIconScale: 0.85
-    hudRankIconOffset: 0.06,0.15
+    #hudRankIconScale: 0.85 – Mriya
+    #hudRankIconOffset: 0.06,0.15 – Mriya
     tier: 0
     unlockAt: 0
     emoteSounds: Larva
@@ -63,7 +63,7 @@
     evolvesTo:
     - CMXenoDrone
     - CMXenoDefender
-    - CMXenoSentinel
+    - MRXenoSentinel # Mriya
     - CMXenoRunner
   - type: XenoHide
   - type: Fixtures

@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: RMCMarinePresent
-  name: standard-issue UNMC present
-  description: One, standard issue UNMC Present. Opening it might bring joy, or disappointment.
+  name: стандартний різдвяний подарунок КМПОН
+  description: Один стандартний подарунок КМПОН. Його відкриття може принести радість або розчарування. Насолоджуйтеся!
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Fun/xmas_present.rsi
@@ -56,36 +56,38 @@
       - id: RMCPatchTSEPara
         orGroup: MarineGift
         weight: 2
-      - id: RMCPatchSPPMSC
-        orGroup: MarineGift
-        weight: 2
-      - id: RMCPatchSPPNavalAlt
-        orGroup: MarineGift
-        weight: 2
-      - id: RMCPatchSPPVDVAlt
-        orGroup: MarineGift
-        weight: 2
-      - id: RMCSocialistPPCup
-        orGroup: MarineGift
-        weight: 2
-      - id: RMCPatchSPPAlt
-        orGroup: MarineGift
-        weight: 2
-      - id: CMHeadCapSPPUshankaCivilian
-        orGroup: MarineGift
-        weight: 2
-      - id: CMHeadCapSPPUshanka
-        orGroup: MarineGift
-        weight: 2
-      - id: CMHeadCapSPPPeakedPolice
-        orGroup: MarineGift
-        weight: 2
-      - id: RMCHeadCapSPPPolKomWhite
-        orGroup: MarineGift
-        weight: 2
-      - id: CMHeadCapSPPPeaked
-        orGroup: MarineGift
-        weight: 2
+      # Mriya start. Без комуняцього лайна
+      #- id: RMCPatchSPPMSC
+      #  orGroup: MarineGift
+      #  weight: 2
+      #- id: RMCPatchSPPNavalAlt
+      #  orGroup: MarineGift
+      #  weight: 2
+      #- id: RMCPatchSPPVDVAlt
+      #  orGroup: MarineGift
+      #  weight: 2
+      #- id: RMCSocialistPPCup
+      #  orGroup: MarineGift
+      #  weight: 2
+      #- id: RMCPatchSPPAlt
+      #  orGroup: MarineGift
+      #  weight: 2
+      #- id: CMHeadCapSPPUshankaCivilian
+      #  orGroup: MarineGift
+      #  weight: 2
+      #- id: CMHeadCapSPPUshanka
+      #  orGroup: MarineGift
+      #  weight: 2
+      #- id: CMHeadCapSPPPeakedPolice
+      #  orGroup: MarineGift
+      #  weight: 2
+      #- id: RMCHeadCapSPPPolKomWhite
+      #  orGroup: MarineGift
+      #  weight: 2
+      #- id: CMHeadCapSPPPeaked
+      #  orGroup: MarineGift
+      #  weight: 2
+      # Mriya end
       - id: CMHeadCapCav
         orGroup: MarineGift
         weight: 2
@@ -181,7 +183,7 @@
       - id: CMPenClicky
         orGroup: MarineGift
         weight: 2.5
-        
+
       # STANDARD ROLL
       - id: SnapPopBox
         orGroup: MarineGift
@@ -385,7 +387,7 @@
       path: /Audio/Effects/unwrap.ogg
   - type: Tag
     tags:
-    - RMCMarinePresent 
+    - RMCMarinePresent
 
 - type: Tag
   id: RMCMarinePresent
@@ -393,8 +395,8 @@
 - type: entity
   parent: RMCKitBase
   id: RMCFoamCrossbowCase
-  name: crossbow kit
-  description: Contains the equipment needed for having fun with a crossbow.
+  name: комплект арбалета
+  description: Містить все необхідне, щоб відчути себе в середньовічній Англії.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Storage/procase_mini.rsi
@@ -424,9 +426,9 @@
 - type: entity
   parent: BaseItem
   id: RMCFoodPackageWSToken
-  name: Weapons Specialist's token
+  name: токен Збройного Спеціаліста
   suffix: Food
-  description: A rare, gleaming token awarded by UNMC High Command to only the most elite of the elite. It feels surprisingly light in your hand.
+  description: Рідкісний, блискучий жетон, який вручається ВК КМПОН лише найелітнішим з еліти. Він напрочуд легкий у руці.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/coins.rsi
@@ -444,8 +446,8 @@
 - type: entity
   parent: CMMREFoodChocolateBrownie
   id: RMCFoodWSToken
-  name: Weapons Specialist's chocolate token
-  description: A milk chocolate token made with only the finest ingredients. What, did you expect an actual token?
+  name: шоколадний токен Збройного Спеціаліста
+  description: Токен, який дасть вам можливість завжди ставати спеціа-... Стоп, це лише його шоколадна репліка. Але легенди ж не можуть брехати!
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/coins.rsi
@@ -454,6 +456,8 @@
 - type: entity
   parent: ToyHammer
   id: RMCToyHammerSafe
+  name: гумовий молоточок # Mriya
+  description: Різнокольоровий гумовий молоток. Символізує владу, силу та домінацію над всіма, хто стане у вас на шляху! # Mriya
   suffix: RMC, Safe
   components:
   - type: DisarmMalus
@@ -466,8 +470,8 @@
 - type: entity
   parent: RMCKatana
   id: RMCKatanaToy
-  name: toy katana
-  description: Woefully underpowered in D20.
+  name: іграшкова катана
+  description: Жахливо слабка у Д20.
   components:
   - type: RemoveComponents
     components:

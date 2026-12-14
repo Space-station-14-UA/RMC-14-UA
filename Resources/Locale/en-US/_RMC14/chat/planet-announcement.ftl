@@ -1,70 +1,70 @@
-rmc-announcement-planet-lv = An automated distress signal has been received from the Weston-Yamada colony 'Lazarus Landing', a research and archaeological site on the exomoon LV-624. A response team from the UNS Almayer will be dispatched shortly to investigate.
+rmc-announcement-planet-lv = Було отримано автоматичний сигнал лиха з місця археологічних розкопок Посадка Лазаруса, що на планеті ЖЗ-624. Через знаходження слідів ██████████ неподалік від колонії вже було розташовано форпост КМПОН "Віскі". Для встановлення причин сигналу СОС з ДКП-Саванна "Січ" найближчим часом буде відправлена група реагування.
 
-rmc-announcement-planet-solaris = Contact has been lost with the Weston-Yamada colony 'Solaris Ridge', a biological storage and research facility on the planet LV-1413. The UNS Almayer has been requested to look into the blackout by Weston-Yamada.
+rmc-announcement-planet-solaris = Вестон-Ямада втратили зв'язок з одним зі своїх біосховищ, колонією Хребет Солярис на планеті ЖЗ-1413 (Рутерра-І). Початково вона використовувалась для експериментів з тераформуванням лишайником, але після їх провалу – продана корпорації Вестон-Ямада. Вас відправлено, щоб розібратися з причинами втрати зв'язку.
 
-rmc-announcement-planet-shiva = An automated distress signal has been received from the colony 'Shiva's Snowball', a multinational research facility on the planet Galileo 52 'Ifrit'. A response team from the UNS Almayer will be dispatched shortly to investigate.
+rmc-announcement-planet-shiva = Автоматичний сигнал лиха було отримано з місця археологічних розкопок "Шивас Сніжка", на кордоні льодяного світу "Іфрит" (ЖЗ-52). Вночі температура в колонії може досягати -50°C, основною її ціллю наразі є дослідження ██████████. Для встановлення причин сигналу СОС, найближчим часом з ДКП-Саванна "Січ" буде відправлена група реагування.
 
-rmc-announcement-planet-fiorina = An automated distress signal has been received from the 'Fiorina Science Annex' space station, a maximum-security prison and research facility jointly operated by Weston-Yamada and the United Nations. A response team from the UNS Almayer will be dispatched shortly to investigate.
+rmc-announcement-planet-fiorina = Автоматичний сигнал лиха було отримано з в'язниці суворого режиму "Орбітальна Тюрма Фіоріна". Початково станція існувала на орбіті планети Фіоріна-161 заради розвідки покладів платини цієї ж планети, але після їх вичерпання була перебудована у Орбітальну тюрму та Науковий комплекс, ціллю дослідження якого стало ████████. Для встановлення причин сигналу СОС, найближчим часом з ДКП-Саванна "Січ" буде відправлена група реагування.
 
-rmc-announcement-planet-trijent = An automated distress signal has been received from the 'Trijent Dam' facility, a Weston-Yamada colony on the planet LV-670 'Raijin'. A response team from the UNS Almayer will be dispatched shortly to investigate.
+rmc-announcement-planet-trijent = Ми втратили контакт з позасонячною колонією Вестон-Ямади, "Дамба Тріджент", що на планеті "Райжин" (в минулому ЖЗ-670). Вона відома своїми великими запасами та видобутком Літію-6 (компонент для Тритію, палива термоядерних реакторів), який активно відправляється на експорт по всім системам. На допомогу було надіслано ДКП-Саванна "Січ".
 
-rmc-announcement-planet-kutjevo = An automated distress signal has been received from the Weston-Yamada colony 'Kutjevo Refinery', a water treatment and material processing plant on the planet LV-686. A response team from the UNS Almayer will be dispatched shortly to investigate.
+# Пан-Пан. Це командуючий офіцер КОН "Ганют", ФОРКОН КМПОН. Ми висадилися на планеті ЖЗ-522 неподалік "Землі Фортуни", повторюю, неподалік "Землі Фортуни". Ми втратили контакт з Ганютом, також наші шатли не в змозі вилетіти. МИ ПОТРЕБУЄМО ДОПОМОГИ ВІД УСІХ КОРАБЛІВ ПОБЛИЗУ; це повідомлення транслюватиметься кожні 24 години.
+rmc-announcement-planet-kutjevo = Автоматичний сигнал лиха отримано з планети Дікума-І (ЖЗ-686), колонії Вестон-Ямади, Заводи з Розливу Води Кутєво. Він відомий своїми біологічними дослідженнями та експортом фасованої води для всього сектору Нейроїд. Для встановлення причин, найближчим часом з ДКП-Саванна "Січ" буде відправлена група реагування.
 
-rmc-announcement-planet-chances = A distress signal has been received from the colony 'Chance's Claim', a mining facility on the planet LV-522.
+rmc-announcement-planet-chances = Сигнал лиха отримано з колонії «Земля Фортуни», гірничодобувного об'єкта на планеті ЖЗ-522.
 
-                                           "This is the commander of the UNS Hanyut, UNMC FORECON. We are currently grounded on planet LV-522 in the immediate area of Chance's Claim. We are unable to contact the Hanyut and our dropships are unable to take off at this time. We are requesting assistance from any nearby vessels; this broadcast is set to repeat every 24 hours."
+                                           "Це командуючий офіцер КОН "Ганют", ФОРКОН КМПОН. Ми висадилися на планеті ЖЗ-522 неподалік "Землі Фортуни", повторюю, неподалік "Землі Фортуни". Ми втратили контакт з Ганютом, також наші шатли не в змозі вилетіти. МИ ПОТРЕБУЄМО ДОПОМОГИ ВІД УСІХ КОРАБЛІВ ПОБЛИЗУ. Це повідомлення транслюватиметься кожні 24 години."
 
-                                           The UNS Almayer is being dispatched to assist.
+                                           Корабель ДКП-Саванна "Січ" відправлено на допомогу.
 
-rmc-announcement-planet-hybrisa = An automated distress signal has been received from the Three Suns Empire colony 'Hybrisa Prospera', a large urban center on the planet of LV-759. The UNS Almayer has been dispatched to investigate the situation on behalf of the TSE.
+rmc-announcement-planet-hybrisa = Автоматичний сигнал лиха надійшов з колонії Вестон-Ямади, Процвітаюча Гібріса. Вона являє собою величезне місто, відоме своїми гірничодобувними проєктами, велечезними статками, а також захмарними цінами. Нещодавно викуплена у ІТС, ця колонія тепер ключовий актив Вестон-Ямади. Для встановлення причин, найближчим часом з ДКП-Саванна "Січ" буде відправлена група реагування.
 
-rmc-announcement-planet-sorokyne = An automated distress signal has been received from the Socialist Progressive Peoples colony of 'Sorokyne Strata', a mining and geothermal research facility on the planet LV-976. In accordance with the Stellar Accords, the UNS Almayer is being dispatched to investigate.
+rmc-announcement-planet-sorokyne = З колонії гірничодобувної компанії на спірній планеті ЖЗ-976 (Тгермае-І), "Форпост Сорокіно", отримано автоматичний сигнал СОС. Більшість цивільного населення складають переселенці з СПН у кількості 110 осіб. Колонія здебільшого займалася видобутком корисних копалин та науковими дослідженнями. Для розслідування причин сигналу буде відправлена група з ДКП-Саванна "Січ".
 
-rmc-announcement-planet-varadero = An automated distress signal has been received from New Varadero Naval Base. A response team from the UNS Almayer will be dispatched shortly to investigate.
+rmc-announcement-planet-varadero = З планети ЖЗ-908 (Тіамат-ІІІ), військово-морської бази Нью-Варадеро отримано автоматичний сигнал лиха. Найближчим часом з ДКП-Саванна "Січ" буде відправлена група для врегулювання ситуації.
 
-                                           Designation: UNMC Naval base, primary defensive garrison for New Varadero City, research site and mining facility
+                                           Місце призначення: Військово-морська база КМПОН, головний оборонний гарнізон міста Нью-Варадеро, дослідницький майданчик та гірничодобувний об'єкт
 
-                                           Total Personnel: 47
-                                           Current Temperature: 68F Interior, 97F Exterior
-                                           Onsite Representative: UN Rep. Steve Haifisch
-                                           Telecommunications Array: Repairs required
+                                           Кількість персоналу: 47 осіб;
+                                           Поточна температура: 68°F (20°C) – всередині, 97F (36°C) – ззовні;
+                                           Представник на місці: Предст. ОН Стів Хайфіш;
+                                           Телекомунікації: потребують ремонту;
 
-                                           No further information available at this time.
+                                           Наразі додаткової інформації немає.
 
-rmc-announcement-planet-varadero-1 = Mayday, Mayday, Mayday. UNS Almayer, we are detecting you on approach. This is Lieutenant Morrison, authorization code Lima Alfa Sierra Niner, broadcasting on all stations. Stand by for a situation report.
-
-
-                                             The base has been overrun by xenonid lifeforms at this time. What’s left of our forces has retreated through the tunnel to New Varadero City and collapsed it behind us. If you’re here to render aid, your best course of action would be to cut the infestation off from the source and secure the base itself. We’ll focus on keeping the city secure.
+rmc-announcement-planet-varadero-1 = Мейдей, Мейдей, Мейдей. ДКП-Саванна "Січ", ми реєструємо ваше наближення. Це лейтенант Моррісон, код авторизації: "Ліма-Альфа-Сьєрра-Найнер", транслюємо на всіх частотах. Очікуйте звіт про ситуацію.
 
 
-                                             Our dropships are unable to take off and assist you due to the monsoon weather, and we’ve sealed the only land connection left to the island, so you’re on your own until this weather clears up. Good luck, Falcons. Out.
-
-rmc-announcement-planet-varadero-2 = Almayer, do you read? We're trying to reach you, but our two-way comms towers are too weak. The only thing with a transceiver strong enough to work through the weather is this relay station.
+                                             Наразі база захоплена ксеноїдами. Залишки наших сил відступили через тунель до міста Нью-Варадеро та зруйнували його позаду нас. Якщо ви тут, щоб надати допомогу – вашим найкращим рішенням буде відрізати джерело зараження та забезпечити безпеку самої бази. Ми зосередимося на безпеці міста.
 
 
-                                             The local CMB precinct is helping us establish a quarantine around the island. We’ll try to keep them busy until you are able to secure the base. Out.
+                                             Наші десантні кораблі не можуть злетіти та допомогти вам через мусонну погоду й ми закрили єдине наземне сполучення з островом, тож ви самі, поки погода не проясниться. Удачі вам, Соколи. Вирушайте!
 
-rmc-announcement-planet-varadero-3 = Almayer, heads up. Our forces are pulling back from the coast and setting up positions outside the suburbs, we have a new plan.
-
-
-                                             There's a choke point set up along the Haldin River Parkway. We're going to draw them into the funnel using our armored carriers and establish a kill zone, it should trap enough of them inside to give us both some breathing room.
+rmc-announcement-planet-varadero-2 = Прийом. Саванна, ви на зв'язку? Ми намагаємося зв'язатися з вами, але наші вежі двостороннього зв'язку занадто слабкі. Єдине, що ми маємо достатньо потужне, щоб працювати в умовах негоди – це ця ретрансляційна станція.
 
 
-                                             The weather's getting worse, so we might lose contact temporarily. We'll update you once it clears up. Out.
+                                             Місцевий відділок БКМ допомагає нам встановити карантин навколо острова. Ми спробуємо відволікти їх, поки ви не зможете забезпечити безпеку бази. До зв'язку.
 
-rmc-announcement-planet-varadero-4 = Almayer, do you hear me? I repeat, do you hear me? The trap was unsuccessful, they got through. Our position is untenable, we're being forced to withdraw deeper into the city.
-
-
-                                             I have designated Saint Ferrier's Hospital as the official evacuation point. The city's defenses will be consolidated there, and peacekeepers are working to move as many civilians as possible underground.
+rmc-announcement-planet-varadero-3 = Прийом. Саванна, увага. Наші війська відходять від узбережжя та займають позиції за межами передмість, у нас новий план.
 
 
-                                             We have to abandon the relay station, but we're hoping to hear from you soon. Godspeed. Out.
+                                             Вздовж річки Халдін є достатньо вузький прохід. Ми збираємося заманити їх туди за допомогою наших БТРів й перебити велику їх кількість. Це повинно виграти достатньо часу для нас всіх.
 
-rmc-announcement-planet-varadero-5 = This is Private First Class Torres reporting, the Lieutenant is KIA. The others are still at the evac site, but some of us managed to break out towards the relay station and reclaim it.
 
-                                             If the monsoon clears up, we need you to start landing dropships on the hospital's roof and getting people out of here. Everyone is holding out hope for your arrival.  Out.
+                                             Погода погіршується, тому ми можемо тимчасово втратити зв'язок. Ми повідомимо вас, як тільки погода проясниться. До зв'язку.
 
-rmc-announcement-planet-varadero-6 =  He--o, is any-ne st-ll th--e? It- T---es! I'm sti-- at t-e re--- st---on wi-h a f-w oth-r-, -ut we-- cut o--!
+rmc-announcement-planet-varadero-4 = Прийом. Саванна, ви на зв'язку? Повторюю, ви на зв'язку? Пастка не вдалася, вони прорвалися. Наші позиції заслабкі, ми починаємо відступ в глиб міста.
 
-                                             W- ca- st--l he-- shot- com---g fro- th- hosp---- w- ca-- h--d --ch lon----
+
+                                             Я визначив лікарню Святого Фер'є офіційним пунктом евакуації. Там організовано укріплений форпост, а миротворці працюють над тим, щоб перемістити під землю якомога більше цивільних осіб.
+
+
+                                             Нам доведеться покинути ретрансляційну станцію, але сподіваємося скоро почути від вас. Хай щастить. До зв'язку.
+
+rmc-announcement-planet-varadero-5 = Прийом-прийом! Це Рядовий Першого Класу Торрес, Лейтенант 200. Інші все ще на місці евакуації, але деяким з нас вдалося прорватися до ретрансляційної станції та повернути зв'язок!
+
+                                             Якщо мусон вщухне, нам потрібно, щоб ви почали саджати десантні кораблі на дах лікарні та вивозити людей звідси. Віримо в вас! До зв'язку!
+
+rmc-announcement-planet-varadero-6 =  Прийом! Хей... кх-шшш... тут ще хтось є? Це РПК Торр-... Шшш! Ми все ще на вежі з мал... *тріск*... групою вцілілих. Ми відрі... ш-ш-ш-шшш...
+                                             Ми все ще чуємо постріли з боку... *писк у каналі*... шпиталю. Ми ще зможемо трим... кх-шш... До зв'яз... тшш-шшш-ш...
 

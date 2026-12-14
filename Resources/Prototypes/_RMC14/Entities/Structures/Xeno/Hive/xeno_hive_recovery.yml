@@ -80,7 +80,7 @@
 - type: entity
   parent: HiveRecoveryNodeXeno
   id: HivePlasmaTreeXeno
-  name: plasma tree
+  name: плазмове дерево
   description: Деревоподібна структура з смоли на якій висять «ягоди» наповнені світною блакитною рідиною, яка періодично капає з них.
   components:
   - type: Sprite

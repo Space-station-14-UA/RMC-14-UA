@@ -61,9 +61,7 @@ marines_per_survivor = 15 # 18 в оригіналі
 
 ## Зміни в кількості ксено
 distress_xenos_minimum = 1 # 4 в оригіналі
-marines_per_xeno = 5 # 4 в оригіналі
-late_joins_per_burrowed_larva_early = 6.5 # 7.5 в оригіналі
-late_joins_per_burrowed_larva = 6 # 7 в оригіналі
+marines_per_xeno = 5 # 4.5 в оригіналі
 auto_balance = false # true в оригіналі, працює через дупу
 disconnected_xeno_ghost_role_time_seconds = 120 # 300 в оригіналі, якщо світло чи інтернету нема – роль швидше переймуть
 
@@ -95,6 +93,7 @@ burrowed_larva_evolution_points_per = 500 # 250 в оригіналі
 ghosts_can_boo = true # false в оригіналі, бо чому ні
 emote_cooldown_seconds = 1 # 20 в оригіналі, щоб всеодно не зловживали
 hide_player_identities = false # true в оригіналі, але по факту не працює (не вимикає)
+loadout_lowest_rank_selectable = true # false в оригіналі, бо чому ні
 
 ## Всяке
 job_slot_scaling = true # як в оригіналі

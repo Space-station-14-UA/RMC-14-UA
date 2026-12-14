@@ -1723,7 +1723,7 @@ namespace Content.Client.Lobby.UI
 
         private void UpdatePlaytimeRankPreferenceControls()
         {
-//            var preferenceAdjusted = false; – Mriya
+            var preferenceAdjusted = false;
             foreach (var (jobID, optionsButton, rankIds) in _rankPriorities)
             {
                 if (!_prototypeManager.TryIndex(jobID, out JobPrototype? job) || job == null)
@@ -1747,8 +1747,8 @@ namespace Content.Client.Lobby.UI
                 optionsButton.Select(selectedIndex);
             }
 
-//            if (preferenceAdjusted) – Mriya
-//                Save?.Invoke();
+            if (preferenceAdjusted)
+                Save?.Invoke();
         }
 
         private void UpdateSquadPreferenceControls()

@@ -64,11 +64,13 @@ public static class NightVisionColorExtensions
     {
         return color switch
         {
-            NightVisionColor.Orange => new Color(0.6f, 0.42f, 0.05f), // #9d6c0994
-            NightVisionColor.White => new Color(0.35f, 0.35f, 0.35f),  // #595959
-            NightVisionColor.Yellow => new Color(1.0f, 1.0f, 0.08f),    // #FFFF14
-            NightVisionColor.Red => new Color(1.0f, 0.08f, 0.08f),     // #FF1414
-            NightVisionColor.Blue => new Color(0.08f, 0.45f, 0.42f),    // #14736B
+            // Mriya start. Наші власні кольори
+            NightVisionColor.Orange => new Color(1.0f, 0.5f, 0.08f), // (0.6f, 0.42f, 0.05f) в оригіналі
+            NightVisionColor.White => new Color(0.5f, 0.9f, 1.0f), // (0.35f, 0.35f, 0.35f) в оригіналі
+            NightVisionColor.Yellow => new Color(1.0f, 0.92f, 0.08f), // (1.0f, 1.0f, 0.08f) в оригіналі
+            NightVisionColor.Red => new Color(1.0f, 0.2f, 0.2f), // (1.0f, 0.08f, 0.08f) в оригіналі
+            NightVisionColor.Blue => new Color(0.1f, 0.55f, 1.0f), // (0.08f, 0.45f, 0.42f) в оригіналі
+            // Mriya end
             _ => new Color(0.22f, 1.0f, 0.08f),                        // #39FF14 (Green/Default)
         };
     }

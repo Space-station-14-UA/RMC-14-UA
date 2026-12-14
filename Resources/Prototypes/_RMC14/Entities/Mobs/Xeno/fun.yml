@@ -119,7 +119,7 @@
       0: Alive
       200: Dead
   - type: RMCGibOnDeath
-    gibChance: 1.0
+    gibChance: 0.5 # Mriya. 1 в оригіналі
   - type: RMCSpawnEntitiesOnGib
     entities:
     - RMCDecalSpawnerGibsLesserDrone
@@ -191,12 +191,6 @@
   - type: FixedIdentity
     name: rmc-lesser-carrier
   # Mriya start. Більше не адмеме, наші фікси
-  - type: RMCGibOnDeath
-    gibChance: 0.5
-  - type: RMCSpawnEntitiesOnGib
-    entities:
-    - RMCDecalSpawnerGibsLesserDrone
-    - RMCGibEffectXenoLesserDrone
   - type: Butcherable
     spawned:
     - id: MRFoodMeatXeno

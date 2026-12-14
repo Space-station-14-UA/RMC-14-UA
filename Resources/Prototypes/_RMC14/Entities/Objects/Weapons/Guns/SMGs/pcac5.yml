@@ -1,8 +1,8 @@
 ﻿- type: entity
   parent: CMBaseWeaponSMG
   id: RMCWeaponSMGPCAC5A4
-  name: PCAC5A4 submachine gun
-  description: A Pistol-Caliber Automatic Carbine, Model 5 - a timeless classic. The A4 variant features a solid stock, and can be occasionally found in the hands of collectors and gun fanatics.
+  name: АКПК5А4 пістолет-кулемет
+  description: Автоматичний Карабін Пістолетного Калібру, Модель 5 в варіації А4 – це безсмертна класика, яку ви певно знаєте під назвою МП5. Німецька розробка, яка була одним із найпоширеніших пістолетів-кулеметів у світі. І досі цю вогнепальну зброю можна зустріти в руках колекціонерів або шанувальників стрілецької справи.
   suffix: Filled
   components:
   - type: Sprite
@@ -111,8 +111,8 @@
 - type: entity
   parent: RMCWeaponSMGPCAC5A4
   id: RMCWeaponSMGPCAC5A5
-  name: PCAC5A5 submachine gun
-  description: A Pistol-Caliber Automatic Carbine, Model 5 - a timeless classic. The A5 variant features a collapsible stock, and can be found in limited use by local security forces or the Colony Marshal Bureau.
+  name: АКПК5А5 пістолет-кулемет
+  description: Автоматичний Карабін Пістолетного Калібру, Модель 5 в варіації А5 – це безсмертна класика, яку ви певно знаєте під назвою МП5. Відрізняється від варіації А4 наявністю складного прикладу та подібні зазвичай використовуються силами БКМ. Німецька розробка, яка була одним із найпоширеніших пістолетів-кулеметів у світі. І досі цю вогнепальну зброю можна зустріти в руках колекціонерів або шанувальників стрілецької справи.
   suffix: Filled
   components:
   - type: AttachableHolder
@@ -160,8 +160,8 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineSMGPCAC5
-  name: "PCAC5 magazine (9mm SMG)"
-  description: "A 9mm SMG magazine for the PCAC5."
+  name: АКПК5 магазин (9 мм)
+  description: Магазин з 9-мм набоями для АКПК5.
   components:
   - type: Tag
     tags:
@@ -188,9 +188,9 @@
 - type: entity
   parent: RMCMagazineSMGPCAC5
   id: RMCMagazineSMGPCAC5AP
-  name: "PCAC5 AP magazine (9mm SMG)"
+  name: АКПК5 ББ магазин (9 мм)
   suffix: PVE # TODO RMC14: Remove PVE suffix when the 9mm cartridge situation is fixed.
-  description: "A 9mm SMG magazine for the PCAC5, loaded with armor-piercing rounds."
+  description: Магазин з 9-мм набоями для АКПК5. Заряджений бронебійними кулями.
   components:
   - type: Tag
     tags:
@@ -216,9 +216,9 @@
 - type: entity
   parent: RMCMagazineSMGPCAC5
   id: RMCMagazineSMGPCAC5Rubber
-  name: "PCAC5 rubber magazine (9mm SMG)"
+  name: АКПК5 гумовий магазин (9 мм)
   suffix: PVE # TODO RMC14: Remove PVE suffix when the 9mm cartridge situation is fixed.
-  description: "A 9mm SMG magazine for the PCAC5, loaded with less-lethal rubber rounds."
+  description: Магазин з 9-мм набоями для АКПК5. Заряджений гумовими кулями.
   components:
   - type: Tag
     tags:
@@ -246,8 +246,8 @@
 - type: entity
   parent: CMCartridge10x20mm
   id: CMCartridge9mmSMG
-  name: cartridge (9mm SMG)
-  description: A 9mm SMG cartridge for the PCAC5 submachinegun.
+  name: набій (9 мм)
+  description: 9-мм набій для пістолета-кулемета АКПК5.
   components:
   - type: Tag
     tags:
@@ -259,8 +259,8 @@
 - type: entity
   parent: CMCartridge9mmSMG
   id: RMCCartridge9mmSMGAP
-  name: AP cartridge (9mm SMG)
-  description: A 9mm SMG armor-piercing cartridge for the PCAC5 submachinegun.
+  name: ББ набій (9 мм)
+  description:  9-мм бронебійний набій для пістолета-кулемета АКПК5.
   components:
   - type: Tag
     tags:
@@ -272,8 +272,8 @@
 - type: entity
   parent: CMCartridge9mmSMG
   id: RMCCartridge9mmSMGRubber
-  name: rubber cartridge (9mm SMG)
-  description: A 9mm SMG less-lethal rubber cartridge for the PCAC5 submachinegun.
+  name: гумовий набій (9 мм)
+  description: 9-мм малолетальний гумовий набій для пістолета-кулемета АКПК5.
   components:
   - type: Tag
     tags:

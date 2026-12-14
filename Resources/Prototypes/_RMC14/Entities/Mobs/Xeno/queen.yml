@@ -84,8 +84,8 @@
     unlockAt: 0
     hudOffset: -0.1,0
     oldHudOffset: -0.15,0.25 # Mriya. Старі/наші версії спрайтів
-    hudRankIconScale: 0.95
-    hudRankIconOffset: 0,0.15
+    #hudRankIconScale: 0.95 – Mriya
+    #hudRankIconOffset: 0,0.15 – Mriya
   - type: XenoHeavy
   - type: XenoAcid
   - type: XenoConstruction
@@ -439,7 +439,7 @@
   components:
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Extras/christmas_queen/christmas_queen.rsi
-    oldSprite: _RMC14/Mobs/Xenonids/Extras/christmas_queen/christmas_queen.rsi # Поки не маємо, але чи треба
+    oldSprite: _RMC14/Mobs/Xenonids/Extras/christmas_queen/christmas_queen.rsi # Поки не маємо
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Extras/christmas_queen/christmas_queen.rsi
     layers:

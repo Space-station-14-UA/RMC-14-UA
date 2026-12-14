@@ -7,9 +7,12 @@
   - RMCXenoCommendationReceiver
   - RMCXenoMobCollision
   id: RMCXenoDespoiler
-  name: Despoiler
-  description: An emaciated acidic terror, barely alive and constantly leaking acid.
+  name: Спустошувачка
+  description: Жахливе кислотне щось, відчуття, ніби воно ось-ось помре. Кислота по всьому його тілі та навколо одночасно.
   components:
+  - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
+    normalSprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler.rsi
+    oldSprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler.rsi # Наші відсутні
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler.rsi
     layers:
@@ -42,7 +45,7 @@
     role: RMCXenoDespoiler
     tier: 3
     hudOffset: 0,0
-    unlockAt: 900
+    unlockAt: 1200 # Mriya. 20 хвилин. 15 (900) в оригіналі
     actionIds:
     - ActionXenoRest
     - ActionXenoRegurgitate

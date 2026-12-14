@@ -44,8 +44,8 @@
     role: CMXenoDrone
     hudOffset: -0.1,0.15
     oldHudOffset: -0.1,0.15 # Mriya. Старі/наші версії спрайтів
-    hudRankIconScale: 0.9
-    hudRankIconOffset: 0,0.15
+    #hudRankIconScale: 0.9 – Mriya
+    #hudRankIconOffset: 0,0.15 – Mriya
     tier: 1
     bypassTierCount: true
     unlockAt: 60 # 1 minute

@@ -25,8 +25,8 @@
     tier: 2
     hudOffset: -0.1,0.1
     oldHudOffset: -0.15,0.4 # Mriya. Старі/наші версії спрайтів
-    hudRankIconScale: 0.95
-    hudRankIconOffset: 0,0.15
+    #hudRankIconScale: 0.95 – Mriya
+    #hudRankIconOffset: 0,0.15 – Mriya
     unlockAt: 180 # 3 minutes
   - type: XenoHeavy
   - type: XenoDevolve

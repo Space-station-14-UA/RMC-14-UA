@@ -40,6 +40,11 @@
         state: synth
     - type: Synth
     - type: RMCPointing
+    # Mriya start. qol
+    - type: SeeNewPlayers
+    - type: ViewIntelObjectives
+    - type: RMCTrackable # Для трекера
+    # Mriya end
 
 - type: startingGear
   id: RMCGearSyntheticEquipped

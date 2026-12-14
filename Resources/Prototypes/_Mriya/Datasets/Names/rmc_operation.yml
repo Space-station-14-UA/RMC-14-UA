@@ -1,0 +1,18 @@
+# Наша варіація (переклад-локалізація) такого ж РМСного файлу
+- type: localizedDataset
+  id: MROperationNames
+  values:
+    prefix: names-mriya-operation-dataset-
+    count: 14 # 15 у РМСних
+
+- type: localizedDataset
+  id: MROperationPrefixes
+  values:
+    prefix: names-mriya-operation-prefix-dataset-
+    count: 124 # 123 у РМСних
+
+- type: localizedDataset
+  id: MROperationSuffixes
+  values:
+    prefix: names-mriya-operation-suffix-dataset-
+    count: 89 # 88 у РМСних

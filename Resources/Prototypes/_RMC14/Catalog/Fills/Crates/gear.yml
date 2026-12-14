@@ -35,7 +35,7 @@
 - type: entity
   parent: RMCCrateSupply
   id: RMCCrateGearOverwatchCameraTripod
-  name: field camera tripod crate (x3)
+  name: Ящик польових камер (3 шт)
   components:
   - type: StorageFill
     contents:

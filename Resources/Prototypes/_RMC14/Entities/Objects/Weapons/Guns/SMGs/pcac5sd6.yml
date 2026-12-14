@@ -1,8 +1,8 @@
 ﻿- type: entity
   parent: RMCWeaponSMGPCAC5A4
   id: RMCWeaponSMGPCAC5SD
-  name: PCAC5SD submachine gun
-  description: A Pistol-Caliber Automatic Carbine, Model 5 - a timeless classic. The PCAC5 Schalldampfer variant features a collapsible stock and integral suppressor.
+  name: АКПК5СД6 пістолет-кулемет
+  description: Автоматичний Карабін Пістолетного Калібру, Модель 5 в варіації СД6 – це безсмертна класика, яку ви певно знаєте під назвою МП5. АКПК5 в варіації 'Schalldampfer' також має складний приклад та вбудований глушник.
   suffix: PVE, Filled
   components:
   - type: Sprite

@@ -85,7 +85,7 @@
 - type: entity
   id: RMCCrateSuppliesGifts
   parent: RMCCrateSupply
-  name: assorted presents
+  name: Ящик Різдвяних подарунків
   components:
   - type: StorageFill
     contents:

@@ -175,7 +175,11 @@
     - type: XenoLastStandable
     - type: SSDIndicator # Mriya
 
+- type: entity
+  parent: CMXenoParasiteBase
+  id: CMXenoParasite
   components:
+  - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Parasite/parasite.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Parasite/parasite.rsi
   - type: SleepNPC

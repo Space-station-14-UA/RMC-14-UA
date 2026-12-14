@@ -339,11 +339,12 @@
         - name: mriya-intel-tech-requisition-humvee-name
           description: mriya-intel-tech-requisition-humvee-description
           cost: 5
+          linesColor: "#00FF00"
           events:
           - !type:TechUnlockVehicleEvent
             unlock: VehicleHumvee
           - !type:TechAnnounceEvent
-            author: rmc-intel-tech-announcement-special-assets-author
+            author: mriya-intel-tech-announcement-humvee-author
             message: mriya-intel-tech-announcement-humvee
           icon:
             sprite: _RMC14/Interface/tech_tree.rsi
@@ -398,6 +399,7 @@
         - name: mriya-intel-tech-requisition-research-upgrade-name
           description: mriya-intel-tech-requisition-research-upgrade-description
           cost: 5
+          linesColor: "#FFAA00"
           repurchasable: true
           events:
           - !type:TechLogisticsDeliveryEvent
@@ -487,6 +489,7 @@
         - name: mriya-intel-tech-wake-smartgun-name
           description: mriya-intel-tech-wake-smartgun-description
           cost: 6
+          linesColor: "#FF0000"
           events:
           - !type:TechCryoSGOEvent
           - !type:TechAnnounceEvent
@@ -535,7 +538,7 @@
             author: rmc-intel-tech-announcement-special-assets-author
             message: mriya-intel-tech-announcement-ob-aegis
           icon:
-            sprite: _RMC14/Interface/map_blips.rsi # Mriya. Іконка мапи, бо прикольна
+            sprite: _RMC14/Interface/map_blips/Other/aegis.rsi # Mriya. Іконка мапи, бо прикольна
             state: aegisob
 - type: Tag
   id: RMCIntelItem
