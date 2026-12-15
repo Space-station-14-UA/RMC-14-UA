@@ -432,6 +432,13 @@
   loadouts:
   - UNMCSquadPatchRMC
   - SquadArmbandRMC
+  # Mriya start. Повернення пончо
+  - PonchoRMC
+  - PonchoJungleRMC
+  - PonchoDesertRMC
+  - PonchoUrbanRMC
+  - PonchoSnowRMC
+  # Mriya end
   - PatchPeaceRMC
   - FieldMedicPatchRMC
   - PDTLKitRMC

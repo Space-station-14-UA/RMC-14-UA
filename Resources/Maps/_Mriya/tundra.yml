@@ -31954,38 +31954,6 @@ entities:
     - type: Transform
       pos: 7.690837,100.5
       parent: 1
-    - type: TacticalMapComputer
-      blips:
-        74421:
-          hiveLeader: False
-          background: null
-          status: Alive
-          color: '#FFFFFFFF'
-          image:
-            sprite: /Textures/_RMC14/Interface/map_blips.rsi
-            state: sensor_tower
-          indices: 142,-143
-        81784:
-          hiveLeader: False
-          background: null
-          status: Alive
-          color: '#FFFFFFFF'
-          image:
-            sprite: /Textures/_RMC14/Interface/map_blips.rsi
-            state: supply
-          indices: 39,-59
-        81785:
-          hiveLeader: False
-          background: null
-          status: Alive
-          color: '#FFFFFFFF'
-          image:
-            sprite: /Textures/_RMC14/Interface/map_blips.rsi
-            state: supply
-          indices: 81,-109
-    - type: TacticalMapLines
-      xenoLines: []
-      marineLines: []
     missingComponents:
     - AccessReader
 - proto: RMCGuidebookBase
@@ -32062,7 +32030,7 @@ entities:
     - type: Transform
       pos: -20.607433,58.70262
       parent: 1
-- proto: RMCHeadsetGoldenArrow
+- proto: RMCHeadsetSunRiders
   entities:
   - uid: 75
     components:

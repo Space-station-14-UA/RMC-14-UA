@@ -32,7 +32,7 @@ public sealed class RoadmapUIController : UIController, IOnStateEntered<LobbySta
         if (_infoUIController.RulesPopup != null)
             return;
 
-        ToggleRoadmap();
+        //ToggleRoadmap(); – Mriya. Там всеодно якась ахінея
     }
 
     private void OnAccepted()

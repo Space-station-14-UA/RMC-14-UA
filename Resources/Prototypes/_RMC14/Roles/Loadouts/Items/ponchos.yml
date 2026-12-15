@@ -1,0 +1,36 @@
+# Mriya весь файл. Повернення пончо, можливо РМС теж їх колись повернуть
+# Причиною прибирання названо невідповідність принципам дизайна чи щось типу цього (https://github.com/RMC-14/RMC-14/pull/11230)
+- type: loadout
+  id: PonchoRMC
+  cost: 2
+  storage:
+    back:
+    - RMCPoncho
+
+- type: loadout
+  id: PonchoJungleRMC
+  cost: 2
+  storage:
+    back:
+    - RMCPonchoJungle
+
+- type: loadout
+  id: PonchoDesertRMC
+  cost: 2
+  storage:
+    back:
+    - RMCPonchoDesert
+
+- type: loadout
+  id: PonchoUrbanRMC
+  cost: 2
+  storage:
+    back:
+    - RMCPonchoUrban
+
+- type: loadout
+  id: PonchoSnowRMC
+  cost: 2
+  storage:
+    back:
+    - RMCPonchoSnow

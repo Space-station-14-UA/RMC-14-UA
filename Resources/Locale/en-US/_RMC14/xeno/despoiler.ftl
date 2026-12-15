@@ -1,4 +1,4 @@
-rmc-job-name-xeno-despoiler = Despoiler
+rmc-job-name-xeno-despoiler = Спустошувачка
 
 rmc-despoiler-no-hypertension = Not enough Hypertension stacks.
 rmc-despoiler-catalyze-active = The next ability is empowered!

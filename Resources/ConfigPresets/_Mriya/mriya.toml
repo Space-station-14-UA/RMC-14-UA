@@ -99,6 +99,7 @@ loadout_lowest_rank_selectable = true # false в оригіналі, бо чом
 job_slot_scaling = true # як в оригіналі
 force_hijack_end_time_minutes = 15 # 25 в оригіналі, щоб не затягували
 vehicle_roundstart_threshold_players = 30 # 200 в оригіналі, ми теж хочемо
+fax_responders_enabled = false # true в оригіналі, нам не потрібні
 
 [ic]
 # Описи для персонажів та тех. штука
