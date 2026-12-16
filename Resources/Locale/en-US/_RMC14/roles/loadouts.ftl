@@ -17,6 +17,7 @@ rmc-loadout-group-foods-sweets = Їжа (солодощі)
 rmc-loadout-group-foods-packaged = Їжа (упакована)
 rmc-loadout-group-foods-healthy = Їжа (здорова)
 rmc-loadout-group-role-specific = Для ролей
+rmc-loadout-group-flight-jackets = Куртки Пілотів
 rmc-loadout-group-pins = Шпильки
 rmc-loadout-group-synth = Покоління Синта
 rmc-loadout-group-watches = Годинники
@@ -25,6 +26,8 @@ rmc-loadout-group-civilian = Цивільне (Обмежений доступ)
 rmc-loadout-group-role-specific-ID = Командуючий Офіцер (ID)
 rmc-loadout-group-role-specific-weapon = Командуючий Офіцер (Пістолет)
 rmc-loadout-group-provost-role-specific-outerwear = Інспектор Провосту (Утеплений верхній одяг)
+rmc-loadout-group-provost-weapon = Інспектор Провосту (Друга зброя)
+rmc-loadout-group-provost-role-specific-headwear = Інспектор Провосту (Головний убір)
 rmc-loadout-group-synthetic-uniform = Уніформи Синтетиків
 rmc-loadout-group-synthetic-accessories = Аксесуари Уніформ Синтетиків
 rmc-loadout-group-synthetic-glasses = Окуляри Синтетиків
@@ -33,3 +36,5 @@ rmc-loadout-group-synthetic-headwear = Головні убори Синтети�
 rmc-loadout-group-synthetic-suits = Верхній одяг Синтетиків
 
 loadout-group-points-insufficient = У вас недостатньо балів!
+
+rmc-loadout-item-cost = {$cost} оч. | {$name}

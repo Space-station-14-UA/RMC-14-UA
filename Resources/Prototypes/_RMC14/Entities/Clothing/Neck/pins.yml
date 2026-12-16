@@ -206,3 +206,18 @@
     playerSprite:
       sprite: Clothing/Neck/Misc/pins.rsi
       state: goldautism-equipped-NECK
+
+- type: entity
+  parent: [ClothingNeckAllyPin, RMCPridePinBase ]
+  id: RMCClothingNeckAllyPin
+  name: значок союзника ЛГБТК+ # Mriya
+  description: Бі аллі – ду е крайм. # Mriya
+  components:
+  - type: HelmetAccessory
+    rsi:
+      sprite: _RMC14/Objects/Clothing/HelmetGarb/HelmetCovers/pride_pins.rsi
+      state: ally
+  - type: UniformAccessory
+    playerSprite:
+      sprite: Clothing/Neck/Misc/pins.rsi
+      state: ally-equipped-NECK

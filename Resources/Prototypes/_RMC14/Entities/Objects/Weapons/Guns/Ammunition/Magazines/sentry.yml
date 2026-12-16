@@ -32,6 +32,14 @@
   - type: Appearance
 
 - type: entity
+  parent: RMCMagazineSentry
+  id: RMCMagazineSentryEmpty
+  suffix: empty
+  components:
+  - type: RMCEmptyMag  
+
+
+- type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineSentryShotgun
   name: барабан з картеччю 12 калібра

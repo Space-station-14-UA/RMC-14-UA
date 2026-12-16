@@ -32,6 +32,8 @@
     tier: 1
     hudOffset: -0.1,0.2
     oldHudOffset: 0,0.2 # Mriya. Старі/наші версії спрайтів
+    #hudRankIconScale: 0.95 – Mriya
+    #hudRankIconOffset: 0,0.15 – Mriya
     unlockAt: 240 # 4 minutes
   - type: XenoLight
   - type: XenoDevolve
@@ -102,7 +104,7 @@
     prefix: defender
   - type: TacticalMapIcon
     icon:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_RMC14/Interface/map_blips/Xeno/castes.rsi
       state: defender
   - type: IntelRecoverCorpseObjectiveOnDeath
     value: 0.4 # 0.1 в оригіналі
@@ -110,6 +112,8 @@
     name: cm-job-name-xeno-defender
   - type: RMCSurgeryXenoHeart
     item: RMCOrganXenoHeartT1
+  - type: XenoFishing
+    failChance: 0.9 # They are not stabbing fish
 
 - type: entity
   parent: CMXenoDefenderBase
@@ -169,6 +173,8 @@
     name: rmc-xeno-steelcrest-name
     description: rmc-xeno-steelcrest-description
     popup: rmc-xeno-steelcrest-popup
+  - type: XenoDestrain
+    destrainTo: CMXenoDefender
   - type: MeleeWeapon
     damage:
       groups:

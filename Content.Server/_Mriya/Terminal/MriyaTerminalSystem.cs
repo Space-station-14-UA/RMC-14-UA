@@ -27,14 +27,14 @@ namespace Content.Server._Mriya.Terminal;
 
 public sealed class MriyaTerminalSystem : SharedMriyaTerminalSystem
 {
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly GunIFFSystem _gunIFF = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private GunIFFSystem _gunIFF = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     private const int MaxHistory = 100;
     private const string WeyaChannel = "WEYA";
@@ -232,7 +232,7 @@ public sealed class MriyaTerminalSystem : SharedMriyaTerminalSystem
 
         var name = Name(uid);
         var sender = component.AuthorizedName ?? component.AuthorizedJob ?? "НЕВІДОМИЙ";
-        
+
         var ckey = "НЕВІДОМИЙ";
         if (TryComp<ActorComponent>(args.Actor, out var actor))
             ckey = actor.PlayerSession.Name;

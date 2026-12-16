@@ -1,3 +1,6 @@
+# Звичайні емоції
+# Це фактично дублікати РМСних, але з додаванням звуків, які ми самі хочемо
+## Авалі
 - type: emoteSounds
   id: MRUnisexAvali
   params:
@@ -50,6 +53,49 @@
   parent: [MRUnisexAvali, RMCFemaleHuman]
   id: MRFemaleAvali
 
+## Ніани
+- type: emoteSounds
+  id: MRUnisexMoth
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      path: /Audio/Voice/Moth/moth_scream.ogg
+    Laugh:
+      path: /Audio/Voice/Moth/moth_laugh.ogg
+    Crying:
+      path: /Audio/_Mriya/Voice/Moth/moth_cry.ogg
+    Cough:
+      path: /Audio/_Mriya/Voice/Moth/moth_cough.ogg
+    Sigh:
+      path: /Audio/_Mriya/Voice/Moth/moth_sigh.ogg
+    Yawn:
+      path: /Audio/_Mriya/Voice/Moth/moth_yawn.ogg
+    Chitter:
+      path: /Audio/Voice/Moth/moth_chitter.ogg
+    Squeak:
+      path: /Audio/Voice/Moth/moth_squeak.ogg
+    Weh:
+      collection: Weh
+    Hew:
+      collection: Hew
+    Honk:
+      collection: BikeHorn
+    Gasp:
+      path: /Audio/_Mriya/Voice/Moth/moth_gasp.ogg
+    DefaultDeathgasp:
+      collection: MothDeathGasp
+
+- type: emoteSounds
+  parent: [MRUnisexMoth, RMCMaleHuman]
+  id: MRMaleMoth
+
+- type: emoteSounds
+  parent: [MRUnisexMoth, RMCFemaleHuman]
+  id: MRFemaleMoth
+
+# Емоції тіла
+## Ніани
 - type: emoteSounds
   parent: GeneralBodyEmotes
   id: MRMothBodyEmotes

@@ -83,7 +83,7 @@
     multiplier: 5
   - type: RMCKnockOutOnCollide
     paralyzeTime: 2
-    
+
 
 - type: entity
   parent: Smoke
@@ -113,7 +113,8 @@
   parent: MRSmokeThermobaricNoSpread
   id: MRSmokeThermobaric
   components:
+  - type: TimedDespawn
+    lifetime: 0.5
   - type: EvenSmoke
-    spawn: MRSmokeThermobaricNoSpread
     initialSpread: 3
     range: 3

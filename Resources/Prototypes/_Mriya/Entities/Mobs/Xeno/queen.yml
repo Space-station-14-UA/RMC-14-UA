@@ -7,7 +7,7 @@
   suffix: Мрія
   components:
   - type: MriyaOldSprite # Старі/наші версії спрайтів
-    normalSprite: _Mriya/Mobs/Xenonids/Queen/bloody_queen.rsi
+    normalSprite: _RMC14/Mobs/Xenonids/Extras/blood_queen.rsi # Вона мех, але краще, ніж тупо червоний фільтр
     oldSprite: _Mriya/Mobs/OldXenonids/Queen/bloody_queen.rsi
   # Час ставати червоною
   - type: Sprite
@@ -15,7 +15,7 @@
     - map: [ "enum.XenoVisualLayers.Base" ]
       state: alive
     - map: [ "enum.XenoVisualLayers.Ovipositor" ]
-      sprite: _Mriya/Mobs/Xenonids/Queen/bloody_ovipositor.rsi
+      sprite: _Mriya/Mobs/Xenonids/Queen/bloody_ovipositor.rsi # РМСи не зробили спрайт для ові, так. Тому червоний фільтр далі живе!
     - map: [ "enum.XenoVisualLayers.OldOvipositor" ]
       sprite: _Mriya/Mobs/OldXenonids/Queen/bloody_ovipositor.rsi
     - map: [ "enum.RMCDamageVisualLayers.Base" ]

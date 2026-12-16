@@ -1,21 +1,20 @@
-// using Content.Shared._RMC14.NightVision; mriya port start 
-using System.Numerics; 
+using System.Numerics;
 using Content.Shared._RMC14.CCVar;
-using Content.Shared._RMC14.NightVision; // mriya port end
+using Content.Shared._RMC14.NightVision;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
-using Robust.Shared.Configuration; // mriya port
+using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 
 namespace Content.Client._RMC14.NightVision;
 
-public sealed class NightVisionFilterOverlay : Overlay
+public sealed partial class NightVisionFilterOverlay : Overlay
 {
-    [Dependency] private readonly IEntityManager _entity = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!; // mriya port
+    [Dependency] private IEntityManager _entity = default!;
+    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IConfigurationManager _config = default!;
 
     private static readonly ProtoId<ShaderPrototype> ShaderId = "RMCNightVision";
 
@@ -43,9 +42,9 @@ public sealed class NightVisionFilterOverlay : Overlay
         {
             _shader.SetParameter("SCREEN_TEXTURE", ScreenTexture);
 
-            var colorVal = _config.GetCVar(RMCCVars.RMCNightVisionColor); // mriya port start
+            var colorVal = _config.GetCVar(RMCCVars.RMCNightVisionColor);
             var color = ((NightVisionColor) colorVal).ToColor();
-            _shader.SetParameter("nv_color", new Robust.Shared.Maths.Vector3(color.R, color.G, color.B)); // mriya port end
+            _shader.SetParameter("nv_color", new Vector3(color.R, color.G, color.B));
 
             handle.UseShader(_shader);
             handle.DrawRect(args.WorldBounds, Color.White);

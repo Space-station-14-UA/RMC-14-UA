@@ -7,4 +7,9 @@ rmc-structure-girder-examine-tip = Використайте [color=lightgreen]в
 rmc-structure-wall-repair-examine-tip = Натисність [color=cyan]Alt-ЛКМ[/color] зі [color=lightgreen]зваркою[/color] щоб полагодити.
 rmc-structure-damaged-girder-examine-tip = Використайте [color=lightgreen]зварку[/color] щоб полагодити.
 
-rmc-structure-displaced-examine-tip = Балки не на своєму місці. Використайте [color=lightgreen]Лом[/color] щоб закріпити.
+rmc-structure-displaced-examine-tip = Балки не на своєму місці. Використайте [color=lightgreen]Лом[/color], щоб закріпити їх.
+
+rmc-xeno-structure-damaged-1 = [color=lightgreen]Це виглядає повністю цілим.[/color]
+rmc-xeno-structure-damaged-2 = [color=yellow]Це виглядає дещо пошкодженим.[/color]
+rmc-xeno-structure-damaged-3 = [color=orange]Це виглядає сильно пошкодженим.[/color]
+rmc-xeno-structure-damaged-4 = [color=red]Це ось-ось розвалиться![/color]

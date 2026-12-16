@@ -6,6 +6,7 @@ cm-xeno-egg-failed-must-hive-weeds = Яйце має бути поставлен
 cm-xeno-egg-failed-plant-outside = Краще не висаджувати це поза межами безпечного місця.
 cm-xeno-egg-failed-already-there = Там вже є яйце.
 cm-xeno-egg-blocked = Тут вже збудована споруда.
+rmc-xeno-egg-blocked-vehicle = Яйце не може бути посаджено у транспорті.
 
 rmc-xeno-egg-dead-child = Ця дитина мертва.
 rmc-xeno-egg-has-child = Це місце зайнято дитиною.
@@ -21,6 +22,7 @@ rmc-xeno-egg-ghost-need-time = Ви тільки нещодавно стали �
 rmc-xeno-egg-ghost-need-time-round = Ви не можете стати паразитом поки не мине достатньо часу в раунді. Залишилося {$seconds} секунд.
 rmc-xeno-egg-ghost-bypass-time = Ви успішно заразили свою ціль. Ви можете знову стати паразитом.
 rmc-xeno-egg-ghost-confirm = Ви точно хочете стати паразитом?
+rmc-xeno-egg-ghost-too-many = Вулик не зможе підтримувати ще одного паразита.
 
 rmc-xeno-egg-throw-xeno = Кидаючи яйце, його можна розбити!
 rmc-xeno-egg-throw = Це погана ідея.

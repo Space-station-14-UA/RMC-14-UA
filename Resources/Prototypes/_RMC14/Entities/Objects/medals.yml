@@ -410,7 +410,8 @@
   description: Легендарна призматична стрічка-орден, яка вручається цивільним особам за виняткову участь у заходах, що спонсорувалися КМПОН. Хтось називає їх богами, але чесно кажучи – вони просто скажені. Для отримання такої нагороди потрібна величезна кількість часу та справжня відданість Морпіхоті.
 
 
-  # Liaison Medals
+  # Corporate Medals
+
 - type: entity
   parent: RMCMedalBase
   id: RMCMedalBronzeNametag
@@ -474,8 +475,8 @@
 - type: entity
   parent: RMCMedalBase
   id: RMCMedalPlatinumNametag
-  name: золотисто-чорний бейдж з іменем
-  description: Дуже престижний золотисто-чорний бейдж, який вручають тим, кого Директори вважають гідними.
+  name: платиново-чорний бейдж з іменем
+  description: Дуже престижний синьо-чорний бейдж, який вручають тим, кого Директори вважають гідними.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Medals/plat_nametag.rsi
@@ -489,6 +490,85 @@
   parent: RMCMedalPlatinumNametag
   id: RMCMedalPlatinumNametagService
   name: бейдж керівника-спеціаліста
-  description: Золотисто-чорний значок, на якому вигравіювано ім'я власника, посаду та відділ до якого він належить. Найвища посада, якої більшість керівників можуть досягти протягом свого життя. Вона символізує вплив, майстерність та важливість для корпорації Вестон-Ямада.
+  description: Синьо-чорний значок, на якому вигравіювано ім'я власника, посаду та відділ до якого він належить. Найвища посада, якої більшість керівників можуть досягти протягом свого життя. Вона символізує вплив, майстерність та важливість для корпорації Вестон-Ямада.
+
+- type: entity
+  parent: RMCMedalBase
+  id: RMCMedalRubyNametag
+  name: ruby and black name badge
+  description: A prestigious engraved ruby-black name badge.
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/Medals/ruby_nametag.rsi
+    state: icon
+  - type: UniformAccessory
+    playerSprite:
+      sprite: _RMC14/Objects/Medals/ruby_nametag.rsi
+      state: equipped
+
+- type: entity
+  parent: RMCMedalRubyNametag
+  id: RMCMedalRubyNametagService
+  name: ruby name badge of esteemed service
+  description: A prestigious engraved crimson-and-black name badge, bearing the wearer's name, rank, and department. Bestowed upon employees who have demonstrated unwavering dedication, professionalism, and longstanding service to the Weston-Yamada Corporation.
+
+- type: entity
+  parent: RMCMedalBase
+  id: RMCMedalAmethystNametag
+  name: amethyst and black name badge
+  description: A prestigious engraved purple-black name badge.
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/Medals/amethyst_nametag.rsi
+    state: icon
+  - type: UniformAccessory
+    playerSprite:
+      sprite: _RMC14/Objects/Medals/amethyst_nametag.rsi
+      state: equipped
+
+- type: entity
+  parent: RMCMedalAmethystNametag
+  id: RMCMedalAmethystNametagService
+  name: amethyst name badge of distinguished service
+  description: A prestigious engraved purple-and-black name badge, bearing the wearer's name, rank, and department. Presented to employees whose longstanding service and unwavering dedication exemplify the professional standards of the Weston-Yamada Corporation.
 
 
+- type: entity
+  parent: RMCMedalBase
+  id: RMCMedalEmeraldNametag
+  name: emerald and black name badge
+  description: An exclusive engraved jade-and-black name badge.
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/Medals/emerald_nametag.rsi
+    state: icon
+  - type: UniformAccessory
+    playerSprite:
+      sprite: _RMC14/Objects/Medals/emerald_nametag.rsi
+      state: equipped
+
+- type: entity
+  parent: RMCMedalEmeraldNametag
+  id: RMCMedalEmeraldNametagService
+  name: emerald name badge of exemplary service
+  description: An exclusive jade-and-black engraved name badge, bearing the wearer's name, rank, and department. Awarded to employees whose exceptional record of service reflects the values and principles of the Weston-Yamada Corporation.
+
+- type: entity
+  parent: RMCMedalBase
+  id: RMCMedalPrismaticNametag
+  name: prismatic orange and green name badge
+  description: An exclusive engraved orange-and-green name badge.
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/Medals/prismatic_nametag.rsi
+    state: icon
+  - type: UniformAccessory
+    playerSprite:
+      sprite: _RMC14/Objects/Medals/prismatic_nametag.rsi
+      state: equipped
+
+- type: entity
+  parent: RMCMedalPrismaticNametag
+  id: RMCMedalPrismaticNametagService
+  name: prismatic name badge of exceptional service
+  description: An exclusive orange-and-green engraved name badge, bearing the wearer's name, rank, and department. Bestowed upon employees whose extraordinary record of service exemplifies the highest standards of loyalty, professionalism, and commitment to the Weston-Yamada Corporation.

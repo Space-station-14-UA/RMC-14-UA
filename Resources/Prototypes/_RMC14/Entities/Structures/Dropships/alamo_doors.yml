@@ -9,6 +9,7 @@
 - type: entity
   parent: RMCDropshipCockpitBase
   id: CMAlamoCockpit
+  description: Шлюз, який веде до кабіни пілотів. Його можуть відкрити лише пілоти, лідер загону чи хтось з вищим рівнем доступів. # Mriya
   suffix: Alamo
   components:
   - type: Sprite
@@ -20,7 +21,7 @@
 - type: entity
   parent: RMCDropshipDoorAftBase
   id: CMAlamoDoorAft
-  name: Вантажний шлюз Аламо
+  name: вантажний шлюз Аламо
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Dropships/Airlocks/alamo_cargo.rsi

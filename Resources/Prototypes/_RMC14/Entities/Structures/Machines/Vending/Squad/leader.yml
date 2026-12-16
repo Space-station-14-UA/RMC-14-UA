@@ -51,14 +51,15 @@
         points: 25
         recommended: true
       # Mriya end
-      - id: RMCWhistle
-        points: 3
       - id: CMFireExtinguisherPortable
         points: 3
       - id: RMCMotionDetector
         points: 5
       - id: RMCFulton20
         points: 5
+      - id: RMCGlassesMedicalHUDGlassesOld
+        points: 4
+        recommended: true
     - name: Біноклі
       entries:
       - id: RMCRangefinder
@@ -179,8 +180,8 @@
       entries:
       - id: RMCMagazinePistolM13Ext
         points: 6
-      # - id: RMCSpeedLoader44Heavy
-      #  points: 6
+      - id: RMCSpeedLoader44Heavy
+        points: 6
       - id: RMCSpeedLoader44Marksman
         points: 6
       - id: RMCMagazinePistolM1984HP
@@ -330,6 +331,7 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: RMCVendorBundleCrewLeader
+  categories: [ HideSpawnMenu ]
   name: необхідний набір лідера загону
   description: Містить лазерний цілевказівник, упаковку сигнальних фаєрів М89-С, пластикову бомбу та вогнегасник.
   components:
@@ -342,6 +344,7 @@
     - RMCPackFlareCAS
     - RMCLaserDesignator
     - CMFireExtinguisherPortable
+    - RMCWhistle
 
 - type: entity
   parent: RMCKitBase
@@ -413,14 +416,19 @@
     - 0,0,11,1
   - type: Sprite
     sprite: _RMC14/Objects/Storage/procase_mini.rsi
+    layers:
+    - state: closed
+      map: [ base ]
+    - state: flamer
+      map: [ label ]
   - type: Icon
     sprite: _RMC14/Objects/Storage/procase_mini.rsi
   - type: StorageFill
     contents:
     - id: RMCBackpackFlamer
-    - id: RMCWeaponFlamer
+    - id: RMCWeaponFlamerExtinguisher
     - id: RMCTankFlamer
-      amount: 2 # TODO RMC14 projectile nozzle
+      amount: 2
     - id: RMCTankFlamerBGel
     - id: CMFireExtinguisherPortable
 

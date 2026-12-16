@@ -23,6 +23,11 @@
   - type: Tag
     tags:
     - Platform
+  - type: MeleeReceivedMultiplier
+    xenoDamage:
+      types:
+        Slash: 40
+    otherMultiplier: 1.2
 
 - type: entity
   abstract: true
@@ -49,12 +54,6 @@
     damageContainer: Inorganic
   - type: Destructible
     thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 110
-        behaviors:
-          - !type:DoActsBehavior
-            acts: ["Destruction"]
       - trigger:
           !type:DamageTrigger
           damage: 15 # Mriya. В оригіналі 90. Зменшення необхідної шкоди
@@ -109,7 +108,7 @@
     node: start
 
 - type: entity
-  parent: CMPlatformBaseDestructible
+  parent: CMPlatformBase
   id: CMPlatformCorner
   name: platform
   description: A square metal surface resting on four legs.
@@ -118,6 +117,8 @@
     snap:
     - Wall
   components:
+  - type: Damageable
+    damageContainer: Inorganic
   - type: Physics
   - type: Fixtures
     fixtures:
@@ -133,7 +134,7 @@
       fix2:
         shape:
           !type:PhysShapeAabb
-          bounds: "0.49,0.49,0.36,-0.49"
+          bounds: "0.36,-0.49,0.49,0.49"
         density: 1500
         mask:
         - TableMask
@@ -172,6 +173,7 @@
     - Wall
   components:
   - type: Physics
+    canCollide: false
   - type: Damageable
     damageContainer: Inorganic
   - type: Destructible
@@ -182,20 +184,12 @@
         behaviors:
           - !type:DoActsBehavior
             acts: ["Destruction"]
-      - trigger:
-          !type:DamageTrigger
-          damage: 10 # Mriya. В оригіналі 30
-        behaviors:
-          - !type:ChangeConstructionNodeBehavior
-            node: platformBroken
-          - !type:DoActsBehavior
-            acts: ["Breakage"]
   - type: Fixtures
     fixtures:
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.49,0.49,-0.36,0.36"
+          bounds: "-0.49,0.36,-0.36,0.49"
         density: 1500
         mask:
         - TableMask
@@ -222,18 +216,10 @@
     thresholds:
       - trigger:
           !type:DamageTrigger
-          damage: 30 # Mriya. В оригіналі 135. Зменшення необхідної шкоди
+          damage: 30 # Mriya. В оригіналі 90. Зменшення необхідної шкоди
         behaviors:
           - !type:DoActsBehavior
             acts: ["Destruction"]
-      - trigger:
-          !type:DamageTrigger
-          damage: 30 # Mriya. В оригіналі 110
-        behaviors:
-          - !type:ChangeConstructionNodeBehavior
-            node: platformBroken
-          - !type:DoActsBehavior
-            acts: ["Breakage"]
   - type: Fixtures
     fixtures:
       fix1:
@@ -326,7 +312,7 @@
 
 - type: entity
   parent: CMPlatformCorner
-  id: RMCPlatformKutjevoMMCorner
+  id: RMCPlatformKutjevoSMCorner
   name: raised metal edge
   description: A raised level of metal, often used to elevate areas above others, or construct bridges. You could probably climb it.
   components:
@@ -694,6 +680,26 @@
   - type: Sprite
     state: stone_stair_alt
     color: "#b29082"
+
+- type: entity
+  parent: CMPlatform
+  id: RMCPlatformHybrisaDecoEdging
+  name: decorative concrete edging
+  description: Decorative edging for bordering stuff, very fancy.
+  components:
+  - type: Sprite
+    state: hybrisadecoedging
+    color: "#bbbaae"
+
+- type: entity
+  parent: RMCPlatformCornerSmall
+  id: RMCPlatformCornerHybrisaDecoEdging
+  name: raised metal corner
+  description: Decorative edging for bordering stuff, very fancy.
+  components:
+  - type: Sprite
+    state: hybrisadecoedging_corner
+    color: "#bbbaae"
 
 - type: entity
   parent: CMPlatform

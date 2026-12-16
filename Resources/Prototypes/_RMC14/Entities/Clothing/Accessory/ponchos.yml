@@ -2,8 +2,8 @@
   abstract: true
   parent: RMCBaseUniformAccessory
   id: RMCPonchoBase
-  name: poncho
-  description: An abstract poncho.
+  name: пончо
+  description: Абстрактне пончо.
   components:
   - type: UniformAccessory
     category: Poncho
@@ -16,8 +16,8 @@
 - type: entity
   parent: RMCPonchoBase
   id: RMCPoncho
-  name: UNMC poncho
-  description: The standard UNMC poncho has variations for every climate. Custom fitted to be attached to standard UNMC armor variants and worn over uniforms, it is comfortable, warming or cooling as needed, and well-fit. A marine couldn't ask for more. Affectionately referred to as a "woobie".
+  name: пончо КМПОН
+  description: Стандартне пончо КМПОН у варіації з базовим камуфляжем сірого кольору. Його можна прикріпити до стандартних варіантів броні КМПОН та носити поверх уніформи. Воно зручне, ізолює від зовнішньої температури та добре сидить. Морпіх не міг би бажати більшого. Англомовні ласкаво називають це "вубі".
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Ponchos/classic.rsi
@@ -30,8 +30,8 @@
 - type: entity
   parent: RMCPonchoBase
   id: RMCPonchoUrban
-  name: UNMC urban poncho
-  description: The standard UNMC poncho has variations for every climate. Custom fitted to be attached to standard UNMC armor variants and worn over uniforms, it is comfortable, warming or cooling as needed, and well-fit. A marine couldn't ask for more. Affectionately referred to as a "woobie".
+  name: міське пончо КМПОН
+  description: Стандартне пончо КМПОН у варіації з міським камуфляжем темно-сірого кольору. Його можна прикріпити до стандартних варіантів броні КМПОН та носити поверх уніформи. Воно зручне, ізолює від зовнішньої температури та добре сидить. Морпіх не міг би бажати більшого. Англомовні ласкаво називають це "вубі".
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Ponchos/urban.rsi
@@ -44,8 +44,8 @@
 - type: entity
   parent: RMCPonchoBase
   id: RMCPonchoJungle
-  name: UNMC jungle poncho
-  description: The standard UNMC poncho has variations for every climate. Custom fitted to be attached to standard UNMC armor variants and worn over uniforms, it is comfortable, warming or cooling as needed, and well-fit. A marine couldn't ask for more. Affectionately referred to as a "woobie".
+  name: джунглеве пончо КМПОН
+  description: Стандартне пончо КМПОН у варіації з джунглевим камуфляжем зеленого кольору. Його можна прикріпити до стандартних варіантів броні КМПОН та носити поверх уніформи. Воно зручне, ізолює від зовнішньої температури та добре сидить. Морпіх не міг би бажати більшого. Англомовні ласкаво називають це "вубі".
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Ponchos/jungle.rsi
@@ -58,8 +58,8 @@
 - type: entity
   parent: RMCPonchoBase
   id: RMCPonchoDesert
-  name: UNMC desert poncho
-  description: The standard UNMC poncho has variations for every climate. Custom fitted to be attached to standard UNMC armor variants and worn over uniforms, it is comfortable, warming or cooling as needed, and well-fit. A marine couldn't ask for more. Affectionately referred to as a "woobie".
+  name: пустельне пончо КМПОН
+  description: Стандартне пончо КМПОН у варіації з пустельним камуфляжем пісочного кольору. Його можна прикріпити до стандартних варіантів броні КМПОН та носити поверх уніформи. Воно зручне, ізолює від зовнішньої температури та добре сидить. Морпіх не міг би бажати більшого. Англомовні ласкаво називають це "вубі".
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Ponchos/desert.rsi
@@ -72,8 +72,8 @@
 - type: entity
   parent: RMCPonchoBase
   id: RMCPonchoSnow
-  name: UNMC snow poncho
-  description: The standard UNMC poncho has variations for every climate. Custom fitted to be attached to standard UNMC armor variants and worn over uniforms, it is comfortable, warming or cooling as needed, and well-fit. A marine couldn't ask for more. Affectionately referred to as a "woobie".
+  name: снігове пончо КМПОН
+  description: Стандартне пончо КМПОН у варіації з сніговим камуфляжем фіолетового кольору. Його можна прикріпити до стандартних варіантів броні КМПОН та носити поверх уніформи. Воно зручне, ізолює від зовнішньої температури та добре сидить. Морпіх не міг би бажати більшого. Англомовні ласкаво називають це "вубі".
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Ponchos/snow.rsi

@@ -7,13 +7,14 @@
     camouflage: Jungle
     specialFaxes:
       Liaison: RMCPaperWeYaLiaisonBriefingLV624
-    announcement: "Було отримано автоматичний сигнал лиха з місця археологічних розкопок Посадка Лазаруса, що на планеті ЖЗ-624. Через знаходження слідів ██████████ неподалік від колонії вже було розташовано форпост КМПОН \"Віскі\". Для встановлення причин сигналу СОС з ДКП-Саванна \"Січ\" найближчим часом буде відправлена група реагування."
-    #smallHostVariants:
-      #- RMCMobSmallHostFarwa
-      #- CMMobSmallHostMonkey
-      #- CMMobSmallHostKobold
-      #- RMCMobSmallHostNeaera
-      #- RMCMobSmallHostStok
+    announcements:
+    - text: rmc-announcement-planet-lv
+    smallHostVariants:
+    - RMCMobSmallHostFarwa
+    - CMMobSmallHostMonkey
+    - CMMobSmallHostKobold
+    - RMCMobSmallHostNeaera
+    - RMCMobSmallHostStok
     nightmareScenarios:
 #   - scenarioName: clf_ship
 #     scenarioProbability: 0.1
@@ -72,11 +73,12 @@
   - type: RMCPlanetMapPrototype
     map: /Maps/_RMC14/solaris.yml
     camouflage: Desert
-    announcement: "Вестон-Ямада втратили зв'язок з одним зі своїх біосховищ, колонією Хребет Солярис на планеті ЖЗ-1413 (Рутерра-І). Початково вона використовувалась для експериментів з тераформуванням лишайником, але після їх провалу – продана корпорації Вестон-Ямада. Вас відправлено, щоб розібратися з причинами втрати зв'язку."
+    announcements:
+    - text: rmc-announcement-planet-solaris
     specialFaxes:
       Liaison: RMCPaperWeYaLiaisonBriefingSolaris
-    #smallHostVariants:
-      #RMCMobSmallHostNeaera
+    smallHostVariants:
+    - RMCMobSmallHostNeaera
     nightmareScenarios:
     - scenarioName: crashlanding_offices
       scenarioProbability: 0.2
@@ -167,9 +169,10 @@
     camouflage: Snow
     specialFaxes:
       Liaison: RMCPaperWeYaLiaisonBriefingShivas
-    announcement: "Автоматичний сигнал лиха було отримано з місця археологічних розкопок \"Шивас Сніжка\", на кордоні льодяного світу \"Іфрит\" (ЖЗ-52). Вночі температура в колонії може досягати -50°C, основною її ціллю наразі є дослідження ██████████. Для встановлення причин сигналу СОС, найближчим часом з ДКП-Саванна \"Січ\" буде відправлена група реагування."
-    #smallHostVariants:
-      #RMCMobSmallHostYiren
+    announcements:
+    - text: rmc-announcement-planet-shiva
+    smallHostVariants:
+    - RMCMobSmallHostYiren
     nightmareScenarios:
     - scenarioName: panic_room_hold
       scenarioProbability: 0.15
@@ -220,9 +223,10 @@
     # minPlayers: 130 – Mriya. Ми любимо Флоріду!
     specialFaxes:
       Liaison: RMCPaperWeYaLiaisonBriefingFiorina
-    announcement: "Автоматичний сигнал лиха було отримано з в'язниці суворого режиму \"Орбітальна Тюрма Фіоріна\". Початково станція існувала на орбіті планети Фіоріна-161 заради розвідки покладів платини цієї ж планети, але після їх вичерпання була перебудована у Орбітальну тюрму та Науковий комплекс, ціллю дослідження якого стало ████████. Для встановлення причин сигналу СОС, найближчим часом з ДКП-Саванна \"Січ\" буде відправлена група реагування."
-    #smallHostVariants:
-      #RMCMobSmallHostFarwa
+    announcements:
+    - text: rmc-announcement-planet-fiorina
+    smallHostVariants:
+    - RMCMobSmallHostFarwa
     nightmareScenarios:
     - scenarioName: riot_in_progress
       scenarioProbability: 0.15
@@ -246,19 +250,23 @@
       CMSurvivorScientist:
       - CMSurvivorFiorinaResearcher: 2
     survivorJobScenarios:
-      riot_in_progress: # Riot In Progress CMB Team. One as the main CMB RCTL, the rest as supporting officers.
+      riot_in_progress: # Riot In Progress CMB Team. One as the main CMB RCTL, two as specialized roles, the rest as supporting officers.
         - CMSurvivor: -1
+        - CMSurvivorDoctor: 1
+        - CMSurvivorEngineer: 1
     survivorJobVariantScenarios:
       riot_in_progress: # Riot In Progress Riot Control team
+        CMSurvivorEngineer:
+        - RMCSurvivorFiorinaRiotInProgressCMBRiotControlBreachingTechnician: 1
+        CMSurvivorDoctor:
+        - RMCSurvivorFiorinaRiotInProgressCMBRiotControlMedicalTechnician: 1
         CMSurvivor:
         - RMCSurvivorFiorinaRiotInProgressCMBRiotControlTeamLeader: 1
-        - RMCSurvivorFiorinaRiotInProgressCMBRiotControlOfficer: -1
+        - RMCSurvivorFiorinaRiotInProgressCMBOfficer: -1
     survivorJobOverrideScenarios:
       riot_in_progress: # Riot In Progress job overrides.
         CMSurvivorCorporate: CMSurvivor
-        CMSurvivorEngineer: CMSurvivor
-        CMSurvivorDoctor: CMSurvivor
-        CMSurvivorScientist: CMSurvivor
+        CMSurvivorScientist: CMSurvivorDoctor
         CMSurvivorSecurity: CMSurvivor
 
 - type: entity
@@ -269,13 +277,14 @@
     map: /Maps/_RMC14/trijent.yml
     camouflage: Desert
     minPlayers: 100 # Mriya. 130 в оригіналі. Це нам не треба
-    announcement: "Ми втратили контакт з позасонячною колонією Вестон-Ямади, \"Дамба Тріджент\", що на планеті \"Райжин\" (в минулому ЖЗ-670). Вона відома своїми великими запасами та видобутком Літію-6 (компонент для Тритію, палива термоядерних реакторів), який активно відправляється на експорт по всім системам. На допомогу було надіслано ДКП-Саванна \"Січ\"."
-    #smallHostVariants:
-      #RMCMobSmallHostStok
+    announcements:
+    - text: rmc-announcement-planet-trijent
+    smallHostVariants:
+    - RMCMobSmallHostStok
     nightmareScenarios:
     - scenarioName: none # Reduce this to 0.5 once CLF survivors are in
       scenarioProbability: 0.6
-    - scenarioName: spp_bar
+    - scenarioName: spp_spetsnaz_trijent
       scenarioProbability: 0.4
     survivorJobVariants:
       CMSurvivor:
@@ -283,6 +292,7 @@
       - RMCSurvivorCivilianUnique: -1
       - RMCSurvivorHybrisaTMCCMiner: -1
       - CMSurvivorTrijentChaplain: 1
+      - CMSurvivorTrijentRoughneck: 1
       - RMCSurvivorHybrisaFireProtectionSpecialist: 1
       CMSurvivorCorporate:
       - CMSurvivorICB: 1
@@ -295,29 +305,32 @@
       - CMSurvivorTrijentDamTech: 2
       - CMSurvivorTrijentTrucker: 2
       CMSurvivorSecurity:
-      - CMSurvivorTrijentGoon: 1
+      - RMCSurvivorTrijentGoon: 1
       - CMSurvivorCMBDeputy: 1
       CMSurvivorScientist:
       - CMSurvivorTrijentResearcher: 2
     survivorJobScenarios:
-      spp_bar:
+      spp_spetsnaz_trijent:
+      - RMCSurvivorCommandingOfficer: 1
       - CMSurvivorDoctor: 1
       - CMSurvivorEngineer: 1
       - CMSurvivorSecurity: 2
       - CMSurvivor: -1
     survivorJobVariantScenarios:
-      spp_bar:
+      spp_spetsnaz_trijent:
+        RMCSurvivorCommandingOfficer:
+        - RMCSurvivorSPPSpetsnazTrjientCommander: 1
         CMSurvivorDoctor:
-        - RMCSurvivorSPPCrashlandMedic: 1
+        - RMCSurvivorSPPSpetsnazTrijentMedic: 1
         CMSurvivorEngineer:
-        - RMCSurvivorSPPCrashlandSapper: 1
+        - RMCSurvivorSPPSpetsnazTrijentSapper: 1
         CMSurvivorSecurity:
-        - RMCSurvivorSPPCrashlandSL: 1
-        - RMCSurvivorSPPCrashlandSpec: 1
+        - RMCSurvivorSPPSpetsnazTrijentSL: 1
+        - RMCSurvivorSPPSpetsnazTrijentSpec: 1
         CMSurvivor:
-        - RMCSurvivorSPPCrashlandSoldier: -1
+        - RMCSurvivorSPPSpetsnazTrijentOperator: -1
     survivorJobOverrideScenarios:
-      spp_bar:
+      spp_spetsnaz_trijent:
         CMSurvivorScientist: CMSurvivorDoctor
         CMSurvivorCorporate: CMSurvivor
 #    survivorJobVariantScenarios:
@@ -359,24 +372,35 @@
 
 - type: entity
   id: RMCPlanetVaradero
-  name: Нью-Варадеро
+  name: Нью-Варадеро # Mriya. Це вже так то військово-морська база, але повна назва виглядає дивно, щось потім придумайте
   components:
   - type: RMCPlanetMapPrototype
     map: /Maps/_RMC14/varadero.yml
     camouflage: Jungle
     specialFaxes:
       Liaison: RMCPaperWeYaLiaisonBriefingVaradero
-    announcement: "З аванпосту об'єднаних націй Нью-Варадеро, планета ЖЗ-908 (Тіамат-ІІІ) було надіслано автоматичний сигнал лиха. Для встановлення причин цього, найближчим часом з ДКП-Саванна \"Січ\" буде відправлена група реагування.
-      \n
-      \nСпеціалізація: санаторій КМПОН, острівна наукова станція та гірничодобувний комплекс;
-      \nНаселення: 47 осіб;
-      \nТемпература: всередині 20°С, ззовні 36°С;
-      \nКерівник: пред. ОН Стів Гайфіш;
-      \nТелекомунікації: потребують ремонту.
-      \n
-      \nНаразі це вся доступна інформація."
-    #smallHostVariants:
-      #CMMobSmallHostKobold
+    announcements:
+    - text: rmc-announcement-planet-varadero
+    - text: rmc-announcement-planet-varadero-1
+      announcement: "rmc-announcement-ares-varadero"
+      delay: 300 # 5 minutes
+    - text: rmc-announcement-planet-varadero-2
+      announcement: "rmc-announcement-ares-varadero"
+      delay: 1200 # 20 minutes
+    - text: rmc-announcement-planet-varadero-3
+      announcement: "rmc-announcement-ares-varadero"
+      delay: 2700 # 45 minutes
+    - text: rmc-announcement-planet-varadero-4
+      announcement: "rmc-announcement-ares-varadero"
+      delay: 4800 # 80 minutes
+    - text: rmc-announcement-planet-varadero-5
+      announcement: "rmc-announcement-ares-varadero"
+      delay: 7200 # 120 minutes
+    - text: rmc-announcement-planet-varadero-6
+      announcement: "rmc-announcement-ares-varadero"
+      delay: 9000 # 150 minutes
+    smallHostVariants:
+    - CMMobSmallHostKobold
     nightmareScenarios: # 100% chance of regular survivors, reduce to 0.9 once CLF survs are in
     - scenarioName: none
       scenarioProbability: 1
@@ -392,21 +416,25 @@
       RMCSurvivorCommandingOfficer:
       - RMCSurvivorCommanderNewVaradero: 1
       CMSurvivor:
-      - CMSurvivor: -1
-      - RMCSurvivorCivilianUnique: -1
       - CMSurvivorBeachBum: -1
       - RMCSurvivorHybrisaTMCCMiner: -1
-      - CMSurvivorPriest: 1
+      - RMCSurvivorNewVaraderoRadioOperator: -1
       CMSurvivorCorporate:
-      - CMSurvivorVaraderoICB: 2
+      - RMCSurvivorNewVaraderoResearchDirector: 1
+      - RMCSurvivorNewVaraderoUNRepresentative: 1
       CMSurvivorDoctor:
       - CMSurvivorMedicalTechnician: 3
+      - RMCSurvivorAirportFirefighter: 3
       CMSurvivorEngineer:
-      - CMSurvivorTechnician: 2
-      - CMSurvivorCargoTechnician: 2
+      - RMCSurvivorUNMCPilot: 2
+      - RMCSurvivorUNMCVehicleCrewman: 2
+      - RMCSurvivorUNMCGroundCrewman: 2
       CMSurvivorSecurity:
-      - CMSurvivorILRCPeacekeeper: 2
+      - RMCSurvivorUNMCRifleman: 2
+      - RMCSurvivorUNMCVeteranRifleman: 2
       CMSurvivorScientist:
+      - RMCSurvivorNewVaraderoXenoarchaeologist: 2
+      - RMCSurvivorNewVaraderoXenobiologist: 2
       - RMCSurvivorNewVaraderoResearcher: 2
 
 - type: entity
@@ -416,10 +444,11 @@
   - type: RMCPlanetMapPrototype
     map: /Maps/_RMC14/kutjevo.yml
     camouflage: Desert
-    announcement: "Автоматичний сигнал лиха отримано з планети Дікума-І (ЖЗ-686), колонії Вестон-Ямади, Заводи з Розливу Води Кутєво. Він відомий своїми біологічними дослідженнями та експортом фасованої води для всього сектору Нейроїд. Для встановлення причин, найближчим часом з ДКП-Саванна \"Січ\" буде відправлена група реагування."
-    #smallHostVariants:
-      #RMCMobSmallHostNeaera
-      #RMCMobSmallHostStok
+    announcements:
+    - text: rmc-announcement-planet-kutjevo
+    smallHostVariants:
+    - RMCMobSmallHostNeaera
+    - RMCMobSmallHostStok
     nightmareScenarios:
     - scenarioName: none # Reduce this to 0.9 once CLF survivors are in at 0.1
       scenarioProbability: 1
@@ -451,10 +480,11 @@
     camouflage: Classic
     specialFaxes:
       Liaison: RMCPaperWeYaLiaisonBriefingChances
-    announcement: "Пан-Пан. Це командуючий офіцер КОН \"Ганют\", ФОРКОН КМПОН. Ми висадилися на планеті ЖЗ-522 неподалік \"Землі Фортуни\", повторюю, неподалік \"Землі Фортуни\". Ми втратили контакт з Ганютом, також наші шатли не в змозі вилетіти. МИ ПОТРЕБУЄМО ДОПОМОГИ ВІД УСІХ КОРАБЛІВ ПОБЛИЗУ; це повідомлення транслюватиметься кожні 24 години."
-    #smallHostVariants:
-      #RMCSmallHostMobNaera
-      #RMCSmallHostMobStok
+    announcements:
+    - text: rmc-announcement-planet-chances
+    smallHostVariants:
+    - RMCMobSmallHostNeaera
+    - RMCMobSmallHostStok
     selectRandomSurvivorVariant: false
     survivorJobs:
     - RMCSurvivorCommandingOfficer: 1
@@ -486,9 +516,10 @@
     camouflage: Urban
     specialFaxes:
       Liaison: RMCPaperWeYaLiaisonBriefingHybrisa
-    announcement: "Автоматичний сигнал лиха надійшов з колонії Вестон-Ямади, Процвітаюча Гібріса. Вона являє собою величезне місто, відоме своїми гірничодобувними проєктами, велечезними статками, а також захмарними цінами. Нещодавно викуплена у ІТС, ця колонія тепер ключовий актив Вестон-Ямади. Для встановлення причин, найближчим часом з ДКП-Саванна \"Січ\" буде відправлена група реагування."
-    #smallHostVariants:
-      #CMMobSmallHostMonkey
+    announcements:
+    - text: rmc-announcement-planet-hybrisa
+    smallHostVariants:
+    - CMMobSmallHostMonkey
     nightmareScenarios:
     - scenarioName: tse_airbase
       scenarioProbability: 0.3
@@ -560,12 +591,13 @@
     minPlayers: 100 # Mriya. 130 в оригіналі. На переробці
     specialFaxes:
       Liaison: RMCPaperWeYaLiaisonBriefingSorokyne
-    announcement: "З колонії гірничодобувної компанії на спірній планеті ЖЗ-976 (Тгермае-І), \"Форпост Сорокіно\", отримано автоматичний сигнал СОС. Більшість цивільного населення складають переселенці з СПН у кількості 110 осіб. Колонія здебільшого займалася видобутком корисних копалин та науковими дослідженнями. Для розслідування причин сигналу буде відправлена група з ДКП-Саванна \"Січ\"."
-    #smallHostVariants:
-      #RMCMobSmallHostStok
-      #CMMobSmallHostKobold
+    announcements:
+    - text: rmc-announcement-planet-sorokyne
+    smallHostVariants:
+    - RMCMobSmallHostStok
+    - CMMobSmallHostKobold
     nightmareScenarios:
-    - scenarioName: spp_sof
+    - scenarioName: spp_spetsnaz
       scenarioProbability: 0.4
     - scenarioName: none # reduce by 0.1 once clf survs are in
       scenarioProbability: 0.6
@@ -605,24 +637,24 @@
 #        CMSurvivorScientist:
 #        - : -1
     survivorJobScenarios:
-      spp_sof:
+      spp_spetsnaz:
       - CMSurvivorEngineer: 1
       - CMSurvivorDoctor: 1
       - CMSurvivorSecurity: 2
       - CMSurvivor: -1
     survivorJobVariantScenarios:
-      spp_sof:
+      spp_spetsnaz:
         CMSurvivorSecurity:
-        - RMCSurvivorSPPSOFSpec: 1
-        - RMCSurvivorSPPSOFSL: 1
+        - RMCSurvivorSPPSpetsnazSpec: 1
+        - RMCSurvivorSPPSpetsnazSL: 1
         CMSurvivorDoctor:
-        - RMCSurvivorSPPSOFMedic: 1
+        - RMCSurvivorSPPSpetsnazMedic: 1
         CMSurvivorEngineer:
-        - RMCSurvivorSPPSOFSapper: 1
+        - RMCSurvivorSPPSpetsnazSapper: 1
         CMSurvivor:
-        - RMCSurvivorSPPSOFSoldier: -1
-    survivorJobOverrideScenarios: # Scientist rolls for SOF medic
-      spp_sof :
+        - RMCSurvivorSPPSpetsnazOperator: -1
+    survivorJobOverrideScenarios: # Scientist rolls for Spetsnaz medic
+      spp_spetsnaz :
         CMSurvivorScientist: CMSurvivorDoctor
         CMSurvivorCorporate: CMSurvivor
 

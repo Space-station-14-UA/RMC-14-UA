@@ -23,9 +23,9 @@ namespace Content.Server._Mriya.Rules.Contact;
 /// </summary>
 public sealed class ContactPathBlockerSystem : EntitySystem
 {
-    [Dependency] private readonly FixtureSystem _fixtures = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private FixtureSystem _fixtures = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
 
     private static readonly EntProtoId BlockerProto = "MRContactPathBlocker";
     private const string FixtureId = "contact-path-blocker";

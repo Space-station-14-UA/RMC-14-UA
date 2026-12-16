@@ -1,0 +1,71 @@
+- type: htnCompound
+  id: MRZombieBeforeMeleeCompound
+  branches:
+    - preconditions:
+        - !type:BuckledPrecondition
+          isBuckled: true
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:UnbuckleOperator
+            shutdownState: TaskFinished
+
+    - preconditions:
+        - !type:PulledPrecondition
+          isPulled: true
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:UnPullOperator
+            shutdownState: TaskFinished
+
+    - preconditions:
+        - !type:InContainerPrecondition
+          isInContainer: true
+      tasks:
+        - !type:HTNCompoundTask
+          task: EscapeCompound
+
+    - tasks:
+        - !type:HTNCompoundTask
+          task: MeleeAttackTargetCompound
+
+- type: htnCompound
+  id: MRZombieMeleeCompound
+  branches:
+    - tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:UtilityOperator
+            proto: NearbyMeleeTargets
+        - !type:HTNCompoundTask
+          task: MRZombieBeforeMeleeCompound
+
+- type: htnCompound
+  id: MRZombieHostileCompound
+  branches:
+    - tasks:
+        - !type:HTNCompoundTask
+          task: MRZombieMeleeCompound
+    - preconditions:
+        - !type:KeyExistsPrecondition
+          key: MriyaInvestigateCoords
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            targetKey: MriyaInvestigateCoords
+            shutdownState: TaskFinished
+            pathfindInPlanning: false
+            removeKeyOnFinish: false
+            rangeKey: MovementRange
+    - preconditions:
+        - !type:KeyExistsPrecondition
+          key: MriyaDriftCoords
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            targetKey: MriyaDriftCoords
+            shutdownState: TaskFinished
+            pathfindInPlanning: false
+            removeKeyOnFinish: false
+            rangeKey: MovementRange
+    - tasks:
+        - !type:HTNCompoundTask
+          task: IdleCompound

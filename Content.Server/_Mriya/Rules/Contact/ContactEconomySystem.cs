@@ -33,14 +33,14 @@ namespace Content.Server._Mriya.Rules.Contact;
 /// </summary>
 public sealed class ContactEconomySystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
 
     /// <summary>A fire counts as yours if you fired within this long before it appeared.</summary>
     private static readonly TimeSpan ShotWindow = TimeSpan.FromSeconds(1);
@@ -169,6 +169,15 @@ public sealed class ContactEconomySystem : EntitySystem
     public int GetTerminalsActivated(NetUserId user)
     {
         return _terminalsActivated.GetValueOrDefault(user);
+    }
+
+    // Фо Потейтоїд фром Гусь: рядки далі - для гібридизації досягнення казначея, аби працювало на два режима
+    public void RecordEarned(NetUserId user, int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        _earned[user] = _earned.GetValueOrDefault(user) + amount;
     }
 
     public int GetBalance(EntityUid player)

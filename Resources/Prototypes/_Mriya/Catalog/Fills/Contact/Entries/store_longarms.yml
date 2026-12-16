@@ -1,4 +1,4 @@
-# basic guns 
+# basic guns
 - type: contactStoreEntry
   id: MRContactStoreM4SPR
   proto: WeaponRifleM4SPRFilled
@@ -108,14 +108,14 @@
   price: 75
 
 - type: contactStoreEntry
-  id: MRContactStoreType71F
-  proto: RMCWeaponRifleType71Flamer
+  id: MRContactStoreKP71F
+  proto: RMCWeaponRifleKP71Flamer
   category: MRContactStoreLongArms
   price: 75
 
 - type: contactStoreEntry
-  id: MRContactStoreType71C
-  proto: RMCWeaponRifleType71C
+  id: MRContactStoreKP71K
+  proto: RMCWeaponRifleKP71K
   category: MRContactStoreLongArms
   price: 75
 
@@ -152,8 +152,8 @@
   price: 25
 
 - type: contactStoreEntry
-  id: MRContactStoreM16
-  proto: WeaponRifleM16
+  id: MRContactStoreCR16
+  proto: RMCWeaponRifleCR16
   category: MRContactStoreLongArms
   price: 25
 
@@ -196,8 +196,8 @@
   price: 150
 
 - type: contactStoreEntry
-  id: MRContactStoreType73
-  proto: RMCWeaponRifleType73Filled
+  id: MRContactStoreKP71M
+  proto: RMCWeaponRifleKP71M
   category: MRContactStoreLongArms
   price: 150
 

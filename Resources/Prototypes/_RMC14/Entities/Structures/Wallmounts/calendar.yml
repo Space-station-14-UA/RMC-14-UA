@@ -74,9 +74,9 @@
 
 - type: entity
   parent: RMCCalendarBase
-  id: RMCCalendarTWE
+  id: RMCCalendarTSE
   description: Відчувається... Екзотично та з сумішшю сирої раби й чаю. Класичний елемент гарного офісу, кухні чи то вашої особистої кімнати. Прекрасна штуковина, на яку можна маніакально дивитися, думаючи про те, скільки вам ще залишилося. # Mriya
-  suffix: TWE
+  suffix: TSE
   components:
   - type: Sprite
     state: calendar_twe

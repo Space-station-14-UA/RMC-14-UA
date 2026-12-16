@@ -1,39 +1,37 @@
-# generic survs
-cm-job-name-survivor = Цивільний Колоніст
-cm-job-description-survivor = Ви пережили напад на об'єкт корпорації. Ви працювали або жили в колонії/станції та вам вдавалося уникати атак ксеноїдів... До цього моменту.
+﻿# Standard Survivors
 
 rmc-job-name-survivor-civilian = Цивільний
+rmc-job-description-survivor = You are a survivor of the xenonid outbreak.
+
+cm-job-name-survivor = Цивільний Колоніст
+rmc-job-description-survivor-civilian = You are a colony civilian and survivor of the xenonid outbreak.
+
+cm-job-name-survivor-corporate = Корпорат Колоніст
+rmc-job-description-survivor-corporate = You are a colony corporate executive and survivor of the xenonid outbreak.
 
 cm-job-name-survivor-doctor = Лікар Колоніст
+rmc-job-description-survivor-doctor = You are a colony doctor and survivor of the xenonid outbreak.
 
-# Engineer Colonistt
 cm-job-name-survivor-engineer = Інженер Колоніст
+rmc-job-description-survivor-engineer = You are a colony engineer and survivor of the xenonid outbreak.
 
-# Security Colonist
 cm-job-name-survivor-security = Охоронець Колоніст
+rmc-job-description-survivor-security = You are a colony protection official and survivor of the xenonid outbreak.
 
-# Corporate Colonist
-cm-job-name-survivor-corporate = Корпорат Колоніст
+cm-job-name-survivor-scientist = Охоронець Колоніст
+rmc-job-description-survivor-scientist = You are a colony scientist and survivor of the xenonid outbreak.
 
-# Scientist Colonist
-cm-job-name-survivor-scientist = Науковець Колоніст
-
-# Survivor Commander
-# You are a Major of the UNMC.
 rmc-job-name-survivor-co = Уцілілий Командувач
-rmc-job-description-survivor-co = Ви пережили напад на об'єкт корпорації, будучи майором КМПОН чи то іншою дуже важливою особою. Ви працювали або жили в колонії/станції та вам вдавалося уникати атак ксеноїдів... До цього моменту.
+rmc-job-description-survivor-co = You are a colony commander and survivor of the xenonid outbreak.
 
-# Survivor Synthetic
-# You are a synthetic survivor of the attack on a corporate facility.
-rmc-job-name-survivor-synth = Уцілілий Синтетик
-rmc-job-description-survivor-synth = Ви є синтетиком пережившим атаку на об'єкт корпорації.
+rmc-job-name-survivor-synth = Вцілілий Синтетик
+rmc-job-description-survivor-synth = You are a colony synthetic and survivor of the xenonid outbreak.
 
-# Military Survivor
-# You are a survivor of the xenonid infestation on the colony, apart of some kind of military organization.
 rmc-job-name-survivor-military = Уцілілий Військовий
-rmc-job-description-survivor-military = Ви пережили інфестацію ксеноїдів на колонії, будучи частиною якоїсь військової організації.
+rmc-job-description-survivor-military = You are a soldier and survivor of the xenonid outbreak.
 
 # Playtime trackers
+
 rmc-playtime-tracker-job-name-survivor = Уцілілий Цивільний
 rmc-playtime-tracker-job-name-survivor-doctor = Уцілілий Лікар
 rmc-playtime-tracker-job-name-survivor-engineer = Уцілілий Інженер
@@ -41,38 +39,26 @@ rmc-playtime-tracker-job-name-survivor-security = Уцілілий Охорон�
 rmc-playtime-tracker-job-name-survivor-corporate = Уцілілий Корпорат
 rmc-playtime-tracker-job-name-survivor-scientist = Уцілілий Науковець
 rmc-playtime-tracker-job-name-survivor-military = Уцілілий Військовий
-rmc-playtime-tracker-job-name-survivor-co = Уцілілий КО
+rmc-playtime-tracker-job-name-survivor-co = Уцілілий Командувач
 rmc-playtime-tracker-job-name-survivor-synth = Уцілілий Синтетик
 
-# Trucker Colonist
+# Standard Primer
+
+rmc-job-greeting-survivor = Ви пережили напад на колонію. Ви працювали або жили на ній та вам вдавалося уникати атак ксеноїдів... До цього моменту.
+
+  Ви повністю усвідомлюєте загрозу ксеноїдів і можете використовувати ці знання на свій розсуд.
+
+  Ви НЕ знаєте про морських піхотинців та їхні наміри.
+
+  Ви [bold][color=#51A16C][font size=16]НЕ ВОРОЖІ до КМПОН![/font][/color][/bold]
+
+# Standard Survivor Variants
+
 cm-job-name-survivor-trucker = Далекобійник Колоніст
-
-# Interstellar Commerce Bureau Liaison x2
-# ICB Rep.
-cm-job-name-survivor-icb = Представник Бюро Міжзоряної Торгівлі
-CMJobSurvivorICB = Представник Бюро Міжзоряної Торгівлі
-cm-job-prefix-survivor-icb = Пред. ПБМ
-
-# Interstellar Life Rights Observer x2
-cm-job-name-survivor-isr = Спостерігач за Правами Розумних Істот в Міжзоряному Просторі
-CMJobSurvivorISR = Спостерігач за Правами Розумних Істот в Міжзоряному Просторі
-
-# CMB Deputy x2
-rmc-job-name-survivor-cmb-deputy = Помічник БКМ
-CMSurvivorCMBDeputy = Помічник БКМ
-
-# CMB Marshal
-# CMB MAR
-rmc-job-name-survivor-bureau-marshal = Маршал БКМ
-cm-job-prefix-survivor-cmb-marshal = МАР БКМ
-
-# Flight Control Operator
 cm-job-name-survivor-flight-control-operator = Диспетчер УПР
-
-# UNMC Remnant
-cm-job-name-survivor-unmc = Уцілилий КМПОН
-
-# misc survs
+cm-job-name-survivor-unmc = Уцілілий КМПОН
+cm-job-name-survivor-miner = Шахтар Колоніст
+cm-job-name-surivor-priest = Священник Колоніст
 
 # Prisoner x2
 cm-job-name-survivor-prisoner = В'язень
@@ -82,32 +68,36 @@ CMSurvivorPrisoner = В'язень
 cm-job-name-survivor-gang-leader = Лідер Банди
 CMSurvivorGangLeader = Лідер Банди
 
-# You are a survivor of the attack on the colony. You worked or lived in the colony, and managed to avoid the alien attacks... until now.
-rmc-job-greeting-survivor = Ви пережили напад на колонію. Ви працювали або жили на ній та вам вдавалося уникати атак ксеноїдів... До цього моменту.
+rmc-job-name-survivor-cmb-deputy = Помічник БКМ
+CMSurvivorCMBDeputy = Помічник БКМ
 
-  Ви повністю усвідомлюєте загрозу ксеноїдів і можете використовувати ці знання на свій розсуд.
+rmc-job-name-survivor-bureau-marshal = Маршал БКМ
+cm-job-prefix-survivor-cmb-marshal = МАР БКМ
 
-  Ви НЕ знаєте про морських піхотинців та їхні наміри.
+cm-job-name-survivor-isr = Спостерігач за Правами Розумних Істот в Міжзоряному Просторі
+CMJobSurvivorISR = Спостерігач за Правами Розумних Істот в Міжзоряному Просторі
+
+cm-job-name-survivor-icb = Представник Бюро Міжзоряної Торгівлі
+CMJobSurvivorICB = Представник Бюро Міжзоряної Торгівлі
+cm-job-prefix-survivor-icb = Пред. ПБМ
+
+# FORECON Survivors (Chance's Claim)
+
+rmc-job-greeting-forecon = You are a member of the UNS Hanyut's Force Reconnaissance (FORECON) detachment!
+
+  You were deployed to investigate the distress beacon on LV-522. It wasn't until your detachment started clearing the reactors that you uncovered the xenonid menace hiding within. It was a bloodbath. With nearly all of your detachment dead, munitions spent, rations depleted, no communications, and your dropships grounded, you have been scraping by with what little you have left.
+
+  Suddenly, your headset struggles to connect, playing a momentary static in your ear. A message from the UNS Almayer, in orbit and having received your distress signal. Help is coming.
+
+  You must survive the xenonid outbreak until rescue arrives.
+
+  You are [bold][color=#51A16C][font size=14]aware[/font][/color][/bold] of the marines and their intentions.
+
+  You are [bold][color=#51A16C][font size=14]aware[/font][/color][/bold] of the xenonid threat.
 
   Ви [bold][color=#51A16C][font size=16]НЕ ВОРОЖІ до КМПОН![/font][/color][/bold]
 
-# Misc variants
-# Miner Colonist
-cm-job-name-survivor-miner = Шахтар Колоніст
-
-cm-job-name-surivor-priest = Священник Колоніст
-
-# FORECON survs
-
-rmc-job-greeting-forecon = Ви — морський піхотинець Розвідувальних сил ОН (ФОРКОН) з корабля ОНК Ган'ют, який опинився на цій планеті після того, як вашу команду було знищено під час розслідування сигналу лиха. Ваш пілот загинув разом із більшістю підрозділу, тому ви та ваша команда втікли та намагаєтеся вижити... але через брак припасів та їжі, можливо, ваш єдиний спосіб вижити — це рухатися на захід до розбитого десантного корабля, щоб врятувати щось корисне.
-
-  Ви повністю усвідомлюєте загрозу ксеноїдів і можете використовувати ці знання на свій розсуд.
-
-  Ви НЕ знаєте про морських піхотинців та їхні наміри.
-
-  Ви [bold][color=#51A16C][font size=16]НЕ ВОРОЖІ до КМПОН![/font][/color][/bold]
-
-rmc-job-name-forecon = Виживший ФОРКОНа
+rmc-job-name-forecon = Уцілілий ФОРКОНа
 rmc-job-description-forecon = Ви — морський піхотинець КМПОН ФОРКОН, який застряг на планеті. Ваш корабель ОНК Ган'ют, зазнав аварії і ви опинилися на ній. Зробіть усе можливе, щоб вижити!
 
 rmc-job-name-forecon-sniper = Снайпер
@@ -116,7 +106,7 @@ rmc-job-name-forecon-support-tech = Технік Підтримки
 rmc-job-name-forecon-synth = Синтетик
 rmc-job-name-forecon-commander = Командувач
 
-# Виживші ЖЗ-624
+# LV-624 Survivor Variants
 
 rmc-job-name-survivor-lv624-archeologist = Археолог
 rmc-job-name-survivor-lv624-cargo-technician = Вантажник
@@ -127,121 +117,137 @@ rmc-job-name-survivor-lv624-security-guard = Охоронець Ве-Я
 rmc-job-name-survivor-lv624-medical-technician = Екстрений Медичний Технік
 rmc-job-name-survivor-lv624-engineer = Інженер
 
-# You are the last alive Executive of Lazarus Landing!
-rmc-job-greeting-corporate-dome-cl = Ви є останнім живим Представником на Посадці Лазаруса!
+# Asset Protection (LV-624)
 
-  Ви усвідомлюєте загрозу ксеноїдів.
+rmc-job-greeting-corporate-dome-executive = You are an Executive Specialist of Weston-Yamada!
 
-  Ваше основне завдання це пережити інфестацію.
+  Following the excavation of various xenonid specimens from within the caves, you grew increasingly paranoid, requesting a Corporate Security detail to be assigned to your protection. The research dome became ever-increasingly busy, until the first specimen was hatched—and that was when everything began to turn for the worse.
 
-  Ви є Представником Корпорації розташованим на ЖЗ-624 від Вестон-Ямада. Вам повідомили про деякі дуже дивні яйця, знайдені в інопланетному храмі на північний схід від колонії. Будучи розумним Представником, якого Компанія і найняла, ви вирішили підготувати власний офіс до найгіршого, коли перший 'паразит' народився в резервуарах Дослідницького Купола. Як виявилося, ви мали рацію, і усі хто кликали вас шаленим і називали цих новими 'синтетиками' тепер мертві, а ви напару з вашою Корпоративною Охороною є єдиними вцілілими завдячуючи вашій параної. Навала ксеноїдів була завзята, контейнер з паливом був прострілений одним з Офіцерів, через що частина копули була знищена, разом з купою розплавлених барикад. Ви повинні вижити та знайти спосіб зв'язатися з Вестон-Ямада.
+  You had barricaded yourselves in the corporate dome in an effort to deter whatever xenonids came for you, with only so much left to show for weeks of staving them off. Your promised your team that you would soon find a way to contact Weston-Yamada, which has turned out to be more hopeless than you imagined.
 
-  Ви [bold][color=#51A16C][font size=16]НЕ ВОРОЖІ до КМПОН![/font][/color][/bold]
+  You must survive and find a way to contact Weston-Yamada.
 
-rmc-job-greeting-corporate-dome-goon = Ви є Офіцером Корпоративної Охорони!
+  You are [bold][color=#ce1e1e][font size=14]not aware[/font][/color][/bold] of the marines nor their intentions.
 
-  Ви усвідомлюєте загрозу ксеноїдів.
-
-  Ваше основне завдання це пережити інфестацію.
-
-  Ви є Офіцером Корпоративної Охорони розташованим на ЖЗ-624 від Вестон-Ямада. Одного дня, раптом вас відтягнув в сторону Представник Корпорації і казав принести припаси з Офісів Маршалів до їхнього офісу, та швидко. Ви почали фортифікувати Корпоративний Купрол та вам було сказано що щось потужне спустошить колонію, виключаючі вас. Як виявилося, Представник був правий, і так звані 'ксеноїди' вирвалися на волю з Дослідницького Купола та почали знищення усієї колонії. Коли вони дійшли до Купола і спробували вбити усіх вас, вам ледве вдалося їх стримати навіть після втрати одного Офіцера та купи барикад. Корпорат сказав вам, що скоро вони знайдуть спосіб зв'язатися з Вестон-Ямада та стояти непохитно допоки порятунок не прийде.
+  You are [bold][color=#51A16C][font size=14]aware[/font][/color][/bold] of the xenonid threat.
 
   Ви [bold][color=#51A16C][font size=16]НЕ ВОРОЖІ до КМПОН![/font][/color][/bold]
 
-rmc-job-greeting-corporate-dome-goon-lead = Ви є Лідером Корпоративної Охорони!
+rmc-job-greeting-corporate-dome-security = You are a member of a Weston-Yamada Corporate Security team!
 
-  Ви усвідомлюєте загрозу ксеноїдів.
+  You were assigned to the protection of your supervising executive. Following the excavation of various xenonid specimens from within the caves, the research dome became ever-increasingly busy, until the first specimen was hatched—and that was when everything began to turn for the worse.
 
-  Ваше основне завдання це пережити інфестацію.
+  You had barricaded yourselves in the corporate dome in an effort to deter whatever xenonids came for you, with only so much left to show for weeks of staving them off. Your supervising executive promised you they would soon find a way to contact Weston-Yamada, which you have yet to see.
 
-  Ви є Лідером Корпоративної Охорони розташованим на ЖЗ-624 від Вестон-Ямада. Одного дня, раптом вас відтягнув в сторону Представник Корпорації і казав зібрати усіх охоронів, та швидко. Ви почали фортифікувати Корпоративний Купрол та вам було сказано що щось потужне спустошить колонію, виключаючі вас. Як виявилося, Представник був правий, і так звані 'ксеноїди' вирвалися на волю з Дослідницького Купола та почали знищення усієї колонії. Коли вони дійшли до Купола і спробували вбити усіх вас, вам ледве вдалося їх стримати навіть після втрати одного Офіцера та купи барикад. Корпорат сказав вам, що скоро вони знайдуть спосіб зв'язатися з Вестон-Ямада та стояти непохитно допоки порятунок не прийде.
+  You must survive and find a way to contact Weston-Yamada.
 
-  Ви [bold][color=#51A16C][font size=16]НЕ ВОРОЖІ до КМПОН![/font][/color][/bold]
+  You are [bold][color=#ce1e1e][font size=14]not aware[/font][/color][/bold] of the marines nor their intentions.
 
-rmc-job-greeting-corporate-dome-goon-medic = Ви є Медиком Корпоративної Охорони!
-
-  Ви усвідомлюєте загрозу ксеноїдів.
-
-  Ваше основне завдання це пережити інфестацію.
-
-  Ви є Медиком Корпоративної Охорони розташованим на ЖЗ-624 від Вестон-Ямада. Одного дня, раптом вас відтягнув в сторону Представник Корпорації і казав зібрати усі припаси з Медичного до їхнього офісу, та швидко. Ви почали фортифікувати Корпоративний Купрол та вам було сказано що щось потужне спустошить колонію, виключаючі вас. Як виявилося, Представник був правий, і так звані 'ксеноїди' вирвалися на волю з Дослідницького Купола та почали знищення усієї колонії. Коли вони дійшли до Купола і спробували вбити усіх вас, вам ледве вдалося їх стримати навіть після втрати одного Офіцера та купи барикад. Корпорат сказав вам, що скоро вони знайдуть спосіб зв'язатися з Вестон-Ямада та стояти непохитно допоки порятунок не прийде.
+  You are [bold][color=#51A16C][font size=14]aware[/font][/color][/bold] of the xenonid threat.
 
   Ви [bold][color=#51A16C][font size=16]НЕ ВОРОЖІ до КМПОН![/font][/color][/bold]
 
-rmc-job-greeting-corporate-dome-goon-engi = Ви є Техніком Корпоративної Охорони!
+rmc-job-description-corporate-dome = You are the last remaining contingent of Weston-Yamada Corporate Security on the colony. You must survive and find a way to contact Weston-Yamada.
 
-  Ви усвідомлюєте загрозу ксеноїдів.
+# New Varadero Survivor Variants
 
-  Ваше основне завдання це пережити інфестацію.
+rmc-job-greeting-varadero = It's been days since the military's retreat from the naval base. Unable to make it to the rendezvous point, the tunnel to New Varadero City was blown, and you were sealed inside with the xenonids. With no way off this island, you've had to run, hide, fight and band together with whoever you could to stay alive this long.
 
-    Ви є Медиком Корпоративної Охорони розташованим на ЖЗ-624 від Вестон-Ямада. Одного дня, раптом вас відтягнув в сторону Представник Корпорації і казав зібрати усі припаси з Інженерного до їхнього офісу, та швидко. Ви почали фортифікувати Корпоративний Купрол та вам було сказано що щось потужне спустошить колонію, виключаючі вас. Як виявилося, Представник був правий, і так звані 'ксеноїди' вирвалися на волю з Дослідницького Купола та почали знищення усієї колонії. Коли вони дійшли до Купола і спробували вбити усіх вас, вам ледве вдалося їх стримати навіть після втрати одного Офіцера та купи барикад. Корпорат сказав вам, що скоро вони знайдуть спосіб зв'язатися з Вестон-Ямада та стояти непохитно допоки порятунок не прийде.
+  You may have held the horde at bay for now, but it's only a matter of time before they come back.
+
+  You must survive the xenonid outbreak.
+
+  You are [bold][color=#ce1e1e][font size=14]not aware[/font][/color][/bold] of the marines nor their intentions.
+
+  You are [bold][color=#51A16C][font size=14]aware[/font][/color][/bold] of the xenonid threat.
 
   Ви [bold][color=#51A16C][font size=16]НЕ ВОРОЖІ до КМПОН![/font][/color][/bold]
 
-# Виживші Нью-Варадеро
+rmc-job-name-survivor-beach-bum = Пляжний Тусовщик
+
+rmc-job-name-survivor-new-varadero-contractor = UN Civilian Contractor
+
+rmc-job-prefix-survivor-varadero-rifleman = UNMC RFN
 
 rmc-job-name-survivor-commander-new-varadero = Командир КМПОН
+rmc-job-prefix-survivor-varadero-commander = UNMC CDR
 
-cm-job-name-surivor-beach-bum = Пляжний Тусовщик
+rmc-job-name-survivor-varadero-synth = Support Synthetic
+rmc-job-prefix-survivor-varadero-synth = UNMC SYN
 
-cm-job-name-survivor-cargo-technician = Вантажник Нью-Варадеро
+rmc-job-name-survivor-varadero-radio-operator = Radio Operator
+rmc-job-prefix-survivor-varadero-radio-operator = UNMC RO
 
-cm-job-name-survivor-medical-technician = Медичний Технік Нью-Варадеро
+rmc-job-name-survivor-varadero-un-asst-rep = UN Assistant Representative
+rmc-job-prefix-survivor-varadero-un-asst-rep = UN AST REP
 
-cm-job-name-survivor-technician = Технік Нью-Варадеро
+rmc-job-name-survivor-varadero-firefighter = Airport Firefighter
+rmc-job-prefix-survivor-varadero-firefighter = UNMC ARFPS
 
-cm-job-name-survivor-un-peacekeeper = Миротворець Об'єднаних Націй
+rmc-job-name-survivor-ground-crew = Ground Crewman
+rmc-job-prefix-survivor-ground-crew = UNMC GCM
 
-cm-job-name-survivor-new-varadero-researcher = Дослідник Нью-Варадеро
+rmc-job-name-survivor-pilot = Fighter Pilot
+rmc-job-prefix-survivor-pilot = UNMC PO
 
-# Виживші Процвітаючої Гібріси
+rmc-job-name-survivor-medical-technician = Медичний Технік
+rmc-job-prefix-survivor-medical-technician = UNMC MEDTECH
+
+rmc-job-name-survivor-new-varadero-researcher = New Varadero Researcher
+rmc-job-prefix-survivor-new-varadero-researcher = WY RSR
+
+rmc-job-name-survivor-new-varadero-xenoarchaeologist = New Varadero Xenoarchaeologist
+rmc-job-prefix-survivor-new-varadero-xenoarchaeologist = WY XARC
+
+rmc-job-name-survivor-new-varadero-xenobiologist = New Varadero Xenobiologist
+rmc-job-prefix-survivor-new-varadero-xenobiologist = WY XBIO
+
+rmc-job-name-survivor-new-varadero-rd = New Varadero Research Director
+rmc-job-prefix-survivor-new-varadero-rd = WY RD
+
+# Hybrisa Prospera Survivor Variants
 
 rmc-job-name-survivor-hybrisa-civilian = Цивільний
-
-rmc-job-name-survivor-hybrisa-office-worker = Цивільний - Офісний Працівник
-
-rmc-job-name-survivor-hybrisa-weyamart-employee = Цивільний - Працівник Веямарта
-
-rmc-job-name-survivor-material-reprocessing-technician = Цивільний - Технік Переробки Матеріалів
+rmc-job-name-survivor-hybrisa-office-worker = Офісний Працівник
+rmc-job-name-survivor-hybrisa-weyamart-employee = Працівник Веямарта
+rmc-job-name-survivor-material-reprocessing-technician = Технік Переробки Матеріалів
+rmc-job-name-survivor-grind-barista = Бариста Щоденної Рутини
+rmc-job-name-survivor-tmcc-miner = Шахтар TMCC
+rmc-job-name-survivor-pizza-galaxy = Кур'єр Галактики Піци
 
 rmc-job-name-survivor-fire-protection-specialist-hybrisa = Цивільний - Спеціаліст Пожежної Безпеки
 rmc-job-prefix-fire-protection-specialist-hybrisa = СПБ
 
-# The Daily Grind Barista
-rmc-job-name-survivor-grind-barista = Цивільний - Бариста Щоденної Рутини
-
-rmc-job-name-survivor-tmcc-miner = TMCC - Шахтар
-
 rmc-job-name-survivor-medical-doctor = Лікар
-
-rmc-job-name-survivor-emt-paramedic = ЕМТ - Парамедик
+rmc-job-name-survivor-emt-paramedic = Парамедик
 
 rmc-job-name-survivor-xenoarchaeologist = Ксеноархеолог
-
 rmc-job-name-survivor-xenobiologist = Ксенобіолог
 
-rmc-job-name-survivor-pizza-galaxy = Цивільний - Кур'єр Галактики Піци
-
-rmc-job-name-survivor-commercial-pilot = Вестон-Ямада - Цивільний Пілот
+rmc-job-name-survivor-commercial-pilot = Комерційний пілот Вестон-Ямада
 
 rmc-job-name-survivor-hybrisa-engineer = Електрик
 rmc-job-name-survivor-construction-worker = Будівельник
 rmc-job-name-survivor-heavy-vehicle-operator = Водій Великогабаритної Техніки
 
-# Paramarine survs
+# Royal Crown Paramarines (Hybrisa Prospera)
 
-rmc-job-greeting-para = Ви - член 24-го парамаринського полку Королівської Морської Піхоти!
+rmc-job-greeting-para = You are a member of the Royal Crown Marines' 24th Paramarine Regiment (RCM-P)!
 
-  Форпост Саутер був вашим останнім місцем служби перед відведенням військ. Після того як Weston-Yamada викупила Гібризу, Імперія Трьох Сонць почала виведення своїх сил із планети. Ваш полк уже готувався передати контроль над форпостом під час зміни влади. Але тоді стався спалах. Останні тижні ви ледве втримували форпост, відбиваючи хвилю за хвилею та захищаючи небагатьох уцілілих. Тепер від усього гарнізону залишився лише ваш загін. Форпост розвалюється, арсенал спорожнів, а десантний шатл в ангарі досі без пального. Сигнал лиха було надіслано понад тиждень тому. Тепер вам залишається лише тримати оборону - і молитися, щоб хтось відгукнувся.
+  Your regiment was stationed at Outpost Souter within the city of Hybrisa Prospera. Weston-Yamada, having purchased the city, was intent on seeing your regiment withdrawn and renovating your airbase into an office complex. Just as you were standing down, the outbreak hit. You've spent the last several weeks holding down the airbase, sheltering and feeding those you could.
 
-  Ви повністю усвідомлюєте загрозу з боку ксеноїдів і можете використовувати ці знання на власний розсуд.
+  Now, only your squad remains. The airbase is falling apart. Supplies, rations, and ammunition are all running out, nor does your dropship have any fuel. All you can do now is stand your ground and pray for an end to this nightmare.
 
-  Ви НЕ знаєте про морських піхотинців та їхні наміри.
+  You must survive the xenonid outbreak.
+
+  You are [bold][color=#ce1e1e][font size=14]not aware[/font][/color][/bold] of the marines nor their intentions.
+
+  You are [bold][color=#51A16C][font size=14]aware[/font][/color][/bold] of the xenonid threat.
 
   Ви [bold][color=#51A16C][font size=16]НЕ ВОРОЖІ до КМПОН![/font][/color][/bold]
 
-rmc-job-name-para = Вцілілий-Парамарин
-rmc-job-description-para = Ти - парамарин КМП Імперії Трьох Сонць, що опинився в ізоляції. Твій десантний шатл без пального, і ти застряг на планеті. Зроби все необхідне, щоб вижити!
+rmc-job-name-para = Royal Paramarines Survivor
+rmc-job-description-para = You are a member of the Royal Crown Marines' 24th Paramarine Regiment (RCM-P). Now stranded, you must survive the xenonid outbreak.
 
 rmc-job-name-paramarine = Стрілець
 rmc-job-name-para-pilot = Пілот Морпіхотної Авіації
@@ -258,111 +264,115 @@ rmc-job-prefix-para-synth = 24/ПАРА Синт
 rmc-job-name-para-commander = Командер
 rmc-job-prefix-para-commander = 24/ПАРА Ком
 
-# Sorokyne Strata Survs
-# РУСНЯВІ КОМУНЯКИ. НЕ ПЛАНУЄТЬСЯ ДО ВИКОРИСТАННЯ ТА НЕ БУДЕ ПЕРЕКЛАДЕНО
+# Mriya. Лайно (комуністи) нижче
+
+# Sorokyne Strata Survivor Variants
 
 rmc-job-name-survivor-infrastructure-engineer = Inzhener Infrastruktury
-
 rmc-job-name-survivor-reactor-technician = Tekhnik Reaktora
-
 rmc-job-name-survivor-civil-gendarmes-officer = Narodnyye Grazhdanskiye Zhandarmy
+rmc-job-name-survivor-moh-doctor = Doktor Ministerstva Zdravookhraneniya
+rmc-job-name-survivor-msc-researcher = Issledovatel' Ministerstva Kolonizatsii
+rmc-job-name-survivor-soro-civilian = Grazhdanin
+rmc-job-name-survivor-soro-miner = Jùtóu Combine Shakhtyor
+rmc-job-name-survivor-halcyon-liaison = Halcyon Liaison
+
+rmc-job-name-survivor-fire-protection-specialist = Spetsialist Po Pozharnoy Bezopasnosti
+rmc-job-prefix-fire-protection-specialist = SPPB
 
 rmc-job-name-survivor-army-reservist = Armiyskiy Rezervist
 rmc-job-prefix-army-reservist = 202/ARMY
 
-rmc-job-name-survivor-moh-doctor = Doktor Ministerstva Zdravookhraneniya
+# Group B Spetnaz Reconnaissance Unit (Sorokyne Strata)
 
-rmc-job-name-survivor-msc-researcher = Issledovatel' Ministerstva Kolonizatsii
+rmc-job-greeting-soro-spetsnaz = You are a member of Group 'B' of the Spetsnaz Reconnaissance Unit (SRU)!
 
-rmc-job-name-survivor-soro-civilian = Grazhdanin
+  On a return trip from an expedition, you received a distress signal from a crashed military supply ship on the colony of Sorokyne Strata. Given the colony itself went dark, the likeliest scenario any of your squad could think of was foreign groundside anti-air as a result of a potential incursion. Your unit elected to deploy to the colony to perform reconnaissance.
 
-rmc-job-name-survivor-fire-protection-specialist = Spetsialist Po Pozharnoy Bezopasnosti
-rmc-job-prefix-fire-protection-specialist = FPPB
+  As your squad circled in low altitude in observation of the colony, you all felt the underside of the dropship shudder violently and groan, the dropship losing altitude shortly thereafter. None of you could make out what caused it, nor did you have time, as the pilot strained to perform an emergency landing. Now grounded, the dread of what lurks in the darkness begins to trickle in.
 
-rmc-job-name-survivor-soro-miner = Jùtóu Combine - Shakhtyor
+  You must survive the xenonid outbreak.
 
-rmc-job-name-survivor-halcyon-dynamics-liaison = Halcyon Dynamics - Corporate Liaison
+  You are aware of the crashed supply ship to the west, which was carrying additional supplies.
 
-# Sorokyne SOF insert survs
+  You are [bold][color=#ce1e1e][font size=14]not aware[/font][/color][/bold] of the marines nor their intentions.
 
-rmc-job-greeting-soro-sof = You are a member of an SPP SOF QRF team! Your primary objective is to survive. You believe a second dropship crashed somewhere to the south west, which was carrying additional weapons. You are part of an SOF QRF team of the Socialist Progressive Peoples, deployed alongside the Ministry of Space Colonization to build garrisons on distant worlds. On the return trip from the frontier, you receive a distress signal from the Peoples' colony of 'Sorokyne Strata' on the planet 'Thermae I' (LV-976). Your team is sent to investigate. Intel suggests CLF separatists or a UN/TSE incursion, but as you touch down in the hangar, something feels wrong. No welcome party. No usual hustle of a working colony. Nothing to suggest an incursion of any kind. Your mission is clear—find out what happened to your supply ship and comrades, retrieve your equipment, and uncover the truth of what really happened to the colony.
-
-  You are fully aware of the xenonid threat and are able to use this knowledge as you see fit.
-
-  You are NOT aware of the marines or their intentions.
+  You are [bold][color=#51A16C][font size=14]aware[/font][/color][/bold] of the xenonid threat.
 
   You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
 
-rmc-job-name-soro-sof-base = SPP SOF Survivor
+rmc-job-name-spetsnaz = SPP SRU Survivor
+rmc-job-description-soro-spetsnaz = You are a member of Group 'B' of the Spetsnaz Special Reconnaissance Regiment (SSRU). With your dropship inoperable, you must survive the xenonid outbreak.
 
-rmc-job-description-soro-sof = You are a stranded SPP SOF marine. Your team was sent to investigate a distress signal. Find out what happened to the colony.
+rmc-job-name-spetsnaz-sapper = Spetsnaz Sapper
+rmc-job-prefix-soro-spetsnaz-sapper = B/SRU SAP
 
-rmc-job-name-soro-sof-sapper = SOF Sapper
-rmc-job-prefix-soro-sof-sapper = 121/RECON SAP
+rmc-job-name-spetsnaz-medic = Spetsnaz Medic
+rmc-job-prefix-soro-spetsnaz-medic = B/SRU MED
 
-rmc-job-name-soro-sof-medic = SOF Medic
-rmc-job-prefix-soro-sof-medic = 121/RECON MED
+rmc-job-name-spetsnaz-sl = Spetsnaz Squad Leader
+rmc-job-prefix-soro-spetsnaz-sl = B/SRU SL
 
-rmc-job-name-soro-sof-sl = SOF Squad Leader
-rmc-job-prefix-soro-sof-sl = 121/RECON SL
+rmc-job-name-spetsnaz-spec = Spetsnaz Specialist
+rmc-job-prefix-soro-spetsnaz-spec = B/SRU SPEC
 
-rmc-job-name-soro-sof-spec = SOF Specialist
-rmc-job-prefix-soro-sof-spec = 121/RECON SPEC
+rmc-job-name-spetsnaz-operator = Spetsnaz Operator
+rmc-job-prefix-soro-spetsnaz-operator = B/SRU OPR
 
-rmc-job-name-soro-sof-soldier = SOF Soldier
-rmc-job-prefix-soro-sof-soldier = 121/RECON SOL
+rmc-job-name-spetsnaz-synth = Spetsnaz Synthetic
+rmc-job-prefix-soro-spetsnaz-synth = B/SRU SYN
 
-# КОМУНЯКИ ЗАКІНЧИЛИСЬ, ОТ БИ Й В РЕАЛЬНОСТІ ТАК
-# Trijent survs
+# Mriya. Лайно (комуністи) закінчились, от б й в реальності так
+
+# Trijent Survivor Variants
+
+rmc-job-name-survivor-trijent-roughneck = Оператор Бурової Установки
 
 rmc-job-name-survivor-trijent-chaplain = Священик Дамби Тріджент
-
 rmc-job-name-survivor-trijent-goon = Охоронець Дамби Тріджент
-
 cm-job-name-survivor-trijent-doctor = Лікар Дамби Тріджент
-
 cm-job-name-survivor-trijent-researcher = Науковець Дамби Тріджент
-
 cm-job-name-survivor-trijent-trucker = Водій Важкого Транспорту Дамби Тріджент
-
 cm-job-name-survivor-trijent-engi-hydro = Інженер-Гідроелектрик
-
 cm-job-name-survivor-trijent-dam-tech = Технік з Обслуговування Дамби
 
 cm-job-name-survivor-trijent-corporate = Представник Корпорації на Трідженті
 CMSurvivorTrijentCorporate = Представник Корпорації на Трідженті
 
-# ЗНОВУ БІСОВІ КОМУНЯКИ, НЕ ЗАСТОСОВУЮТЬСЯ ТА НЕ ПЕРЕКЛАДАЮТЬСЯ
-# Trijent crashland insert survs
+# Mriya. Лайно (комуністи) нижче
 
-rmc-job-greeting-crashland = You are a member of an SPP recon force! Your primary objective is to survive. You believe a second dropship crashed somewhere to the south east, which was carrying additional weapons. Your orders were simple, recon the site, ascertain if there is a biological weapons program in the area, and if so to secure the colony and retrieve a sample. However your team failed to account for an active anti-air battery near the area. Both your craft and your sister ship crashed. Barely having a chance to catch your breath, you found yourself being assailed by vile xenonids! You and your team have barely held your ground, at the cost of four of your own, but more are coming and ammo is low. You believe a United Nations rescue force is en route.
+# Group D Spetnaz Reconnaissance Unit (Sorokyne Strata)
 
-  You are fully aware of the xenonid threat and are able to use this knowledge as you see fit.
+rmc-job-greeting-trijent-spetsnaz = You are a member of Group 'D' of the Spetsnaz Reconnaissance Unit (SRU)!
 
-  You are NOT aware of the marines or their intentions.
+  You were given orders to perform reconnaissance on the colony of Trijent Dam. You were instructed to ascertain the presence of a biological weapons program and to extract samples of it if so. However, your intelligence failed to account for an active anti-air battery in the region. Both of your squad's dropships were shot down and crash-landed within the colony.
+
+  Barely able to get your bearings, you were immediately attacked by a wave of xenonids. You were able to fend them off, at the cost of four of your own and most of your ammunition. It is only a matter of time until they return.
+
+  You must survive the xenonid outbreak.
+
+  You are aware of your crashed sister ship to the southeast, which was carrying additional supplies.
+
+  You are [bold][color=#ce1e1e][font size=14]not aware[/font][/color][/bold] of the marines nor their intentions.
+
+  You are [bold][color=#51A16C][font size=14]aware[/font][/color][/bold] of the xenonid threat.
 
   You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
 
-rmc-job-name-crashland-base = SPP Airborne Survivor
+rmc-job-description-trijent-spetsnaz = You are a member of Group 'D' of the Spetsnaz Reconnaissance Unit (SRU). Having crashlanded, you must survive the xenonid outbreak.
 
-rmc-job-description-crashland = You are a stranded SPP Airborne marine. Your Mi-220 assault gunship crashed and you are stranded on the planet. Do what it takes to survive!
+rmc-job-prefix-trijent-spetsnaz-sapper = D/SRU SAP
+rmc-job-prefix-trijent-spetsnaz-medic = D/SRU MED
+rmc-job-prefix-trijent-spetsnaz-sl = D/SRU SL
+rmc-job-prefix-trijent-spetsnaz-spec = D/SRU SPEC
+rmc-job-prefix-trijent-spetsnaz-operator = D/SRU OPR
+rmc-job-prefix-trijent-spetsnaz-synth = D/SRU SYN
 
-rmc-job-name-crashland-sapper = Airborne Sapper
-rmc-job-prefix-crashland-sapper = 173/RECON SAP
+rmc-job-name-trijent-spetsnaz-commander = Spetsnaz Commander
+rmc-job-prefix-trijent-spetsnaz-commander = D/SRU CDR
 
-rmc-job-name-crashland-medic = Airborne Medic
-rmc-job-prefix-crashland-medic = 173/RECON MED
+# Mriya. Лайно (комуністи) вище
 
-rmc-job-name-crashland-sl = Airborne Squad Leader
-rmc-job-prefix-crashland-sl = 173/RECON SL
-
-rmc-job-name-crashland-spec = Airborne Specialist
-rmc-job-prefix-crashland-spec = 173/RECON SPEC
-
-rmc-job-name-crashland-soldier = Airborne Soldier
-rmc-job-prefix-crashland-soldier = 173/RECON SOL
-
-# І ЗНОВУ ЗАКІНЧИЛИСЬ
 # Fiorina Science Annex Survs
 
 cm-job-name-survivor-fiorina-corporate-liaison = Представник Корпорації на Фіоріні
@@ -377,184 +387,177 @@ CMSurvivorFiorinaEngineer = Інженер Фіоріни
 cm-job-name-survivor-fiorina-researcher = Дослідник Фіоріни
 CMSurvivorFiorinaResearcher = Дослідник Фіоріни
 
-# у нас в мові немає аналога riot одним словом - мається на увазі підрозділ до заворушень. Поліцейський спецназ дуже розмите поняття, але підходить
+CMSurvivorFiorinaPrisonGuard = Корпоративний Охоронець Ве-Я
+
+# Riot in Progress (Fiorina Science Annex)
+
+rmc-job-greeting-riot-in-progress = You are a member of a CMB Riot Control team!
+
+  You were dispatched to the Fiorina Orbital Penitentiary in response to the distress signal. Working with limited intelligence, your dispatcher reasoned the likeliest scenario was a riot in progress and instructed you to ascertain the situation on-site. On arrival, you were met with the corpses of prisoners, guards, and staff alike, but they were not shot or beaten—they were all gashed and bloodied.
+
+  Your team moved to the security hub in an effort to establish communications and inform your dispatcher of the situation. On the way, you were suddenly attacked by a wave of xenonids, dragging off one of your own in their retreat, their screams trailing off into the halls. You don't think you were trained for this.
+
+  You must survive the xenonid outbreak.
+
+  You are [bold][color=#ce1e1e][font size=14]not aware[/font][/color][/bold] of the marines nor their intentions.
+
+  You are [bold][color=#51A16C][font size=14]aware[/font][/color][/bold] of the xenonid threat.
+
+  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
+
+rmc-job-description-survivor-riot = You are a member of a CMB Riot Control team. Unable to reach your dispatcher, you must survive the xenonid outbreak.
+
+rmc-job-name-survivor-riot-TL = CMB Riot Control Team Leader
+rmc-job-prefix-survivor-riot-TL = CMB RCTL
+
+cm-job-name-survivor-fiorina-cmb-synth = CMB Support Synthetic
+cm-job-prefix-survivor-fiorina-cmb-synth = CMB Syn
+
+cm-job-name-survivor-fiorina-cmb-riot-control-synth = CMB Riot Control Synthetic
+cm-job-prefix-survivor-fiorina-cmb-riot-control-synth = CMB RC Syn
+
+# Mriya. У нас в мові немає аналога riot одним словом - мається на увазі підрозділ до заворушень. Поліцейський спецназ дуже розмите поняття, але підходить
 cm-job-name-survivor-riot-officer = Офіцер Поліцейського Спецназу БКМ
 CMSurvivorFiorinaRiotOfficer = Офіцер Поліцейського Спецназу БКМ
 cm-job-prefix-survivor-riot-officer = ОПС БКМ
 
-CMSurvivorFiorinaPrisonGuard = Корпоративний Охоронець Ве-Я
-
-rmc-job-greeting-riot-in-progress-CMB-RCTL = Ви - Лідер Групи Придушення Заворушень БКМ!
-
-  Ви знаєте про загрозу з боку ксеноїдів.
-
-  Ваша головна ціль - пережити це все.
-
-  Ви - Лідер Групи Придушення Заворушень БКМ, ви керували групою Придушення Заворушень на колоніях БКМ. Ваш диспетчер отримав сигнал лиха з сумнозвісної орбітальної в'язниці "Фіоріна". Ти вирішив, що це черговий випадок придушення бунту, з яким перевантажена тюремна служба безпеки не впоралась, тим більше що все більше її персоналу перекидають на інші точки в галактиці. Це не перший раз, коли офіцерів БКМ залучають як підкріплення, але, на жаль, цього разу це виявилось зовсім не "незначним бунтом", на який ти розраховував. Озброєні лише травматичними боєприпасами, ви висадились на Зону Посадки і не зустріли жодного опору - і взагалі нікого. Разом із командою ви рушили до збройової, щоб знайти інтенданта, але дорогою натрапили лише на тіла ув'язнених і охоронців, розкидані по коридорах. Побоюючись озброєних в'язнів, ваша група саме переозброювалась у збройовій на бойові набої, коли з темряви раптово вискочила якась величезна істота й схопила Джеррі просто тоді, коли він відійшов помолитись. Вона потягла його з такою швидкістю, що наздогнати було неможливо, і його крики швидко стихли десь у глибині коридорів - бідолаха. Тепер вам доведеться вирішити: шукати більше слідів того, що тут сталося, вистежити цю істоту або зайняти оборону й сподіватися, що хтось відповість на сигнал лиха, перш ніж стане надто пізно...
-
-  Ви [bold][color=#51A16C][font size=16]НЕ ВОРОЖІ до КМПОН![/font][/color][/bold]
-
-rmc-job-greeting-riot-in-progress-CMB-RCO = Ви - Офіцер Придушення Заворушень БКМ!
-
-  Ви знаєте про загрозу з боку ксеноїдів.
-
-  Ваша головна ціль - пережити це все.
-
-  Ви - Офіцер Придушення Заворушень БКМ, боєць групи по Придушенню Заворушень на колоніях БКМ. Твій командир повідомив про сигнал лиха з сумнозвісної орбітальної в'язниці "Фіоріна" - скоріш за все, черговий бунт, що швидко вийшов з-під контролю. Тюрма була недоукомплектованим хаосом, тож тебе не здивувало, що вони викликали підмогу, знову змушуючи вас виконувати їхню роботу. На жаль, цього разу це виявилось зовсім не "незначним бунтом", на який ти розраховував. Озброєні лише гумовими набоями, ви висадились у зоні посадки й не зустріли жодного персоналу. Разом із командою ви рушили до збройової, щоб знайти інтенданта, але дорогою натрапили лише на тіла охоронців і ув'язнених, розкидані по коридорах. Побоюючись озброєних в'язнів, ви саме переозброювались на бойові набої в збройовій, коли з темряви раптово вискочила величезна істота й схопила Джеррі просто в момент, коли він відійшов помолитись. Вона потягла його так швидко, що наздогнати було неможливо, і його крики швидко стихли в коридорах - бідолаха. Тепер вам доведеться вирішити: шукати докази того, що тут сталося, вистежити цю істоту або зайняти оборонну позицію й сподіватися, що хтось відповість на сигнал лиха, перш ніж стане запізно...
-
-  Ви [bold][color=#51A16C][font size=16]НЕ ВОРОЖІ до КМПОН![/font][/color][/bold]
-
-# Kutjevo Refinery Survs
+# Kutjevo Refinery Survivor Variants
 
 rmc-job-name-survivor-kutjevo-chaplain = Священник Кутєво
-
 rmc-job-name-survivor-kutjevo-corporate = Представник Корпорації на Кутєво
-
 rmc-job-name-survivor-kutjevo-doctor = Лікар Кутєво
-
 rmc-job-name-survivor-kutjevo-engineer = Інженер Кутєво
-
 rmc-job-name-survivor-kutjevo-goon = Охоронець Кутєво
-
 rmc-job-name-survivor-kutjevo-researcher = Дослідник Кутєво
-
 rmc-job-name-survivor-kutjevo-trucker = Водій Важкого Транспорту Кутєво
 
-# Solaris Ridge Survs
+# Solaris Ridge Survivor Variants
 
 rmc-job-name-survivor-solaris-chaplain = Священник Солярісу
-
 rmc-job-name-survivor-solaris-corporate-liaison = Представник Корпорації на Солярісі
-
 rmc-job-name-survivor-solaris-doctor = Лікар Солярісу
-
 rmc-job-name-survivor-solaris-engineer = Інженер Солярісу
-
 rmc-job-name-survivor-solaris-scientist = Науковець Солярісу
-
 rmc-job-name-survivor-solaris-trucker = Водій Важкого Транспорту Солярісу
-
 rmc-job-name-survivor-unmc-recruiter = Рекрутер КМПОН
+cm-job-name-survivor-un-peacekeeper = ILRC Peacekeeper
+
+rmc-job-greeting-solaris-pmc = You are a member of the Weston-Yamada Private Military Company!
+
+  You were assigned to the protection of an Assistant Manager. When the outbreak began to overwhelm other teams, yours was instructed with the safe extraction of the Assistant Manager from the colony. Your dropship took off moments before it could be overrun, but before long, you heard a yelp from the cockpit as it began to spiral out of control. You lost consciousness in the crash.
+
+  You wake up disoriented, but otherwise unharmed. Most of your team is dead, missing, or too injured to carry on. There is not a doubt in your mind that the crashlanding will bring the horde upon you. There is no time to mourn; the clock is ticking.
+
+  You must survive and find a way to contact Weston-Yamada.
+
+  You are aware of your crashed sister ship to the north, which was carrying additional supplies.
+
+  You are [bold][color=#ce1e1e][font size=14]not aware[/font][/color][/bold] of the marines nor their intentions.
+
+  You are [bold][color=#51A16C][font size=14]aware[/font][/color][/bold] of the xenonid threat.
+
+  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
+
+rmc-job-greeting-solaris-pmc-supervisor = You are a Colony Supervisor of Weston-Yamada!
+
+  You were assigned to the supervision and management of the colony of Solaris Ridge. When the outbreak began to overwhelm other teams, the team assigned to your protection was instructed with your safe extraction from the colony. Your dropship took off moments before it could be overrun, but before long, you heard a yelp from the cockpit as it began to spiral out of control. You lost consciousness in the crash.
+
+  You wake up disoriented, but otherwise unharmed. Most of your team is dead, missing, or too injured to carry on. There is not a doubt in your mind that the crashlanding will bring the horde upon you. There is no time to mourn; the clock is ticking.
+
+  You must survive and find a way to contact Weston-Yamada.
+
+  You are aware of your crashed sister ship to the north, which was carrying additional supplies.
+
+  You are [bold][color=#ce1e1e][font size=14]not aware[/font][/color][/bold] of the marines nor their intentions.
+
+  You are [bold][color=#51A16C][font size=14]aware[/font][/color][/bold] of the xenonid threat.
+
+  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
+
+rmc-job-description-solaris-pmc = You are a member of the Weston-Yamada Private Military Company and survivor of a crashlanding. You must survive and find a way to contact Weston-Yamada.
 
 rmc-job-name-survivor-solaris-corporate-supervisor = Colony Supervisor
 rmc-job-prefix-survivor-solaris-corporate-supervisor = Supervisor
 
-rmc-job-greeting-solaris-pmc = You are a survivor of a crash landing!
-
-  You are NOT aware of the xenonid threat.
-
-  Your primary objective is to survive. You believe a second dropship crashed somewhere to the north, which was carrying additional supplies.
-
-  You are a PMC from Weston-Yamada. Your ship was enroute to Solaris Ridge to escort an Assistant Manager. On the way, your ship received a distress signal from the colony about an attack. Worried that it might be a CLF attack, your pilot set full speed for the colony. However, during atmospheric entry the engine failed and you fell unconscious from the G-Forces. You wake up wounded... and see that the ship has crashed onto the colony. Your squadmates lie dead beside you, but there's some missing. Perhaps they survived and moved elsewhere? You need to find out what happened to the colony, see if you can find any of your squadmates, and find a way to contact Weston-Yamada.
-
-  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
-
-rmc-job-greeting-solaris-pmc-medic = You are a survivor of a crash landing!
-
-  You are NOT aware of the xenonid threat.
-
-  Your primary objective is to survive. You believe a second dropship crashed somewhere to the north, which was carrying additional supplies.
-
-  You are a PMC medic from Weston-Yamada. Your ship was enroute to Solaris Ridge to escort an Assistant Manager. On the way, your ship received a distress signal from the colony about an attack. Worried that it might be a CLF attack, your pilot set full speed for the colony. However, during atmospheric entry the engine failed and you fell unconscious from the G-Forces. You wake up wounded... and see that the ship has crashed onto the colony. Your squadmates lie dead beside you, but there's some missing. Perhaps they survived and moved elsewhere? You need to find out what happened to the colony, see if you can find any of your squadmates, and find a way to contact Weston-Yamada.
-
-  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
-
-rmc-job-greeting-solaris-pmc-engineer = You are a survivor of a crash landing!
-
-  You are NOT aware of the xenonid threat.
-
-  Your primary objective is to survive. You believe a second dropship crashed somewhere to the north, which was carrying additional supplies.
-
-  You are a PMC engineer from Weston-Yamada. Your ship was enroute to Solaris Ridge to escort an Assistant Manager. On the way, your ship received a distress signal from the colony about an attack. Worried that it might be a CLF attack, your pilot set full speed for the colony. However, during atmospheric entry the engine failed and you fell unconscious from the G-Forces. You wake up wounded... and see that the ship has crashed onto the colony. Your squadmates lie dead beside you, but there's some missing. Perhaps they survived and moved elsewhere? You need to find out what happened to the colony, see if you can find any of your squadmates, and find a way to contact Weston-Yamada.
-
-  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
-
-rmc-job-greeting-solaris-pmc-leader = You are a survivor of a crash landing!
-
-  You are NOT aware of the xenonid threat.
-
-  Your primary objective is to survive. You believe a second dropship crashed somewhere to the north, which was carrying additional supplies.
-
-  You are a PMC team leader from Weston-Yamada. Your ship was enroute to Solaris Ridge to escort an Assistant Manager. On the way, your ship received a distress signal from the colony about an attack. Worried that it might be a CLF attack, your pilot set full speed for the colony. However, during atmospheric entry the engine failed and you fell unconscious from the G-Forces. You wake up wounded... and see that the ship has crashed onto the colony. Your squadmates lie dead beside you, but there's some missing. Perhaps they survived and moved elsewhere? You need to find out what happened to the colony, see if you can find any of your squadmates, and find a way to contact Weston-Yamada.
-
-  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
-
-rmc-job-greeting-solaris-pmc-commander = You are a survivor of a crash landing!
-
-  You are NOT aware of the xenonid threat.
-
-  Your primary objective is to survive. You believe a second dropship crashed somewhere to the north, which was carrying additional supplies.
-
-  You are a PMC field operations leader from Weston-Yamada. Your ship was enroute to Solaris Ridge to escort an Assistant Manager. On the way, your ship received a distress signal from the colony about an attack. Worried that it might be a CLF attack, your pilot set full speed for the colony. However, during atmospheric entry the engine failed and you fell unconscious from the G-Forces. You wake up wounded... and see that the ship has crashed onto the colony. Your squadmates lie dead beside you, but there's some missing. Perhaps they survived and moved elsewhere? You need to find out what happened to the colony, see if you can find any of your squadmates, and find a way to contact Weston-Yamada.
-
-  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
-
-rmc-job-greeting-solaris-pmc-supervisor = You are a survivor of a crash landing!
-
-  You are NOT aware of the xenonid threat.
-
-  Your primary objective is to survive. You believe a second dropship crashed somewhere to the north, which was carrying additional supplies.
-
-  You are an Assistant Manager from Weston-Yamada. You were being escorted onboard a PMC ship to Solaris Ridge. On the way, the ship received a distress signal from the colony about an attack. Worried that it might be a CLF attack, the pilot set full speed for the colony. However, during atmospheric entry the engine failed and you fell unconscious from the G-Forces. You wake up wounded... and see that the ship has crashed onto the colony. Your PMC escorts lie dead beside you, but there's some missing. Perhaps they survived and moved elsewhere? You must get up and find a way to contact Weston-Yamada.
-
-  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
-
-# Shivas survs
+# Shivas Survivor Variants
 
 rmc-job-name-survivor-shivas-liaison = Представник Корпорації на Шивасі
 rmc-job-name-survivor-shivas-doctor = Лікар Шивасу
 rmc-job-name-survivor-shivas-researcher = Дослідник Шивасу
 rmc-job-name-survivor-shivas-engineer = Інженер Шивасу
 
+# Panic Room (Shivas Snowball)
+
+rmc-job-greeting-shivas-assistant-manager = You are an Assistant Operations Manager of Weston-Yamada!
+
+  You were placed in charge of Weston-Yamada's involvement and operations on the colony. Most of your security detail broke off to attempt control efforts by their lonesome and signal distress, and you have not heard from any of them since. In the meantime, you, your bodyguard, and your staff have been taking shelter in the panic room in hopes of waiting out the infestation.
+
+  It has been weeks. Supplies are running out. None of you are sure how much longer you can last. The shutters occasionally tremble as freakish claws crawl under them in an attempt to pry them open, but to no avail. You have no idea how long it will be until they succeed.
+
+  You must survive and find a way to contact Weston-Yamada.
+
+  You are [bold][color=#ce1e1e][font size=14]not aware[/font][/color][/bold] of the marines nor their intentions.
+
+  You are [bold][color=#51A16C][font size=14]aware[/font][/color][/bold] of the xenonid threat.
+
+  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
+
+rmc-job-greeting-shivas-commando = You are a Weston-Yamada Commando!
+
+  You were assigned to the protection of the Assistant Operations Manager and their cohort during the outbreak. Your team broke off to attempt control efforts by their lonesome and signal distress, and you have not heard from any of them since. In the meantime, you and your charge have been taking shelter in the panic room in hopes of waiting out the infestation.
+
+  It has been weeks. Supplies are running out. None of you are sure how much longer you can last. The shutters occasionally tremble as freakish claws crawl under them in an attempt to pry them open, but to no avail. You have no idea how long it will be until they succeed.
+
+  You must survive and find a way to contact Weston-Yamada.
+
+  You are [bold][color=#ce1e1e][font size=14]not aware[/font][/color][/bold] of the marines nor their intentions.
+
+  You are [bold][color=#51A16C][font size=14]aware[/font][/color][/bold] of the xenonid threat.
+
+  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
+
+rmc-job-greeting-shivas-panic-room-colonist = You are a Weston-Yamada employee of Shiva's Snowball!
+
+  You are an employee of Weston-Yamada working on the colony. Your supervisor ushered you and your peers into the panic room as the outbreak began, lowering the shutters once everyone was inside. You have been taking shelter in the panic room in hopes of waiting out the infestation.
+
+  It has been weeks. Supplies are running out. None of you are sure how much longer you can last. The shutters occasionally tremble as freakish claws crawl under them in an attempt to pry them open, but to no avail. You have no idea how long it will be until they succeed.
+
+  You must survive and find a way to contact Weston-Yamada.
+
+  You are [bold][color=#ce1e1e][font size=14]not aware[/font][/color][/bold] of the marines nor their intentions.
+
+  You are [bold][color=#51A16C][font size=14]aware[/font][/color][/bold] of the xenonid threat.
+
+  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
+
+rmc-job-description-survivor-shivas-panic-room = You are the last remaining members of the Weston-Yamada Corporation on the colony. You must survive and find a way to contact Weston-Yamada.
+
 rmc-job-name-survivor-shivas-weya-commando = Weston-Yamada Commando
 rmc-job-name-survivor-shivas-assman = Assistant Operations Manager
+rmc-job-name-survivor-corpse-colonial-division-manager = Colonial Division Manager
 
-rmc-job-greeting-shivas-assistant-manager = You are the last alive Senior Administrator on the Colony!
+# Tyrargo Rift Survivor Variants
 
-  You are aware of the xenonid threat.
+rmc-job-greeting-tyrargo = You are a member of the United Nations Marine Corps (UNMC).
 
-  Your primary objective is to survive the outbreak.
+  What began as a training exercise on this planet turned into a nightmare, the unexpected arrival of a massive xenonid hive has turned this world into a warzone. You and your battalion have been tasked to defend the city of Tyrargo Rift to give time for the tens of thousands of civilians to be evacuated to a safe zone. It's been two weeks since the siege of the city began. The last few thousand civilians are held up at the museum evacuation site. You and your squad have been holding this trench line by yourselves for the last week, but your ammo is almost gone and the bugs are making the largest push soon. It's time to prepare for the final fight.
 
-  You are the Assistant Operations Manager stationed on 'Ifrit' by Weston-Yamada. This whole outbreak has been a giant mess, you and all other Company personnel ran to the Operations Panic Room, until you heard shooting outside and closed the shutters. You are running low on food, water and ammunition for the weapons you one-day said were 'useless' and a waste of Company dollars. You remember that Administrator Stahl sent out a distress beacon to any ship in range, hoping to get picked up by the Company, he ran to the Spaceport. You have not seen him since. In their attempts at trying to breach in, the so called 'xenonids' have tried attacking the shutters, but to no avail. They will soon try again. You must survive and find a way to contact Weston-Yamada.
+  You must survive the xenonid outbreak.
 
-  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
+  You are [bold][color=#ce1e1e][font size=14]not aware[/font][/color][/bold] of the marines nor their intentions.
 
-rmc-job-greeting-shivas-commando = You are the last living security element on the Colony!
-
-  You are aware of the xenonid threat.
-
-  Your primary objective is to survive the outbreak.
-
-  You are a mercenary stationed on 'Ifrit' by Weston-Yamada. This whole outbreak has been a giant mess, you and all other Company personnel ran to the Operations Panic Room, until you heard shooting outside and closed the shutters. You are running low on food, water and ammunition for the weapons. While you were assigned to protecting the people taking shelter in the Panic Room, the rest of your team was spread out throughout the colony. You have not seen any of them since. In their attempts at trying to breach in, the so called 'xenonids' have tried attacking the shutters, but to no avail. They will soon try again. You must survive and find a way to contact Weston-Yamada.
+  You are [bold][color=#51A16C][font size=14]aware[/font][/color][/bold] of the xenonid threat.
 
   You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
 
-rmc-job-greeting-shivas-panic-room-researcher = You are a Weston-Yamada Scientist on the Colony!
+rmc-job-name-tyrargo = UNMC Tyrargo Survivor
+rmc-job-description-tyrargo = You are a member of the United Nations Marine Corps (UNMC). Hold the line and prepare for the final fight against the xenonids.
 
-  You are aware of the xenonid threat.
+rmc-job-name-tyrargo-cmt = Combat Medical Technician
+rmc-job-prefix-tyrargo-cmt = CMT
 
-  Your primary objective is to survive the outbreak.
+rmc-job-name-tyrargo-cet = Combat Engineering Technician
+rmc-job-prefix-tyrargo-cet = CET
 
-  You are a Scientist working on 'Ifrit' for Weston-Yamada. This whole outbreak has been a giant mess, you and all other Company personnel ran to the Operations Panic Room, until you heard shooting outside and closed the shutters. You are running low on food, water and ammunition for the weapons. You remember that the Xenonid species, codenamed that by Research Director Clarke, have a variety of different species, what you can assume is a 'leader' of some sort and that their acid is deadly should it come in contact with you or the shutters. You ran far from the labs and have not seen your coworkers since. In their attempts at trying to breach in, these so called 'xenonids' have tried attacking the shutters, but to no avail. They will soon try again. You must survive and find a way to contact Weston-Yamada.
-
-  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
-
-rmc-job-greeting-shivas-panic-room-doctor = You are a Medical Doctor on the Colony!
-
-  You are aware of the xenonid threat.
-
-  Your primary objective is to survive the outbreak.
-
-  You are a Doctor working on 'Ifrit' for Weston-Yamada. This whole outbreak has been a giant mess, you and all other Company personnel ran to the Operations Panic Room, until you heard shooting outside and closed the shutters. You are running low on food, water and ammunition for the weapons. You remember that the xenonids have a sort of implanter which latches on to your face and then... something bursts out of your chest, through the rib cage. You had plenty of those cases at the Medical Bay. In their attempts at trying to breach in, the so called 'xenonids' have tried attacking the shutters, but to no avail. They will soon try again. You must survive and find a way to contact Weston-Yamada.
-
-  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
-
-rmc-job-greeting-shivas-panic-room-engineer = You are an Engineer on the Colony!
-
-  You are aware of the xenonid threat.
-
-  Your primary objective is to survive the outbreak.
-
-  You are an Engineer working on 'Ifrit' for Weston-Yamada. This whole outbreak has been a giant mess, you and all other Company personnel ran to the Operations Panic Room, until you heard shooting outside and closed the shutters. You are running low on food, water and ammunition for the weapons. You remember that the xenonids seem to be able to see in the dark, as you saw one grab a co-worker trying to fix the generators after the power went out. In their attempts at trying to breach in, the so called 'xenonids' have tried attacking the shutters, but to no avail. They will soon try again. You must survive and find a way to contact Weston-Yamada.
-
-  You are [bold][color=#51A16C][font size=16]NON-HOSTILE to the UNMC![/font][/color][/bold]
+rmc-job-name-tyrargo-heavy-gunner = Heavy Gunner
+rmc-job-prefix-tyrargo-heavy-gunner = HVG

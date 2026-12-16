@@ -1,7 +1,7 @@
 - type: entity
   parent: ClothingHeadHatWelding
   id: RMCHelmetWelding
-  name: зварювальний шолом # TODO RMC14 impairs vision when on
+  name: зварювальний шолом
   description: Маска на обличчя, призначена для повного захисту користувача від космічного фотокератиту.
   suffix: RMC
   components:
@@ -16,6 +16,7 @@
   - type: ComponentToggler
     components:
     - type: EyeProtection
+    - type: WeldingVision
   - type: RMCItemToggleClothingVisuals
   - type: GenericVisualizer
     visuals:

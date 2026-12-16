@@ -2,7 +2,7 @@
   parent: [ CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals ]
   id: RMCWeaponRifleL24
   name: Л24 гвинтівка
-  description: Рідкісний екземпляр, який зазвичай можна побачити в Королівської Морпіхоти ІТС. В порівнянні з М54С МК2 має легшу конструкцію та покращену точність, хоча й по надійності він програє.
+  description: Рідкісний екземпляр, який зазвичай можна побачити в Королівської Морпіхоти ІТС. В порівнянні з М54С МК2 має легшу конструкцію та покращену точність, хоча й по надійності він програє. Цей пофарбований у фіолетово-синій камуфляж.
   suffix: Filled
   components:
   - type: Sprite
@@ -26,7 +26,7 @@
     - Burst
     - FullAuto
     soundGunshot:
-      collection: RMCSSG45Shoot
+      path: /Audio/_RMC14/Weapons/Guns/Gunshots/gun_m20a.ogg
   - type: RMCSelectiveFire
     baseFireModes:
     - SemiAuto
@@ -36,7 +36,7 @@
     recoilUnwielded: 4
     scatterWielded: 2
     scatterUnwielded: 20
-    baseFireRate: 2.75
+    baseFireRate: 3.64
     burstScatterMult: 1
     modifiers:
       Burst:
@@ -52,7 +52,7 @@
         unwieldedScatterMultiplier: 2
         shotsToMaxScatter: 4
   - type: RMCWeaponAccuracy
-    accuracyMultiplier: 1.5
+    accuracyMultiplier: 1.3
     accuracyMultiplierUnwielded: 0.75
   - type: MagazineAmmoProvider
     autoEject: false
@@ -119,9 +119,10 @@
           - RMCAttachmentMiniFlamethrower
           - RMCAttachmentU7UnderbarrelShotgun
           - RMCAttachmentU1GrenadeLauncher
+          - RMCAttachmentMiniFlamethrowerAdvanced
         random:
         - RMCAttachmentU7UnderbarrelShotgun
-        - RMCAttachmentMiniFlamethrower
+        - RMCAttachmentMiniFlamethrowerAdvanced
         - RMCAttachmentU1GrenadeLauncher
   - type: AttachableHolderVisuals
     offsets:

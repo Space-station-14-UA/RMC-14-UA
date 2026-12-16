@@ -85,13 +85,15 @@ rmc-job-name-pmc-corporate-goon-engi = Корпоративний Технік-�
 rmc-job-name-pmc-corporate-goon-medic = Корпоративний Медик-Безпековець Ве-Я
 rmc-job-name-pmc-corporate-goon-leader = Корпоративний Лідер-Безпековець Ве-Я
 rmc-job-name-pmc-corporate-goon-secguard = Корпоративний Охоронець-Безпековець Ве-Я
+rmc-job-name-pmc-corporate-goon-synth = Корпоративний Синтетик-Безпековець Ве-Я
 
-rmc-job-name-pmc-pve-team-leader = Лідер Команди
-rmc-job-prefix-pmc-pve-team-leader = ЛК
-rmc-job-description-pmc-pve-team-leader = Зменшіть навантаження на Лідера Сил. Впевніться, що ваша команда виконує накази.
+rmc-job-name-pmc-pve-team-leader = Team Leader
+rmc-job-prefix-pmc-pve-team-leader = TL
+rmc-job-description-pmc-pve-team-leader = Lighten the burden on the Force Leader. Ensure your team effectively carries out orders.
 
 rmc-job-name-pmc-pve-force-leader = Лідер Сил
 rmc-job-prefix-pmc-pve-force-leader = ЛС
+rmc-job-description-pmc-pve-force-leader = Command the Force groundside. Represent the will and needs of Force Command.
 
 rmc-job-name-pmc-pve-force-command = Командир Сил
 rmc-job-prefix-pmc-pve-force-command = КС
@@ -104,6 +106,17 @@ rmc-ghost-name-pmc-whiteout-gunner = Бойова Кулеметна Одини�
 rmc-job-name-pmc-whiteout-gunner = Бойова Кулеметна Одиниця "Коректор"
 
 rmc-job-prefix-pmc-whiteout = КТ
+
+rmc-job-prefix-pmc-commando = CDO
+
+rmc-ghost-name-weya-commando-leader = We-Ya Commando Leader (Friendly)
+rmc-job-name-weya-commando-leader = Corporate Commando Leader
+
+rmc-ghost-name-weya-commando = We-Ya Commando (Friendly)
+rmc-job-name-weya-commando = Corporate Commando
+
+rmc-ghost-name-weya-commando-gunner = We-Ya Commando Gunner (Friendly)
+rmc-job-name-weya-commando-gunner = Corporate Commando Gunner
 
 # Executives
 

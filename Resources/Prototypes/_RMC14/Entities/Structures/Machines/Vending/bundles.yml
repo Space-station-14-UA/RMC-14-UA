@@ -1,8 +1,8 @@
 - type: entity
   id: CMVendorBundleRiflemanApparel
+  categories: [ HideSpawnMenu ]
   name: стандартне морпіхотне обмундирування стрільця
   description: Містить морпіхотну уніформу, шолом M10, гарнітуру, бойові рукавиці та бойові чоботи.
-  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/headsets.rsi
@@ -18,6 +18,7 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: CMVendorBundleFireteamLeaderApparel
+  categories: [ HideSpawnMenu ]
   name: стандартне морпіхотне обмундирування ЛВГ
   description: Містить морпіхотну уніформу, шолом M12, гарнітуру та бойові чоботи.
   components:
@@ -31,6 +32,7 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: CMVendorBundleSquadMedicalApparel
+  categories: [ HideSpawnMenu ]
   name: стандартне морпіхотне обмундирування медика
   description: Містить морпіхотну уніформу медика, гарнітуру та бойові чоботи.
   components:
@@ -43,6 +45,7 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: CMVendorBundleSquadMedicalEssentials
+  categories: [ HideSpawnMenu ]
   name: стандартний медичний набір
   description: "Містить стазисний мішок, дефібрилятор, каталку, медичні інструменти та два пакети з кров'ю."
   components:
@@ -68,6 +71,7 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: CMVendorBundleCombatTechnicianApparel
+  categories: [ HideSpawnMenu ]
   name: стандартне морпіхотне обмундирування техніка
   description: Містить морпіхотну уніформу техніка, гарнітуру та бойові чоботи.
   components:
@@ -80,11 +84,12 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: CMVendorBundleCombatTechnicianEssentials
+  categories: [ HideSpawnMenu ]
   name: стандартний інженерний набір
   description: Містить 50 металевих листів, 40 пласталевих листів, 25 мішків з піском, акумулятор великої ємності, саперну лопату, замінник ламп та цвяхомет.
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Bombs/c4.rsi
+    sprite: _RMC14/Objects/Weapons/Explosives/plastic_explosives.rsi
     state: icon
   - type: CMVendorBundle
     bundle:
@@ -101,6 +106,7 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: CMVendorBundleSquadLeaderApparel
+  categories: [ HideSpawnMenu ]
   name: стандартне морпіхотне обмундирування ЛЗ
   description: Містить морпіхотну уніформу, шолом M11, гарнітуру, бойові рукавиці та бойові чоботи.
   components:
@@ -115,6 +121,7 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: CMVendorBundleWeaponsSpecialistApparel
+  categories: [ HideSpawnMenu ]
   name: стандартне морпіхотне обмундирування
   description: Містить морпіхотну уніформу, гарнітуру, бойові рукавиці та бойові чоботи.
   components:
@@ -129,6 +136,7 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: RMCVendorBundleMilitaryPoliceApparel
+  categories: [ HideSpawnMenu ]
   name: стандартний Поліцейський Набір
   description: Містить службові окуляри, з влаштованим ПД, cпоряджений пояс охоронця та шолом M10.
   components:
@@ -144,6 +152,7 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: CMVendorBundleCrewMedicalEssentialsNurse
+  categories: [ HideSpawnMenu ]
   name: стандартний медичний набір
   description: Містить дефібрилятор, аптечку, медичні інструменти та ліхтарик.
   components:
@@ -165,6 +174,7 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: RMCVendorBundleCrewMedicalEssentialsDoctor
+  categories: [ HideSpawnMenu ]
   name: essential medical set
   description: Contains a defibrillator, a first-aid kit, medical tools and a flashlight.
   components:
@@ -185,6 +195,7 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: RMCCommandingOfficerEssentialsBundle
+  categories: [ HideSpawnMenu ]
   name: Стандартний Набір Командуючого Офіцера
   description: Містить лазерний цілевказівник, свисток і знешкоджувач.
   components:
@@ -202,8 +213,9 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: RMCVendorBundleCrewCombatCorrespondent
+  categories: [ HideSpawnMenu ]
   name: Essential Reporter's Set
-  description: Contains a flashlight, binoculars, a clipboard, and a pen. #TODO a tape recorder, a notepad, and a pen
+  description: Contains a flashlight, binoculars, a clipboard, and a pen.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Tools/Light/flashlight.rsi
@@ -213,14 +225,36 @@
     - RMCFlashlight
     - CMPen
     - RMCBinoculars
-    - CMClipboard # notepad
+    - CMClipboard #TODO RMC14 Notepad
     - RMCUniversalRecorder
+
+- type: entity
+  parent: CMVendorBundleRiflemanApparel
+  id: CMVendorBundleStaffOfficerEssentialLeaderSet
+  name: essential leader set
+  description: Contains a plastic explosive, a whistle, a box of zipties, a portable fire extinguisher, a laser designator, a signal flare pack, a megaphone, and fultons.
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/Weapons/Explosives/plastic_explosives.rsi
+    state: icon
+  - type: CMVendorBundle
+    bundle:
+    - RMCExplosivePlastic
+    - RMCWhistle    #TODO RMC14: Trench Whistle
+    - RMCBoxZiptie
+    - CMFireExtinguisherPortable
+# TODO RMC14:    - Map
+    - RMCLaserDesignator
+    - RMCPackFlareCAS
+    - RMCMegaphone
+    - RMCFulton20
 
 # PVE
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: RMCVendorBundleRCMPVEAssaultEngi
   name: Essential Engineering Set
+  categories: [ HideSpawnMenu ]
   description: Contains an engineer kit, tool pouch, and webbing with a variety of items to engineer and/or assault with.
   components:
   - type: Sprite
@@ -236,6 +270,7 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: RMCVendorBundleRCMPVEMedic
+  categories: [ HideSpawnMenu ]
   name: Essential Medical Set
   description: Contains a surgical case, stethoscope, penlight, and assortment of medical tools to put people back together. Make use of that Navy training.
   components:

@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Server._Mriya.Rules.Contact;
 using Content.Shared._Mriya.RoundEnd;
 using Content.Shared._RMC14.Marines;
+using Content.Shared._Mriya.Medical.CPR;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Leap;
 using Content.Shared.Damage;
@@ -39,9 +40,9 @@ public sealed class RoundEndAwardsSystem : EntitySystem
     private static readonly TimeSpan DistanceSampleInterval = TimeSpan.FromSeconds(1);
     private const float MaxDistancePerSample = 30f;
 
-    [Dependency] private readonly ContactEconomySystem _economy = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private ContactEconomySystem _economy = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly Dictionary<NetUserId, RoundStats> _stats = new();
     private readonly Dictionary<EntityUid, float> _damageReceivedByCharacter = new();
@@ -103,6 +104,14 @@ public sealed class RoundEndAwardsSystem : EntitySystem
         var total = (float) delta.GetTotal();
         if (total == 0f)
             return;
+
+        if (total < 0f &&
+            args.Origin is { } healer &&
+            healer != uid &&
+            !HasComp<CPRHealInProgressComponent>(uid))
+        {
+            RaiseLocalEvent(new Content.Shared._Mriya.RoundEnd.PlayerHealedOtherEvent(healer, uid, -total));
+        }
 
         var hasVictimUser = TryComp(uid, out ActorComponent? victimActor);
         var hasAttacker = TryGetUser(args.Origin, out var attacker, out var attackerFaction);

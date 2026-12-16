@@ -35,11 +35,11 @@
           Off: { state: tower_off }
           On: { state: tower_on }
   - type: ContactTerminal
-  - type: MarineMapTracked
   - type: TacticalMapTracked
+    factions: [UNMC, RMCXeno]
   - type: TacticalMapIcon
     icon:
-      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      sprite: /Textures/_RMC14/Interface/map_blips/Other/aegis.rsi
       state: aegisob
   - type: AmbientSound
     enabled: false

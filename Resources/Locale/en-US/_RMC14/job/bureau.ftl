@@ -17,6 +17,29 @@ rmc-job-prefix-bureau-deputy = ПОМ БКМ
 
 rmc-job-name-bureau-riot-control-team-leader = CMB Riot Control Team Leader
 rmc-job-prefix-bureau-riot-control-team-leader = CMB RCTL
+rmc-ghost-name-bureau-riot-control-team-leader = CMB Riot Control Team Leader (Friendly)
+
+rmc-ghost-name-bureau-riot-control-officer = CMB Riot Control Officer (Friendly)
+rmc-job-name-bureau-riot-control-officer = CMB Riot Control Officer
+rmc-job-prefix-bureau-riot-control-officer = CMB RCO
+
+rmc-ghost-name-bureau-riot-control-medic = CMB Riot Control Medic (Friendly)
+rmc-job-name-bureau-riot-control-medic = CMB Riot Control Medic
+rmc-job-prefix-bureau-riot-control-medic = CMB MED
+
+rmc-ghost-name-bureau-riot-control-engineer = CMB Riot Control Breaching Technician (Friendly)
+rmc-job-name-bureau-riot-control-engineer = CMB Riot Control Breaching Technician
+rmc-job-prefix-bureau-riot-control-engineer = CMB BT
+
+rmc-ghost-name-bureau-riot-control-specialist = CMB Riot Control SWAT Specialist (Friendly)
+rmc-job-name-bureau-riot-control-specialist = CMB Riot Control SWAT Specialist
+rmc-job-prefix-bureau-riot-control-specialist = CMB SPEC
+
+rmc-job-name-bureau-riot-control-medical-technician = CMB Medical Technician
+rmc-job-prefix-bureau-riot-control-medical-technician = CMB MT
+
+rmc-job-name-bureau-riot-control-breaching-technician = CMB Breaching Technician
+rmc-job-prefix-bureau-riot-control-breaching-technician = CMB BT
 
 rmc-ghost-name-bureau-observer = Спостерігач за Правами Розумних Істот в Міжзоряному Просторі (Дружні)
 rmc-job-name-bureau-observer = Спостерігач за Правами Розумних Істот в Міжзоряному Просторі
@@ -27,3 +50,7 @@ rmc-job-name-icb = Представник Бюро Міжзоряної Торг
 rmc-job-prefix-icb = БМТ
 
 # БКМ(CMB) - Бюро Колоніальних Маршалів
+
+rmc-ghost-name-bureau-marksman = Марксмен БКМ (Дружні)
+rmc-job-name-bureau-marksman = Марксмен БКМ
+rmc-job-prefix-bureau-marksman = БКМ МАРК.

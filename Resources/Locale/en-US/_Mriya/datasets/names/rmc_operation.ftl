@@ -1,0 +1,14 @@
+﻿names-mriya-operation-dataset-1 = Обхід
+names-mriya-operation-dataset-2 = Тренування
+names-mriya-operation-dataset-3 = Перевірка
+names-mriya-operation-dataset-4 = Розслідування
+names-mriya-operation-dataset-5 = Маневр
+names-mriya-operation-dataset-6 = Місія
+names-mriya-operation-dataset-7 = Патруль
+names-mriya-operation-dataset-8 = Миротворча Місія
+names-mriya-operation-dataset-9 = Програма
+names-mriya-operation-dataset-10 = Проєкт
+names-mriya-operation-dataset-11 = Розвідка
+names-mriya-operation-dataset-12 = Вилазка
+names-mriya-operation-dataset-13 = Швидке Реагування
+names-mriya-operation-dataset-14 = Оперативне Втручання

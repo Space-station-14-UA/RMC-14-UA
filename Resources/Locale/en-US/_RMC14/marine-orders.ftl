@@ -49,3 +49,18 @@ focus-order-callout-16 = Не стріляйте в побратимів!!
 focus-order-callout-17 = Очі відкрили та вогонь!!
 focus-order-callout-18 = РЯЯЯЯЯЯЯХ!!
 focus-order-callout-19 = ВОГОНЬ!!
+
+move-order-callout-1-swat = Заходимо, руш!!
+move-order-callout-2-swat = Пробиваємося та зачищаємо!!
+move-order-callout-3-swat = РУШ-РУШ-РУШ!!
+move-order-callout-4-swat = ПІШЛИ-ПІШЛИ-ПІШЛИ!!
+
+hold-order-callout-1-swat = Дивіться за напрямками!!
+hold-order-callout-2-swat = Забезпечте периметр!!
+hold-order-callout-3-swat = Контролюйте кути!!
+hold-order-callout-4-swat = Забезпечте позиції!!
+
+focus-order-callout-1-swat = ЗО небезпечна, вогонь на ураження!!
+focus-order-callout-2-swat = Зброю в бій!!
+focus-order-callout-3-swat = ВОГОНЬ!!
+focus-order-callout-4-swat = Знищити ворога!!
