@@ -116,7 +116,7 @@
   name: mriya-chat-emote-name-wurble
   category: Vocal
   available: false
-  icon: _RMC14/Actions/species_emotes.rsi/purr.png # Це фактично мурчання
+  icon: { sprite: _RMC14/Actions/species_emotes.rsi, state: purr } # Це фактично мурчання
   whitelist:
     components:
     - Vocal
