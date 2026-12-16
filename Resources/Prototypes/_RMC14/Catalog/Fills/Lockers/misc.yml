@@ -82,7 +82,9 @@
   - type: StorageFill
     contents:
       - id: RMCKitHonorGuard
-      - id: RMCKitHonorGuard
+        amount: 2
+      - id: RMCKitRifleCeremonial
+        amount: 4
   - type: AccessReader
     access: [["RMCAccessSeniorCommand"]] # Mriya. CMAccessCO в перент прототипа
 

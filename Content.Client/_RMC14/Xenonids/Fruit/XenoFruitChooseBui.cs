@@ -14,10 +14,10 @@ namespace Content.Client._RMC14.Xenonids.Fruit;
 
 
 [UsedImplicitly]
-public sealed class XenoFruitChooseBui : BoundUserInterface
+public sealed partial class XenoFruitChooseBui : BoundUserInterface
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!; // Mriya
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IConfigurationManager _config = default!; // Mriya
 
     private bool _onOldSpriteChange = true; // Mriya
 

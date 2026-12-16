@@ -11,14 +11,14 @@ namespace Content.Shared.SSDIndicator;
 /// <summary>
 ///     Handle changing player SSD indicator status
 /// </summary>
-public sealed class SSDIndicatorSystem : EntitySystem
+public sealed partial class SSDIndicatorSystem : EntitySystem
 {
     public static readonly EntProtoId StatusEffectSSDSleeping = "StatusEffectSSDSleeping";
 
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedStatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!; // Mriya
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedStatusEffectsSystem _statusEffects = default!;
+    [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!; // Mriya
 
     private bool _icSsdSleep;
     private float _icSsdSleepTime;

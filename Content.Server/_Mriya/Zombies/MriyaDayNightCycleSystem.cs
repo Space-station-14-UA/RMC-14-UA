@@ -6,9 +6,9 @@ namespace Content.Server._Mriya.Zombies;
 
 public sealed class MriyaDayNightCycleSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly RMCAmbientLightSystem _ambient = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private RMCAmbientLightSystem _ambient = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

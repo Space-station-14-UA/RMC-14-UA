@@ -7,7 +7,7 @@ namespace Content.Shared._Mriya.Marine.Squads;
 
 public sealed class MRSherpaRiflemanSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

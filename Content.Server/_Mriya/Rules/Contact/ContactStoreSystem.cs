@@ -28,17 +28,17 @@ namespace Content.Server._Mriya.Rules.Contact;
 /// </summary>
 public sealed class ContactStoreSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly ContactEconomySystem _economy = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly ContactPerkCombatSystem _perkCombat = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private ContactEconomySystem _economy = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private ContactPerkCombatSystem _perkCombat = default!;
 
     private static readonly string[] StoragePriority = { "belt", "pocket1", "pocket2", "suitstorage", "back" };
 

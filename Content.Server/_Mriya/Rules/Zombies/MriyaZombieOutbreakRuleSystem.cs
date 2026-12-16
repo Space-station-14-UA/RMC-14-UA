@@ -30,14 +30,14 @@ namespace Content.Server._Mriya.Rules.Zombies;
 
 public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOutbreakRuleComponent>
 {
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
-    [Dependency] private readonly StationJobsSystem _stationJobs = default!;
-    [Dependency] private readonly MriyaDayNightCycleSystem _dayNight = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly RMCPvsSystem _rmcPvs = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private RoundEndSystem _roundEnd = default!;
+    [Dependency] private StationJobsSystem _stationJobs = default!;
+    [Dependency] private MriyaDayNightCycleSystem _dayNight = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private RMCPvsSystem _rmcPvs = default!;
 
     private static readonly TimeSpan HudUpdateInterval = TimeSpan.FromSeconds(1);
 

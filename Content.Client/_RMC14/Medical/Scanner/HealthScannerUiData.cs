@@ -24,11 +24,11 @@ using Robust.Shared.Utility;
 
 namespace Content.Client._RMC14.Medical.Scanner;
 
-public sealed class HealthScannerUiData
+public sealed partial class HealthScannerUiData
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _protoManager = default!;
 
     private HealthScannerWindow? _holocardWindow;
     private NetEntity _lastTarget;
@@ -80,7 +80,7 @@ public sealed class HealthScannerUiData
         AddGroup(uiState.Damage, uiState.Wounds, uiState.WoundTypes, window.ToxinLabel, Color.FromHex("#25CA4C"), ToxinGroup, Loc.GetString("rmc-health-analyzer-toxin"));
         AddGroup(uiState.Damage, uiState.Wounds, uiState.WoundTypes, window.OxygenLabel, Color.FromHex("#2E93DE"), AirlossGroup, Loc.GetString("rmc-health-analyzer-oxygen"));
 
-        if (uiState.Damage.DamageDict.GetValueOrDefault(GeneticGroup) > 0)
+        if (_protoManager.TryIndex<DamageGroupPrototype>(GeneticGroup, out var geneticProto) && uiState.Damage.TryGetDamageInGroup(geneticProto, out var genetic) && genetic > 0)
         {
             window.CloneBox.Visible = true;
             AddGroup(uiState.Damage, uiState.Wounds, uiState.WoundTypes, window.CloneLabel, Color.FromHex("#02c9c0"), GeneticGroup, Loc.GetString("rmc-health-analyzer-clone"));
@@ -156,7 +156,7 @@ public sealed class HealthScannerUiData
                 panel.BackgroundColor = Color.Transparent;
         }
 
-        window.ChemicalsContainer.DisposeAllChildren();
+        window.ChemicalsContainer.RemoveAllChildren();
 
         var anyChemicals = false;
         var anyUnknown = false;
@@ -237,7 +237,7 @@ public sealed class HealthScannerUiData
         pulseMsg.AddText(uiState.Pulse);
         window.PulseLabel.SetMessage(pulseMsg);
 
-        window.AdviceContainer.DisposeAllChildren();
+        window.AdviceContainer.RemoveAllChildren();
         // Medication Advice
         if (!isPermaDead)
         {

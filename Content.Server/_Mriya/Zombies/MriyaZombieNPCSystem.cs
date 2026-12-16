@@ -47,26 +47,26 @@ namespace Content.Server._Mriya.Zombies;
 
 public sealed class MriyaZombieNPCSystem : EntitySystem
 {
-    [Dependency] private readonly BodySystem _body = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
-    [Dependency] private readonly ClimbSystem _climb = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly AutoEmoteSystem _autoEmote = default!;
-    [Dependency] private readonly EmoteOnDamageSystem _emoteOnDamage = default!;
-    [Dependency] private readonly MriyaZombieSpawnerSystem _spawner = default!;
-    [Dependency] private readonly MriyaZombieEconomySystem _economy = default!;
-    [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combat = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly DoorSystem _doors = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] private BodySystem _body = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private ClimbSystem _climb = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private AutoEmoteSystem _autoEmote = default!;
+    [Dependency] private EmoteOnDamageSystem _emoteOnDamage = default!;
+    [Dependency] private MriyaZombieSpawnerSystem _spawner = default!;
+    [Dependency] private MriyaZombieEconomySystem _economy = default!;
+    [Dependency] private SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] private SharedCombatModeSystem _combat = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private DoorSystem _doors = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
 
     private static readonly ProtoId<SoundCollectionPrototype> ZombieSounds = "ZombieScreams";
 

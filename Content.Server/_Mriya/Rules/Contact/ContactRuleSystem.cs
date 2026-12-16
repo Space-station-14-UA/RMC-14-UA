@@ -43,28 +43,27 @@ namespace Content.Server._Mriya.Rules.Contact;
 /// </summary>
 public sealed partial class ContactRuleSystem : GameRuleSystem<ContactRuleComponent>
 {
-    [Dependency] private readonly XenoHiveSystem _hive = default!;
-    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly MarineAnnounceSystem _marineAnnounce = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private readonly RMCPlanetSystem _rmcPlanet = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly ContactEconomySystem _economy = default!;
-    [Dependency] private readonly GeneralAnnounceSystem _announce = default!;
-    [Dependency] private readonly CMDistressSignalRuleSystem _distress = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly IVoteManager _votes = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly ContactLoadoutSystem _loadout = default!;
+    [Dependency] private XenoHiveSystem _hive = default!;
+    [Dependency] private RoundEndSystem _roundEnd = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private MarineAnnounceSystem _marineAnnounce = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private MobThresholdSystem _mobThreshold = default!;
+    [Dependency] private RMCPlanetSystem _rmcPlanet = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private ContactEconomySystem _economy = default!;
+    [Dependency] private GeneralAnnounceSystem _announce = default!;
+    [Dependency] private CMDistressSignalRuleSystem _distress = default!;
+    [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private ExamineSystemShared _examine = default!;
+    [Dependency] private IVoteManager _votes = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
+    [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private ContactLoadoutSystem _loadout = default!;
 
     private static readonly EntProtoId RuleProto = "MRContactRule";
 
@@ -571,7 +570,7 @@ public sealed partial class ContactRuleSystem : GameRuleSystem<ContactRuleCompon
             var pos = anchor.Position + _random.NextAngle().ToVec() * distance;
             var map = new MapCoordinates(pos, anchor.MapId);
 
-            if (!_mapManager.TryFindGridAt(map, out var gridUid, out var grid))
+            if (!_mapSystem.TryFindGridAt(map, out var gridUid, out var grid))
                 continue;
 
             var indices = _mapSystem.WorldToTile(gridUid, grid, pos);

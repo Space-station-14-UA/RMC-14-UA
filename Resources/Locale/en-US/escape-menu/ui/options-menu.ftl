@@ -39,6 +39,7 @@ ui-options-restart-sounds = Звуки перезапуску раунду
 ui-options-event-music = Музика подій
 ui-options-admin-sounds = Відтворювати звуки адміністратора
 ui-options-bwoink-sound = Відтворювати звук повідомлення АХелп
+ui-options-audio-hrtf = Увімкнути HRTF (3D звук) обробку аудіо (Потрібен перезапуск)
 ui-options-volume-label = Гучність
 
 ## Graphics menu

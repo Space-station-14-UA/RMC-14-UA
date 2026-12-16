@@ -1,7 +1,7 @@
 # Bureau
 
 - type: entity
-  parent: RMCCoatBureauDeputy
+  parent: [RMCCoatBureauDeputy, RMCBaseJacketButtonable]
   id: RMCCoatBureauTrenchCoatBrown
   name: brown trench-coat
   description: A worn, brown, old style trench-coat. When a bum sees a cop coming, he don't stick around.
@@ -85,7 +85,7 @@
 
 # Fur coats
 - type: entity
-  parent: RMCCoatBureauDeputy
+  parent: RMCCoatBureauTrenchCoatBrown
   id: RMCCoatExpensiveFur
   name: дорогий довгий плащ із хутряною підкладкою
   description: Розкішний довгий плащ у вінтажному стилі з хутряною підкладкою, що випромінює класичну нуарну елегантність. Цей вишуканий одяг значно перевищує бюджет пересічної людини й доступний лише високопосадовцям та елітному військовому персоналу.

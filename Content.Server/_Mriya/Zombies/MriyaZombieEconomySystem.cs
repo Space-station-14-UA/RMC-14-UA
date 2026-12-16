@@ -14,9 +14,9 @@ namespace Content.Server._Mriya.Zombies;
 
 public sealed class MriyaZombieEconomySystem : EntitySystem
 {
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedJobSystem _job = default!;
-    [Dependency] private readonly ContactEconomySystem _contactEconomy = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private SharedJobSystem _job = default!;
+    [Dependency] private ContactEconomySystem _contactEconomy = default!;
 
     private const int ZombieKillReward = 15;
     private const int GeneratorRepairReward = 25;
