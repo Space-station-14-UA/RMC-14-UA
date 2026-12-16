@@ -71,7 +71,7 @@
 - type: contactWaves
   id: MRContactWavesDefault
   spawns:
-  - proto: MRContactXenoRunner
+  - proto: MRContactRunner
     startWave: 1
     rate: 1
     ratePerWave: 0.25
