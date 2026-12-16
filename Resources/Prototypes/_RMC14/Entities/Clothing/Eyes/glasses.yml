@@ -175,7 +175,7 @@
 - type: entity
   parent: ClothingEyesBase
   id: RMCGlassesExperimentalMeson
-  name: експериментальні мезонні окуляри
+  name: експериментальні мезонні окуляри # TODO RMC14 meson tile vision see description below
   description: Покращена, але експериментальна версія стандартних мезонних окулярів. Через складну конструкцію їх можуть носити лише синтетики. Забезпечують повне нічне бачення. # TODO RMC14 and viewing of the surroundings. Click it to toggle.
   components:
   - type: Item
@@ -200,6 +200,7 @@
   - type: ComponentToggler
     components:
     - type: NightVisionItem
+      mesons: true
   - type: Appearance
   - type: RMCItemToggleClothingVisuals
   - type: GenericVisualizer
@@ -208,6 +209,11 @@
         enum.ToggleableVisuals.Layer:
           True: {state: icon-on}
           False: {state: icon}
+  - type: WhitelistPickupBy
+    whitelist:
+      components:
+        - Synth
+    pickupDeniedPopup: rmc-too-complex-to-pickup
 
 - type: entity
   parent: [ClothingEyesHudMedical, BaseToggleClothing]

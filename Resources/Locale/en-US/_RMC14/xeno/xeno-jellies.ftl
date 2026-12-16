@@ -24,7 +24,7 @@ rmc-jelly-error-limit-reached = Ви не можете видавати біль
 
 # Hive Management UI
 rmc-hivemanagement-deevolve = Де-еволюціонувати (500)
-rmc-hivemanagement-reward = Нагородити Желе (500)
+rmc-hivemanagement-reward = Нагородити Желе
 
 rmc-hivemanagement-exchange-larva = Обміняти лярви на очки еволюції
 rmc-hivemanagement-exchange-larva-not-enough = Нам треба як мінімум 1 схована лярва, щоб обміняти її на очки еволюції!

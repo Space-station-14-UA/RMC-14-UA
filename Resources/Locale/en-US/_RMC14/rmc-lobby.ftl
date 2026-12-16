@@ -1,7 +1,7 @@
-﻿rmc-lobby-join-xeno = Приєднатися до ксено
-rmc-lobby-no-burrowed-larva = Немає доступних лярв.
+rmc-lobby-join-xeno = Приєднатися до ксено
+rmc-lobby-no-burrowed-larva = [color=orange]Немає доступних лярв.[/color]
 rmc-lobby-burrowed-larva-available = У вулика є захована лярва.
-rmc-lobby-join-as-larva = Приєднатися за лярву
+rmc-lobby-enter-larva-queue = Приєднатися за лярву
 
 rmc-lobby-join-fax-responder = Факс-Відповідачи
 rmc-lobby-fax-responder-available = Оберіть роль, щоб приєднатися, як факс-відповідач.

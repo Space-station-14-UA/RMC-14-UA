@@ -28,27 +28,28 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._RMC14.Hands;
 
-public abstract class RMCHandsSystem : EntitySystem
+public abstract partial class RMCHandsSystem : EntitySystem
 {
     private static readonly SpriteSpecifier.Texture PickupIcon = new(new ResPath("/Textures/Interface/VerbIcons/pickup.svg.192dpi.png"));
 
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly RMCStorageSystem _rmcStorage = default!;
-    [Dependency] private readonly RMCUnrevivableSystem _rmcUnrevivable = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private RMCStorageSystem _rmcStorage = default!;
+    [Dependency] private RMCUnrevivableSystem _rmcUnrevivable = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {
         SubscribeLocalEvent<GiveHandsComponent, MapInitEvent>(OnXenoHandsMapInit);
         SubscribeLocalEvent<WhitelistPickupByComponent, GettingPickedUpAttemptEvent>(OnWhitelistGettingPickedUpAttempt);
+        SubscribeLocalEvent<WhitelistPickupByComponent, InteractHandEvent>(OnWhitelistPickupByInteractHand, before: [typeof(SharedItemSystem)]);
         SubscribeLocalEvent<WhitelistPickupComponent, PickupAttemptEvent>(OnWhitelistPickUpAttempt);
         SubscribeLocalEvent<DropHeldOnIncapacitateComponent, MobStateChangedEvent>(OnDropMobStateChanged);
         SubscribeLocalEvent<DropHeldOnDeadAttackedComponent, RMCMeleeHitOverrideEvent>(OnDropDeadMeleeHitOverride);
@@ -75,6 +76,18 @@ public abstract class RMCHandsSystem : EntitySystem
 
         if (!_whitelist.IsValid(ent.Comp.Whitelist, args.User))
             args.Cancel();
+    }
+
+    private void OnWhitelistPickupByInteractHand(Entity<WhitelistPickupByComponent> ent, ref InteractHandEvent args)
+    {
+        if (args.Handled ||
+            ent.Comp.PickupDeniedPopup is not { } popup ||
+            _whitelist.IsValid(ent.Comp.Whitelist, args.User))
+        {
+            return;
+        }
+
+        _popup.PopupClient(Loc.GetString(popup, ("item", ent.Owner)), args.User, args.User, PopupType.SmallCaution);
     }
 
     private void OnWhitelistPickUpAttempt(Entity<WhitelistPickupComponent> ent, ref PickupAttemptEvent args)

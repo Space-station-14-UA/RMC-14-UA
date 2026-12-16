@@ -8,10 +8,10 @@ namespace Content.Server.Speech.EntitySystems;
 /// System that gives the speaker a faux-French accent.
 /// Mriya. Локалізовано Pgriha за ідеєю France
 /// </summary>
-public sealed class FrenchAccentSystem : EntitySystem
+public sealed partial class FrenchAccentSystem : EntitySystem
 {
-    [Dependency] private readonly ReplacementAccentSystem _replacement = default!;
-    [Dependency] private readonly IRobustRandom _random = default!; // Mriya
+    [Dependency] private ReplacementAccentSystem _replacement = default!;
+    [Dependency] private IRobustRandom _random = default!; // Mriya
 
     private static readonly Regex RegexTh = new(@"th", RegexOptions.IgnoreCase);
     private static readonly Regex RegexStartH = new(@"(?<!\w)h", RegexOptions.IgnoreCase);
