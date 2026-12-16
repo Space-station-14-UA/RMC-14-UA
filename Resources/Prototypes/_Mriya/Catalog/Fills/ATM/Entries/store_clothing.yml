@@ -1,0 +1,379 @@
+﻿# Marine
+- type: atmStoreEntry
+  id: ATMClothingMarine
+  proto: JumpsuitMarine
+  category: ATMClothing
+  price: 2
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMClothingMarineEngineer
+  proto: CMJumpsuitMarineEngineer
+  category: ATMClothing
+  price: 2
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMClothingMarineMedic
+  proto: CMJumpsuitMarineMedic
+  category: ATMClothing
+  price: 2
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMClothingMarineTanker
+  proto: CMJumpsuitMarineTanker
+  category: ATMClothing
+  price: 2
+  maxPerPurchase: 1
+
+# Officers & command
+
+- type: atmStoreEntry
+  id: ATMClothingOperations
+  proto: CMJumpsuitOperations
+  category: ATMClothing
+  price: 3
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMClothingASOOperations
+  proto: RMCJumpsuitASOOperations
+  category: ATMClothing
+  price: 4
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMClothingIntel
+  proto: RMCUniformIntel
+  category: ATMClothing
+  price: 5
+  maxPerPurchase: 1
+
+# Helmets
+ 
+- type: atmStoreEntry
+  id: ATMHelmetM10
+  proto: ArmorHelmetM10
+  category: ATMClothing
+  price: 3
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMHelmetM10Welding
+  proto: RMCArmorHelmetM10Welding
+  category: ATMClothing
+  price: 6
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMHelmetM10Tech
+  proto: CMArmorHelmetM10Tech
+  category: ATMClothing
+  price: 6
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMHelmetM50
+  proto: CMArmorHelmetM50
+  category: ATMClothing
+  price: 6
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMHelmetM10Medic
+  proto: CMArmorHelmetM10Medic
+  category: ATMClothing
+  price: 6
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMHelmetM10MedicWhite
+  proto: RMCArmorHelmetM10MedicWhite
+  category: ATMClothing
+  price: 6
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMHelmetM11
+  proto: CMArmorHelmetM11
+  category: ATMClothing
+  price: 8
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMHelmetM35
+  proto: CMArmorHelmetM35
+  category: ATMClothing
+  price: 8
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMHelmetM45
+  proto: CMArmorHelmetM45
+  category: ATMClothing
+  price: 8
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMHelmetM3Scout
+  proto: RMCArmorHelmetM3Scout
+  category: ATMClothing
+  price: 8
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMHelmetM12
+  proto: CMArmorHelmetM12
+  category: ATMClothing
+  price: 10
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMHelmetM12Intel
+  proto: RMCArmorHelmetM12Intel
+  category: ATMClothing
+  price: 10
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMHelmetM30
+  proto: CMArmorHelmetM30
+  category: ATMClothing
+  price: 10
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMHelmetM3TDemo
+  proto: RMCArmorHelmetM3TDemo
+  category: ATMClothing
+  price: 10
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMHelmetM3G4
+  proto: RMCArmorHelmetM3G4
+  category: ATMClothing
+  price: 14
+  maxPerPurchase: 1
+
+# pouches
+ 
+- type: atmStoreEntry
+  id: ATMPouchMagazinePistolLarge
+  proto: RMCPouchMagazinePistolLarge
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchShotgunLarge
+  proto: RMCPouchShotgunLarge
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchToolsSoc
+  proto: RMCPouchToolsSocFilledTactical
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchDrumPMC
+  proto: RMCPouchDrumPMC
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchMagazineLarge
+  proto: RMCPouchMagazineLarge
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchConstruction
+  proto: RMCPouchConstruction
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchExplosive
+  proto: RMCPouchExplosive
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchFirstAid
+  proto: RMCPouchFirstAid
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchFirstAidERT
+  proto: RMCPouchFirstAidERT
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchFuelTank
+  proto: RMCPouchFuelTank
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchGeneralLarge
+  proto: RMCPouchGeneralLarge
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchMedkit
+  proto: RMCPouchMedkit
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchMedicalSoc
+  proto: RMCPouchMedicalSoc
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchAutoinjector
+  proto: RMCPouchAutoinjector
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchCommand
+  proto: RMCPouchCommand
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchDocument
+  proto: RMCPouchDocument
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchFlare
+  proto: RMCPouchFlare
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchEngineerKit
+  proto: RMCPouchEngineerKit
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMPouchSling
+  proto: RMCPouchSling
+  category: ATMClothing
+  price: 16
+  maxPerPurchase: 1
+ 
+# belts
+
+- type: atmStoreEntry
+  id: ATMBeltMarine
+  proto: CMBeltMarine
+  category: ATMClothing
+  price: 17
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMShotgunShellLoadingRig
+  proto: RMCM276ShotgunShellLoadingRig
+  category: ATMClothing
+  price: 17
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMBeltSmartGunOperator
+  proto: CMBeltSmartGunOperator
+  category: ATMClothing
+  price: 17
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMBeltGrenadeLarge
+  proto: RMCBeltGrenadeLarge
+  category: ATMClothing
+  price: 17
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMBeltPistol
+  proto: RMCBeltHolsterPistol
+  category: ATMClothing
+  price: 17
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMBeltUtility
+  proto: CMBeltUtility
+  category: ATMClothing
+  price: 17
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMBeltConstruction
+  proto: RMCBeltConstruction
+  category: ATMClothing
+  price: 17
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMBeltUtilityCombat
+  proto: CMBeltUtilityCombat
+  category: ATMClothing
+  price: 17
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMBeltMedical
+  proto: CMBeltMedical
+  category: ATMClothing
+  price: 17
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMBeltUtilityGeneral
+  proto: RMCBeltUtilityGeneral
+  category: ATMClothing
+  price: 17
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMBeltM300SOCOMBelt
+  proto: RMCM300SOCOMBelt
+  category: ATMClothing
+  price: 17
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMBeltHolsterM13
+  proto: RMCBeltHolsterM13
+  category: ATMClothing
+  price: 17
+  maxPerPurchase: 1

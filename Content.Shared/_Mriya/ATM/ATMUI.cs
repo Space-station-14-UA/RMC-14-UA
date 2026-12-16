@@ -1,3 +1,4 @@
+using System;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -10,7 +11,7 @@ public enum ATMUIKey
 }
 
 [Serializable, NetSerializable]
-public sealed class ATMBuiCategory
+public sealed class ATMBuiCategory : IEquatable<ATMBuiCategory>
 {
     public string Name;
     public List<ATMBuiEntry> Entries;
@@ -20,10 +21,32 @@ public sealed class ATMBuiCategory
         Name = name;
         Entries = entries;
     }
+
+    public bool Equals(ATMBuiCategory? other)
+    {
+        if (other is null)
+            return false;
+        if (ReferenceEquals(this, other))
+            return true;
+        if (Name != other.Name || Entries.Count != other.Entries.Count)
+            return false;
+
+        for (var i = 0; i < Entries.Count; i++)
+        {
+            if (!Entries[i].Equals(other.Entries[i]))
+                return false;
+        }
+
+        return true;
+    }
+
+    public override bool Equals(object? obj) => Equals(obj as ATMBuiCategory);
+
+    public override int GetHashCode() => HashCode.Combine(Name, Entries.Count);
 }
 
 [Serializable, NetSerializable]
-public sealed class ATMBuiEntry
+public sealed class ATMBuiEntry : IEquatable<ATMBuiEntry>
 {
     public string Name;
     public int Cost;
@@ -35,10 +58,22 @@ public sealed class ATMBuiEntry
         Cost = cost;
         Preview = preview;
     }
+
+    public bool Equals(ATMBuiEntry? other)
+    {
+        return other is not null
+               && Name == other.Name
+               && Cost == other.Cost
+               && Preview == other.Preview;
+    }
+
+    public override bool Equals(object? obj) => Equals(obj as ATMBuiEntry);
+
+    public override int GetHashCode() => HashCode.Combine(Name, Cost, Preview);
 }
 
 [Serializable, NetSerializable]
-public sealed class ATMBuiState : BoundUserInterfaceState
+public sealed class ATMBuiState : BoundUserInterfaceState, IEquatable<ATMBuiState>
 {
     public int Balance;
     public string UserName;
@@ -56,6 +91,35 @@ public sealed class ATMBuiState : BoundUserInterfaceState
         LinkCode = linkCode;
         Categories = categories;
     }
+
+    public bool Equals(ATMBuiState? other)
+    {
+        if (other is null)
+            return false;
+        if (ReferenceEquals(this, other))
+            return true;
+        if (Balance != other.Balance
+            || UserName != other.UserName
+            || MapName != other.MapName
+            || TerminalNumber != other.TerminalNumber
+            || LinkCode != other.LinkCode
+            || Categories.Count != other.Categories.Count)
+        {
+            return false;
+        }
+
+        for (var i = 0; i < Categories.Count; i++)
+        {
+            if (!Categories[i].Equals(other.Categories[i]))
+                return false;
+        }
+
+        return true;
+    }
+
+    public override bool Equals(object? obj) => Equals(obj as ATMBuiState);
+
+    public override int GetHashCode() => HashCode.Combine(Balance, UserName, MapName, TerminalNumber, LinkCode);
 }
 
 [Serializable, NetSerializable]

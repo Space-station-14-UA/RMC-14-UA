@@ -5,7 +5,7 @@ using Robust.Shared.Toolshed;
 
 namespace Content.Server._Mriya.Rules.Zombies;
 
-[ToolshedCommand, AdminCommand(AdminFlags.Round)]
+[ToolshedCommand, AdminCommand(AdminFlags.Admin)]
 public sealed class ForceOutbreakEvacuationCommand : ToolshedCommand
 {
     [CommandImplementation]

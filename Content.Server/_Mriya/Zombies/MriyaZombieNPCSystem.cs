@@ -5,6 +5,7 @@ using Content.Server.Chat.Systems;
 using Content.Server.Destructible;
 using Content.Server.Doors.Systems;
 using Content.Shared._RMC14.Doors;
+using Content.Shared._RMC14.Entrenching;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Components;
@@ -71,6 +72,7 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
     private static readonly ProtoId<SoundCollectionPrototype> ZombieSounds = "ZombieScreams";
 
     private readonly Dictionary<EntityUid, (Vector2 LeadPos, float BestDist, TimeSpan Since)> _stuck = new();
+    private readonly HashSet<Entity<DoorComponent>> _nearbyDoors = new();
     private float _stuckAcc;
 
     private static readonly TimeSpan ChewAfter = TimeSpan.FromSeconds(1.5);
@@ -142,7 +144,7 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
         RemComp<AutoEmoteComponent>(ent);
         RemComp<EmoteOnDamageComponent>(ent);
 
-        EnsureComp<TimedDespawnComponent>(ent).Lifetime = 5 * 60f;
+        EnsureComp<TimedDespawnComponent>(ent).Lifetime = 2 * 60f;
 
         _spawner.OnZombieDied(ent);
 
@@ -185,7 +187,7 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
             var dist = (leadPos - pos.Position).Length();
             var now = _timing.CurTime;
 
-            TryBumpDoors((uid, xform), doorQuery);
+            TryBumpDoors((uid, xform));
 
             if (!_stuck.TryGetValue(uid, out var track)
                 || (track.LeadPos - leadPos).Length() > 0.5f)
@@ -268,16 +270,19 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
             && now < hearing.HearUntil;
     }
 
-    private void TryBumpDoors(Entity<TransformComponent> ent, EntityQuery<DoorComponent> doorQuery)
+    private void TryBumpDoors(Entity<TransformComponent> ent)
     {
-        var nearby = new HashSet<EntityUid>();
-        _lookup.GetEntitiesInRange(ent.Owner, 1.8f, nearby);
+        _nearbyDoors.Clear();
+        _lookup.GetEntitiesInRange<DoorComponent>(ent.Comp.Coordinates, 1.8f, _nearbyDoors);
 
-        foreach (var other in nearby)
+        foreach (var doorEnt in _nearbyDoors)
         {
+            var other = doorEnt.Owner;
+            var door = doorEnt.Comp;
+
             if (other == ent.Owner
                 || HasComp<RMCPodDoorComponent>(other)
-                || !doorQuery.TryGetComponent(other, out var door)
+                || HasComp<BarricadeComponent>(other)
                 || !door.BumpOpen
                 || door.State is not (DoorState.Closed or DoorState.Denying))
             {
@@ -489,7 +494,7 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
         foreach (var (childId, _) in _body.GetBodyPartChildren(pick.Id))
         {
             var childDespawn = EnsureComp<TimedDespawnComponent>(childId);
-            childDespawn.Lifetime = 120f;
+            childDespawn.Lifetime = 60f;
         }
 
         if (pick.IsHead)

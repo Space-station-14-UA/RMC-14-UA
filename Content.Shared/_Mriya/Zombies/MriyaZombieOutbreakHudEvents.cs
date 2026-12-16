@@ -10,8 +10,7 @@ public enum MriyaZombieOutbreakPhase : byte
     None = 0,
     Preparation = 1,
     Assault = 2,
-    AssaultSecond = 3,
-    Evacuation = 4,
+    Evacuation = 3,
 }
 
 [Serializable, NetSerializable]

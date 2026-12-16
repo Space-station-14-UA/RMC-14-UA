@@ -1,0 +1,125 @@
+﻿- type: atmStoreEntry
+  id: ATMBicaridineInjector
+  proto: CMBicaridineAutoInjector
+  category: ATMMedicine
+  price: 1
+
+- type: atmStoreEntry
+  id: ATMKelotaneInjector
+  proto: CMKelotaneAutoInjector
+  category: ATMMedicine
+  price: 1
+
+- type: atmStoreEntry
+  id: ATMTraumaKit
+  proto: CMTraumaKit10
+  category: ATMMedicine
+  price: 2
+  quick: true
+
+- type: atmStoreEntry
+  id: ATMBurnKit
+  proto: CMBurnKit10
+  category: ATMMedicine
+  price: 2
+  quick: true
+
+- type: atmStoreEntry
+  id: ATMFirstAidKit
+  proto: CMFirstAidKitFilled
+  category: ATMMedicine
+  price: 5
+
+- type: atmStoreEntry
+  id: ATMSynthGraft
+  proto: CMSynthGraft
+  category: ATMMedicine
+  price: 20
+
+- type: atmStoreEntry
+  id: ATMPillCanisterMeralyneBicaridineNoSkill
+  proto: RMCPillCanisterMeralyneBicaridineNoSkill
+  category: ATMMedicine
+  price: 20
+
+- type: atmStoreEntry
+  id: ATMPillCanisterKelotaneDermalineNoSkill
+  proto: RMCPillCanisterKelotaneDermalineNoSkill
+  category: ATMMedicine
+  price: 20
+
+- type: atmStoreEntry
+  id: ATMPillCanisterTricordrazineNoSkill
+  proto: RMCPillCanisterTricordrazineNoSkill
+  category: ATMMedicine
+  price: 20
+
+- type: atmStoreEntry
+  id: ATMPillCanisterDyloveneNoSkill
+  proto: RMCPillCanisterDyloveneNoSkill
+  category: ATMMedicine
+  price: 20
+
+- type: atmStoreEntry
+  id: ATMPillCanisterIronNoSkill
+  proto: RMCPillCanisterIronNoSkill
+  category: ATMMedicine
+  price: 20
+
+- type: atmStoreEntry
+  id: ATMDefibrillatorCivilian
+  proto: MRDefibrillatorCivilian
+  category: ATMMedicine
+  price: 20
+  quick: true
+
+- type: atmStoreEntry
+  id: ATMPouchReagentCanister15x3
+  proto: MRPouchReagentCanister15x3
+  category: ATMMedicine
+  price: 20
+
+- type: atmStoreEntry
+  id: ATMPressurizedCanisterGC
+  proto: MRPressurizedCanisterGC
+  category: ATMMedicine
+  price: 20
+  quick: true
+
+- type: atmStoreEntry
+  id: ATMReagentJugGC
+  proto: MRReagentJugGC
+  category: ATMMedicine
+  price: 20
+  quick: true
+
+- type: atmStoreEntry
+  id: ATMDefibrillator
+  proto: CMDefibrillator
+  category: ATMMedicine
+  price: 20
+
+- type: atmStoreEntry
+  id: ATMDefibrillatorCompact
+  proto: RMCDefibrillatorCompact
+  category: ATMMedicine
+  price: 20
+
+- type: atmStoreEntry
+  id: ATMPamphletAdminMedical1
+  proto: RMCPamphletAdminMedical2
+  category: ATMMedicine
+  price: 100
+
+- type: atmStoreEntry
+  id: ATMGauze10
+  proto: CMGauze10
+  category: ATMMedicine
+  price: 5
+  quick: true
+
+- type: atmStoreEntry
+  id: ATMOintment10
+  proto: CMOintment10
+  category: ATMMedicine
+  price: 5

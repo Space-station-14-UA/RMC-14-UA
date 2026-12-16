@@ -57,9 +57,9 @@ public sealed class ATMSystem : EntitySystem
 
     private static readonly HashSet<string> WeaponCategoryIds = new()
     {
-        "MRContactStoreLongArms",
-        "MRContactStoreShortArms",
-        "MRContactStoreMelee",
+        "ATMLongArms",
+        "ATMShortArms",
+        "ATMMelee",
     };
 
     private const int PriceScale = 4;
@@ -72,6 +72,7 @@ public sealed class ATMSystem : EntitySystem
     private const string BurnKit = "CMBurnKit10";
 
     private TimeSpan _nextShopUpdate;
+    private List<ATMShopCategory>? _cachedCategories;
 
     public override void Initialize()
     {
@@ -81,6 +82,7 @@ public sealed class ATMSystem : EntitySystem
         SubscribeLocalEvent<ATMComponent, BeforeActivatableUIOpenEvent>(OnBeforeOpen);
         SubscribeLocalEvent<ATMComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
         Subs.BuiEvents<ATMComponent>(ATMUIKey.Key, subs =>
         {
@@ -105,6 +107,12 @@ public sealed class ATMSystem : EntitySystem
 
     private void OnBeforeOpen(Entity<ATMComponent> ent, ref BeforeActivatableUIOpenEvent args)
     {
+        foreach (var other in _ui.GetActors(ent.Owner, ATMUIKey.Key).ToList())
+        {
+            if (other != args.User)
+                _ui.CloseUi(ent.Owner, ATMUIKey.Key, other);
+        }
+
         EnsureComp<BankAccountComponent>(args.User);
         SendState(ent, args.User);
     }
@@ -216,18 +224,24 @@ public sealed class ATMSystem : EntitySystem
         return new ATMBuiState(account.Balance, Name(account.Owner), mapName, ent.Comp.TerminalNumber, ent.Comp.LinkCode, categories);
     }
 
+    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
+    {
+        _cachedCategories = null;
+    }
+
     private List<ATMShopCategory> BuildCategories(Entity<ATMComponent> ent, EntityUid user)
     {
-        var result = new List<ATMShopCategory>();
-
-        var contactCategories = BuildContactCategories();
+        var baseCategories = _cachedCategories ??= BuildContactCategories();
 
         var allEntries = new List<ATMShopEntry>();
-        foreach (var category in contactCategories)
+        foreach (var category in baseCategories)
             allEntries.AddRange(category.Entries);
 
-        result.Add(BuildForYouCategory(user, allEntries));
-        result.AddRange(contactCategories);
+        var result = new List<ATMShopCategory>(baseCategories.Count + 1)
+        {
+            BuildForYouCategory(user, allEntries),
+        };
+        result.AddRange(baseCategories);
 
         return result;
     }
@@ -238,7 +252,7 @@ public sealed class ATMSystem : EntitySystem
 
         var entriesByCategory = new Dictionary<string, List<ATMShopEntry>>();
 
-        foreach (var entry in _proto.EnumeratePrototypes<ContactStoreEntryPrototype>())
+        foreach (var entry in _proto.EnumeratePrototypes<ATMStoreEntryPrototype>())
         {
             if (!_proto.TryIndex(entry.Proto, out _))
                 continue;
@@ -264,7 +278,7 @@ public sealed class ATMSystem : EntitySystem
             list.Add(atmEntry);
         }
 
-        var ordered = _proto.EnumeratePrototypes<ContactStoreCategoryPrototype>().OrderBy(c => c.Priority).ToList();
+        var ordered = _proto.EnumeratePrototypes<ATMStoreCategoryPrototype>().OrderBy(c => c.Priority).ToList();
 
         var categories = new List<ATMShopCategory>();
         var weapons = new List<ATMShopEntry>();

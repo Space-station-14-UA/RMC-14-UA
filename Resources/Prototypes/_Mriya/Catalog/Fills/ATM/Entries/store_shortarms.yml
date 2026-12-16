@@ -1,0 +1,111 @@
+﻿# default
+
+- type: atmStoreEntry
+  id: ATMMK80
+  proto: RMCMK80
+  category: ATMShortArms
+  price: 100
+
+- type: atmStoreEntry
+  id: ATMM1984
+  proto: CMWeaponPistolM1984
+  category: ATMShortArms
+  price: 100
+
+- type: atmStoreEntry
+  id: ATMM63
+  proto: RMCWeaponSMGM63ExtendedFilled
+  category: ATMShortArms
+  price: 150
+
+- type: atmStoreEntry
+  id: ATMType64
+  proto: RMCWeaponSMGType64
+  category: ATMShortArms
+  price: 100
+
+- type: atmStoreEntry
+  id: ATMHandcannonCustom
+  proto: RMCWeaponPistolHandcannonCustom
+  category: ATMShortArms
+  price: 150
+
+- type: atmStoreEntry
+  id: ATMM13
+  proto: RMCWeaponPistolM13
+  category: ATMShortArms
+  price: 150
+
+# bad
+
+- type: atmStoreEntry
+  id: ATMFP9000
+  proto: RMCWeaponSMGFP9000
+  category: ATMShortArms
+  price: 50
+
+- type: atmStoreEntry
+  id: ATMMAC15
+  proto: WeaponSMGMAC15
+  category: ATMShortArms
+  price: 50
+
+- type: atmStoreEntry
+  id: ATMSMGPCAC5A4
+  proto: RMCWeaponSMGPCAC5A4
+  category: ATMShortArms
+  price: 50
+
+- type: atmStoreEntry
+  id: ATMSMGPCAC5SD
+  proto: RMCWeaponSMGPCAC5SD
+  category: ATMShortArms
+  price: 50
+
+- type: atmStoreEntry
+  id: ATMMP27
+  proto: RMCWeaponSMGMP27
+  category: ATMShortArms
+  price: 50
+
+- type: atmStoreEntry
+  id: ATMNailgun
+  proto: WeaponNailgun
+  category: ATMShortArms
+  price: 50
+
+- type: atmStoreEntry
+  id: ATMType19
+  proto: RMCWeaponSMGType19
+  category: ATMShortArms
+  price: 50
+
+- type: atmStoreEntry
+  id: ATMUzi
+  proto: RMCWeaponSMGUZI
+  category: ATMShortArms
+  price: 50
+
+# better t1
+
+# better t2
+
+- type: atmStoreEntry
+  id: ATML7A3
+  proto: RMCWeaponSMGL7A3
+  category: ATMShortArms
+  price: 400
+
+- type: atmStoreEntry
+  id: ATMM63B2
+  proto: RMCWeaponSMGM63B2
+  category: ATMShortArms
+  price: 400
+
+- type: atmStoreEntry
+  id: ATMPDW90
+  proto: RMCWeaponSMGPDW90TSE
+  category: ATMShortArms
+  price: 400
+
+# better t3

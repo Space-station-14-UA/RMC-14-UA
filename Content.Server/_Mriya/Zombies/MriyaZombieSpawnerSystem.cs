@@ -41,6 +41,8 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
     private readonly Dictionary<EntityUid, (TimeSpan At, int Packs)> _pendingBonus = new();
 
     private readonly Dictionary<EntityUid, TimeSpan> _retryAt = new();
+    private readonly List<EntityUid> _alivePlayers = new();
+    private readonly List<EntityUid> _spawners = new();
 
     public override void Initialize()
     {
@@ -55,10 +57,14 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
         _deaths.Clear();
         _pendingBonus.Clear();
         _retryAt.Clear();
+        _alivePlayers.Clear();
+        _spawners.Clear();
     }
 
     private void OnMapInit(Entity<MriyaZombieSpawnerComponent> ent, ref MapInitEvent args)
     {
+        _spawners.Add(ent.Owner);
+
         ent.Comp.BornAt = _timing.CurTime;
         ent.Comp.FiredWaves = 0;
         _retryAt.Remove(ent);
@@ -132,6 +138,8 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
         Entity<MriyaZombieSpawnerComponent> source,
         out Entity<MriyaZombieSpawnerComponent> location)
     {
+        RefreshAlivePlayers();
+
         if (!IsSeenByPlayer(source.Owner))
         {
             location = source;
@@ -150,11 +158,15 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
         var sourceCoords = _transform.GetMapCoordinates(source);
         var bestDistance = float.MaxValue;
 
-        var query = EntityQueryEnumerator<MriyaZombieSpawnerComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var spawner, out var xform))
+        foreach (var uid in _spawners)
         {
-            if (uid == source || spawner.Prototypes.Count == 0)
+            if (uid == source || TerminatingOrDeleted(uid)
+                || !TryComp(uid, out MriyaZombieSpawnerComponent? spawner)
+                || !TryComp(uid, out TransformComponent? xform)
+                || spawner.Prototypes.Count == 0)
+            {
                 continue;
+            }
 
             var coords = _transform.ToMapCoordinates(xform.Coordinates);
             if (coords.MapId != sourceCoords.MapId)
@@ -174,16 +186,31 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
         return location.Owner.IsValid();
     }
 
+    private void RefreshAlivePlayers()
+    {
+        _alivePlayers.Clear();
+        var query = EntityQueryEnumerator<ActorComponent, MobStateComponent>();
+        while (query.MoveNext(out var player, out _, out var mobState))
+        {
+            if (_mobState.IsAlive(player, mobState))
+                _alivePlayers.Add(player);
+        }
+    }
+
     private bool IsSeenByPlayer(EntityUid spawner)
     {
         if (!TryComp<MriyaZombieSpawnerComponent>(spawner, out var comp))
             return false;
 
-        var query = EntityQueryEnumerator<ActorComponent, MobStateComponent>();
-        while (query.MoveNext(out var player, out _, out var mobState))
+        var spawnerPos = _transform.GetMapCoordinates(spawner);
+        foreach (var player in _alivePlayers)
         {
-            if (!_mobState.IsAlive(player, mobState))
+            var playerPos = _transform.GetMapCoordinates(player);
+            if (playerPos.MapId != spawnerPos.MapId
+                || (playerPos.Position - spawnerPos.Position).Length() > comp.VisibilityRange)
+            {
                 continue;
+            }
 
             if (_interaction.InRangeUnobstructed(spawner, player, comp.VisibilityRange))
                 return true;
@@ -192,11 +219,20 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
         return false;
     }
 
+    private int ScaleForPlayers(int count)
+    {
+        if (count <= 0 || _alivePlayers.Count <= 0 || _alivePlayers.Count >= 20)
+            return count;
+
+        return Math.Max(1, (int) Math.Ceiling(count * _alivePlayers.Count / 20f));
+    }
+
     private void SpawnWave(Entity<MriyaZombieSpawnerComponent> ent, int count)
     {
         var coords = Transform(ent).Coordinates;
         var nearby = CountNearbyZombies(coords, 30f);
         count = Math.Min(count, Math.Max(0, ent.Comp.MaxAlive - nearby));
+        count = ScaleForPlayers(count);
         if (count <= 0)
             return;
 

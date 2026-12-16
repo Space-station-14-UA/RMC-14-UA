@@ -1,0 +1,296 @@
+﻿# basic guns
+- type: atmStoreEntry
+  id: ATMM4SPR
+  proto: WeaponRifleM4SPRFilled
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATMM54C
+  proto: RMCWeaponRifleM54CFilled
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATMM3717
+  proto: RMCWeaponShotgunM3717
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATMM42A2
+  proto: WeaponShotgunM42A2
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATMM41A1
+  proto: WeaponShotgunM42A1
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATMM12
+  proto: RMCWeaponShotgunM12
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATML24
+  proto: RMCWeaponRifleL24
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATML24B
+  proto: RMCWeaponRifleL24B
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATML42A
+  proto: RMCWeaponRifleL42A
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATML83A3F
+  proto: WeaponRifleL83A3F
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATML88A1
+  proto: RMCWeaponRifleL88A1Filled
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATML89A2
+  proto: RMCWeaponRifleL88A2Filled
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATML90A1
+  proto: RMCWeaponRifleL90A1Filled
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATML90A2
+  proto: RMCWeaponRifleL90A2Filled
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATML90SWS
+  proto: RMCWeaponRifleL91SWSFilled
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATMM54CE2
+  proto: RMCWeaponRifleM54CE2
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATMM54CMK1
+  proto: RMCWeaponRifleM54CMK1AP
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATMSSG45
+  proto: RMCWeaponRifleSSG45NoLock
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATMKP71F
+  proto: RMCWeaponRifleKP71Flamer
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATMKP71K
+  proto: RMCWeaponRifleKP71K
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATMType77
+  proto: RMCWeaponRifleType77
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATMXM4RA1
+  proto: MRWeaponRifleXM4RA1
+  category: ATMLongArms
+  price: 75
+
+- type: atmStoreEntry
+  id: ATMXM4RA
+  proto: MRWeaponRifleXM4RA
+  category: ATMLongArms
+  price: 75
+
+# Worse guns
+
+- type: atmStoreEntry
+  id: ATMABR40Tactical
+  proto: RMCWeaponRifleABR40Tactical
+  category: ATMLongArms
+  price: 25
+
+- type: atmStoreEntry
+  id: ATMAR10
+  proto: WeaponRifleAR10
+  category: ATMLongArms
+  price: 25
+
+- type: atmStoreEntry
+  id: ATMCR16
+  proto: RMCWeaponRifleCR16
+  category: ATMLongArms
+  price: 25
+
+- type: atmStoreEntry
+  id: ATMMAR30
+  proto: RMCWeaponRifleMAR30
+  category: ATMLongArms
+  price: 25
+
+- type: atmStoreEntry
+  id: ATMMAR40
+  proto: WeaponRifleMAR40
+  category: ATMLongArms
+  price: 25
+
+- type: atmStoreEntry
+  id: ATMM357Sawn
+  proto: WeaponShotgunM357Sawn
+  category: ATMLongArms
+  price: 25
+
+- type: atmStoreEntry
+  id: ATMM357
+  proto: WeaponShotgunM357
+  category: ATMLongArms
+  price: 25
+
+- type: atmStoreEntry
+  id: ATMXM51
+  proto: RMCWeaponShotgunXM51
+  category: ATMLongArms
+  price: 25
+
+# Better guns T1
+
+- type: atmStoreEntry
+  id: ATMM54C2
+  proto: RMCWeaponRifleM54C2
+  category: ATMLongArms
+  price: 150
+
+- type: atmStoreEntry
+  id: ATMKP71M
+  proto: RMCWeaponRifleKP71M
+  category: ATMLongArms
+  price: 150
+
+- type: atmStoreEntry
+  id: ATMXM88
+  proto: WeaponRifleXM88
+  category: ATMLongArms
+  price: 150
+
+# Better guns T2
+
+- type: atmStoreEntry
+  id: ATMXM4RASOPMOD
+  proto: MRWeaponRifleXM4RA1SOPMODFilled
+  category: ATMLongArms
+  price: 200
+
+- type: atmStoreEntry
+  id: ATML49
+  proto: RMCWeaponShotgunL49
+  category: ATMLongArms
+  price: 200
+
+- type: atmStoreEntry
+  id: ATMM890
+  proto: WeaponShotgunM890
+  category: ATMLongArms
+  price: 200
+
+- type: atmStoreEntry
+  id: ATMMOU53
+  proto: WeaponShotgunMOU53
+  category: ATMLongArms
+  price: 200
+
+- type: atmStoreEntry
+  id: ATMType23
+  proto: RMCWeaponShotgunType23
+  category: ATMLongArms
+  price: 200
+
+- type: atmStoreEntry
+  id: ATMType88
+  proto: RMCType88SniperRifle
+  category: ATMLongArms
+  price: 200
+
+- type: atmStoreEntry
+  id: ATMM5SPR2
+  proto: WeaponRifleM5SPR2
+  category: ATMLongArms
+  price: 200
+
+- type: atmStoreEntry
+  id: ATMMAR50
+  proto: RMCWeaponMar50LMG
+  category: ATMLongArms
+  price: 200
+
+# Better guns T3
+
+- type: atmStoreEntry
+  id: ATMM59A
+  proto: RMCWeaponRifleM59A
+  category: ATMLongArms
+  price: 300
+
+- type: atmStoreEntry
+  id: ATMXM40
+  proto: RMCWeaponRifleXM40
+  category: ATMLongArms
+  price: 300
+
+- type: atmStoreEntry
+  id: ATMXM38
+  proto: RMCWeaponShotgunXM38
+  category: ATMLongArms
+  price: 375
+
+- type: atmStoreEntry
+  id: ATMM60
+  proto: RMCWeaponLMGM60
+  category: ATMLongArms
+  price: 375
+
+- type: atmStoreEntry
+  id: ATMM4SPRCustom
+  proto: WeaponRifleM4SPRCustom
+  category: ATMLongArms
+  price: 375
+
+- type: atmStoreEntry
+  id: ATMM96CSniperRifle
+  proto: CMM96CSniperRifle
+  category: ATMLongArms
+  price: 375

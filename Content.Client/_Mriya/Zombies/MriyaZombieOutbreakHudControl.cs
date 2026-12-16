@@ -58,6 +58,11 @@ public sealed class MriyaZombieOutbreakHudControl : Control
     private UIBox2 _interactRect;
     private UIBox2 _iconRect;
 
+    private string? _cachedPhaseLine;
+    private (int Number, int Phase, int Dist, bool ShowEvac) _phaseLineKey;
+    private string? _cachedTimer;
+    private int _cachedTimerSecond = -1;
+
     public MriyaZombieOutbreakHudControl(MriyaZombieOutbreakHudSystem hud)
     {
         _hud = hud;
@@ -93,15 +98,30 @@ public sealed class MriyaZombieOutbreakHudControl : Control
         var width = PixelSizeBox.Width;
         var now = _timing.CurTime;
 
-        var phaseLine = $"ФАЗА {_hud.PhaseNumber} // {PhaseName(_hud.Phase)}";
-
         Vector2? evacArrow = null;
         var inEvacZone = false;
         var showEvac = TryGetEvacInfo(out var evacDist, out evacArrow, out inEvacZone);
-        if (showEvac)
-            phaseLine += $" // {evacDist}";
 
-        var timer = FormatTime(PhaseLeft(now));
+        var phaseKey = (_hud.PhaseNumber, (int) _hud.Phase, evacDist, showEvac);
+        if (_cachedPhaseLine is null || !phaseKey.Equals(_phaseLineKey))
+        {
+            _phaseLineKey = phaseKey;
+            var line = $"ФАЗА {_hud.PhaseNumber} // {PhaseName(_hud.Phase)}";
+            if (showEvac)
+                line += $" // {evacDist}";
+            _cachedPhaseLine = line;
+        }
+
+        var phaseLine = _cachedPhaseLine;
+        var timeLeft = PhaseLeft(now);
+        var second = (int) timeLeft.TotalSeconds;
+        if (_cachedTimer is null || second != _cachedTimerSecond)
+        {
+            _cachedTimerSecond = second;
+            _cachedTimer = FormatTime(timeLeft);
+        }
+
+        var timer = _cachedTimer;
 
         var phaseSize = handle.GetDimensions(_font, phaseLine, s);
         var timerSize = handle.GetDimensions(_fontTimer, timer, s);
@@ -125,7 +145,7 @@ public sealed class MriyaZombieOutbreakHudControl : Control
             DrawArrow(handle, new Vector2(arrowX, phaseY + phaseSize.Y / 2f), arrow, ArrowSize * s, phaseColor);
         }
 
-        var timerColor = (PhaseLeft(now) > TimeWarning ? White : (now.TotalSeconds % 1 < 0.5 ? Alert : White)).WithAlpha(alpha);
+        var timerColor = (timeLeft > TimeWarning ? White : (now.TotalSeconds % 1 < 0.5 ? Alert : White)).WithAlpha(alpha);
         handle.DrawString(_fontTimer, new Vector2(left + (textW - timerSize.X) / 2f, timerY), timer, s, timerColor);
 
         var totalH = LineHeightPhase * s + LineHeightTimer * s;
@@ -235,7 +255,6 @@ public sealed class MriyaZombieOutbreakHudControl : Control
     {
         MriyaZombieOutbreakPhase.Preparation => "ПІДГОТОВКА",
         MriyaZombieOutbreakPhase.Assault => "ШТУРМ",
-        MriyaZombieOutbreakPhase.AssaultSecond => "ШТУРМ",
         MriyaZombieOutbreakPhase.Evacuation => "ЕВАКУАЦІЯ",
         _ => string.Empty,
     };

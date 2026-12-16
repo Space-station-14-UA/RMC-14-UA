@@ -1,0 +1,632 @@
+﻿# pricing
+#
+# AP/EXT = 6
+# HEAP = 10
+# other = 8
+#
+# Pistols price /2
+#
+# Shotguns unique
+
+- type: atmStoreEntry
+  id: ATMBreaching
+  proto: RMCShellShotgunBreaching
+  category: ATMAmmo
+  price: 10
+
+- type: atmStoreEntry
+  id: ATMBuckshot8g
+  proto: CMShellShotgunBuckshot
+  category: ATMAmmo
+  price: 3
+
+- type: atmStoreEntry
+  id: ATMHeavyBuckshot
+  proto: RMCShellShotgunHeavyBuckshot
+  category: ATMAmmo
+  price: 3
+
+- type: atmStoreEntry
+  id: ATMBuckshot
+  proto: CMShellShotgunBuckshot
+  category: ATMAmmo
+  price: 3
+
+- type: atmStoreEntry
+  id: ATMSlugs
+  proto: CMShellShotgunSlugs
+  category: ATMAmmo
+  price: 3
+
+- type: atmStoreEntry
+  id: ATMHeavySlugs
+  proto: RMCShellShotgunHeavySlugs
+  category: ATMAmmo
+  price: 3
+
+- type: atmStoreEntry
+  id: ATMFlechette
+  proto: CMShellShotgunFlechette
+  category: ATMAmmo
+  price: 3
+
+- type: atmStoreEntry
+  id: ATMHeavyFlechette
+  proto: RMCShellShotgunHeavyFlechette
+  category: ATMAmmo
+  price: 3
+
+- type: atmStoreEntry
+  id: ATMSlugsIncendiary
+  proto: CMShellShotgunIncendiary
+  category: ATMAmmo
+  price: 4
+
+- type: atmStoreEntry
+  id: ATMBuckshotIncendiary
+  proto: CMShellShotgunIncendiaryBuckshot
+  category: ATMAmmo
+  price: 4
+
+- type: atmStoreEntry
+  id: ATMIncendiaryHeavyBuckshot
+  proto: RMCShellShotgunIncendiaryHeavyBuckshot
+  category: ATMAmmo
+  price: 4
+
+# m4SPR
+- type: atmStoreEntry
+  id: ATMM4SPRAP
+  proto: CMMagazineRifleM4SPRAP
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMM4SPRExt
+  proto: CMMagazineRifleM4SPRExt
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMM4SPRHEAP
+  proto: RMCMagazineRifleM4SPRHEAP
+  category: ATMAmmo
+  price: 10
+
+- type: atmStoreEntry
+  id: ATMM4SPRWP
+  proto: RMCMagazineRifleM4SPRWP
+  category: ATMAmmo
+  price: 8
+
+# m5
+
+- type: atmStoreEntry
+  id: ATMM5SPRHVP
+  proto: RMCMagazineRifleM5SPRHVP
+  category: ATMAmmo
+  price: 8
+
+- type: atmStoreEntry
+  id: ATMM5SPRHVPIP
+  proto: RMCMagazineRifleM5SPRHVHIP
+  category: ATMAmmo
+  price: 8
+
+# m1984
+
+- type: atmStoreEntry
+  id: ATMM1984AP
+  proto: RMCMagazinePistolM1984AP
+  category: ATMAmmo
+  price: 3
+
+# RMCWeaponRifleM54CFilled
+- type: atmStoreEntry
+  id: ATMCMMagazineRifleM54CAP
+  proto: CMMagazineRifleM54CAP
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMCMMagazineRifleM54CExt
+  proto: CMMagazineRifleM54CExt
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMCMMagazineRifleM54CIncendiary
+  proto: RMCMagazineRifleM54CIncendiary
+  category: ATMAmmo
+  price: 8
+
+- type: atmStoreEntry
+  id: ATMCMMagazineRifleM54CHEAP
+  proto: RMCMagazineRifleM54CHEAP
+  category: ATMAmmo
+  price: 10
+
+- type: atmStoreEntry
+  id: ATMCMMagazineRifleM54CWP
+  proto: RMCMagazineRifleM54CWP
+  category: ATMAmmo
+  price: 8
+
+# RMCWeaponRifleL24
+- type: atmStoreEntry
+  id: ATMMagazineRifleL24AP
+  proto: RMCMagazineRifleL24AP
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleL24Extended
+  proto: RMCMagazineRifleL24Extended
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleL24HEAP
+  proto: RMCMagazineRifleL24HEAP
+  category: ATMAmmo
+  price: 10
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleL24Incendiary
+  proto: RMCMagazineRifleL24Incendiary
+  category: ATMAmmo
+  price: 8
+
+# RMCWeaponRifleL42A
+- type: atmStoreEntry
+  id: ATMMagazineRifleL42AAP
+  proto: RMCMagazineRifleL42AAP
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleL42AExtended
+  proto: RMCMagazineRifleL42AExtended
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleL42AIncendiary
+  proto: RMCMagazineRifleL42AIncendiary
+  category: ATMAmmo
+  price: 8
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleL42AWP
+  proto: RMCMagazineRifleL42AWP
+  category: ATMAmmo
+  price: 8
+
+# WeaponRifleL83A3F
+- type: atmStoreEntry
+  id: ATMMagazineRifleL83A3AP
+  proto: RMCMagazineRifleL83A3AP
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleL83A3Extended
+  proto: RMCMagazineRifleL83A3Extended
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleL83A3HEAP
+  proto: RMCMagazineRifleL83A3HEAP
+  category: ATMAmmo
+  price: 10
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleL83A3Incendiary
+  proto: RMCMagazineRifleL83A3Incendiary
+  category: ATMAmmo
+  price: 8
+
+# RMCWeaponRifleL88A1Filled
+- type: atmStoreEntry
+  id: ATMMagazineRifleL88AP
+  proto: RMCMagazineRifleL88AP
+  category: ATMAmmo
+  price: 6
+
+# RMCWeaponRifleL90A1Filled
+- type: atmStoreEntry
+  id: ATMMagazineRifleL90AP
+  proto: RMCMagazineRifleL90AP
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleL90Drum
+  proto: RMCMagazineRifleL90Drum
+  category: ATMAmmo
+  price: 8
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleL90DrumAP
+  proto: RMCMagazineRifleL90DrumAP
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleL90DrumHEAP
+  proto: RMCMagazineRifleL90DrumHEAP
+  category: ATMAmmo
+  price: 10
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleL90DrumIncendiary
+  proto: RMCMagazineRifleL90DrumIncendiary
+  category: ATMAmmo
+  price: 8
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleL90HEAP
+  proto: RMCMagazineRifleL90HEAP
+  category: ATMAmmo
+  price: 10
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleL90Incendiary
+  proto: RMCMagazineRifleL90Incendiary
+  category: ATMAmmo
+  price: 8
+
+# RMCWeaponRifleM54CE2
+- type: atmStoreEntry
+  id: ATMCMMagazineRifleM54CE2AP
+  proto: CMMagazineRifleM54CE2AP
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMCMMagazineRifleM54CE2HT
+  proto: CMMagazineRifleM54CE2HT
+  category: ATMAmmo
+  price: 8
+
+- type: atmStoreEntry
+  id: ATMCMMagazineRifleM54CE2WP
+  proto: RMCMagazineRifleM54CE2WP
+  category: ATMAmmo
+  price: 8
+
+- type: atmStoreEntry
+  id: ATMCMMagazineRifleM54CE2Incendiary
+  proto: RMCMagazineRifleM54CE2Incendiary
+  category: ATMAmmo
+  price: 8
+
+- type: atmStoreEntry
+  id: ATMCMMagazineRifleM54CE2HEAP
+  proto: RMCMagazineRifleM54CE2HEAP
+  category: ATMAmmo
+  price: 10
+
+# RMCWeaponRifleM54CMK1AP
+- type: atmStoreEntry
+  id: ATMMagazineRifleM54CMK1AP
+  proto: CMMagazineRifleM54CMK1AP
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleM54CMK1Incendiary
+  proto: RMCMagazineRifleM54CMK1Incendiary
+  category: ATMAmmo
+  price: 8
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleM54CMK1WP
+  proto: RMCMagazineRifleM54CMK1WP
+  category: ATMAmmo
+  price: 8
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleM54CMK1HEAP
+  proto: RMCMagazineRifleM54CMK1HEAP
+  category: ATMAmmo
+  price: 10
+
+# RMCWeaponRifleSSG45NoLock
+- type: atmStoreEntry
+  id: ATMMagazineRifleSSG45AP
+  proto: RMCMagazineRifleSSG45AP
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleSSG45Extended
+  proto: RMCMagazineRifleSSG45Extended
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleSSG45HEAP
+  proto: RMCMagazineRifleSSG45HEAP
+  category: ATMAmmo
+  price: 10
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleSSG45Incend
+  proto: RMCMagazineRifleSSG45Incend
+  category: ATMAmmo
+  price: 8
+
+# RMCWeaponRifleKP71Flamer
+- type: atmStoreEntry
+  id: ATMMagazineRifleKP71AP
+  proto: RMCMagazineRifleKP71AP
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleKP71HEAP
+  proto: RMCMagazineRifleKP71HEAP
+  category: ATMAmmo
+  price: 10
+
+# RMCWeaponRifleType77
+- type: atmStoreEntry
+  id: ATMMagazineRifleType77AP
+  proto: RMCMagazineRifleType77AP
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleType77HEAP
+  proto: RMCMagazineRifleType77HEAP
+  category: ATMAmmo
+  price: 10
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleType77Incendiary
+  proto: RMCMagazineRifleType77Incendiary
+  category: ATMAmmo
+  price: 8
+
+# RMCWeaponRifleMAR30
+- type: atmStoreEntry
+  id: ATMMagazineRifleMAR40Ext
+  proto: RMCMagazineRifleMAR40Ext
+  category: ATMAmmo
+  price: 6
+
+# RMCWeaponSMGM63ExtendedFilled
+- type: atmStoreEntry
+  id: ATMCMMagazineSMGM63AP
+  proto: CMMagazineSMGM63AP
+  category: ATMAmmo
+  price: 3
+
+- type: atmStoreEntry
+  id: ATMCMMagazineSMGM63Ext
+  proto: CMMagazineSMGM63Ext
+  category: ATMAmmo
+  price: 3
+
+- type: atmStoreEntry
+  id: ATMCMMagazineSMGM63HEAP
+  proto: RMCMagazineSMGM63HEAP
+  category: ATMAmmo
+  price: 6
+
+# RMCWeaponSMGType64
+- type: atmStoreEntry
+  id: ATMMagazineSMGType64
+  proto: RMCMagazineSMGType64
+  category: ATMAmmo
+  price: 4
+
+# WeaponSMGMAC15
+- type: atmStoreEntry
+  id: ATMMagazineSMGMAC15Ext
+  proto: RMCMagazineSMGMAC15Ext
+  category: ATMAmmo
+  price: 3
+
+# RMCWeaponSMGMP27
+- type: atmStoreEntry
+  id: ATMMagazineSMGMP27Extend
+  proto: RMCMagazineSMGMP27Extend
+  category: ATMAmmo
+  price: 3
+
+# RMCWeaponSMGType19
+- type: atmStoreEntry
+  id: ATMMagazineSMGType19Drum
+  proto: RMCMagazineSMGType19Drum
+  category: ATMAmmo
+  price: 4
+
+# RMCWeaponSMGUZI
+- type: atmStoreEntry
+  id: ATMMagazineSMGUZIExt
+  proto: RMCMagazineSMGUZIExt
+  category: ATMAmmo
+  price: 3
+
+# RMCWeaponSMGPDW90TSE
+- type: atmStoreEntry
+  id: ATMMagazineSMGPDW90AP
+  proto: RMCMagazineSMGPDW90AP
+  category: ATMAmmo
+  price: 3
+
+# mk80
+- type: atmStoreEntry
+  id: ATMCMMagazinePistolMK80
+  proto: CMMagazinePistolMK80
+  category: ATMAmmo
+  price: 3
+
+# pegergrine
+- type: atmStoreEntry
+  id: ATMMagazinePistolHandcannonHI
+  proto: RMCMagazinePistolHandcannonHI
+  category: ATMAmmo
+  price: 4
+
+- type: atmStoreEntry
+  id: ATMMagazinePistolHandcannonHIAP
+  proto: RMCMagazinePistolHandcannonHIAP
+  category: ATMAmmo
+  price: 4
+
+# m13
+- type: atmStoreEntry
+  id: ATMMagazinePistolM13DrumAP
+  proto: RMCMagazinePistolM13DrumAP
+  category: ATMAmmo
+  price: 4
+
+# m4sprcustom
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleM4SPRA19
+  proto: RMCMagazineRifleM4SPRA19
+  category: ATMAmmo
+  price: 10
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleM4SPRA19Impact
+  proto: RMCMagazineRifleM4SPRA19Impact
+  category: ATMAmmo
+  price: 10
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleM4SPRA19Incendiary
+  proto: RMCMagazineRifleM4SPRA19Incendiary
+  category: ATMAmmo
+  price: 10
+
+# smartgun
+
+- type: atmStoreEntry
+  id: ATMMagazineSmartGun
+  proto: RMCMagazineSmartGun
+  category: ATMAmmo
+  price: 10
+
+- type: atmStoreEntry
+  id: ATMMagazineSmartGunirradiated
+  proto: RMCMagazineSmartGunirradiated
+  category: ATMAmmo
+  price: 15
+
+# m42c
+
+- type: atmStoreEntry
+  id: ATMMagazineSniperM96C
+  proto: CMMagazineSniperM96C
+  category: ATMAmmo
+  price: 15
+
+# m96s
+
+- type: atmStoreEntry
+  id: ATMMagazineSniperM96S
+  proto: CMMagazineSniperM96S
+  category: ATMAmmo
+  price: 10
+
+- type: atmStoreEntry
+  id: ATMMagazineSniperM96SIncendiary
+  proto: CMMagazineSniperM96SIncendiary
+  category: ATMAmmo
+  price: 15
+
+- type: atmStoreEntry
+  id: ATMMagazineSniperM96SFlak
+  proto: CMMagazineSniperM96SFlak
+  category: ATMAmmo
+  price: 15
+
+# xm42
+
+- type: atmStoreEntry
+  id: ATMMagazineXM43E1AntiMateriel
+  proto: RMCMagazineSniperXM43E1AntiMateriel
+  category: ATMAmmo
+  price: 15
+
+# m2c
+
+- type: atmStoreEntry
+  id: ATMMagazineM2C
+  proto: RMCMagazineM2C
+  category: ATMAmmo
+  price: 15
+
+# ml66d
+
+- type: atmStoreEntry
+  id: ATMMagazineML66D
+  proto: RMCMagazineML66D
+  category: ATMAmmo
+  price: 10
+
+# m60
+
+- type: atmStoreEntry
+  id: ATMMagazineLMGM60
+  proto: RMCMagazineLMGM60
+  category: ATMAmmo
+  price: 10
+
+# xm40
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleXM40HEAP
+  proto: RMCMagazineRifleXM40HEAP
+  category: ATMAmmo
+  price: 10
+
+# ammo boxes
+
+- type: atmStoreEntry
+  id: ATMBoxBulletsRifleAP
+  proto: RMCBoxBulletsRifleAP
+  category: ATMAmmo
+  price: 120
+
+- type: atmStoreEntry
+  id: ATMBoxBulletsSMGAP
+  proto: RMCBoxBulletsSMGAP
+  category: ATMAmmo
+  price: 120
+
+- type: atmStoreEntry
+  id: ATMBoxBulletsPistolAP
+  proto: RMCBoxBulletsPistolAP
+  category: ATMAmmo
+  price: 120
+
+- type: atmStoreEntry
+  id: ATMBoxBulletsPistolHEAP
+  proto: MRBoxBulletsRifleHEAP
+  category: ATMAmmo
+  price: 120
+
+- type: atmStoreEntry
+  id: ATMBoxBulletsPistolWP
+  proto: MRBoxBulletsRifleWP
+  category: ATMAmmo
+  price: 120
+
+- type: atmStoreEntry
+  id: ATMBoxBulletsRifleIncendiary
+  proto: RMCBoxBulletsRifleIncendiary
+  category: ATMAmmo
+  price: 120
+
+- type: atmStoreEntry
+  id: ATMBox458SOCOM
+  proto: RMCBox458SOCOM
+  category: ATMAmmo
+  price: 4

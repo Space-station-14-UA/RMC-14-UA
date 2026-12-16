@@ -567,6 +567,7 @@
     blacklist:
       components:
       - Xeno
+      - MriyaZombieNPC # Mriya. Зомбі не повинні відкривати барикади
   - type: UseDelay
     delay: 0.3
   - type: Climbable

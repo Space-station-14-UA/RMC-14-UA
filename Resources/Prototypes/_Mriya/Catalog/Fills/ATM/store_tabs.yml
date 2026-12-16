@@ -1,0 +1,51 @@
+﻿- type: atmStoreCategory
+  id: ATMAmmo
+  name: mriya-contact-store-tab-ammo
+  priority: 0
+  compatibilityFilter: true
+
+- type: atmStoreCategory
+  id: ATMLongArms
+  name: mriya-contact-store-tab-long
+  priority: 1
+
+- type: atmStoreCategory
+  id: ATMShortArms
+  name: mriya-contact-store-tab-short
+  priority: 2
+
+- type: atmStoreCategory
+  id: ATMMelee
+  name: mriya-contact-store-tab-melee
+  priority: 3
+
+- type: atmStoreCategory
+  id: ATMSpecial
+  name: mriya-contact-store-tab-special
+  priority: 4
+
+- type: atmStoreCategory
+  id: ATMMedicine
+  name: mriya-contact-store-tab-medicine
+  priority: 5
+
+- type: atmStoreCategory
+  id: ATMArmor
+  name: mriya-contact-store-tab-armor
+  priority: 6
+
+- type: atmStoreCategory
+  id: ATMClothing
+  name: mriya-contact-store-tab-clothing
+  priority: 7
+
+- type: atmStoreCategory
+  id: ATMAccessories
+  name: mriya-contact-store-tab-accessories
+  priority: 8
+  compatibilityFilter: true
+
+- type: atmStoreCategory
+  id: ATMEngineering
+  name: mriya-contact-store-tab-engineering
+  priority: 9

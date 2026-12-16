@@ -1,0 +1,143 @@
+﻿- type: atmStoreEntry
+  id: ATMEngineeringUpgrade
+  proto: RMCEngineeringUpgrade
+  category: ATMEngineering
+  price: 50
+
+- type: atmStoreEntry
+  id: ATMSentryConstruct
+  proto: RMCSentry
+  category: ATMEngineering
+  price: 100
+
+- type: atmStoreEntry
+  id: ATMSentryFire
+  proto: RMCSentryFire
+  category: ATMEngineering
+  price: 100
+
+- type: atmStoreEntry
+  id: ATMSentryTesla
+  proto: RMCTesla
+  category: ATMEngineering
+  price: 100
+
+- type: atmStoreEntry
+  id: ATMSteel
+  proto: CMSheetMetal50
+  category: ATMEngineering
+  price: 25
+
+- type: atmStoreEntry
+  id: ATMPlasteel
+  proto: CMSheetPlasteel50
+  category: ATMEngineering
+  price: 25
+
+- type: atmStoreEntry
+  id: ATMBarbedWire
+  proto: BarbedWire15
+  category: ATMEngineering
+  price: 25
+
+- type: atmStoreEntry
+  id: ATMToolboxMechanical
+  proto: RMCToolboxMechanicalGreenFilled
+  category: ATMEngineering
+  price: 15 
+
+- type: atmStoreEntry
+  id: ATMPamphletEngineer
+  proto: CMPamphletEngineer
+  category: ATMEngineering
+  price: 100
+
+- type: atmStoreEntry
+  id: ATMMagazineSentry
+  proto: RMCMagazineSentry
+  category: ATMEngineering
+  price: 20
+
+- type: atmStoreEntry
+  id: ATMMagazineSentryShotgun
+  proto: RMCMagazineSentryShotgun
+  category: ATMEngineering
+  price: 20
+
+- type: atmStoreEntry
+  id: ATMMagazineSentryFire
+  proto: RMCMagazineSentryFire
+  category: ATMEngineering
+  price: 20
+
+- type: atmStoreEntry
+  id: ATMMagazineSentryFireBlue
+  proto: RMCMagazineSentryFireBlue
+  category: ATMEngineering
+  price: 20
+
+- type: atmStoreEntry
+  id: ATMMagazineSentryFireSmoke
+  proto: RMCMagazineSentryFireSmoke
+  category: ATMEngineering
+  price: 20
+
+- type: atmStoreEntry
+  id: ATMM2CCase
+  proto: RMCM2CCase
+  category: ATMEngineering
+  price: 90
+
+- type: atmStoreEntry
+  id: ATMML66DCase
+  proto: RMCML66DCase
+  category: ATMEngineering
+  price: 90
+
+- type: atmStoreEntry
+  id: ATMPowerCellCrap
+  proto: RMCPowerCellCrap
+  category: ATMEngineering
+  price: 5
+
+- type: atmStoreEntry
+  id: ATMPowerCell
+  proto: RMCPowerCell
+  category: ATMEngineering
+  price: 10
+
+- type: atmStoreEntry
+  id: ATMPowerCellHigh
+  proto: RMCPowerCellHigh
+  category: ATMEngineering
+  price: 15
+
+- type: atmStoreEntry
+  id: ATMFulton
+  proto: RMCFulton20
+  category: ATMEngineering
+  price: 50
+
+- type: atmStoreEntry
+  id: ATMIntelDetector
+  proto: RMCIntelDetector
+  category: ATMEngineering
+  price: 50
+
+- type: atmStoreEntry
+  id: ATMFoldingBarricadesMB6x3
+  proto: CMFoldingBarricadesMB6x3
+  category: ATMEngineering
+  price: 50
+
+- type: atmStoreEntry
+  id: ATMBoxPackFlare
+  proto: RMCBoxPackFlare
+  category: ATMEngineering
+  price: 27
+
+- type: atmStoreEntry
+  id: ATMBoxPackFlareCAS
+  proto: RMCBoxPackFlareCAS
+  category: ATMEngineering
+  price: 27

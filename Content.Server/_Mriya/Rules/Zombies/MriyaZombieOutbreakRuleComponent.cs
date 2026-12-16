@@ -6,7 +6,7 @@ namespace Content.Server._Mriya.Rules.Zombies;
 public sealed partial class MriyaZombieOutbreakRuleComponent : Component
 {
     [DataField]
-    public TimeSpan Duration = TimeSpan.FromMinutes(60);
+    public TimeSpan Duration = TimeSpan.FromMinutes(40);
 
     public EntityUid? PlanetGrid;
     public EntityUid? Station;
@@ -20,9 +20,8 @@ public sealed partial class MriyaZombieOutbreakRuleComponent : Component
     [DataField]
     public List<TimeSpan> PhaseDurations = new()
     {
-        TimeSpan.FromMinutes(10),
-        TimeSpan.FromMinutes(20),
-        TimeSpan.FromMinutes(20),
+        TimeSpan.FromMinutes(15),
+        TimeSpan.FromMinutes(15),
         TimeSpan.FromMinutes(10),
     };
 

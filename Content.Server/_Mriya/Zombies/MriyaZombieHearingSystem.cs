@@ -34,6 +34,7 @@ public sealed class MriyaZombieHearingSystem : EntitySystem
     [Dependency] private readonly IRobustRandom _random = default!;
 
     private readonly Dictionary<EntityUid, TimeSpan> _nextStepNoise = new();
+    private readonly HashSet<EntityUid> _noiseZombies = new();
     private float _stepPollAcc;
     private float _scentPollAcc;
 
@@ -170,7 +171,7 @@ public sealed class MriyaZombieHearingSystem : EntitySystem
             return false;
 
         var delta = beacon.Value - zombieMap.Position;
-        if (delta.Length() < 25f)
+        if (delta.Length() < 15f)
             return false;
 
         hearing.NextDrift = now + TimeSpan.FromSeconds(_random.NextFloat(45f, 90f));
@@ -178,7 +179,12 @@ public sealed class MriyaZombieHearingSystem : EntitySystem
 
         var step = Math.Min(_random.NextFloat(12f, 18f), delta.Length());
         var waypoint = new MapCoordinates(zombieMap.Position + delta.Normalized() * step, zombieMap.MapId);
-        htn.Blackboard.SetValue(DriftCoordsKey, _transform.ToCoordinates(waypoint));
+
+        var waypointCoords = xform.GridUid is { } gridUid
+            ? _transform.ToCoordinates(gridUid, waypoint)
+            : _transform.ToCoordinates(waypoint);
+
+        htn.Blackboard.SetValue(DriftCoordsKey, waypointCoords);
         _npc.WakeNPC(uid, htn);
         return true;
     }
@@ -302,10 +308,10 @@ public sealed class MriyaZombieHearingSystem : EntitySystem
             return;
 
         var lookupCoords = _transform.ToCoordinates(sourceCoords);
-        var zombies = new HashSet<EntityUid>();
-        _lookup.GetEntitiesInRange(lookupCoords, 60f, zombies);
+        _noiseZombies.Clear();
+        _lookup.GetEntitiesInRange(lookupCoords, 35f, _noiseZombies);
 
-        foreach (var uid in zombies)
+        foreach (var uid in _noiseZombies)
         {
             if (!TryComp<MriyaZombieHearingComponent>(uid, out var hearing))
                 continue;

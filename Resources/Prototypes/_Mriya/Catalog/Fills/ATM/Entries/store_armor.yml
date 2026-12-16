@@ -1,0 +1,121 @@
+﻿# Light
+ 
+- type: atmStoreEntry
+  id: ATMOuterClothingExternalWebbing
+  proto: RMCOuterClothingExternalWebbing
+  category: ATMArmor
+  price: 1
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMOuterClothingExternalWebbingBlack
+  proto: RMCOuterClothingExternalWebbingBlack
+  category: ATMArmor
+  price: 1
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMOuterClothingExternalWebbingBrown
+  proto: RMCOuterClothingExternalWebbingBrown
+  category: ATMArmor
+  price: 1
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMArmorM3VLBallistics
+  proto: CMArmorM3VLBallistics
+  category: ATMArmor
+  price: 6
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMArmorVestSeniorOfficer
+  proto: RMCArmorVestSeniorOfficer
+  category: ATMArmor
+  price: 7
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMArmorM3Light
+  proto: CMArmorM3Light
+  category: ATMArmor
+  price: 8
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMCoatBureauDeputy
+  proto: RMCCoatBureauDeputy
+  category: ATMArmor
+  price: 18
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMArmorM3TDemo
+  proto: RMCArmorM3TDemo
+  category: ATMArmor
+  price: 20
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMArmorM45
+  proto: CMArmorM45
+  category: ATMArmor
+  price: 20
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMArmorUDEPForecon
+  proto: RMCArmorUDEPForecon
+  category: ATMArmor
+  price: 20
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMArmorSmartGunHarness
+  proto: CMArmorSmartGunCombatHarness
+  category: ATMArmor
+  price: 22
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMArmorXM4
+  proto: RMCArmorXM4
+  category: ATMArmor
+  price: 35
+  maxPerPurchase: 1
+ 
+# Medium
+- type: atmStoreEntry
+  id: ATMArmorM3Medium
+  proto: CMArmorM3Medium
+  category: ATMArmor
+  price: 12
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMArmorM3Tanker
+  proto: RMCArmorM3MediumTanker
+  category: ATMArmor
+  price: 12
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMArmorM4
+  proto: CMArmorM4
+  category: ATMArmor
+  price: 16
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMArmorM35
+  proto: CMArmorM35
+  category: ATMArmor
+  price: 22
+  maxPerPurchase: 1
+ 
+- type: atmStoreEntry
+  id: ATMArmorM4PMCCommando
+  proto: MRArmorM4PMCCommando
+  category: ATMArmor
+  price: 150
+  maxPerPurchase: 1

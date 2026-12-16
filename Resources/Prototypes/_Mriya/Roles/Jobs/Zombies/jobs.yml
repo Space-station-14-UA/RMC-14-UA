@@ -16,6 +16,7 @@
       skills:
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
+        RMCSkillFireman: 1
         RMCSkillMedical: 1
     - type: SquadArmorWearer
     - type: JobPrefix
@@ -42,6 +43,7 @@
       skills:
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
+        RMCSkillFireman: 1
         RMCSkillMedical: 2
         RMCSkillSurgery: 1
     - type: SquadArmorWearer
@@ -63,12 +65,13 @@
       skills:
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
+        RMCSkillFireman: 1
         RMCSkillMedical: 1
-        RMCSkillConstruction: 1
+        RMCSkillConstruction: 2
         RMCSkillEngineer: 2
     - type: NpcFactionMember
       factions:
-      - Civilian
+      - UNMC
     - type: RMCSurvivor
     - type: RMCAllowSuitStorage
 
@@ -89,10 +92,11 @@
       skills:
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
+        RMCSkillFireman: 1
         RMCSkillMedical: 1
     - type: NpcFactionMember
       factions:
-      - Civilian
+      - UNMC
     - type: RMCSurvivor
     - type: RMCAllowSuitStorage
 
@@ -113,10 +117,11 @@
       skills:
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
+        RMCSkillFireman: 1
         RMCSkillMedical: 1
     - type: NpcFactionMember
       factions:
-      - Civilian
+      - UNMC
     - type: RMCSurvivor
     - type: RMCAllowSuitStorage
 
@@ -142,7 +147,7 @@
         RMCSkillPolice: 2
     - type: NpcFactionMember
       factions:
-      - Civilian
+      - UNMC
     - type: RMCSurvivor
     - type: RMCAllowSuitStorage
 
@@ -164,10 +169,10 @@
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
         RMCSkillMedical: 2
-        RMCSkillSurgery: 1
+        RMCSkillSurgery: 2
     - type: NpcFactionMember
       factions:
-      - Civilian
+      - UNMC
     - type: RMCSurvivor
     - type: RMCAllowSuitStorage
 
@@ -189,11 +194,12 @@
         RMCSkillCqc: 1
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
+        RMCSkillFireman: 1
         RMCSkillMedical: 1
         RMCSkillPolice: 2
     - type: NpcFactionMember
       factions:
-      - Civilian
+      - UNMC
     - type: RMCSurvivor
     - type: RMCAllowSuitStorage
 
@@ -271,10 +277,11 @@
       skills:
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
+        RMCSkillFireman: 1
         RMCSkillMedical: 1
     - type: NpcFactionMember
       factions:
-      - Civilian
+      - UNMC
     - type: RMCSurvivor
     - type: RMCAllowSuitStorage
 
@@ -288,7 +295,7 @@
     outerClothing: RMCArmorM3LightCarrier
     gloves: CMHandsBlackMarine
     id: CMDogtagRifleman
-    ears: CMHeadsetAlpha
+    ears: CMHeadsetColony
     belt: RMCBeltMarineMK2
     pocket1: MMCPouchMagazineLargeM54CFilled
     pocket2: RMCPouchFirstAidERTFill
@@ -305,7 +312,7 @@
     outerClothing: RMCArmorM3LightCarrier
     gloves: CMHandsBlackMarine
     id: CMDogtagHospitalCorpsman
-    ears: CMHeadsetAlpha
+    ears: CMHeadsetColony
     eyes: RMCGlassesMedicalHUDGlasses
     belt: RMCBeltMedicBagERTFilled
     pocket1: MMCPouchMagazineLargeM54CFilled
@@ -321,6 +328,7 @@
     shoes: CMBootsBlack
     head: RMCHardHat
     eyes: RMCWeldingGoggles
+    ears: CMHeadsetColony
     gloves: CMHandsBrown
     id: CMIDCardColonist
     belt: CMBeltUtilityFilled
@@ -343,6 +351,7 @@
   equipment:
     jumpsuit: CMJumpsuitMessTech
     outerClothing: CMCoatMessTech
+    ears: CMHeadsetColony
     head: ClothingHeadHatChef
     shoes: RMCShoesBlack
     id: CMIDCardColonist
@@ -360,6 +369,7 @@
   id: MRGearZombieCourier
   equipment:
     jumpsuit: RMCJumpsuitPizzaGalaxy
+    ears: CMHeadsetColony
     outerClothing: RMCDailyGrindApron
     head: RMCHeadCapTruckerRed
     shoes: RMCShoesWeYaStompers
@@ -382,7 +392,7 @@
     shoes: CMBootsBlack
     gloves: RMCHandsCombat
     eyes: CMGlassesM42ScoutSight
-    ears: RMCCameraGearPMC
+    ears: CMHeadsetColony
     outerClothing: RMCArmorVestMP
     belt: MMCBeltPMCMAR40Filled
     id: MMCIDGSpecialAgentPVE
@@ -436,7 +446,7 @@
     outerClothing: RMCArmorM3PVERidged
     gloves: RMCHandsCombat
     id: CMDogtagWeaponsSpecialist
-    ears: RMCHeadsetMarineDistress
+    ears: CMHeadsetColony
     belt: RMCMK80BeltFilled
     pocket1: MMCPouchMagazineLargeSniperMixedFilled
     pocket2: MMCPouchMagazineLargeSniperFilled
@@ -452,7 +462,7 @@
     outerClothing: RMCArmorM3LightPadded
     gloves: RMCHandsCombat
     id: MMCIDGHeavyGunnerPVE
-    ears: RMCHeadsetMarineDistress
+    ears: CMHeadsetColony
     belt: MMCBeltMarineLMGFilled
     pocket1: RMCPouchFlareFilled
     pocket2: MMCPouchMagazineLMGFilled
@@ -465,6 +475,7 @@
   equipment:
     jumpsuit: RMCJumpsuitChaplain
     outerClothing: RMCClothingPriestRobes
+    ears: CMHeadsetColony
     shoes: RMCShoesLaceup
     pocket1: RMCHelmetGarbRosary
     id: CMIDCardColonist
