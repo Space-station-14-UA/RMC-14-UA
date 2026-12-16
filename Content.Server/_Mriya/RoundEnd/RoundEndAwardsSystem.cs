@@ -40,9 +40,9 @@ public sealed class RoundEndAwardsSystem : EntitySystem
     private static readonly TimeSpan DistanceSampleInterval = TimeSpan.FromSeconds(1);
     private const float MaxDistancePerSample = 30f;
 
-    [Dependency] private readonly ContactEconomySystem _economy = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private ContactEconomySystem _economy = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly Dictionary<NetUserId, RoundStats> _stats = new();
     private readonly Dictionary<EntityUid, float> _damageReceivedByCharacter = new();

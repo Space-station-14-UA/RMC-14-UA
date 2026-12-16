@@ -6,7 +6,7 @@ namespace Content.Shared._Mriya.Zombies;
 
 public sealed class MriyaZombieDoorAccessSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _protos = default!;
+    [Dependency] private IPrototypeManager _protos = default!;
 
     public override void Initialize()
     {

@@ -17,10 +17,10 @@
   - type: Clickable
   - type: Rotatable
   - type: ActivatableUI
-    key: enum.Content.Shared._Mriya.Terminal.MriyaTerminalUiKey.Key
+    key: enum.MriyaTerminalUiKey.Key
   - type: UserInterface
     interfaces:
-      enum.Content.Shared._Mriya.Terminal.MriyaTerminalUiKey.Key:
+      enum.MriyaTerminalUiKey.Key:
         type: MriyaTerminalBoundUserInterface
   - type: ItemSlots
     slots:

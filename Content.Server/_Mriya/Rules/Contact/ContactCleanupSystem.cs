@@ -2,6 +2,7 @@ using System.Linq;
 using Content.Server.Decals;
 using Content.Server.Spawners.Components;
 using Content.Shared._RMC14.Xenonids;
+using Content.Shared.Decals;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Mobs.Components;
@@ -19,16 +20,16 @@ namespace Content.Server._Mriya.Rules.Contact;
 /// </summary>
 public sealed class ContactCleanupSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly DecalSystem _decal = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private DecalSystem _decal = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private static readonly TimeSpan CheckEvery = TimeSpan.FromSeconds(1);
 
     private readonly Dictionary<EntityUid, TimeSpan> _deadSince = new();
-    private readonly List<(TimeSpan DeleteAt, EntityUid Grid, uint Id)> _decals = new();
-    private readonly HashSet<(EntityUid Grid, uint Id)> _trackedDecals = new();
+    private readonly List<(TimeSpan DeleteAt, EntityUid Grid, DecalIndex Id)> _decals = new();
+    private readonly HashSet<(EntityUid Grid, DecalIndex Id)> _trackedDecals = new();
     private readonly HashSet<EntityUid> _seen = new();
     private readonly List<EntityUid> _toDelete = new();
     private TimeSpan _nextCheck;

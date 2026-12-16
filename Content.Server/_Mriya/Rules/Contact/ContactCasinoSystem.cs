@@ -19,13 +19,13 @@ namespace Content.Server._Mriya.Rules.Contact;
 /// </summary>
 public sealed class ContactCasinoSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ContactEconomySystem _economy = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private ContactEconomySystem _economy = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     private static readonly TimeSpan RefreshEvery = TimeSpan.FromSeconds(1);
 

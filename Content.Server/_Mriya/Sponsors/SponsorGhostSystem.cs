@@ -14,7 +14,7 @@ namespace Content.Server.Mriya.Sponsors;
 /// </summary>
 public sealed class SponsorGhostSystem : EntitySystem
 {
-    [Dependency] private readonly ISponsorManager _sponsorManager = default!;
+    [Dependency] private ISponsorManager _sponsorManager = default!;
 
     public override void Initialize()
     {

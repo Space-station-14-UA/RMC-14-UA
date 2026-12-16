@@ -10,9 +10,9 @@ namespace Content.Client._Mriya.Rules.Contact;
 /// </summary>
 public sealed class ContactLoadoutSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IComponentFactory _factory = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IComponentFactory _factory = default!;
 
     private static readonly ContactLoadoutCategory[] Categories =
     {

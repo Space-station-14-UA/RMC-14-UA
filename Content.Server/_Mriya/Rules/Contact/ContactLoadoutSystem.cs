@@ -31,18 +31,18 @@ namespace Content.Server._Mriya.Rules.Contact;
 /// </summary>
 public sealed class ContactLoadoutSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly IResourceManager _resources = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly AttachableHolderSystem _attachable = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly ContactPerkSystem _perks = default!;
-    [Dependency] private readonly ContactPerkCombatSystem _perkCombat = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
+    [Dependency] private IResourceManager _resources = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private AttachableHolderSystem _attachable = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private ContactPerkSystem _perks = default!;
+    [Dependency] private ContactPerkCombatSystem _perkCombat = default!;
 
     private static readonly ResPath SaveDir = new("/mriya");
     private static readonly ResPath SavePath = new("/mriya/contact_progress.json");

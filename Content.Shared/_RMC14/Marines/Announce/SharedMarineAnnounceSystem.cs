@@ -1,6 +1,4 @@
-﻿using Content.Shared._CMU14.Announce; // Mriya. Типи екранних оголошень
-using Content.Shared._RMC14.AlertLevel; // Mriya. Типи екранних оголошень
-using Content.Shared._RMC14.ARES;
+﻿using Content.Shared._RMC14.ARES;
 using Content.Shared._RMC14.ARES.Logs;
 using Content.Shared._RMC14.Announce;
 using Content.Shared._RMC14.Dialog;
@@ -410,22 +408,6 @@ public abstract partial class SharedMarineAnnounceSystem : EntitySystem
     {
     }
 
-    // Mriya start. Віртуальні методи екранних оголошень (овервотч загону, рівень тривоги), портовано з CMU.
-    public virtual void AnnounceOverwatchSquad(
-        EntityUid sender,
-        string message,
-        EntityUid squad,
-        Color squadColor,
-        string squadName,
-        SoundSpecifier? sound = null)
-    {
-    }
-
-    public virtual void AnnounceAlertLevel(RMCAlertLevels level, string message, Filter? filter = null)
-    {
-    }
-    // Mriya end
-
     /// <summary>
     ///     Dispatches already wrapped announcement to Marines.
     /// </summary>
@@ -496,18 +478,6 @@ public abstract partial class SharedMarineAnnounceSystem : EntitySystem
             }
         }
     }
-
-    // Mriya start. Точка розширення для екранного віджета підписаних оголошень.
-    protected virtual void AnnounceSignedUi(
-        EntityUid sender,
-        string message,
-        string author,
-        string name,
-        SoundSpecifier? sound,
-        Filter? filter)
-    {
-    }
-    // Mriya end
 
     public string FormatHighCommand(string? author, string message)
     {
