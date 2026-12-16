@@ -89,19 +89,19 @@
   price: 11
 
 - type: contactStoreEntry
-  id: MRContactStoreGrenadeWP
+  id: MRContactStorePacketGrenadeWP
   proto: RMCPacketGrenadeWhitePhosphorusFilled
   category: MRContactStoreSpecial
   price: 11
 
 - type: contactStoreEntry
-  id: MRContactStoreGrenadeWPC
+  id: MRContactStorePacketGrenadeWPC
   proto: RMCPacketGrenadeWhitePhosphorusCompoundFilled
   category: MRContactStoreSpecial
   price: 11
 
 - type: contactStoreEntry
-  id: MRContactStoreGrenadeM15
+  id: MRContactStorePacketGrenadeM15
   proto: CMPacketGrenadeFragOldFilled
   category: MRContactStoreSpecial
   price: 11

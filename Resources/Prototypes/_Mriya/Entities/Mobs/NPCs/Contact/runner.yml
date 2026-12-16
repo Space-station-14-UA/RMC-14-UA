@@ -1,6 +1,6 @@
 - type: entity
   parent: [ CMXenoRunner, MRContactXenoAIBase ]
-  id: MRContactXenoRunner
+  id: MRContactRunner
   suffix: Контакт ШІ
   components:
   - type: ContactXenoAI
