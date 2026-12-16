@@ -160,5 +160,19 @@
   id: MRContactStoreArmorM4PMCCommando
   proto: MRArmorM4PMCCommando
   category: MRContactStoreArmor
-  price: 150
+  price: 500
+  maxPerPurchase: 1
+ 
+- type: contactStoreEntry
+  id: MRContactStoreArmorM4PMCSmartGunHarnessCommando
+  proto: MRArmorM4PMCSmartGunHarnessCommando
+  category: MRContactStoreArmor
+  price: 500
+  maxPerPurchase: 1
+ 
+- type: contactStoreEntry
+  id: MRContactStoreArmorM3CO
+  proto: RMCArmorM3CO
+  category: MRContactStoreArmor
+  price: 60
   maxPerPurchase: 1

@@ -1,0 +1,63 @@
+- type: entity
+  parent: [ RMCXenoPraetorianDancer, MRContactXenoAIBase ]
+  id: MRContactXenoPraetorianDancer
+  suffix: Контакт ШІ
+  components:
+  - type: ContactXenoAI
+    abilities:
+    - action: ActionXenoDodge          # instant toggle: 7 s speed boost, walks through mobs, dodges every 3rd bullet
+      maxRange: 8
+    - action: ActionXenoTailTrip       # target: disarm + daze; on a marked target 2 s stun + 4 s daze (30 plasma)
+      maxRange: 2
+    - action: ActionXenoImpale         # target: tail impale, hits twice on a marked target (80 plasma)
+      maxRange: 2
+    - action: ActionXenoTailStabLance  # aimed at a spot: the dancer's longer tail stab
+      maxRange: 3
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      9999: Critical
+      10000: Dead
+  - type: XenoClaws
+    clawType: ImpossiblySharp
+  - type: XenoTailStab
+    tailDamage:
+      groups:
+        Brute: 48
+    ArmorPiercing: 40
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.2
+    baseSprintSpeed: 5
+
+- type: entity
+  parent: [ RMCXenoPraetorianVanguard, MRContactXenoAIBase ]
+  id: MRContactXenoPraetorianVanguard
+  suffix: Контакт ШІ
+  components:
+  - type: ContactXenoAI
+    abilities:
+    - action: ActionXenoBlitz        # dash to a spot, slashes around itself 3 s later (50 plasma)
+      maxRange: 5
+    - action: ActionXenoCleaveRoot   # target: roots for 1 s (1.8 s with shield up)
+      maxRange: 1.5
+    - action: ActionXenoPierce       # aimed at a spot: line up to 3 tiles, up to 4 targets, 20 AP
+      maxRange: 3
+    - action: ActionXenoTailStab
+      maxRange: 2.5
+    - action: ActionXenoCleaveFling  # target: throws 3 tiles (6 with shield up)
+      maxRange: 1.5
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      9999: Critical
+      10000: Dead
+  - type: XenoClaws
+    clawType: ImpossiblySharp
+  - type: XenoTailStab
+    tailDamage:
+      groups:
+        Brute: 48
+    ArmorPiercing: 40
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.2
+    baseSprintSpeed: 5

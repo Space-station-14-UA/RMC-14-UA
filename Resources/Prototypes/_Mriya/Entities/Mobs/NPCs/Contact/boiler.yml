@@ -14,6 +14,11 @@
       minRange: 4
       maxRange: 14
       hold: 3
+  - type: XenoTailStab
+    tailDamage:
+      groups:
+        Brute: 48
+    ArmorPiercing: 40
 
 # tries to bombard at range
 # if marines get close, tries to acid shroud and rush them

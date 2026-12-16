@@ -86,7 +86,25 @@
   category: MRContactStoreShortArms
   price: 50
 
+- type: contactStoreEntry
+  id: MRContactStoreRevolverB92FS
+  proto: RMCWeaponPistolB92FS
+  category: MRContactStoreShortArms
+  price: 50
+
 # better t1
+
+- type: contactStoreEntry
+  id: MRContactStoreRevolverMateba
+  proto: RMCWeaponRevolverMateba
+  category: MRContactStoreShortArms
+  price: 200
+
+- type: contactStoreEntry
+  id: MRContactStoreRevolverMatebaSpecial
+  proto: RMCWeaponRevolverMatebaSpecial
+  category: MRContactStoreShortArms
+  price: 200
 
 # better t2
 

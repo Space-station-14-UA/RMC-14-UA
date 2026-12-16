@@ -1,0 +1,13 @@
+- type: entity
+  parent: [ CMXenoWarrior, MRContactXenoAIBase ]
+  id: MRContactXenoWarrior
+  suffix: Контакт ШІ
+  components:
+  - type: ContactXenoAI
+    abilities:
+    - action: ActionXenoTailStab
+      maxRange: 2.5
+    - action: ActionXenoPunch
+      maxRange: 1.5
+    - action: ActionXenoFling
+      maxRange: 1.5

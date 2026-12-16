@@ -389,6 +389,8 @@
     allowed: Melee
   - !type:ContactPerkReplaceWeapon
     proto: MRContactKizuna
+    extras:
+    - MRScabbardKizuna
 
 
 # ---------------- Wildcard ----------------

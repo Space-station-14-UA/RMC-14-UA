@@ -8,8 +8,20 @@
     sprintModifier: 0.897
 
 - type: entity
-  parent: RMCArmorM4PMCNoLight
+  parent: CMArmorM4PMCCommando
   id: MRArmorM4PMCCommando
+  suffix: Мрія, Контакт
+  components:
+  - type: ClothingRequireEquipped
+    autoUnequip: true
+    denyReason: rmc-armor-not-marine-jumpsuit
+    whitelist:
+      tags:
+      - RMCUniformMarine
+
+- type: entity
+  parent: CMArmorM4PMCSmartGunHarnessCommando
+  id: MRArmorM4PMCSmartGunHarnessCommando
   suffix: Мрія, Контакт
   components:
   - type: ClothingRequireEquipped

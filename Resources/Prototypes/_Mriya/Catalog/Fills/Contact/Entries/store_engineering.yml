@@ -53,6 +53,12 @@
   price: 100
 
 - type: contactStoreEntry
+  id: MRContactStorePamphletEngineer4
+  proto: RMCPamphletAdminEngineer4
+  category: MRContactStoreEngineering
+  price: 500
+
+- type: contactStoreEntry
   id: MRContactStoreMagazineSentry
   proto: RMCMagazineSentry
   category: MRContactStoreEngineering

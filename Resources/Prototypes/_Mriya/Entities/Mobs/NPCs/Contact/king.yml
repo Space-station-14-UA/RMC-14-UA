@@ -1,0 +1,32 @@
+- type: entity
+  parent: [ RMCXenoKing, MRContactXenoAIBase ]
+  id: MRContactXenoKing
+  suffix: Контакт ШІ
+  components:
+  - type: ContactXenoAI
+    abilities:
+    - action: ActionXenoRend       # instant, hits everything within 1.5 around itself
+      maxRange: 1.5
+    - action: ActionXenoTailStab
+      maxRange: 2.5
+    - action: ActionXenoDoom       # instant, ~7 tiles: puts out lights, dazes + slows
+      maxRange: 6
+    - action: ActionXenoBulwarkOfTheHive # instant, shields xenos within ~6: use it once marines are close
+      maxRange: 6
+    - action: ActionXenoDestroy    # aimed at a spot, up to 7: jump, then gibs hostiles in 3×3
+      maxRange: 14
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.66
+    baseSprintSpeed: 5
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      9999: Critical
+      10000: Dead
+  - type: XenoClaws
+    clawType: ImpossiblySharp
+  - type: XenoTailStab
+    tailDamage:
+      groups:
+        Brute: 48
+    ArmorPiercing: 40

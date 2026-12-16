@@ -52,3 +52,53 @@
   - type: Tag
     tags:
     - MRDefibrillatorCivilian # Щоб не могли зарядити
+
+
+- type: entity
+  id: MRDefibrillatorCompactContact
+  parent: CMDefibrillator
+  name: покращений компактний дефібрилятор
+  description: Цей дефібрилятор має вдвічі меншу ємність заряду порівняно зі стандартними моделями, зате без проблем влізе у вашу кишеню.
+  Suffix: Контакт
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/Medical/compact_defib.rsi
+  - type: Item
+    sprite: _RMC14/Objects/Medical/compact_defib.rsi
+    size: Small
+  - type: PowerCellDraw
+    useRate: 132
+  - type: Defibrillator
+    zapDelay: 0
+    doAfterDuration: 0
+    allowDoAfterMovement: false
+    canDefibCrit: false
+    rmcZapHeal:
+    - Brute: -50
+    - Burn: -50
+    - Toxin: -50
+    - Genetic: -50
+    zapHeal:
+      groups:
+        Airloss: -400
+    zapSound:
+      path: /Audio/_RMC14/Medical/defib_release.ogg
+      params:
+        volume: -6
+    chargeSound:
+      path: /Audio/_RMC14/Medical/defib_charge.ogg
+      params:
+        volume: -8
+    failureSound:
+      path: /Audio/_RMC14/Medical/defib_failed.ogg
+      params:
+        volume: -6
+    successSound:
+      path: /Audio/_RMC14/Medical/defib_success.ogg
+      params:
+        volume: -6
+    readySound:
+      path: /Audio/_RMC14/Medical/defib_ready.ogg
+      params:
+        volume: -6
+    zapDamage: 0
