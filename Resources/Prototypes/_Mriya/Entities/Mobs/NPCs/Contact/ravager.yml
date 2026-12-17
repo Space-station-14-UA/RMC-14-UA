@@ -30,7 +30,7 @@
     abilities:
     - action: ActionXenoSpikeShield  # instant: 500 shield for 2 s, hits back 3×3 (150 shards)
       maxRange: 4
-    - action: ActionXenoSpikeShed    # instant: 40 spikes around it, ~4 tiles (needs 50+ shards, uses them all)
+    - action: ActionXenoSpikeShed    # instant: 40 spikes around it, ~2 tiles (needs 50+ shards, uses them all)
       maxRange: 2
     - action: ActionXenoFireSpikes   # aimed at a spot: spike spread, up to 15
       maxRange: 7
