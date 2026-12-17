@@ -28,6 +28,21 @@
         - !type:HTNCompoundTask
           task: MeleeAttackTargetCompound
 
+- type: utilityQuery
+  id: MRZombieNearbyCritTargets
+  query:
+    - !type:NearbyHostilesQuery
+  considerations:
+    - !type:TargetIsCritCon
+      curve: !type:BoolCurve
+    - !type:TargetDistanceCon
+      curve: !type:PresetCurve
+        preset: TargetDistance
+    - !type:TargetAccessibleCon
+      curve: !type:BoolCurve
+    - !type:TargetInLOSOrCurrentCon
+      curve: !type:BoolCurve
+
 - type: htnCompound
   id: MRZombieMeleeCompound
   branches:
@@ -37,6 +52,52 @@
             proto: NearbyMeleeTargets
         - !type:HTNCompoundTask
           task: MRZombieBeforeMeleeCompound
+    - tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:UtilityOperator
+            proto: MRZombieNearbyCritTargets
+            key: MriyaFinisherTarget
+            keyCoordinates: MriyaFinisherCoords
+        - !type:HTNCompoundTask
+          task: MRZombieFinisherCompound
+
+- type: htnCompound
+  id: MRZombieFinisherCompound
+  branches:
+    - preconditions:
+        - !type:KeyExistsPrecondition
+          key: MriyaFinisherTarget
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            targetKey: MriyaFinisherCoords
+            shutdownState: PlanFinished
+            pathfindInPlanning: true
+            removeKeyOnFinish: false
+            rangeKey: MeleeRange
+        - !type:HTNPrimitiveTask
+          operator: !type:MeleeOperator
+            targetKey: MriyaFinisherTarget
+            targetState: Critical
+
+- type: htnCompound
+  id: MRZombieVehicleCompound
+  branches:
+    - preconditions:
+        - !type:KeyExistsPrecondition
+          key: MriyaVehicleTarget
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            targetKey: MriyaVehicleCoords
+            shutdownState: PlanFinished
+            pathfindInPlanning: true
+            removeKeyOnFinish: false
+            rangeKey: MeleeRange
+        - !type:HTNPrimitiveTask
+          operator: !type:MeleeOperator
+            targetKey: MriyaVehicleTarget
+            removeTargetKey: false
 
 - type: htnCompound
   id: MRZombieHostileCompound
@@ -44,6 +105,12 @@
     - tasks:
         - !type:HTNCompoundTask
           task: MRZombieMeleeCompound
+    - preconditions:
+        - !type:KeyExistsPrecondition
+          key: MriyaVehicleTarget
+      tasks:
+        - !type:HTNCompoundTask
+          task: MRZombieVehicleCompound
     - preconditions:
         - !type:KeyExistsPrecondition
           key: MriyaInvestigateCoords

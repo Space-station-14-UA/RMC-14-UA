@@ -1360,6 +1360,55 @@ public sealed partial class VehicleSystem : EntitySystem
         return TryGetInteriorEntryCoordinates((vehicle, enter), entryIndex, out targetCoords);
     }
 
+    // Mriya start. Дає НПС змогу входити в розбиті машини та виходити.
+    public bool TryForceEnterVehicle(EntityUid vehicle, EntityUid user)
+    {
+        if (!IsFrameDestroyed(vehicle) ||
+            !TryComp(vehicle, out VehicleEnterComponent? enter))
+        {
+            return false;
+        }
+
+        if (!EnsureInterior((vehicle, enter), out var interior))
+            return false;
+
+        PruneTrackedOccupants(vehicle, interior);
+
+        if (!TryFindEntry((vehicle, enter), user, out var entryIndex))
+            entryIndex = -1;
+
+        if (!TryGetInteriorEntryCoordinates((vehicle, enter), entryIndex, out var coords))
+            return false;
+
+        var targetMapCoords = _transform.ToMapCoordinates(coords);
+        if (targetMapCoords.MapId == MapId.Nullspace)
+            return false;
+
+        TrackOccupant(user, vehicle, HasComp<XenoComponent>(user));
+        _rmcTeleporter.HandlePulling(user, targetMapCoords);
+        return true;
+    }
+
+    public bool TryForceExitVehicle(EntityUid vehicle, EntityUid user)
+    {
+        if (!TryComp(vehicle, out VehicleInteriorComponent? interior) ||
+            interior.MapId == MapId.Nullspace ||
+            _transform.GetMapId(user) != interior.MapId)
+        {
+            return false;
+        }
+
+        var exits = EntityQueryEnumerator<VehicleExitComponent, TransformComponent>();
+        while (exits.MoveNext(out var exitUid, out var exit, out var xform))
+        {
+            if (xform.MapID == interior.MapId && TryExit((exitUid, exit), user))
+                return true;
+        }
+
+        return false;
+    }
+    // Mriya end
+
     public bool TryGetInteriorPeekTarget(EntityUid vehicle, int entryIndex, out EntityUid target)
     {
         target = EntityUid.Invalid;

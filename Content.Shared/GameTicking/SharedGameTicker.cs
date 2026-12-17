@@ -269,6 +269,8 @@ namespace Content.Shared.GameTicking
 
         public List<RoundEndMessageEvent.RoundEndAwardInfo> Awards { get; } = new();
 
+        public ResolvedSoundSpecifier? SoundOverride { get; set; } // Mriya Зомбі апдейт: дозволяє кастомні звуки
+
         public RoundEndAwardsEvent(RoundEndMessageEvent.RoundEndPlayerInfo[] players)
         {
             Players = players;

@@ -589,9 +589,10 @@ namespace Content.Server.GameTicking
             var listOfPlayerInfoFinal = listOfPlayerInfo.OrderBy(pi => pi.PlayerOOCName).ToArray();
             var sound = RoundEndSoundCollection == null ? null : _audio.ResolveSound(new SoundCollectionSpecifier(RoundEndSoundCollection));
 
-            // Mriya start. Збирання нагород раунду
+            // Mriya start. Нагороди раунду та перевизначення звуку завершення режимом.
             var awardsEvent = new RoundEndAwardsEvent(listOfPlayerInfoFinal);
             RaiseLocalEvent(awardsEvent);
+            sound = awardsEvent.SoundOverride ?? sound;
             // Mriya end
 
             var roundEndMessageEvent = new RoundEndMessageEvent(

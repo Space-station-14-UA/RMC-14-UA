@@ -1,0 +1,37 @@
+- type: entity
+  id: MRSpeaker
+  name: Гучномовець
+  description: Система глобального сповіщення колонії. Підвищення зарплати, вихідний або ж тривога - що завгодно з цього пекельного динаміка, якому вже близько 50 років.
+  suffix: Мрія, Зомбі
+  placement:
+    mode: RMCFacingSnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Machines/weather_siren.rsi
+    layers:
+    - state: loudspeaker
+      map: [ "base" ]
+    drawdepth: WallMountedItems
+    noRot: false
+  - type: Transform
+    anchored: true
+    noRot: false
+  - type: Clickable
+  - type: InteractionOutline
+  - type: WallMount
+    arc: 360
+  - type: Appearance
+  - type: RMCFacingVisuals
+  - type: GenericVisualizer
+    visuals:
+      enum.RMCFacingVisuals.Facing:
+        base:
+          South: { offset: "0, 0" }
+          East: { offset: "0.1875, -0.4375" }
+          North: { offset: "0, -0.875" }
+          West: { offset: "-0.1875, -0.4375" }
+  - type: MRSpeaker
+    sound:
+      path: /Audio/_Mriya/Announcements/colony/mr_zombie_wave.ogg
+      params:
+        volume: 8

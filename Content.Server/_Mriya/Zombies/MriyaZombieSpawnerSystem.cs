@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Server.NPC.HTN;
+using Content.Server.Station.Systems;
 using Content.Shared._Mriya.Zombies;
 using Content.Shared.GameTicking;
 using Content.Shared.Interaction;
@@ -27,6 +28,7 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
     [Dependency] private readonly TagSystem _tag = default!;
+    [Dependency] private readonly StationSpawningSystem _stationSpawning = default!;
 
     private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(1);
 
@@ -245,8 +247,42 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
 
             var zombie = Spawn(proto, at);
             _minions[zombie] = ent.Owner;
+            EquipOutfit(zombie, ent.Comp);
             RallyNewborn(zombie);
         }
+    }
+
+    private void EquipOutfit(EntityUid zombie, MriyaZombieSpawnerComponent spawner)
+    {
+        if (spawner.Outfits.Count == 0)
+            return;
+
+        var totalWeight = 0f;
+        foreach (var outfit in spawner.Outfits)
+        {
+            if (outfit.Weight > 0f)
+                totalWeight += outfit.Weight;
+        }
+
+        if (totalWeight <= 0f)
+            return;
+
+        var roll = _random.NextFloat(totalWeight);
+        var gear = spawner.Outfits[^1].Gear;
+        foreach (var outfit in spawner.Outfits)
+        {
+            if (outfit.Weight <= 0f)
+                continue;
+
+            roll -= outfit.Weight;
+            if (roll > 0f)
+                continue;
+
+            gear = outfit.Gear;
+            break;
+        }
+
+        _stationSpawning.EquipStartingGear(zombie, gear, raiseEvent: false);
     }
 
     private bool TryFindSpawnTile(EntityCoordinates origin, float radius, out EntityCoordinates at)

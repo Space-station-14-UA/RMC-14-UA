@@ -4,7 +4,7 @@
   id: MRZombieRifleman
   name: Стрілець
   description: Боєць КМПОН. Тримайте стрій і цільте в голову.
-  playTimeTracker: MRJobZombieRifleman
+  playTimeTracker: CMJobRifleman
   startingGear: MRGearZombieRifleman
   icon: "RMCJobIconRifleman"
   joinNotifyCrew: false
@@ -17,6 +17,7 @@
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
         RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
     - type: SquadArmorWearer
     - type: JobPrefix
@@ -31,7 +32,7 @@
   id: MRZombieMedic
   name: Бойовий медик
   description: Медик КМПОН. Латай своїх, поки вони ще теплі.
-  playTimeTracker: MRJobZombieMedic
+  playTimeTracker: CMJobHospitalCorpsman
   startingGear: MRGearZombieMedic
   icon: "CMJobIconHospitalCorpsman"
   joinNotifyCrew: false
@@ -44,6 +45,7 @@
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
         RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 2
         RMCSkillSurgery: 1
     - type: SquadArmorWearer
@@ -66,6 +68,7 @@
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
         RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
         RMCSkillConstruction: 2
         RMCSkillEngineer: 2
@@ -93,6 +96,7 @@
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
         RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
     - type: NpcFactionMember
       factions:
@@ -118,6 +122,7 @@
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
         RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
     - type: NpcFactionMember
       factions:
@@ -156,7 +161,7 @@
   id: MRZombieDoctor
   name: Лікар
   description: Лікар колонії. Латайте поранених, поки вони ще не приєдналися до натовпу.
-  playTimeTracker: MRJobZombieDoctor
+  playTimeTracker: CMJobDoctor
   startingGear: MRGearZombieDoctor
   icon: "RMCJobIconGenericColonistDoctor"
   joinNotifyCrew: false
@@ -195,6 +200,7 @@
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
         RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
         RMCSkillPolice: 2
     - type: NpcFactionMember
@@ -208,7 +214,7 @@
   id: MRZombieSniper
   name: Снайпер
   description: Снайпер КМПОН. Один постріл - один мертвий зомбі... Зачекайте...
-  playTimeTracker: MRJobZombieSniper
+  playTimeTracker: CMJobWeaponsSpecialist
   startingGear: MRGearZombieSniper
   icon: "CMJobIconWeaponsSpecialist"
   joinNotifyCrew: false
@@ -278,6 +284,7 @@
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
         RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
     - type: NpcFactionMember
       factions:
@@ -389,7 +396,7 @@
   id: MRGearZombieSpecialAgent
   equipment:
     jumpsuit: RMCSwatCMBUniform
-    shoes: CMBootsBlack
+    shoes: CMBootsBlackFilled
     gloves: RMCHandsCombat
     eyes: CMGlassesM42ScoutSight
     ears: CMHeadsetColony
@@ -424,7 +431,7 @@
   id: MRGearZombiePoliceOfficer
   equipment:
     jumpsuit: RMCJumpsuitCivilianSecurity
-    shoes: RMCShoesJackboots
+    shoes: CMBootsBlackFilled
     head: RMCHeadCapTSEPAPeaked
     gloves: CMHandsBlackMarine
     eyes: RMCGlassesHUDSecurity
@@ -441,7 +448,7 @@
   id: MRGearZombieSniper
   equipment:
     jumpsuit: CMJumpsuitOperations
-    shoes: CMBootsBlack
+    shoes: CMBootsBlackFilled
     head: RMCHeadBeretAgentIvan
     outerClothing: RMCArmorM3PVERidged
     gloves: RMCHandsCombat
@@ -457,7 +464,7 @@
   id: MRGearZombieHeavyGunner
   equipment:
     jumpsuit: JumpsuitMarine
-    shoes: CMBootsBlack
+    shoes: CMBootsBlackFilled
     head: CMArmorHelmetM12
     outerClothing: RMCArmorM3LightPadded
     gloves: RMCHandsCombat

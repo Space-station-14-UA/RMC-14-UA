@@ -45,6 +45,8 @@
   - type: MovementSpeedModifier
     baseWalkSpeed: 2.7
     baseSprintSpeed: 4.5
+  - type: VehicleDamageMultiplier
+    multiplier: 2
   - type: MeleeWeapon
     soundHit:
       path: /Audio/Effects/bite.ogg

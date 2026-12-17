@@ -4,7 +4,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._Mriya.ATM;
 
-[Prototype]
+[Prototype("atmStoreCategory")]
 public sealed partial class ATMStoreCategoryPrototype : IPrototype
 {
     [IdDataField]
@@ -23,7 +23,7 @@ public sealed partial class ATMStoreCategoryPrototype : IPrototype
     public bool CompatibilityFilter;
 }
 
-[Prototype]
+[Prototype("atmStoreEntry")]
 public sealed partial class ATMStoreEntryPrototype : IPrototype
 {
     [IdDataField]
