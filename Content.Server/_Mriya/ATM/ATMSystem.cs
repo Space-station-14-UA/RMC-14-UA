@@ -30,19 +30,19 @@ namespace Content.Server._Mriya.ATM;
 
 public sealed class ATMSystem : EntitySystem
 {
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IMapManager _map = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedStackSystem _stack = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SupplyDropSystem _supplyDrop = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedStackSystem _stack = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SupplyDropSystem _supplyDrop = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
 
     private static readonly string[] LinkSyllables =
     {
@@ -215,7 +215,7 @@ public sealed class ATMSystem : EntitySystem
         var mapName = "НЕВІДОМО";
         if (mapId != MapId.Nullspace)
         {
-            var mapUid = _map.GetMapEntityId(mapId);
+            var mapUid = _map.GetMapOrInvalid(mapId);
             var name = mapUid.IsValid() ? Name(mapUid) : string.Empty;
             if (!string.IsNullOrEmpty(name))
                 mapName = name.ToUpperInvariant();

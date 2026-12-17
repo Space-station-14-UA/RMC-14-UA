@@ -7,7 +7,7 @@
     inRotation: false
     map: /Maps/_Mriya/Planets/varadero.yml
     announcements:
-    - text: mriya-announcement-planet-varadero
+    - text: mriya-announcement-planet-varadero-clf
 
 ## Повідомлення про обвали печер від АРЕСу:
 ## "Реєструються наслідки сейсмічної нестабільності в регіоні. За даними сканування більшість печерних зон колонії було завалено чи знищено.
@@ -33,7 +33,7 @@
     map: /Maps/_Mriya/Planets/contact_chances_ablock.yml
     inRotation: false
     announcements:
-    - text: mriya-announcement-planet-chances
+    - text: mriya-announcement-planet-chances-contact
 
 - type: entity
   parent: RMCPlanetFiorina
@@ -44,7 +44,7 @@
     map: /Maps/_Mriya/Planets/contact_prison_south.yml
     inRotation: false
     announcements:
-    - text: mriya-announcement-planet-fiorina
+    - text: mriya-announcement-planet-fiorina-contact
 
 - type: entity
   parent: RMCPlanetSolaris
@@ -55,7 +55,7 @@
     map: /Maps/_Mriya/Planets/contact_solaris_mining.yml
     inRotation: false
     announcements:
-    - text: mriya-announcement-planet-solaris
+    - text: mriya-announcement-planet-solaris-contact
 
  # Створена Roct для режиму Спалаху зомбі. Активно
 - type: entity
@@ -67,4 +67,4 @@
     camouflage: Jungle
     inRotation: false
     announcements:
-    - text: mriya-announcement-planet-basho
+    - text: mriya-announcement-planet-basho-zombies

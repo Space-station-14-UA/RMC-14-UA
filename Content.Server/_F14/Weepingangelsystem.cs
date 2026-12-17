@@ -40,14 +40,14 @@ public sealed class WeepingAngelSystem : EntitySystem
     /// </summary>
     private const int DefaultBluntDamage = 175;
 
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSys = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly BlinkingSystem _blinking = default!;
-    [Dependency] private readonly NPCSteeringSystem _steering = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private MovementSpeedModifierSystem _movementSys = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private BlinkingSystem _blinking = default!;
+    [Dependency] private NPCSteeringSystem _steering = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     private readonly HashSet<EntityUid> _frozenAngels = new();
     private float _darknessTimer = 0f;

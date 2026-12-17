@@ -18,10 +18,10 @@ namespace Content.Server._Mriya.Rules.PlanetOnly;
 
 public sealed class MriyaPlanetOnlyRuleSystem : GameRuleSystem<MriyaPlanetOnlyRuleComponent>
 {
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly RMCPlanetSystem _rmcPlanet = default!;
+    [Dependency] private MapLoaderSystem _mapLoader = default!;
+    [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] private StationSystem _station = default!;
+    [Dependency] private RMCPlanetSystem _rmcPlanet = default!;
 
     private const string DefaultStationPrototype = "MriyaPlanetOnlyStation";
 

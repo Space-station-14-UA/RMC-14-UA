@@ -104,22 +104,23 @@ rmc-ui-patreon = Донателло
 
 rmc-other-credits-tab = Інше
 
-rmc-ui-chat-preview = Show typed messages as a centred preview in the middle of the screen
+rmc-ui-chat-preview = Показувати введені повідомлення у вигляді попереднього перегляду посередині екрана
 rmc-ui-auto-punctuate = Автоматично ставити розділові знаки в IC-повідомленнях
 rmc-ui-auto-eject-magazines = Автоматично виймати магазини зі зброї
-rmc-ui-options-repeating-food-doafter = Automatically repeat eating and drinking
+rmc-ui-options-repeating-food-doafter = Автоматично продовжувати їсти та пити
 rmc-ui-damage-yourself = Увімкнути можливість нашкодити самому собі власною зброєю
-rmc-ui-hive-leader-tackle-xenos = Tackle other xenos as hive leader.
+rmc-ui-hive-leader-tackle-xenos = Штовхати інших ксено будучи лідером вулика
 rmc-ui-show-new-player-icons = Показувати значки нових гравців будучи на ролі інструктора або керівників відділів
-rmc-ui-larva-queue-victim-priority = Get priority to burst your own larva when nested
+rmc-ui-larva-queue-victim-priority = Отримати пріоритет на власну лярву
+rmc-ui-unrest-on-move = Автомати вставати за ксено при спробі рухатися
 rmc-ui-xeno-night-vision-default = Тип нічного бачення ксено за замовченням
 rmc-ui-xeno-night-vision-default-off = Вимкнуто
 rmc-ui-xeno-night-vision-default-half = На половину
 rmc-ui-xeno-night-vision-default-full = Повне
-rmc-ui-akimbo-mode = Akimbo firing mode
-rmc-ui-akimbo-mode-both = Fire both
-rmc-ui-akimbo-mode-alternate = Alternate hands
-rmc-ui-akimbo-mode-keep = Keep active hand
+rmc-ui-akimbo-mode = Режим стрільби Акімбо (2 зброї одночасно)
+rmc-ui-akimbo-mode-both = З обох
+rmc-ui-akimbo-mode-alternate = З неактивної руки
+rmc-ui-akimbo-mode-keep = З активної руки
 rmc-night-vision-mode-verb = Встановити режим нічного бачення: {$mode}
 
 rmc-area-info = {$area}{$restrictions}
@@ -135,8 +136,8 @@ rmc-tacmap-alert-no-area = Невідома зона
 rmc-ui-options-alternate-sprites = Використовувати спрайти, що не викликають тріпофобію
 
 rmc-ui-options-chat-squad-color-mode = Розфарбовувати імена морпіхів відповідно до їх загону
-rmc-ui-options-crt-theme = Use the CRT interface theme
-rmc-ui-options-crt-effects = Use CRT visual effects
+rmc-ui-options-crt-theme = Використовувати CRT тему інтерфейсу
+rmc-ui-options-crt-effects = Використовувати візуальні CRT ефекти
 
 rmc-ui-options-announcements-max-visible = Simultaneous announcements
 rmc-ui-options-announcements-layout = Announcement layout

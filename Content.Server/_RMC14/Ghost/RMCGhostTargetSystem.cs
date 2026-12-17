@@ -50,7 +50,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server._RMC14.Ghost;
 
-public sealed class RMCGhostTargetSystem : EntitySystem
+public sealed partial class RMCGhostTargetSystem : EntitySystem
 {
     private static readonly ProtoId<NpcFactionPrototype> MarineFaction = "UNMC";
     private static readonly ProtoId<NpcFactionPrototype> XenoFaction = "RMCXeno";
@@ -69,24 +69,24 @@ public sealed class RMCGhostTargetSystem : EntitySystem
     private static readonly LocId SurvivorsTitle = "rmc-ghost-target-window-group-survivors";
     private static readonly LocId EscapedTitle = "rmc-ghost-target-window-group-escaped";
     private static readonly LocId OthersTitle = "rmc-ghost-target-window-group-others";
-    private static readonly LocId DeadsTitle = "rmc-ghost-target-window-group-deads";
+    private static readonly LocId DeceasedTitle = "rmc-ghost-target-window-group-deceased";
     private static readonly LocId CryoTitle = "rmc-ghost-target-window-group-cryo";
     private static readonly LocId GhostsTitle = "rmc-ghost-target-window-group-ghosts";
     private static readonly LocId WarpPointsTitle = "rmc-ghost-target-window-group-warp-points";
 
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly FollowerSystem _follower = default!;
-    [Dependency] private readonly XenoHiveSystem _hive = default!;
-    [Dependency] private readonly JobSystem _jobs = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SquadSystem _squad = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private IAdminManager _adminManager = default!;
+    [Dependency] private FollowerSystem _follower = default!;
+    [Dependency] private XenoHiveSystem _hive = default!;
+    [Dependency] private JobSystem _jobs = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private MobThresholdSystem _mobThreshold = default!;
+    [Dependency] private NpcFactionSystem _npcFaction = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SquadSystem _squad = default!;
+    [Dependency] private TransformSystem _transform = default!;
 
     private EntityQuery<GhostComponent> _ghostQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -1496,7 +1496,7 @@ public sealed class RMCGhostTargetSystem : EntitySystem
         store.SectionRoots.AddRange(factionRoots);
 
         AddRootSection(store, RMCGhostTargetSectionKind.Others, OthersTitle);
-        AddRootSection(store, RMCGhostTargetSectionKind.Dead, DeadsTitle, isExpandedByDefault: false);
+        AddRootSection(store, RMCGhostTargetSectionKind.Dead, DeceasedTitle, isExpandedByDefault: false);
         AddRootSection(store, RMCGhostTargetSectionKind.Cryo, CryoTitle, isExpandedByDefault: false);
         AddRootSection(store, RMCGhostTargetSectionKind.WarpPoints, WarpPointsTitle, isExpandedByDefault: false);
         AddRootSection(store, RMCGhostTargetSectionKind.Ghosts, GhostsTitle, isExpandedByDefault: false);

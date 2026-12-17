@@ -67,3 +67,4 @@
       types:
         Heat: 2
   - type: XenoChargeDontHit
+  - type: RequireProjectileTarget

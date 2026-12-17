@@ -5,11 +5,11 @@ using Robust.Shared.Configuration; // Mriya
 
 namespace Content.Client._RMC14.Xenonids.ForTheHive;
 
-public sealed class XenoForTheHiveVisualizerSystem : VisualizerSystem<ForTheHiveComponent>
+public sealed partial class XenoForTheHiveVisualizerSystem : VisualizerSystem<ForTheHiveComponent>
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
-    [Dependency] private readonly IConfigurationManager _config = default!; // Mriya
+    [Dependency] private IConfigurationManager _config = default!; // Mriya
 
     private bool _onOldSpriteChange; // Mriya
     public override void Initialize()

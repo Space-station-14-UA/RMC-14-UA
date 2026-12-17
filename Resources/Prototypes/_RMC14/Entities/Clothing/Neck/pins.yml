@@ -210,6 +210,8 @@
 - type: entity
   parent: [ClothingNeckAllyPin, RMCPridePinBase ]
   id: RMCClothingNeckAllyPin
+  name: значок союзника ЛГБТК+ # Mriya
+  description: Бі аллі – ду е крайм. # Mriya
   components:
   - type: HelmetAccessory
     rsi:

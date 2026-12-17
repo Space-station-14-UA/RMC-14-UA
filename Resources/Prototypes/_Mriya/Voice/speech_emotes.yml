@@ -49,7 +49,7 @@
   name: mriya-chat-emote-name-call
   category: Vocal
   available: false
-  icon: _RMC14/Actions/species_emotes.rsi/peep.png
+  icon: { sprite: _RMC14/Actions/species_emotes.rsi, state: peep }
   whitelist:
     components:
     - Vocal
@@ -72,7 +72,7 @@
   name: mriya-chat-emote-name-scree
   category: Vocal
   available: false
-  icon: _RMC14/Actions/species_emotes.rsi/peep.png
+  icon: { sprite: _RMC14/Actions/species_emotes.rsi, state: peep }
   whitelist:
     components:
     - Vocal
@@ -93,7 +93,7 @@
   name: mriya-chat-emote-name-squawk
   category: Vocal
   available: false
-  icon: _RMC14/Actions/species_emotes.rsi/peep.png
+  icon: { sprite: _RMC14/Actions/species_emotes.rsi, state: peep }
   whitelist:
     components:
     - Vocal
@@ -116,7 +116,7 @@
   name: mriya-chat-emote-name-wurble
   category: Vocal
   available: false
-  icon: _RMC14/Actions/species_emotes.rsi/purr.png # Це фактично мурчання
+  icon: { sprite: _RMC14/Actions/species_emotes.rsi, state: purr } # Це фактично мурчання
   whitelist:
     components:
     - Vocal

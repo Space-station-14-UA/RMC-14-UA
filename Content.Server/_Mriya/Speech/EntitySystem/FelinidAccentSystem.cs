@@ -7,7 +7,7 @@ namespace Content.Server.Speech.EntitySystems;
 
 public sealed class FelinidAccentSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private IRobustRandom _random = default!;
     private static readonly Regex RegexLowerMa = new("ма+");
     private static readonly Regex RegexUpperMa = new("МА+");
     private static readonly Regex RegexLowerNa = new("на+");

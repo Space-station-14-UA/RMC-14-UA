@@ -349,6 +349,11 @@
       - id: RMCHelmetGarbRainCover
         name: чохол від дощу
         amount: 10
+      # Mriya start. Повернення пончо
+      - id: RMCPoncho
+        name: пончо КМПОН
+        amount: 10
+      # Mriya end
       - id: RMCHelmetGarbGunOil
         name: масло для зброї
         amount: 15

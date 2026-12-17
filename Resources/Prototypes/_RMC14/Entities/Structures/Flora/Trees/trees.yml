@@ -571,8 +571,8 @@
   parent: BaseTreeConifer
   id: RMCFloraTreeChristmas
   suffix: RMC Presents
-  name: christmas tree
-  description: A Christmas tree, decorated with lights and ornaments. It has a present underneath it, maybe there is one for you too?
+  name: різдвяна ялинка
+  description: Різдвяна ялинка, прикрашена гірляндами та вогниками. Під нею лежить купа подарунків, можливо, є щось й для тебе?
   components:
   - type: Sprite
     state: treechristmas02
@@ -591,3 +591,25 @@
     receivedPopup: christmas-tree-got-gift
     deniedPopup: christmas-tree-no-gift
     requiredHoliday: FestiveSeason
+  # Mriya start. Морпіхи розумні...
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 600 # 400 в оригіналі
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 300 # 50 в оригіналі
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/tree_fell.ogg
+          params:
+            volume: 5
+            variation: 0.05
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    # Mriya end

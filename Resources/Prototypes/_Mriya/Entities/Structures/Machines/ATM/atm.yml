@@ -22,10 +22,10 @@
     arc: 360
   - type: InteractionOutline
   - type: ActivatableUI
-    key: enum.Content.Shared._Mriya.ATM.ATMUIKey.Key
+    key: enum.ATMUIKey.Key
   - type: UserInterface
     interfaces:
-      enum.Content.Shared._Mriya.ATM.ATMUIKey.Key:
+      enum.ATMUIKey.Key:
         type: ATMBoundUserInterface
 
 - type: entity

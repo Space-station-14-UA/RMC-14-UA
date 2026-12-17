@@ -212,9 +212,6 @@
       - id: RevolverCapGun
         orGroup: MarineGift
         weight: 3
-      - id: RMCKatanaDull
-        orGroup: MarineGift
-        weight: 3
       - id: ToyDeathRipley
         orGroup: MarineGift
         weight: 3

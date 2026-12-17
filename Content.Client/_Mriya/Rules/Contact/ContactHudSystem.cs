@@ -12,8 +12,8 @@ namespace Content.Client._Mriya.Rules.Contact;
 /// </summary>
 public sealed class ContactHudSystem : EntitySystem
 {
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
-    [Dependency] private readonly IStateManager _state = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
+    [Dependency] private IStateManager _state = default!;
 
     public ContactHudPhase Phase { get; private set; }
     public TimeSpan? FieldEndsAt { get; private set; }
