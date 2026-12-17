@@ -1,0 +1,599 @@
+using System.Numerics;
+using Content.Server.Explosion.EntitySystems;
+using Content.Shared._Mriya.Aircraft;
+using Content.Shared._RMC14.ParaDrop;
+using Content.Shared.Audio;
+using Content.Shared.Body.Systems;
+using Content.Shared.Buckle;
+using Content.Shared.Buckle.Components;
+using Content.Shared.Damage;
+using Content.Shared.Examine;
+using Content.Shared.Interaction.Events;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.Movement.Systems;
+using Content.Shared.Physics;
+using Content.Shared.Popups;
+using Content.Shared.Whitelist;
+using Robust.Shared.Audio.Systems;
+using Robust.Shared.Map;
+using Robust.Shared.Physics;
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Systems;
+using Robust.Shared.Random;
+using Robust.Shared.Timing;
+
+namespace Content.Server._Mriya.Aircraft;
+
+/// <summary>
+/// Jet flight. The canopy (child entity) is a seat: buckle in to fly, unbuckle on the ground to get out,
+/// unbuckle in the air to eject (RMC paradrop). Throttle, pitch and turn come from the pilot's keys.
+/// The jet is moved by setting its position every tick (no physics while flying), so it ignores everything
+/// on the ground once airborne; the buckled pilot rides along. On the ground it's a static body.
+/// </summary>
+public sealed class MRJetSystem : EntitySystem
+{
+    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly SharedMapSystem _map = default!;
+    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private readonly SharedBuckleSystem _buckle = default!;
+    [Dependency] private readonly SharedEyeSystem _eye = default!;
+    [Dependency] private readonly SharedContentEyeSystem _contentEye = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private readonly SharedAmbientSoundSystem _ambient = default!;
+    [Dependency] private readonly SharedBodySystem _body = default!;
+    [Dependency] private readonly SharedParaDropSystem _paraDrop = default!;
+    [Dependency] private readonly ExplosionSystem _explosion = default!;
+    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+
+    /// <summary>Throttle lost per second with nobody (alive) at the controls.</summary>
+    private const float UnmannedThrottleDecay = 0.1f;
+
+    private static readonly TimeSpan CollisionCooldown = TimeSpan.FromSeconds(2);
+
+    private readonly List<Entity<MRJetComponent, TransformComponent>> _airborne = new();
+    private readonly List<EntityUid> _toCrash = new();
+
+    public override void Initialize()
+    {
+        SubscribeLocalEvent<MRJetComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<MRJetComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<MRJetComponent, BeforeDamageChangedEvent>(OnJetBeforeDamage);
+        SubscribeLocalEvent<MRJetComponent, EntityTerminatingEvent>(OnTerminating);
+
+        SubscribeLocalEvent<MRJetCanopyComponent, StrapAttemptEvent>(OnStrapAttempt);
+        SubscribeLocalEvent<MRJetCanopyComponent, StrappedEvent>(OnStrapped);
+        SubscribeLocalEvent<MRJetCanopyComponent, UnstrappedEvent>(OnUnstrapped);
+
+        SubscribeLocalEvent<MRJetPilotComponent, BeforeDamageChangedEvent>(OnPilotBeforeDamage);
+        SubscribeLocalEvent<MRJetPilotComponent, GettingAttackedAttemptEvent>(OnPilotAttacked);
+
+        SubscribeNetworkEvent<MRJetInputEvent>(OnInput);
+    }
+
+    private void OnMapInit(Entity<MRJetComponent> ent, ref MapInitEvent args)
+    {
+        SetGrounded(ent, true);
+        UpdateBand(ent, force: true);
+
+        if (ent.Comp.Canopy is not { } canopyProto || ent.Comp.CanopyEntity != null)
+            return;
+
+        var canopy = SpawnAttachedTo(canopyProto, new EntityCoordinates(ent, Vector2.Zero));
+        var canopyComp = EnsureComp<MRJetCanopyComponent>(canopy);
+        canopyComp.Jet = ent;
+        Dirty(canopy, canopyComp);
+
+        ent.Comp.CanopyEntity = canopy;
+        Dirty(ent);
+    }
+
+    private void OnExamined(Entity<MRJetComponent> ent, ref ExaminedEvent args)
+    {
+        if (ent.Comp.EngineFailed)
+            args.PushMarkup(Loc.GetString("mriya-jet-examine-engine"));
+
+        if (ent.Comp.FuselageBroken)
+            args.PushMarkup(Loc.GetString("mriya-jet-examine-fuselage"));
+    }
+
+    /// <summary>
+    /// The pilot sits on the canopy, a child of the jet: get them off before the jet (and its children) go.
+    /// </summary>
+    private void OnTerminating(Entity<MRJetComponent> ent, ref EntityTerminatingEvent args)
+    {
+        if (ent.Comp.Pilot is not { } pilot)
+            return;
+
+        ReleasePilot(ent);
+        _buckle.Unbuckle((pilot, null), null);
+    }
+
+    #region Pseudo z-level
+
+    /// <summary>
+    /// A flying jet and its pilot are on another "z-level": nothing on the ground (explosions included) touches them.
+    /// </summary>
+    private void OnJetBeforeDamage(Entity<MRJetComponent> ent, ref BeforeDamageChangedEvent args)
+    {
+        if (ent.Comp.State == MRJetState.Airborne)
+            args.Cancelled = true;
+    }
+
+    private void OnPilotBeforeDamage(Entity<MRJetPilotComponent> ent, ref BeforeDamageChangedEvent args)
+    {
+        if (IsFlying(ent))
+            args.Cancelled = true;
+    }
+
+    private void OnPilotAttacked(Entity<MRJetPilotComponent> ent, ref GettingAttackedAttemptEvent args)
+    {
+        if (IsFlying(ent))
+            args.Cancelled = true;
+    }
+
+    private bool IsFlying(Entity<MRJetPilotComponent> pilot)
+    {
+        return TryComp(pilot.Comp.Jet, out MRJetComponent? jet) && jet.State == MRJetState.Airborne;
+    }
+
+    #endregion
+
+    #region Seat
+
+    private void OnStrapAttempt(Entity<MRJetCanopyComponent> ent, ref StrapAttemptEvent args)
+    {
+        if (args.Cancelled || !TryComp(ent.Comp.Jet, out MRJetComponent? jet))
+            return;
+
+        LocId? reason = null;
+        if (jet.State != MRJetState.Grounded || jet.Speed > 0.5f)
+            reason = "mriya-jet-board-moving";
+        else if (jet.Pilot != null)
+            reason = "mriya-jet-board-occupied";
+        else if (jet.PilotWhitelist is { } whitelist && _whitelist.IsWhitelistFail(whitelist, args.Buckle))
+            reason = "mriya-jet-board-cant";
+
+        if (reason == null)
+            return;
+
+        args.Cancelled = true;
+        if (args.Popup && args.User is { } user)
+            _popup.PopupEntity(Loc.GetString(reason.Value), ent, user);
+    }
+
+    private void OnStrapped(Entity<MRJetCanopyComponent> ent, ref StrappedEvent args)
+    {
+        if (!TryComp(ent.Comp.Jet, out MRJetComponent? jet))
+            return;
+
+        var pilot = args.Buckle.Owner;
+        jet.Pilot = pilot;
+        jet.Buttons = MRJetButtons.None;
+        Dirty(ent.Comp.Jet, jet);
+
+        var pilotComp = EnsureComp<MRJetPilotComponent>(pilot);
+        pilotComp.Jet = ent.Comp.Jet;
+        Dirty(pilot, pilotComp);
+
+        // sits inside the fuselage: no bumping into it
+        _physics.SetCanCollide(pilot, false);
+
+        if (TryComp(pilot, out EyeComponent? eye))
+            jet.PilotHadFov = eye.DrawFov;
+
+        _contentEye.SetZoom(pilot, MRJetHelpers.GetZoom(jet, MRJetHelpers.GetBand(jet)), ignoreLimits: true);
+        _popup.PopupEntity(Loc.GetString("mriya-jet-board-controls"), pilot, pilot, PopupType.Medium);
+    }
+
+    /// <summary>
+    /// Every way out ends here. In the air (and not because of a crash) that's an ejection.
+    /// </summary>
+    private void OnUnstrapped(Entity<MRJetCanopyComponent> ent, ref UnstrappedEvent args)
+    {
+        var pilot = args.Buckle.Owner;
+        if (!TryComp(ent.Comp.Jet, out MRJetComponent? jet) || jet.Pilot != pilot)
+            return;
+
+        var eject = jet.State == MRJetState.Airborne;
+        ReleasePilot((ent.Comp.Jet, jet));
+
+        if (!eject || TerminatingOrDeleted(pilot))
+            return;
+
+        var coords = Transform(ent.Comp.Jet).Coordinates;
+        _audio.PlayPvs(jet.EjectSound, coords);
+        _popup.PopupEntity(Loc.GetString("mriya-jet-ejected"), pilot, pilot, PopupType.LargeCaution);
+        _paraDrop.DoParaDrop(pilot, coords, 1.5f, 4f, null, dropScatter: 2);
+    }
+
+    /// <summary>
+    /// Undo everything boarding did. Pilot is cleared first, so a following unbuckle doesn't eject.
+    /// </summary>
+    private void ReleasePilot(Entity<MRJetComponent> jet)
+    {
+        if (jet.Comp.Pilot is not { } pilot)
+            return;
+
+        jet.Comp.Pilot = null;
+        jet.Comp.Buttons = MRJetButtons.None;
+        Dirty(jet);
+
+        if (TerminatingOrDeleted(pilot))
+            return;
+
+        RemComp<MRJetPilotComponent>(pilot);
+        _physics.SetCanCollide(pilot, true);
+        _contentEye.ResetZoom(pilot);
+
+        if (TryComp(pilot, out EyeComponent? eye))
+            _eye.SetDrawFov(pilot, jet.Comp.PilotHadFov, eye);
+    }
+
+    private void OnInput(MRJetInputEvent ev, EntitySessionEventArgs args)
+    {
+        if (!TryGetEntity(ev.Jet, out var jetUid) ||
+            !TryComp(jetUid, out MRJetComponent? jet) ||
+            jet.Pilot == null ||
+            args.SenderSession.AttachedEntity != jet.Pilot)
+        {
+            return;
+        }
+
+        jet.Buttons = ev.Buttons;
+    }
+
+    #endregion
+
+    #region Flight
+
+    public override void Update(float frameTime)
+    {
+        _airborne.Clear();
+        _toCrash.Clear();
+
+        var query = EntityQueryEnumerator<MRJetComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var jet, out var xform))
+        {
+            if (xform.MapUid == null)
+                continue;
+
+            if (Fly((uid, jet, xform), frameTime))
+                _toCrash.Add(uid);
+            else if (jet.State == MRJetState.Airborne)
+                _airborne.Add((uid, jet, xform));
+        }
+
+        CheckCollisions();
+
+        foreach (var crashed in _toCrash)
+        {
+            if (TryComp(crashed, out MRJetComponent? jet))
+                Crash((crashed, jet), groundExplosion: true);
+        }
+    }
+
+    /// <returns>True if it crashed into the ground this tick.</returns>
+    private bool Fly(Entity<MRJetComponent, TransformComponent> ent, float dt)
+    {
+        var (uid, jet, xform) = ent;
+        var pilotAlive = jet.Pilot is { } pilot && !_mobState.IsIncapacitated(pilot);
+        var buttons = pilotAlive ? jet.Buttons : MRJetButtons.None;
+        var airborne = jet.State == MRJetState.Airborne;
+
+        // throttle
+        var throttle = jet.Throttle;
+        if ((buttons & MRJetButtons.ThrottleUp) != 0)
+            throttle += jet.ThrottleRate * dt;
+        if ((buttons & MRJetButtons.ThrottleDown) != 0)
+            throttle -= jet.ThrottleRate * dt;
+        if (!pilotAlive)
+            throttle -= UnmannedThrottleDecay * dt;
+
+        throttle = Math.Clamp(throttle, 0f, 1f);
+        if (jet.Throttle < 0.02f && throttle >= 0.02f && !jet.EngineFailed)
+            _audio.PlayPvs(jet.StartupSound, uid);
+
+        jet.Throttle = throttle;
+
+        // speed
+        var target = jet.EngineFailed ? 0f : throttle * jet.MaxSpeed;
+        jet.Speed = jet.Speed < target
+            ? MathF.Min(target, jet.Speed + jet.Acceleration * dt)
+            : MathF.Max(target, jet.Speed - jet.Drag * dt);
+
+        // heading: SS14 angles are counter-clockwise, so left is +
+        var oldHeading = _transform.GetWorldRotation(xform);
+        var heading = oldHeading;
+        if (jet.FuselageBroken && airborne)
+        {
+            heading += Angle.FromDegrees(jet.SpinRate * dt);
+        }
+        else
+        {
+            var turn = ((buttons & MRJetButtons.Left) != 0 ? 1f : 0f) - ((buttons & MRJetButtons.Right) != 0 ? 1f : 0f);
+            var rate = airborne
+                ? jet.TurnRate
+                : jet.TaxiTurnRate * MathF.Min(1f, jet.Speed / 2f);
+            heading += Angle.FromDegrees(turn * rate * dt);
+        }
+
+        // altitude
+        var pitch = ((buttons & MRJetButtons.PitchUp) != 0 ? 1f : 0f) - ((buttons & MRJetButtons.PitchDown) != 0 ? 1f : 0f);
+        if (airborne)
+        {
+            var lift = jet.Speed / jet.MaxSpeed;
+            var vs = jet.FuselageBroken ? -jet.SpinSink : pitch * jet.ClimbRate * lift;
+
+            if (jet.Speed < jet.StallSpeed)
+                vs = MathF.Min(vs, 0f) - jet.StallSink * (1f - jet.Speed / jet.StallSpeed);
+
+            if (jet.EngineFailed)
+                vs -= jet.GlideSink;
+
+            jet.VerticalSpeed = vs;
+            jet.Altitude = MathF.Min(jet.MaxAltitude, jet.Altitude + vs * dt);
+        }
+        else
+        {
+            jet.VerticalSpeed = 0;
+            if (pitch > 0 && jet.Speed >= jet.TakeoffSpeed && !jet.EngineFailed)
+            {
+                jet.State = MRJetState.Airborne;
+                jet.Altitude = 1f;
+                SetGrounded((uid, jet), false);
+                airborne = true;
+            }
+        }
+
+        // move
+        var moved = false;
+        if (jet.Speed > 0.001f)
+        {
+            var pos = _transform.GetMapCoordinates(uid, xform);
+            var next = pos.Offset(heading.ToWorldVec() * jet.Speed * dt);
+
+            if (!airborne && IsBlocked(next, jet.FootprintRadius))
+            {
+                if (jet.Speed >= jet.TaxiCrashSpeed)
+                    return true;
+
+                jet.Speed = 0;
+            }
+            else
+            {
+                _transform.SetMapCoordinates((uid, xform), next);
+                moved = true;
+            }
+        }
+
+        if (!heading.EqualsApprox(oldHeading))
+            _transform.SetWorldRotation(uid, heading);
+
+        // touchdown
+        if (airborne && jet.Altitude <= 0f)
+        {
+            jet.Altitude = 0;
+            if (jet.Speed > jet.LandingMaxSpeed ||
+                jet.VerticalSpeed < -jet.LandingMaxSink ||
+                jet.FuselageBroken ||
+                IsBlocked(_transform.GetMapCoordinates(uid, xform), jet.FootprintRadius))
+            {
+                return true;
+            }
+
+            jet.State = MRJetState.Grounded;
+            jet.VerticalSpeed = 0;
+            SetGrounded((uid, jet), true);
+        }
+
+        UpdateBand((uid, jet));
+
+        if (moved || airborne || throttle > 0 || jet.Speed > 0)
+            Dirty(uid, jet);
+
+        return false;
+    }
+
+    /// <summary>
+    /// Ground: a static body that blocks mobs and can be shot; air: no collision at all.
+    /// The pilot's FOV is off while flying (walls don't block the view from above).
+    /// </summary>
+    private void SetGrounded(Entity<MRJetComponent> jet, bool grounded)
+    {
+        if (TryComp(jet, out PhysicsComponent? physics))
+        {
+            _physics.SetBodyType(jet, BodyType.Static, body: physics);
+            _physics.SetLinearVelocity(jet, Vector2.Zero, body: physics);
+            _physics.SetCanCollide(jet, grounded, body: physics);
+        }
+
+        if (jet.Comp.Pilot is { } pilot && TryComp(pilot, out EyeComponent? eye))
+            _eye.SetDrawFov(pilot, grounded && jet.Comp.PilotHadFov, eye);
+    }
+
+    /// <summary>
+    /// Space, a missing tile or a hard anchored thing (wall, window, structure) under the footprint.
+    /// </summary>
+    private bool IsBlocked(MapCoordinates coords, float r)
+    {
+        if (!_map.TryFindGridAt(coords, out var gridUid, out var grid))
+            return true;
+
+        var area = Box2.CenteredAround(coords.Position, new Vector2(r * 2, r * 2));
+        var tiles = _map.GetTilesIntersecting(gridUid, grid, area, ignoreEmpty: false);
+        while (tiles.MoveNext(out var tile))
+        {
+            if (tile.Tile.IsEmpty)
+                return true;
+
+            var anchored = _map.GetAnchoredEntitiesEnumerator(gridUid, grid, tile.GridIndices);
+            while (anchored.MoveNext(out var anchoredUid))
+            {
+                if (TryComp(anchoredUid, out PhysicsComponent? body) &&
+                    body.CanCollide &&
+                    body.Hard &&
+                    (body.CollisionLayer & (int) CollisionGroup.Impassable) != 0)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    #endregion
+
+    #region Band: sound + pilot zoom
+
+    /// <summary>
+    /// On a band change: outside engine sound (ground / low loud, mid distant, high silent, off with the engine off)
+    /// and the pilot's zoom (higher = the ground looks smaller).
+    /// </summary>
+    private void UpdateBand(Entity<MRJetComponent> jet, bool force = false)
+    {
+        var band = MRJetHelpers.GetBand(jet.Comp);
+        var engineOn = !jet.Comp.EngineFailed && jet.Comp.Throttle > 0.02f;
+        if (!force && band == jet.Comp.LastBand && engineOn == jet.Comp.LastEngineOn)
+            return;
+
+        var bandChanged = band != jet.Comp.LastBand;
+        jet.Comp.LastBand = band;
+        jet.Comp.LastEngineOn = engineOn;
+
+        if (bandChanged && jet.Comp.Pilot is { } pilot)
+            _contentEye.SetZoom(pilot, MRJetHelpers.GetZoom(jet.Comp, band), ignoreLimits: true);
+
+        if (!HasComp<AmbientSoundComponent>(jet))
+            return;
+
+        var (on, range, volume) = band switch
+        {
+            MRAltitudeBand.Ground => (engineOn, jet.Comp.GroundSoundRange, 0f),
+            MRAltitudeBand.Low => (engineOn, jet.Comp.LowSoundRange, 0f),
+            MRAltitudeBand.Mid => (engineOn, jet.Comp.MidSoundRange, jet.Comp.MidSoundVolume),
+            _ => (false, 0f, 0f),
+        };
+
+        _ambient.SetAmbience(jet, on);
+        if (on)
+        {
+            _ambient.SetRange(jet, range);
+            _ambient.SetVolume(jet, volume);
+        }
+    }
+
+    #endregion
+
+    #region Crashes
+
+    /// <summary>
+    /// Airborne jets within CollisionRadius tiles and CollisionAltitude meters hit each other:
+    /// each rolls instant explosion / engine failure / broken fuselage.
+    /// </summary>
+    private void CheckCollisions()
+    {
+        var now = _timing.CurTime;
+        for (var i = 0; i < _airborne.Count; i++)
+        {
+            for (var j = i + 1; j < _airborne.Count; j++)
+            {
+                var a = _airborne[i];
+                var b = _airborne[j];
+                if (a.Comp2.MapID != b.Comp2.MapID ||
+                    now < a.Comp1.NextCollision ||
+                    now < b.Comp1.NextCollision ||
+                    MathF.Abs(a.Comp1.Altitude - b.Comp1.Altitude) > MathF.Max(a.Comp1.CollisionAltitude, b.Comp1.CollisionAltitude))
+                {
+                    continue;
+                }
+
+                var distance = (_transform.GetWorldPosition(a.Comp2) - _transform.GetWorldPosition(b.Comp2)).Length();
+                if (distance > MathF.Max(a.Comp1.CollisionRadius, b.Comp1.CollisionRadius))
+                    continue;
+
+                a.Comp1.NextCollision = now + CollisionCooldown;
+                b.Comp1.NextCollision = now + CollisionCooldown;
+                _audio.PlayPvs(a.Comp1.CollisionSound, a.Owner);
+
+                RollCollision((a.Owner, a.Comp1));
+                RollCollision((b.Owner, b.Comp1));
+            }
+        }
+    }
+
+    private void RollCollision(Entity<MRJetComponent> jet)
+    {
+        var c = jet.Comp;
+        var total = Math.Max(1, c.CollisionExplodeWeight + c.CollisionEngineWeight + c.CollisionFuselageWeight);
+        var roll = _random.Next(total);
+
+        if (roll < c.CollisionExplodeWeight)
+        {
+            // debris only reaches the ground from low altitude
+            Crash(jet, groundExplosion: MRJetHelpers.GetBand(c) == MRAltitudeBand.Low);
+            return;
+        }
+
+        if (roll < c.CollisionExplodeWeight + c.CollisionEngineWeight)
+        {
+            c.EngineFailed = true;
+            PilotPopup(jet, "mriya-jet-engine-failed");
+        }
+        else
+        {
+            c.FuselageBroken = true;
+            PilotPopup(jet, "mriya-jet-fuselage-broken");
+        }
+
+        Dirty(jet);
+        UpdateBand(jet, force: true);
+    }
+
+    private void PilotPopup(Entity<MRJetComponent> jet, string message)
+    {
+        if (jet.Comp.Pilot is { } pilot)
+            _popup.PopupEntity(Loc.GetString(message), pilot, pilot, PopupType.LargeCaution);
+    }
+
+    /// <summary>
+    /// Kills the pilot (gibbed), blows up on the ground if asked, leaves a wreck, deletes the jet.
+    /// </summary>
+    private void Crash(Entity<MRJetComponent> jet, bool groundExplosion)
+    {
+        var coords = _transform.GetMapCoordinates(jet);
+
+        if (jet.Comp.Pilot is { } pilot)
+        {
+            // released first: the unbuckle below must not count as an ejection
+            ReleasePilot(jet);
+            _buckle.Unbuckle((pilot, null), null);
+            _body.GibBody(pilot);
+        }
+
+        _audio.PlayPvs(jet.Comp.CrashSound, Transform(jet).Coordinates);
+
+        if (groundExplosion)
+        {
+            _explosion.QueueExplosion(coords,
+                jet.Comp.CrashExplosion,
+                jet.Comp.CrashIntensity,
+                jet.Comp.CrashSlope,
+                jet.Comp.CrashMaxTileIntensity,
+                cause: jet,
+                tileBreakScale: jet.Comp.CrashTileBreakScale,
+                canCreateVacuum: false);
+
+            if (jet.Comp.Wreck is { } wreck)
+                Spawn(wreck, coords);
+        }
+
+        QueueDel(jet);
+    }
+
+    #endregion
+}

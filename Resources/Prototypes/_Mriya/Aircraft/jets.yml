@@ -1,0 +1,79 @@
+- type: entity
+  abstract: true
+  id: MRJetBase
+  name: Ф-223 винищувач
+  description: Многофункційний винищувач КМПОН.
+  components:
+  - type: Transform
+    anchored: false
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _Mriya/Structures/Vehicles/f223.rsi
+    state: f223_base
+    noRot: false
+    snapCardinals: false
+    drawdepth: Overlays
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1,-0.5,1,4"   # 4×4 tiles
+        density: 500
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ContainerContainer
+    containers:
+      mr_jet_pilot: !type:ContainerSlot
+  - type: AmbientSound
+    enabled: false
+    range: 12
+    volume: 0
+    sound:
+      path: /Audio/_RMC14/Machines/Shuttle/dropship_travel.ogg
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MRJet
+    canopy: MRJetCanopyF223
+    footprintRadius: 2
+    collisionRadius: 3
+    pilotWhitelist:
+      components:
+      - Marine
+
+- type: entity
+  id: MRJetCanopyF223
+  categories: [ HideSpawnMenu ]
+  name: фонарь
+  description: Фонарь винищувача Ф-223.
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _Mriya/Structures/Vehicles/f223.rsi
+    state: f223_canopy-closed
+    noRot: false
+    snapCardinals: false
+    drawdepth: Overlays
+  - type: Strap
+    buckleOffset: 0,-2 # cockpit, from the jet's centre (nose = south)
+    modifyBuckleDrawDepth: false
+    buckleDoafterTime: 1
+
+- type: entity
+  parent: MRJetBase
+  id: MRJetStrike
+  suffix: Mriya

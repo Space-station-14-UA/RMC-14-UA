@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "By potatoed",
+  "size": {
+    "x": 288,
+    "y": 288
+  },
+  "states": [
+    {
+      "name": "f223_base",
+      "directions": 4
+    },
+    {
+      "name": "f223_canopy-closed",
+      "directions": 4
+    }
+  ]
+}

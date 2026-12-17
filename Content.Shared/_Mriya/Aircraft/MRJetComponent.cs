@@ -1,0 +1,328 @@
+using System.Numerics;
+using Content.Shared.Whitelist;
+using Robust.Shared.Audio;
+using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+
+namespace Content.Shared._Mriya.Aircraft;
+
+/// <summary>
+/// A jet: its own top-down flight model instead of RMC vehicle tile movement.
+/// Altitude is a number (meters) on the same map, split into pseudo z-levels (<see cref="MRAltitudeBand"/>):
+/// ground, low (seen translucent + heard from the ground), mid (only heard), high (neither).
+/// Server moves it; the client only reads this state for visuals, sound, arrows and the HUD.
+/// </summary>
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class MRJetComponent : Component
+{
+    #region Config
+
+    /// <summary>
+    /// Who can climb in. Null = anyone.
+    /// </summary>
+    [DataField]
+    public EntityWhitelist? PilotWhitelist;
+
+    /// <summary>Tiles per second at full throttle.</summary>
+    [DataField]
+    public float MaxSpeed = 14f;
+
+    /// <summary>Tiles per second², speeding up.</summary>
+    [DataField]
+    public float Acceleration = 2.5f;
+
+    /// <summary>Tiles per second², slowing down (less throttle, dead engine).</summary>
+    [DataField]
+    public float Drag = 1.2f;
+
+    /// <summary>Throttle change per second while Shift / Ctrl is held.</summary>
+    [DataField]
+    public float ThrottleRate = 0.5f;
+
+    /// <summary>Ground speed needed before pulling up (W) lifts off.</summary>
+    [DataField]
+    public float TakeoffSpeed = 7f;
+
+    /// <summary>Below this airborne, the jet stalls and drops.</summary>
+    [DataField]
+    public float StallSpeed = 6f;
+
+    /// <summary>Meters per second lost at zero speed while stalled (less, closer to stall speed).</summary>
+    [DataField]
+    public float StallSink = 60f;
+
+    /// <summary>Touching down faster than this (tiles/s) is a crash.</summary>
+    [DataField]
+    public float LandingMaxSpeed = 8f;
+
+    /// <summary>Touching down sinking faster than this (m/s) is a crash.</summary>
+    [DataField]
+    public float LandingMaxSink = 40f;
+
+    /// <summary>Hitting a wall while taxiing at this speed or more is a crash; slower just stops.</summary>
+    [DataField]
+    public float TaxiCrashSpeed = 5f;
+
+    /// <summary>Degrees per second in the air.</summary>
+    [DataField]
+    public float TurnRate = 90f;
+
+    /// <summary>Degrees per second on the ground (scaled down when barely moving).</summary>
+    [DataField]
+    public float TaxiTurnRate = 60f;
+
+    /// <summary>Meters per second climbing / diving at full pitch and max speed.</summary>
+    [DataField]
+    public float ClimbRate = 120f;
+
+    /// <summary>Meters per second lost gliding with a dead engine.</summary>
+    [DataField]
+    public float GlideSink = 8f;
+
+    /// <summary>Top of the low band (meters). Ground observers see and hear jets below this.</summary>
+    [DataField]
+    public float LowMax = 200f;
+
+    /// <summary>Top of the mid band (meters). Ground observers only hear jets below this.</summary>
+    [DataField]
+    public float MidMax = 2000f;
+
+    [DataField]
+    public float MaxAltitude = 8000f;
+
+    /// <summary>Half size (tiles) of the area checked for walls when taxiing / landing.</summary>
+    [DataField]
+    public float FootprintRadius = 0.9f;
+
+    /// <summary>Two airborne jets closer than this (tiles) ...</summary>
+    [DataField]
+    public float CollisionRadius = 1.5f;
+
+    /// <summary>... and within this many meters of altitude collide.</summary>
+    [DataField]
+    public float CollisionAltitude = 25f;
+
+    /// <summary>Mid-air collision outcome weights.</summary>
+    [DataField]
+    public int CollisionExplodeWeight = 1;
+
+    [DataField]
+    public int CollisionEngineWeight = 1;
+
+    [DataField]
+    public int CollisionFuselageWeight = 1;
+
+    /// <summary>Broken fuselage: degrees per second of spin and meters per second of altitude lost.</summary>
+    [DataField]
+    public float SpinRate = 240f;
+
+    [DataField]
+    public float SpinSink = 45f;
+
+    /// <summary>
+    /// Pilot's camera zoom per band: higher up, the ground looks smaller (the client keeps jets their size).
+    /// </summary>
+    [DataField]
+    public Vector2 PilotZoom = new(1.75f, 1.75f);
+
+    [DataField]
+    public Vector2 MidZoom = new(2.25f, 2.25f);
+
+    [DataField]
+    public Vector2 HighZoom = new(2.75f, 2.75f);
+
+    /// <summary>
+    /// Spawned on the jet: the seat (Strap) and what's drawn over the cockpit. Only its own pixels are clickable.
+    /// </summary>
+    [DataField]
+    public EntProtoId? Canopy;
+
+    [DataField, AutoNetworkedField]
+    public EntityUid? CanopyEntity;
+
+    /// <summary>Ground crash explosion (RMC explosion type).</summary>
+    [DataField]
+    public string CrashExplosion = "RMC";
+
+    [DataField]
+    public float CrashIntensity = 150f;
+
+    [DataField]
+    public float CrashSlope = 10f;
+
+    [DataField]
+    public float CrashMaxTileIntensity = 30f;
+
+    /// <summary>0 = the crash doesn't break floor tiles.</summary>
+    [DataField]
+    public float CrashTileBreakScale;
+
+    [DataField]
+    public EntProtoId? Wreck;
+
+    [DataField]
+    public SoundSpecifier? CrashSound = new SoundPathSpecifier("/Audio/_RMC14/Dropship/dropship_crash.ogg");
+
+    [DataField]
+    public SoundSpecifier? CollisionSound = new SoundPathSpecifier("/Audio/Effects/Shuttle/shuttle_impact1.ogg");
+
+    [DataField]
+    public SoundSpecifier? StartupSound = new SoundPathSpecifier("/Audio/_RMC14/Machines/Shuttle/engine_startup.ogg");
+
+    [DataField]
+    public SoundSpecifier? EjectSound = new SoundPathSpecifier("/Audio/_RMC14/Items/fulton.ogg");
+
+    /// <summary>Client: loop only the pilot hears (the outside engine sound is off at high altitude).</summary>
+    [DataField]
+    public SoundSpecifier? CockpitSound = new SoundPathSpecifier("/Audio/Ambience/Objects/engine_hum.ogg");
+
+    /// <summary>AmbientSound range / volume per band. High = off.</summary>
+    [DataField]
+    public float GroundSoundRange = 12f;
+
+    [DataField]
+    public float LowSoundRange = 25f;
+
+    [DataField]
+    public float MidSoundRange = 40f;
+
+    [DataField]
+    public float MidSoundVolume = -10f;
+
+    #endregion
+
+    #region State
+
+    [DataField, AutoNetworkedField]
+    public EntityUid? Pilot;
+
+    [DataField, AutoNetworkedField]
+    public MRJetState State = MRJetState.Grounded;
+
+    /// <summary>0..1.</summary>
+    [DataField, AutoNetworkedField]
+    public float Throttle;
+
+    /// <summary>Tiles per second along the heading (= the entity's world rotation).</summary>
+    [DataField, AutoNetworkedField]
+    public float Speed;
+
+    /// <summary>Meters above the ground.</summary>
+    [DataField, AutoNetworkedField]
+    public float Altitude;
+
+    /// <summary>Meters per second, for the HUD.</summary>
+    [DataField, AutoNetworkedField]
+    public float VerticalSpeed;
+
+    [DataField, AutoNetworkedField]
+    public bool EngineFailed;
+
+    [DataField, AutoNetworkedField]
+    public bool FuselageBroken;
+
+    /// <summary>Server: what the pilot is holding right now.</summary>
+    [ViewVariables]
+    public MRJetButtons Buttons;
+
+    [ViewVariables]
+    public bool PilotHadFov = true;
+
+    [ViewVariables]
+    public TimeSpan NextCollision;
+
+    [ViewVariables]
+    public MRAltitudeBand LastBand = MRAltitudeBand.Ground;
+
+    [ViewVariables]
+    public bool LastEngineOn;
+
+    #endregion
+}
+
+/// <summary>
+/// On the pilot while they sit in a jet: the client reads it to send input, draw the HUD and the arrows.
+/// </summary>
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class MRJetPilotComponent : Component
+{
+    [DataField, AutoNetworkedField]
+    public EntityUid Jet;
+}
+
+[Serializable, NetSerializable]
+public enum MRJetState : byte
+{
+    Grounded,
+    Airborne,
+}
+
+/// <summary>
+/// Pseudo z-levels. Ground = on the map like anything else.
+/// </summary>
+[Serializable, NetSerializable]
+public enum MRAltitudeBand : byte
+{
+    Ground,
+    Low,
+    Mid,
+    High,
+}
+
+[Flags, Serializable, NetSerializable]
+public enum MRJetButtons : byte
+{
+    None = 0,
+    ThrottleUp = 1 << 0,
+    ThrottleDown = 1 << 1,
+    PitchUp = 1 << 2,
+    PitchDown = 1 << 3,
+    Left = 1 << 4,
+    Right = 1 << 5,
+}
+
+/// <summary>
+/// Client -> server: the keys the pilot holds, sent when they change.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class MRJetInputEvent(NetEntity jet, MRJetButtons buttons) : EntityEventArgs
+{
+    public readonly NetEntity Jet = jet;
+    public readonly MRJetButtons Buttons = buttons;
+}
+
+/// <summary>
+/// The jet's canopy (child entity, a Strap): buckling into it makes you the pilot,
+/// unbuckling in the air ejects you. The client draws it like the jet, one layer above.
+/// </summary>
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class MRJetCanopyComponent : Component
+{
+    [DataField, AutoNetworkedField]
+    public EntityUid Jet;
+}
+
+public static class MRJetHelpers
+{
+    public static Vector2 GetZoom(MRJetComponent jet, MRAltitudeBand band)
+    {
+        return band switch
+        {
+            MRAltitudeBand.Mid => jet.MidZoom,
+            MRAltitudeBand.High => jet.HighZoom,
+            _ => jet.PilotZoom,
+        };
+    }
+
+    public static MRAltitudeBand GetBand(MRJetComponent jet)
+    {
+        if (jet.State == MRJetState.Grounded)
+            return MRAltitudeBand.Ground;
+
+        if (jet.Altitude < jet.LowMax)
+            return MRAltitudeBand.Low;
+
+        return jet.Altitude < jet.MidMax ? MRAltitudeBand.Mid : MRAltitudeBand.High;
+    }
+}
