@@ -14,6 +14,9 @@
     {
       "name": "f223_canopy-closed",
       "directions": 4
+    },
+    {
+      "name": "f223_crashed"
     }
   ]
 }

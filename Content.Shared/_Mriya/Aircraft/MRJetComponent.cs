@@ -141,6 +141,13 @@ public sealed partial class MRJetComponent : Component
     [DataField, AutoNetworkedField]
     public EntityUid? CanopyEntity;
 
+    /// <summary>
+    /// Where the canopy (and the seat) sits, from the jet's centre, nose = south.
+    /// The canopy sprite gets the opposite offset so it still lines up with the jet.
+    /// </summary>
+    [DataField]
+    public Vector2 CanopyOffset = new(0, -2);
+
     /// <summary>Ground crash explosion (RMC explosion type).</summary>
     [DataField]
     public string CrashExplosion = "RMC";
@@ -189,6 +196,27 @@ public sealed partial class MRJetComponent : Component
 
     [DataField]
     public float MidSoundVolume = -10f;
+
+    /// <summary>Ground crash: this many fire patches at random spots within CrashFireRadius tiles.</summary>
+    [DataField]
+    public int CrashFireCount = 6;
+
+    [DataField]
+    public float CrashFireRadius = 3f;
+
+    /// <summary>Size of each patch (RMC fire diamond range; 0 = one tile).</summary>
+    [DataField]
+    public int CrashFireRange = 1;
+
+    [DataField]
+    public EntProtoId CrashFire = "RMCTileFire";
+
+    /// <summary>Null = the fire prototype's own intensity / duration.</summary>
+    [DataField]
+    public int? CrashFireIntensity;
+
+    [DataField]
+    public int? CrashFireDuration;
 
     #endregion
 

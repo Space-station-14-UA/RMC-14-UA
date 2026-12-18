@@ -21,6 +21,7 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared._RMC14.Atmos;
 
 namespace Content.Server._Mriya.Aircraft;
 
@@ -48,6 +49,7 @@ public sealed class MRJetSystem : EntitySystem
     [Dependency] private readonly ExplosionSystem _explosion = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private readonly SharedRMCFlammableSystem _flammable = default!;
 
     /// <summary>Throttle lost per second with nobody (alive) at the controls.</summary>
     private const float UnmannedThrottleDecay = 0.1f;
@@ -82,7 +84,7 @@ public sealed class MRJetSystem : EntitySystem
         if (ent.Comp.Canopy is not { } canopyProto || ent.Comp.CanopyEntity != null)
             return;
 
-        var canopy = SpawnAttachedTo(canopyProto, new EntityCoordinates(ent, Vector2.Zero));
+        var canopy = SpawnAttachedTo(canopyProto, new EntityCoordinates(ent, ent.Comp.CanopyOffset));
         var canopyComp = EnsureComp<MRJetCanopyComponent>(canopy);
         canopyComp.Jet = ent;
         Dirty(canopy, canopyComp);
@@ -186,7 +188,6 @@ public sealed class MRJetSystem : EntitySystem
             jet.PilotHadFov = eye.DrawFov;
 
         _contentEye.SetZoom(pilot, MRJetHelpers.GetZoom(jet, MRJetHelpers.GetBand(jet)), ignoreLimits: true);
-        _popup.PopupEntity(Loc.GetString("mriya-jet-board-controls"), pilot, pilot, PopupType.Medium);
     }
 
     /// <summary>
@@ -566,6 +567,7 @@ public sealed class MRJetSystem : EntitySystem
     private void Crash(Entity<MRJetComponent> jet, bool groundExplosion)
     {
         var coords = _transform.GetMapCoordinates(jet);
+        var heading = _transform.GetWorldRotation(jet);
 
         if (jet.Comp.Pilot is { } pilot)
         {
@@ -579,6 +581,18 @@ public sealed class MRJetSystem : EntitySystem
 
         if (groundExplosion)
         {
+            for (var i = 0; i < jet.Comp.CrashFireCount; i++)
+            {
+                var spot = coords.Offset(_random.NextVector2(jet.Comp.CrashFireRadius));
+                if (!_map.TryFindGridAt(spot, out var gridUid, out var grid))
+                    continue;
+
+                var tile = _map.TileIndicesFor(gridUid, grid, spot);
+                var spotCoords = _map.GridTileToLocal(gridUid, grid, tile);
+                _flammable.SpawnFireDiamond(jet.Comp.CrashFire, spotCoords, jet.Comp.CrashFireRange,
+                    jet.Comp.CrashFireIntensity, jet.Comp.CrashFireDuration);
+            }
+
             _explosion.QueueExplosion(coords,
                 jet.Comp.CrashExplosion,
                 jet.Comp.CrashIntensity,
@@ -589,7 +603,10 @@ public sealed class MRJetSystem : EntitySystem
                 canCreateVacuum: false);
 
             if (jet.Comp.Wreck is { } wreck)
-                Spawn(wreck, coords);
+            {
+                var wreckUid = Spawn(wreck, coords);
+                _transform.SetWorldRotation(wreckUid, heading);
+            }
         }
 
         QueueDel(jet);
