@@ -262,12 +262,14 @@ public sealed partial class MRJetOverlay
             var at = center + Vector2.Normalize(local) * RwrRadius * 0.72f;
             var (symbol, color) = contact.Level switch
             {
+                MRRwrLevel.Missile => ("M", WarnColor),
                 MRRwrLevel.Lock => ("L", WarnColor),
+                MRRwrLevel.Launch => ("!", WarnColor),
                 MRRwrLevel.Track => ("T", CautionColor),
                 _ => ("S", CautionColor),
             };
 
-            if (contact.Level == MRRwrLevel.Lock)
+            if (contact.Level is MRRwrLevel.Lock or MRRwrLevel.Missile)
             {
                 handle.DrawLine(center, at, WarnColor.WithAlpha(0.6f));
                 if (!blink)

@@ -40,14 +40,18 @@ public sealed class MRJetInputSystem : EntitySystem
     {
         base.Initialize();
 
-        // Mriya. B is the airbrake while piloting: swallow resist so it doesn't unbuckle
-        CommandBinds.Builder
-            .BindBefore(CMKeyFunctions.RMCResist, new BlockWhilePiloting(this), typeof(RMCResistKeybindSystem))
+        var builder = CommandBinds.Builder
             .BindBefore(CMKeyFunctions.RMCResist, new BlockWhilePiloting(this), typeof(RMCResistKeybindSystem))
             .Bind(ContentKeyFunctions.OpenInventoryMenu, new BlockWhilePiloting(this))
             .Bind(ContentKeyFunctions.RotateObjectClockwise, new BlockWhilePiloting(this))
-            .Bind(CMKeyFunctions.RMCPickUpDroppedItems, new BlockWhilePiloting(this))
-            .Register<MRJetInputSystem>();
+            .Bind(CMKeyFunctions.RMCPickUpDroppedItems, new BlockWhilePiloting(this));
+
+        foreach (var function in new[] { "Drop", "CMUniqueAction", "FlipObject", "CMHolsterPrimary", "RMCInteractWithOtherHand" })
+        {
+            builder.Bind(new BoundKeyFunction(function), new BlockWhilePiloting(this));
+        }
+
+        builder.Register<MRJetInputSystem>();
     }
 
     public override void Shutdown()
@@ -143,6 +147,14 @@ public sealed class MRJetInputSystem : EntitySystem
             buttons |= MRJetButtons.RadarLock;
         if (_input.IsKeyDown(Keyboard.Key.U))
             buttons |= MRJetButtons.RadarUnlock;
+        if (_input.IsKeyDown(Keyboard.Key.Q))
+            buttons |= MRJetButtons.WeaponCycle;
+        if (_input.IsKeyDown(Keyboard.Key.Space))
+            buttons |= MRJetButtons.Fire;
+        if (_input.IsKeyDown(Keyboard.Key.F))
+            buttons |= MRJetButtons.Flare;
+        if (_input.IsKeyDown(Keyboard.Key.C))
+            buttons |= MRJetButtons.Chaff;
 
         return buttons;
     }

@@ -49,6 +49,18 @@ public sealed partial class MRJetRadarComponent : Component
     [DataField]
     public float IffRange = 160f;
 
+    /// <summary>Optical station: sees missiles coming within this range (tiles) in the front hemisphere.</summary>
+    [DataField]
+    public float OpticsRange = 40f;
+
+    /// <summary>Optical station field of view, degrees either side of the nose.</summary>
+    [DataField]
+    public float OpticsHalfAngle = 100f;
+
+    /// <summary>Chance per chaff cloud that each radar locked on you loses the lock.</summary>
+    [DataField]
+    public float ChaffBreakLock = 0.35f;
+
     /// <summary>Multiplies every mode's range.</summary>
     [DataField]
     public float RangeScale = 1f;
@@ -121,7 +133,11 @@ public enum MRRwrLevel : byte
 {
     Search,
     Track,
+    /// <summary>Optical station saw a missile coming (any seeker type).</summary>
+    Launch,
     Lock,
+    /// <summary>An active radar missile's own seeker is painting you.</summary>
+    Missile,
 }
 
 [Serializable, NetSerializable]

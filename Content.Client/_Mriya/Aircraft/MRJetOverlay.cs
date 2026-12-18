@@ -183,6 +183,8 @@ public sealed partial class MRJetOverlay : Overlay
         if (ap != null)
             Text(handle, _font, ap, new Vector2(c.X + tapeX, topY + 18f), LandColor, 0.5f, 0.5f);
 
+        DrawWeapons(handle, uid, new Vector2(c.X + tapeX + 16f, c.Y + tapeHalf + 30f));
+
         if (jet.AirbrakeOpen)
         {
             Text(handle, _font, Loc.GetString("mriya-jet-hud-airbrake"),

@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Shared._Mriya.Aircraft;
 using Robust.Shared.Map;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Server._Mriya.Aircraft;
@@ -16,6 +17,7 @@ public sealed class MRJetRadarSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly IRobustRandom _random = default!;
 
     private readonly List<Scanned> _jets = new();
     private readonly Dictionary<EntityUid, List<MRRwrContact>> _rwr = new();
@@ -137,6 +139,8 @@ public sealed class MRJetRadarSystem : EntitySystem
         {
             Scan(self, now);
         }
+
+        PaintMissiles();
 
         // RWR: every jet gets the beams painting it this scan
         foreach (var target in _jets)
@@ -330,6 +334,11 @@ public sealed class MRJetRadarSystem : EntitySystem
 
     private void Paint(Scanned target, Scanned source, MRRwrLevel level)
     {
+        Paint(target, source.Uid, source.Position, level);
+    }
+
+    private void Paint(Scanned target, EntityUid sourceUid, Vector2 sourcePos, MRRwrLevel level)
+    {
         // RWR needs a working receiver (shares the radar's electronics)
         if (MRJetHelpers.PartRatio(target.Jet, MRJetPart.Radar) <= 0f)
             return;
@@ -340,7 +349,7 @@ public sealed class MRJetRadarSystem : EntitySystem
             _rwr[target.Uid] = list;
         }
 
-        var net = GetNetEntity(source.Uid);
+        var net = GetNetEntity(sourceUid);
         for (var i = 0; i < list.Count; i++)
         {
             if (list[i].Source != net)
@@ -352,7 +361,92 @@ public sealed class MRJetRadarSystem : EntitySystem
             return;
         }
 
-        list.Add(new MRRwrContact(net, source.Position, level));
+        list.Add(new MRRwrContact(net, sourcePos, level));
+    }
+
+    /// <summary>
+    /// Missiles on the RWR: an active missile on its own radar paints its target (M);
+    /// the optical station spots any missile closing in from the front hemisphere (!).
+    /// </summary>
+    private void PaintMissiles()
+    {
+        var query = EntityQueryEnumerator<MRMissileComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var missile, out var xform))
+        {
+            var (pos, rot) = _transform.GetWorldPositionRotation(xform);
+            var velocity = rot.ToWorldVec() * missile.Speed;
+
+            foreach (var jet in _jets)
+            {
+                if (jet.Map != xform.MapID || jet.Jet.State != MRJetState.Airborne)
+                    continue;
+
+                if (missile.Pitbull && missile.Seeker == MRMissileSeeker.Active && missile.Target == jet.Uid)
+                {
+                    Paint(jet, uid, pos, MRRwrLevel.Missile);
+                    continue;
+                }
+
+                if (uid == jet.Uid ||
+                    missile.Launcher == jet.Uid ||
+                    !MRJetHelpers.EngineWorking(jet.Jet) ||
+                    MRJetHelpers.PartRatio(jet.Jet, MRJetPart.Optics) <= 0f)
+                {
+                    continue;
+                }
+
+                var delta = pos - jet.Position;
+                var distance = delta.Length();
+                if (distance > jet.Radar.OpticsRange || distance < 0.01f)
+                    continue;
+
+                var dir = delta / distance;
+                if (Vector2.Dot(jet.Heading.ToWorldVec(), dir) < MathF.Cos(jet.Radar.OpticsHalfAngle * MathF.PI / 180f))
+                    continue;
+
+                // closing on us
+                var relative = velocity - jet.Heading.ToWorldVec() * jet.Jet.Speed;
+                if (Vector2.Dot(relative, -dir) <= 0f)
+                    continue;
+
+                PaintOptical(jet, uid, pos);
+            }
+        }
+    }
+
+    /// <summary>Optics doesn't need the radar electronics, so it skips Paint's receiver check.</summary>
+    private void PaintOptical(Scanned target, EntityUid sourceUid, Vector2 sourcePos)
+    {
+        if (!_rwr.TryGetValue(target.Uid, out var list))
+        {
+            list = new List<MRRwrContact>();
+            _rwr[target.Uid] = list;
+        }
+
+        var net = GetNetEntity(sourceUid);
+        foreach (var contact in list)
+        {
+            if (contact.Source == net)
+                return;
+        }
+
+        list.Add(new MRRwrContact(net, sourcePos, MRRwrLevel.Launch));
+    }
+
+    /// <summary>Chaff: every radar locked on this jet may lose the lock.</summary>
+    public void BreakLocks(EntityUid target)
+    {
+        if (!TryComp(target, out MRJetRadarComponent? targetRadar))
+            return;
+
+        var query = EntityQueryEnumerator<MRJetRadarComponent>();
+        while (query.MoveNext(out var uid, out var radar))
+        {
+            if (radar.Lock != target || !_random.Prob(targetRadar.ChaffBreakLock))
+                continue;
+
+            Unlock((uid, radar));
+        }
     }
 
     private MRRadarContact Contact(Scanned self, Scanned target, bool tracked)

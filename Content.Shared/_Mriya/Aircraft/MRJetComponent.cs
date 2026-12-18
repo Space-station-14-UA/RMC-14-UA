@@ -497,7 +497,7 @@ public enum MRAltitudeBand : byte
 }
 
 [Flags, Serializable, NetSerializable]
-public enum MRJetButtons : ushort
+public enum MRJetButtons : uint 
 {
     None = 0,
     ThrottleUp = 1 << 0,
@@ -514,6 +514,10 @@ public enum MRJetButtons : ushort
     RadarMode = 1 << 11,
     RadarLock = 1 << 12,
     RadarUnlock = 1 << 13,
+    WeaponCycle = 1 << 14,
+    Fire = 1 << 15,
+    Flare = 1 << 16,
+    Chaff = 1 << 17,
 }
 
 /// <summary>

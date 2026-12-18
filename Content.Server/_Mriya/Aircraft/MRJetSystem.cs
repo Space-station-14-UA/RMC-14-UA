@@ -53,6 +53,7 @@ public sealed partial class MRJetSystem : EntitySystem
     [Dependency] private readonly SharedRMCFlammableSystem _flammable = default!;
     [Dependency] private readonly MRJetRadarSystem _radar = default!;
     [Dependency] private readonly GunIFFSystem _iff = default!;
+    [Dependency] private readonly MRJetWeaponsSystem _weapons = default!;
 
     /// <summary>Throttle lost per second with nobody (alive) at the controls.</summary>
     private const float UnmannedThrottleDecay = 0.1f;
@@ -293,6 +294,19 @@ public sealed partial class MRJetSystem : EntitySystem
             if ((pressed & MRJetButtons.RadarUnlock) != 0)
                 _radar.Unlock(r);
         }
+
+        if (TryComp(jetUid, out MRJetWeaponsComponent? weapons))
+        {
+            if ((pressed & MRJetButtons.WeaponCycle) != 0)
+                _weapons.CycleWeapon((jetUid.Value, weapons));
+            if ((pressed & MRJetButtons.Fire) != 0)
+                _weapons.Fire((jetUid.Value, jet, weapons));
+            if ((pressed & MRJetButtons.Flare) != 0)
+                _weapons.Release((jetUid.Value, jet, weapons), MRDecoyKind.Flare);
+            if ((pressed & MRJetButtons.Chaff) != 0)
+                _weapons.Release((jetUid.Value, jet, weapons), MRDecoyKind.Chaff);
+        }
+
 
         jet.Buttons = ev.Buttons;
     }

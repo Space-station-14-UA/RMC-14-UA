@@ -34,7 +34,8 @@ public sealed class MRJetRwrAudioSystem : EntitySystem
         foreach (var contact in radar.Rwr)
         {
             _current.Add(contact.Source);
-            if (contact.Level == MRRwrLevel.Lock)
+            // lock, optical missile warning or a missile's own radar
+            if (contact.Level >= MRRwrLevel.Launch)
                 locked = true;
 
             if (_known.Add(contact.Source))

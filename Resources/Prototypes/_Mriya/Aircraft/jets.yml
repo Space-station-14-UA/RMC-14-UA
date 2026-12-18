@@ -33,6 +33,12 @@
   - type: ContainerContainer
     containers:
       mr_jet_pilot: !type:ContainerSlot
+      pylon_1: !type:ContainerSlot
+      pylon_2: !type:ContainerSlot
+      pylon_3: !type:ContainerSlot
+      pylon_4: !type:ContainerSlot
+      pylon_5: !type:ContainerSlot
+      pylon_6: !type:ContainerSlot
   - type: AmbientSound
     enabled: false
     range: 12
@@ -75,6 +81,7 @@
   - type: ExaminableSolution
     solution: tank
   - type: MRJetRadar
+  - type: MRJetWeapons
 
 - type: entity
   id: MRJetCanopyF223
