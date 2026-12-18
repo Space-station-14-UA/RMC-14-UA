@@ -15,7 +15,7 @@ namespace Content.Client._Mriya.Aircraft;
 /// From the ground: arrows only for jets you could hear (low / mid). From the air: every jet in range,
 /// with its altitude, so pilots don't fly into each other.
 /// </summary>
-public sealed class MRJetOverlay : Overlay
+public sealed partial class MRJetOverlay : Overlay
 {
     [Dependency] private readonly IEntityManager _entities = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
@@ -23,7 +23,7 @@ public sealed class MRJetOverlay : Overlay
     [Dependency] private readonly IGameTiming _timing = default!;
 
     private const float GroundArrowRange = 40f;
-    private const float AirArrowRange = 80f;
+    private const float AirArrowRange = 20f;
 
     private static readonly Color LowColor = Color.FromHex("#FF9A3C");
     private static readonly Color MidColor = Color.FromHex("#FFE14D");
@@ -32,6 +32,11 @@ public sealed class MRJetOverlay : Overlay
     private static readonly Color WarnColor = Color.FromHex("#FF4D4D");
     private static readonly Color CautionColor = Color.FromHex("#FFB347");
     private static readonly Color LandColor = Color.FromHex("#5CD6FF");
+    private static readonly string[] ControlKeys =
+    {
+        "engine", "throttle", "pitch", "turn", "airbrake", "autolevel", "althold",
+        "radar", "radar-mode", "radar-lock", "radar-unlock", "eject",
+    };
 
     private const float PitchMax = 30f; // ladder degrees at full climb / dive rate
     private const float BankMax = 45f; // bank degrees shown at full turn rate
@@ -43,6 +48,7 @@ public sealed class MRJetOverlay : Overlay
     private readonly Font _fontSmall;
     private readonly Font _fontBig;
     private readonly Vector2[] _triangle = new Vector2[3];
+    private readonly MRJetInputSystem _input;
 
     // turn rate is not networked, estimated from heading change between frames
     private EntityUid? _hudJet;
@@ -61,6 +67,7 @@ public sealed class MRJetOverlay : Overlay
         _font = cache.GetFont("/EngineFonts/NotoSans/NotoSansMono-Regular.ttf", 13);
         _fontSmall = cache.GetFont("/EngineFonts/NotoSans/NotoSansMono-Regular.ttf", 10);
         _fontBig = cache.GetFont("/EngineFonts/NotoSans/NotoSansMono-Regular.ttf", 15);
+        _input = _entities.System<MRJetInputSystem>();
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -79,7 +86,10 @@ public sealed class MRJetOverlay : Overlay
         DrawArrows(handle, local, localXform, ownJet, viewerBand, center, MathF.Min(bounds.Width, bounds.Height) * 0.38f);
 
         if (ownJet is { } jetUid && _entities.TryGetComponent(jetUid, out MRJetComponent? jet))
+        {
             DrawHud(handle, jetUid, jet, center, MathF.Min(bounds.Width, bounds.Height), bounds.Top, bounds.Bottom);
+            DrawRadar(handle, jetUid, jet, new UIBox2(bounds.Left, bounds.Top, bounds.Right, bounds.Bottom));
+        }
     }
 
     private void DrawArrows(DrawingHandleScreen handle, EntityUid local, TransformComponent localXform, EntityUid? ownJet,
@@ -204,8 +214,26 @@ public sealed class MRJetOverlay : Overlay
             Text(handle, _font, Loc.GetString(cue.Key), cueAt, cue.Color, 0.5f, 0f);
         }
 
-        Text(handle, _fontSmall, Loc.GetString("mriya-jet-hud-controls"), new Vector2(c.X, viewBottom - 60f),
-            HudColor.WithAlpha(0.6f), 0.5f, 0.5f);
+        if (_input.ShowControls)
+            DrawControls(handle, new Vector2(c.X - tapeX - 260f, c.Y - tapeHalf));
+        else
+            Text(handle, _fontSmall, Loc.GetString("mriya-jet-hud-controls-hint"), new Vector2(c.X, viewBottom - 60f),
+                HudColor.WithAlpha(0.6f), 0.5f, 0.5f);
+    }
+
+    private void DrawControls(DrawingHandleScreen handle, Vector2 at)
+    {
+        const float width = 230f;
+        const float line = 14f;
+        var box = new UIBox2(at.X - 6f, at.Y - 6f, at.X + width, at.Y + ControlKeys.Length * line + 4f);
+        handle.DrawRect(box, Color.Black.WithAlpha(0.45f));
+        handle.DrawRect(box, HudColor.WithAlpha(0.5f), false);
+
+        foreach (var key in ControlKeys)
+        {
+            Text(handle, _fontSmall, Loc.GetString($"mriya-jet-control-{key}"), at, HudColor, 0f, 0f);
+            at.Y += line;
+        }
     }
 
     private void DrawLadder(DrawingHandleScreen handle, Vector2 c, float unit, float tapeHalf, float pitch, float bank)

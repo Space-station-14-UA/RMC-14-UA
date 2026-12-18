@@ -510,6 +510,10 @@ public enum MRJetButtons : ushort
     AutoLevel = 1 << 7,
     AltitudeHold = 1 << 8,
     Engine = 1 << 9,
+    Radar = 1 << 10,
+    RadarMode = 1 << 11,
+    RadarLock = 1 << 12,
+    RadarUnlock = 1 << 13,
 }
 
 /// <summary>

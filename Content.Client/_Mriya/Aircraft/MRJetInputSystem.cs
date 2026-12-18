@@ -31,6 +31,11 @@ public sealed class MRJetInputSystem : EntitySystem
     private MRJetButtons _sent;
     private TimeSpan _nextResend;
 
+    /// <summary>Controls panel on the HUD, toggled with F4.</summary>
+    public bool ShowControls;
+
+    private bool _helpHeld;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -38,11 +43,10 @@ public sealed class MRJetInputSystem : EntitySystem
         // Mriya. B is the airbrake while piloting: swallow resist so it doesn't unbuckle
         CommandBinds.Builder
             .BindBefore(CMKeyFunctions.RMCResist, new BlockWhilePiloting(this), typeof(RMCResistKeybindSystem))
-            .Register<MRJetInputSystem>();
-
-        CommandBinds.Builder
             .BindBefore(CMKeyFunctions.RMCResist, new BlockWhilePiloting(this), typeof(RMCResistKeybindSystem))
             .Bind(ContentKeyFunctions.OpenInventoryMenu, new BlockWhilePiloting(this))
+            .Bind(ContentKeyFunctions.RotateObjectClockwise, new BlockWhilePiloting(this))
+            .Bind(CMKeyFunctions.RMCPickUpDroppedItems, new BlockWhilePiloting(this))
             .Register<MRJetInputSystem>();
     }
 
@@ -89,6 +93,12 @@ public sealed class MRJetInputSystem : EntitySystem
         if (jet is not { } current)
             return;
 
+        // F4 toggles the controls panel (local only)
+        var help = _ui.KeyboardFocused == null && _input.IsKeyDown(Keyboard.Key.F4);
+        if (help && !_helpHeld)
+            ShowControls = !ShowControls;
+        _helpHeld = help;
+
         var buttons = ReadButtons();
         var now = _timing.RealTime;
         if (buttons == _sent && (buttons == MRJetButtons.None || now < _nextResend))
@@ -125,6 +135,14 @@ public sealed class MRJetInputSystem : EntitySystem
             buttons |= MRJetButtons.AltitudeHold;
         if (_input.IsKeyDown(Keyboard.Key.I))
             buttons |= MRJetButtons.Engine;
+        if (_input.IsKeyDown(Keyboard.Key.R))
+            buttons |= MRJetButtons.Radar;
+        if (_input.IsKeyDown(Keyboard.Key.M))
+            buttons |= MRJetButtons.RadarMode;
+        if (_input.IsKeyDown(Keyboard.Key.N))
+            buttons |= MRJetButtons.RadarLock;
+        if (_input.IsKeyDown(Keyboard.Key.U))
+            buttons |= MRJetButtons.RadarUnlock;
 
         return buttons;
     }

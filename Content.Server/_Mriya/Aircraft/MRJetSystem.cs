@@ -22,6 +22,7 @@ using Robust.Shared.Physics.Systems;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Content.Shared._RMC14.Atmos;
+using Content.Shared._RMC14.Weapons.Ranged.IFF;
 
 namespace Content.Server._Mriya.Aircraft;
 
@@ -50,6 +51,8 @@ public sealed partial class MRJetSystem : EntitySystem
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
     [Dependency] private readonly SharedRMCFlammableSystem _flammable = default!;
+    [Dependency] private readonly MRJetRadarSystem _radar = default!;
+    [Dependency] private readonly GunIFFSystem _iff = default!;
 
     /// <summary>Throttle lost per second with nobody (alive) at the controls.</summary>
     private const float UnmannedThrottleDecay = 0.1f;
@@ -199,6 +202,13 @@ public sealed partial class MRJetSystem : EntitySystem
             jet.PilotHadFov = eye.DrawFov;
 
         _contentEye.SetZoom(pilot, MRJetHelpers.GetZoom(jet, MRJetHelpers.GetBand(jet)), ignoreLimits: true);
+
+        if (TryComp(ent.Comp.Jet, out MRJetRadarComponent? radar) &&
+            _iff.TryGetFaction(pilot, out var faction))
+        {
+            radar.IffFaction = faction;
+            Dirty(ent.Comp.Jet, radar);
+        }
     }
 
     /// <summary>
@@ -270,6 +280,19 @@ public sealed partial class MRJetSystem : EntitySystem
 
         if ((pressed & MRJetButtons.Engine) != 0)
             ToggleEngine((jetUid.Value, jet));
+
+        if (TryComp(jetUid, out MRJetRadarComponent? radar))
+        {
+            var r = (jetUid.Value, radar);
+            if ((pressed & MRJetButtons.Radar) != 0)
+                _radar.Toggle(r);
+            if ((pressed & MRJetButtons.RadarMode) != 0)
+                _radar.CycleMode(r);
+            if ((pressed & MRJetButtons.RadarLock) != 0)
+                _radar.LockNext(r);
+            if ((pressed & MRJetButtons.RadarUnlock) != 0)
+                _radar.Unlock(r);
+        }
 
         jet.Buttons = ev.Buttons;
     }

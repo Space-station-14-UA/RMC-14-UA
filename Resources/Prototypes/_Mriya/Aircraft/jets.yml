@@ -74,7 +74,7 @@
     solution: tank
   - type: ExaminableSolution
     solution: tank
-
+  - type: MRJetRadar
 
 - type: entity
   id: MRJetCanopyF223
