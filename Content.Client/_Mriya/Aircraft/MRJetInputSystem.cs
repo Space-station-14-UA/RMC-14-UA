@@ -9,6 +9,13 @@ using Robust.Shared.Player;
 using Content.Client._RMC14.Mobs;
 using Content.Shared._RMC14.Input;
 using Content.Shared.Input;
+using Content.Shared._Mriya.Aircraft;
+using Robust.Client.Graphics;
+using Robust.Shared.Map;
+using System.Numerics;
+using Content.Client.Construction;
+using Content.Shared.Input;
+using Content.Shared.Storage.EntitySystems;
 
 namespace Content.Client._Mriya.Aircraft;
 
@@ -23,6 +30,16 @@ public sealed class MRJetInputSystem : EntitySystem
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly IUserInterfaceManager _ui = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IEyeManager _eye = default!;
+    [Dependency] private readonly MRJetTgpSystem _tgp = default!;
+
+    private bool _tgpHeld;
+
+    /// <summary>CCIP pipper on the HUD, toggled with V.</summary>
+    public bool ShowCcip;
+
+    private bool _ccipHeld;
+    private bool _laserHeld;
 
     /// <summary>Resend now and then in case a message got lost.</summary>
     private static readonly TimeSpan Resend = TimeSpan.FromSeconds(1);
@@ -42,9 +59,9 @@ public sealed class MRJetInputSystem : EntitySystem
 
         var builder = CommandBinds.Builder
             .BindBefore(CMKeyFunctions.RMCResist, new BlockWhilePiloting(this), typeof(RMCResistKeybindSystem))
-            .Bind(ContentKeyFunctions.OpenInventoryMenu, new BlockWhilePiloting(this))
-            .Bind(ContentKeyFunctions.RotateObjectClockwise, new BlockWhilePiloting(this))
-            .Bind(CMKeyFunctions.RMCPickUpDroppedItems, new BlockWhilePiloting(this));
+            .BindBefore(ContentKeyFunctions.OpenCraftingMenu, new BlockWhilePiloting(this), typeof(ConstructionSystem))
+            .BindBefore(ContentKeyFunctions.OpenBackpack, new BlockWhilePiloting(this), typeof(SharedStorageSystem))
+            .Bind(ContentKeyFunctions.OpenInventoryMenu, new BlockWhilePiloting(this));
 
         foreach (var function in new[] { "Drop", "CMUniqueAction", "FlipObject", "CMHolsterPrimary", "RMCInteractWithOtherHand" })
         {
@@ -102,6 +119,31 @@ public sealed class MRJetInputSystem : EntitySystem
         if (help && !_helpHeld)
             ShowControls = !ShowControls;
         _helpHeld = help;
+
+        var noFocus = _ui.KeyboardFocused == null;
+
+        var ccip = noFocus && _input.IsKeyDown(Keyboard.Key.V);
+        if (ccip && !_ccipHeld)
+            ShowCcip = !ShowCcip;
+        _ccipHeld = ccip;
+
+        // G: laser the spot under the mouse; G near the current spot switches it off
+        var laser = noFocus && _input.IsKeyDown(Keyboard.Key.G);
+        if (laser && !_laserHeld && TryComp(current, out MRJetWeaponsComponent? weapons))
+        {
+            var mouse = _eye.PixelToMap(_input.MouseScreenPosition);
+            Vector2? position = mouse.MapId == MapId.Nullspace ? null : mouse.Position;
+            if (weapons.LaserOn && position is { } p && (p - weapons.LaserPosition).Length() < 1.5f)
+                position = null;
+
+            RaiseNetworkEvent(new MRJetDesignateEvent(GetNetEntity(current), position));
+        }
+        _laserHeld = laser;
+
+        var tgp = noFocus && _input.IsKeyDown(Keyboard.Key.O);
+        if (tgp && !_tgpHeld)
+            _tgp.Toggle(current);
+        _tgpHeld = tgp;
 
         var buttons = ReadButtons();
         var now = _timing.RealTime;

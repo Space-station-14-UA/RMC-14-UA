@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared.Damage;
 using Content.Shared.DoAfter;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
@@ -17,7 +18,11 @@ public sealed partial class MRJetWeaponsComponent : Component
     [DataField]
     public List<string> Pylons = new() { "pylon_1", "pylon_2", "pylon_3", "pylon_4", "pylon_5", "pylon_6" };
 
-    /// <summary>Missile item prototype currently selected (Q cycles through what's loaded).</summary>
+    /// <summary>The built-in gun is selected (it's first in the Q cycle).</summary>
+    [DataField, AutoNetworkedField]
+    public bool GunSelected = true;
+
+    /// <summary>Pylon item prototype currently selected (Q cycles through what's loaded).</summary>
     [DataField, AutoNetworkedField]
     public EntProtoId? Selected;
 
@@ -28,6 +33,86 @@ public sealed partial class MRJetWeaponsComponent : Component
     /// <summary>Launch conditions for the selected missile are met (IR tone / radar lock).</summary>
     [ViewVariables, AutoNetworkedField]
     public bool Ready;
+
+    // Mriya. autocannon
+
+    [DataField, AutoNetworkedField]
+    public int GunAmmo = 500;
+
+    [DataField, AutoNetworkedField]
+    public int GunMaxAmmo = 500;
+
+    /// <summary>Rounds per second while Space is held.</summary>
+    [DataField]
+    public float GunRate = 15f;
+
+    /// <summary>Added to the jet's speed, tiles/s.</summary>
+    [DataField]
+    public float GunMuzzleSpeed = 40f;
+
+    /// <summary>Round drop, m/s².</summary>
+    [DataField]
+    public float GunGravity = 30f;
+
+    [DataField]
+    public float GunLifetime = 1.3f;
+
+    /// <summary>Degrees of random spread.</summary>
+    [DataField]
+    public float GunSpread = 1.5f;
+
+    /// <summary>Warhead strength per round against jets (MRJetSystem.HitJet).</summary>
+    [DataField]
+    public float GunAirHE = 12f;
+
+    /// <summary>Hits on a jet within this many tiles / meters.</summary>
+    [DataField]
+    public float GunAirRadius = 1.2f;
+
+    [DataField]
+    public float GunAirAltitude = 30f;
+
+    /// <summary>Damage to everything damageable around a ground impact.</summary>
+    [DataField]
+    public DamageSpecifier GunGroundDamage = new() { DamageDict = new() { { "Piercing", 30 } } };
+
+    [DataField]
+    public float GunGroundRadius = 0.6f;
+
+    [DataField]
+    public SoundSpecifier? GunSound = new SoundPathSpecifier("/Audio/Weapons/Guns/Gunshots/minigun.ogg");
+
+    [DataField]
+    public EntProtoId? GunImpactEffect;
+
+    [ViewVariables]
+    public float GunAccumulator;
+
+    [ViewVariables]
+    public TimeSpan NextGunSound;
+
+    // Mriya. targeting pod / laser
+
+    [DataField, AutoNetworkedField]
+    public bool LaserOn;
+
+    /// <summary>Map position of the laser spot.</summary>
+    [DataField, AutoNetworkedField]
+    public Vector2 LaserPosition;
+
+    /// <summary>Targeting pod range, tiles.</summary>
+    [DataField]
+    public float TgpRange = 60f;
+
+    /// <summary>Targeting pod gimbal, degrees either side of the nose (it can look well behind).</summary>
+    [DataField]
+    public float TgpHalfAngle = 150f;
+
+    [DataField]
+    public EntProtoId LaserSpot = "MRJetLaserSpot";
+
+    [ViewVariables]
+    public EntityUid? LaserSpotEntity;
 
     [DataField, AutoNetworkedField]
     public int Flares = 30;
@@ -96,6 +181,13 @@ public sealed partial class MRMissileItemComponent : Component
     /// <summary>Short HUD name, e.g. AIM-9.</summary>
     [DataField(required: true)]
     public LocId HudName;
+
+    /// <summary>Rocket pods: how many times it can fire before the pod is spent.</summary>
+    [DataField]
+    public int Shots = 1;
+
+    [ViewVariables]
+    public int ShotsFired;
 }
 
 /// <summary>Refills flares or chaff when used on a jet.</summary>
@@ -107,6 +199,14 @@ public sealed partial class MRJetCountermeasureRefillComponent : Component
 
     [DataField]
     public int Amount = 30;
+}
+
+/// <summary>Autocannon ammo box: used on a jet to reload the gun.</summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class MRJetGunAmmoRefillComponent : Component
+{
+    [DataField]
+    public int Amount = 250;
 }
 
 /// <summary>

@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Shared._Mriya.Aircraft;
+using Content.Shared.Damage;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
@@ -8,6 +9,7 @@ using Content.Shared.Popups;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -31,6 +33,28 @@ public sealed class MRJetWeaponsSystem : EntitySystem
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly MRMissileSystem _missile = default!;
     [Dependency] private readonly MRJetRadarSystem _radar = default!;
+    [Dependency] private readonly MRBombSystem _bomb = default!;
+    [Dependency] private readonly MRJetSystem _jet = default!;
+    [Dependency] private readonly SharedMapSystem _map = default!;
+    [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] private readonly DamageableSystem _damageable = default!;
+
+    private readonly List<Round> _rounds = new();
+    private readonly HashSet<Entity<DamageableComponent>> _hitBuffer = new();
+
+    /// <summary>One autocannon round in flight (server-only; clients get a tracer event).</summary>
+    private struct Round
+    {
+        public MapId Map;
+        public Vector2 Position;
+        public Vector2 Velocity;
+        public float Altitude;
+        public float VerticalSpeed;
+        public float Gravity;
+        public float Life;
+        public EntityUid Shooter;
+        public Entity<MRJetWeaponsComponent> Gun;
+    }
 
     private static readonly TimeSpan ReadyInterval = TimeSpan.FromSeconds(0.25);
     private TimeSpan _nextReady;
@@ -41,6 +65,13 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         SubscribeLocalEvent<MRJetWeaponsComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<MRJetWeaponsComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<MRJetWeaponsComponent, MRJetLoadMissileDoAfterEvent>(OnLoadDoAfter);
+        SubscribeLocalEvent<MRJetWeaponsComponent, EntityTerminatingEvent>(OnTerminating);
+        SubscribeNetworkEvent<MRJetDesignateEvent>(OnDesignate);
+    }
+
+    private void OnTerminating(Entity<MRJetWeaponsComponent> ent, ref EntityTerminatingEvent args)
+    {
+        LaserOff(ent);
     }
 
     private void OnMapInit(Entity<MRJetWeaponsComponent> ent, ref MapInitEvent args)
@@ -69,6 +100,7 @@ public sealed class MRJetWeaponsSystem : EntitySystem
 
         args.PushMarkup(Loc.GetString("mriya-jet-countermeasures",
             ("flares", ent.Comp.Flares), ("chaff", ent.Comp.Chaff)));
+        args.PushMarkup(Loc.GetString("mriya-jet-gun-ammo", ("ammo", ent.Comp.GunAmmo), ("max", ent.Comp.GunMaxAmmo)));
     }
 
     #region Loading
@@ -82,6 +114,21 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         {
             args.Handled = true;
             Refill(ent, (args.Used, refill), args.User);
+            return;
+        }
+
+        if (TryComp(args.Used, out MRJetGunAmmoRefillComponent? ammo))
+        {
+            args.Handled = true;
+            if (ent.Comp.GunAmmo >= ent.Comp.GunMaxAmmo)
+                return;
+
+            ent.Comp.GunAmmo = Math.Min(ent.Comp.GunMaxAmmo, ent.Comp.GunAmmo + ammo.Amount);
+            Dirty(ent);
+            _audio.PlayPvs(ent.Comp.LoadSound, ent);
+            _popup.PopupEntity(Loc.GetString("mriya-jet-gun-ammo", ("ammo", ent.Comp.GunAmmo), ("max", ent.Comp.GunMaxAmmo)),
+                ent, args.User);
+            QueueDel(args.Used);
             return;
         }
 
@@ -188,35 +235,49 @@ public sealed class MRJetWeaponsSystem : EntitySystem
     private void UpdateSelectedCount(Entity<MRJetWeaponsComponent> ent)
     {
         var selected = ent.Comp.Selected?.Id;
-        var count = selected == null ? 0 : Loaded(ent).Count(x => x.Proto == selected);
+        var count = selected == null ? 0 : Shots(ent, selected);
         if (count == 0)
         {
             // out of this type: switch to whatever is left
             var next = Loaded(ent).Select(x => x.Proto).FirstOrDefault(x => x != null);
             ent.Comp.Selected = next == null ? (EntProtoId?) null : new EntProtoId(next);
-            count = next == null ? 0 : Loaded(ent).Count(x => x.Proto == next);
+            count = next == null ? 0 : Shots(ent, next);
         }
 
         ent.Comp.SelectedCount = count;
         Dirty(ent);
     }
 
+    private int Shots(Entity<MRJetWeaponsComponent> ent, string proto)
+    {
+        return Loaded(ent).Where(x => x.Proto == proto).Sum(x => Math.Max(0, x.Item.Shots - x.Item.ShotsFired));
+    }
+
     #endregion
 
     #region Controls (called from MRJetSystem input)
 
+    /// <summary>GUN → each loaded pylon type → GUN ...</summary>
     public void CycleWeapon(Entity<MRJetWeaponsComponent> ent)
     {
         var types = Loaded(ent).Select(x => x.Proto).Where(x => x != null).Distinct().ToList();
-        if (types.Count == 0)
+        if (ent.Comp.GunSelected)
         {
-            ent.Comp.Selected = null;
-            UpdateSelectedCount(ent);
-            return;
+            if (types.Count > 0)
+            {
+                ent.Comp.GunSelected = false;
+                ent.Comp.Selected = new EntProtoId(types[0]!);
+            }
+        }
+        else
+        {
+            var index = ent.Comp.Selected is { } selected ? types.IndexOf(selected.Id) : -1;
+            if (index + 1 >= types.Count)
+                ent.Comp.GunSelected = true;
+            else
+                ent.Comp.Selected = new EntProtoId(types[index + 1]!);
         }
 
-        var index = ent.Comp.Selected is { } selected ? types.IndexOf(selected.Id) : -1;
-        ent.Comp.Selected = new EntProtoId(types[(index + 1) % types.Count]!);
         UpdateSelectedCount(ent);
     }
 
@@ -226,25 +287,39 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         if (jet.State != MRJetState.Airborne || jet.Pilot is not { } pilot)
             return;
 
+        // the gun fires while Space is held, see UpdateGun
+        if (weapons.GunSelected)
+            return;
+
         var selected = weapons.Selected?.Id;
-        var loaded = Loaded((uid, weapons)).FirstOrDefault(x => x.Proto == selected && selected != null);
+        var loaded = Loaded((uid, weapons))
+            .FirstOrDefault(x => selected != null && x.Proto == selected && x.Item.ShotsFired < x.Item.Shots);
         if (loaded.Item == null)
         {
             _popup.PopupEntity(Loc.GetString("mriya-jet-fire-empty"), pilot, pilot, PopupType.SmallCaution);
             return;
         }
 
-        if (!TryGetMissile(loaded.Item.Missile, out var missile))
-            return;
-
-        if (!TryGetLaunchTarget((uid, jet), missile, out var target, out var reason))
+        if (TryGetMissile(loaded.Item.Missile, out var missile))
         {
-            _popup.PopupEntity(Loc.GetString(reason), pilot, pilot, PopupType.SmallCaution);
-            return;
+            if (!TryGetLaunchTarget((uid, jet), missile, out var target, out var reason))
+            {
+                _popup.PopupEntity(Loc.GetString(reason), pilot, pilot, PopupType.SmallCaution);
+                return;
+            }
+
+            _missile.Launch(loaded.Item.Missile, (uid, jet), target);
+        }
+        else
+        {
+            // bomb / rocket: no conditions, aiming is on you (CCIP)
+            _bomb.Release(loaded.Item.Missile, (uid, jet));
         }
 
-        Del(loaded.Uid);
-        _missile.Launch(loaded.Item.Missile, (uid, jet), target);
+        loaded.Item.ShotsFired++;
+        if (loaded.Item.ShotsFired >= loaded.Item.Shots)
+            Del(loaded.Uid);
+
         UpdateSelectedCount((uid, weapons));
     }
 
@@ -356,24 +431,39 @@ public sealed class MRJetWeaponsSystem : EntitySystem
 
     public override void Update(float frameTime)
     {
+        UpdateGun(frameTime);
+        UpdateRounds(frameTime);
+
         var now = _timing.CurTime;
         if (now < _nextReady)
             return;
 
         _nextReady = now + ReadyInterval;
+        UpdateLasers();
         var query = EntityQueryEnumerator<MRJetComponent, MRJetWeaponsComponent>();
         while (query.MoveNext(out var uid, out var jet, out var weapons))
         {
             var ready = false;
-            if (jet.Pilot != null &&
+            if (weapons.GunSelected)
+            {
+                ready = jet.State == MRJetState.Airborne && weapons.GunAmmo > 0;
+            }
+            else if (jet.Pilot != null &&
                 jet.State == MRJetState.Airborne &&
                 weapons.Selected is { } selected &&
                 _prototype.TryIndex(selected, out var itemProto) &&
-                itemProto.TryGetComponent(out MRMissileItemComponent? item, _compFactory) &&
-                TryGetMissile(item.Missile, out var missile))
+                itemProto.TryGetComponent(out MRMissileItemComponent? item, _compFactory))
             {
-                ready = TryGetLaunchTarget((uid, jet), missile, out var target, out _) &&
-                        (missile.Seeker != MRMissileSeeker.Active || target != null);
+                if (TryGetMissile(item.Missile, out var missile))
+                {
+                    ready = TryGetLaunchTarget((uid, jet), missile, out var target, out _) &&
+                            (missile.Seeker != MRMissileSeeker.Active || target != null);
+                }
+                else
+                {
+                    // bombs: "ready" = a laser spot for guided ones, always for dumb ones
+                    ready = !_bomb.IsLaserGuided(item.Missile) || _bomb.HasLaserSpot(uid);
+                }
             }
 
             if (ready == weapons.Ready)
@@ -382,6 +472,230 @@ public sealed class MRJetWeaponsSystem : EntitySystem
             weapons.Ready = ready;
             Dirty(uid, weapons);
         }
+    }
+
+    #endregion
+
+    #region Autocannon
+
+    /// <summary>Holding Space with the gun selected: rounds along the nose, following the flight path.</summary>
+    private void UpdateGun(float dt)
+    {
+        var now = _timing.CurTime;
+        var query = EntityQueryEnumerator<MRJetComponent, MRJetWeaponsComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var jet, out var weapons, out var xform))
+        {
+            var firing = weapons.GunSelected &&
+                         jet.State == MRJetState.Airborne &&
+                         jet.Pilot != null &&
+                         (jet.Buttons & MRJetButtons.Fire) != 0 &&
+                         weapons.GunAmmo > 0;
+
+            if (!firing)
+            {
+                weapons.GunAccumulator = 0f;
+                continue;
+            }
+
+            weapons.GunAccumulator += weapons.GunRate * dt;
+            var (pos, rot) = _transform.GetWorldPositionRotation(xform);
+            var shot = false;
+            while (weapons.GunAccumulator >= 1f && weapons.GunAmmo > 0)
+            {
+                weapons.GunAccumulator -= 1f;
+                weapons.GunAmmo--;
+                shot = true;
+
+                var spread = Angle.FromDegrees(_random.NextFloat(-weapons.GunSpread, weapons.GunSpread));
+                var dir = (rot + spread).ToWorldVec();
+                var speed = jet.Speed + weapons.GunMuzzleSpeed;
+                var vz = MRBallistics.LaunchVerticalSpeed(jet.Speed, jet.VerticalSpeed, speed, followNose: true);
+                var start = pos + rot.ToWorldVec() * 2.5f;
+
+                _rounds.Add(new Round
+                {
+                    Map = xform.MapID,
+                    Position = start,
+                    Velocity = dir * speed,
+                    Altitude = jet.Altitude,
+                    VerticalSpeed = vz,
+                    Gravity = weapons.GunGravity,
+                    Life = weapons.GunLifetime,
+                    Shooter = uid,
+                    Gun = (uid, weapons),
+                });
+
+                RaiseNetworkEvent(new MRJetGunShotEvent(xform.MapID, start, dir * speed, jet.Altitude, vz,
+                    weapons.GunGravity, weapons.GunLifetime), Filter.BroadcastMap(xform.MapID));
+            }
+
+            if (!shot)
+                continue;
+
+            Dirty(uid, weapons);
+            if (now >= weapons.NextGunSound)
+            {
+                _audio.PlayPvs(weapons.GunSound, uid);
+                weapons.NextGunSound = now + TimeSpan.FromSeconds(0.25);
+            }
+        }
+    }
+
+    private void UpdateRounds(float dt)
+    {
+        for (var i = _rounds.Count - 1; i >= 0; i--)
+        {
+            var round = _rounds[i];
+            round.Life -= dt;
+            round.VerticalSpeed -= round.Gravity * dt;
+            round.Altitude += round.VerticalSpeed * dt;
+            round.Position += round.Velocity * dt;
+
+            if (round.Altitude <= 0f)
+            {
+                GroundImpact(round);
+                _rounds.RemoveAt(i);
+                continue;
+            }
+
+            if (round.Life <= 0f || AirImpact(round))
+            {
+                _rounds.RemoveAt(i);
+                continue;
+            }
+
+            _rounds[i] = round;
+        }
+    }
+
+    private bool AirImpact(Round round)
+    {
+        var gun = round.Gun.Comp;
+        var query = EntityQueryEnumerator<MRJetComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var jet, out var xform))
+        {
+            if (uid == round.Shooter ||
+                jet.State != MRJetState.Airborne ||
+                jet.Crashed ||
+                xform.MapID != round.Map ||
+                MathF.Abs(jet.Altitude - round.Altitude) > gun.GunAirAltitude ||
+                (_transform.GetWorldPosition(xform) - round.Position).Length() > gun.GunAirRadius)
+            {
+                continue;
+            }
+
+            _jet.HitJet((uid, jet), gun.GunAirHE);
+            return true;
+        }
+
+        return false;
+    }
+
+    private void GroundImpact(Round round)
+    {
+        var coords = new MapCoordinates(round.Position, round.Map);
+        if (TerminatingOrDeleted(round.Gun))
+            return;
+
+        var gun = round.Gun.Comp;
+        if (gun.GunImpactEffect is { } effect)
+            Spawn(effect, coords);
+
+        _hitBuffer.Clear();
+        _lookup.GetEntitiesInRange(coords, gun.GunGroundRadius, _hitBuffer);
+        foreach (var hit in _hitBuffer)
+        {
+            // grounded jets take it on the fuselage through their own damage handler
+            _damageable.TryChangeDamage(hit, gun.GunGroundDamage, origin: round.Shooter);
+        }
+    }
+
+    #endregion
+
+    #region Targeting pod / laser
+
+    private void OnDesignate(MRJetDesignateEvent ev, EntitySessionEventArgs args)
+    {
+        if (!TryGetEntity(ev.Jet, out var jetUid) ||
+            !TryComp(jetUid, out MRJetComponent? jet) ||
+            !TryComp(jetUid, out MRJetWeaponsComponent? weapons) ||
+            jet.Pilot == null ||
+            args.SenderSession.AttachedEntity != jet.Pilot)
+        {
+            return;
+        }
+
+        var ent = (jetUid.Value, weapons);
+        if (ev.Position is not { } position)
+        {
+            LaserOff(ent);
+            return;
+        }
+
+        var xform = Transform(jetUid.Value);
+        var map = new MapCoordinates(position, xform.MapID);
+        if (!CanLase((jetUid.Value, jet, weapons), position) || !_map.TryFindGridAt(map, out _, out _))
+        {
+            _popup.PopupEntity(Loc.GetString("mriya-jet-laser-cant"), jet.Pilot.Value, jet.Pilot.Value, PopupType.SmallCaution);
+            return;
+        }
+
+        if (weapons.LaserSpotEntity is { } old && !TerminatingOrDeleted(old))
+            QueueDel(old);
+
+        var spot = Spawn(weapons.LaserSpot, map);
+        var spotComp = EnsureComp<MRJetLaserSpotComponent>(spot);
+        spotComp.Jet = jetUid;
+        Dirty(spot, spotComp);
+
+        weapons.LaserSpotEntity = spot;
+        weapons.LaserOn = true;
+        weapons.LaserPosition = position;
+        Dirty(jetUid.Value, weapons);
+    }
+
+    /// <summary>Airborne, pod (optics) alive, spot within range and gimbal.</summary>
+    private bool CanLase(Entity<MRJetComponent, MRJetWeaponsComponent> ent, Vector2 position)
+    {
+        var (uid, jet, weapons) = ent;
+        if (jet.State != MRJetState.Airborne || MRJetHelpers.PartRatio(jet, MRJetPart.Optics) <= 0f)
+            return false;
+
+        var (pos, rot) = _transform.GetWorldPositionRotation(uid);
+        var delta = position - pos;
+        var distance = delta.Length();
+        if (distance > weapons.TgpRange)
+            return false;
+
+        return distance < 0.5f ||
+               Vector2.Dot(rot.ToWorldVec(), delta / distance) >= MathF.Cos(weapons.TgpHalfAngle * MathF.PI / 180f);
+    }
+
+    private void UpdateLasers()
+    {
+        var query = EntityQueryEnumerator<MRJetComponent, MRJetWeaponsComponent>();
+        while (query.MoveNext(out var uid, out var jet, out var weapons))
+        {
+            if (!weapons.LaserOn || CanLase((uid, jet, weapons), weapons.LaserPosition))
+                continue;
+
+            LaserOff((uid, weapons));
+            if (jet.Pilot is { } pilot)
+                _popup.PopupEntity(Loc.GetString("mriya-jet-laser-lost"), pilot, pilot, PopupType.SmallCaution);
+        }
+    }
+
+    public void LaserOff(Entity<MRJetWeaponsComponent> ent)
+    {
+        if (ent.Comp.LaserSpotEntity is { } spot && !TerminatingOrDeleted(spot))
+            QueueDel(spot);
+
+        ent.Comp.LaserSpotEntity = null;
+        if (!ent.Comp.LaserOn)
+            return;
+
+        ent.Comp.LaserOn = false;
+        Dirty(ent);
     }
 
     #endregion

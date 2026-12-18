@@ -35,7 +35,7 @@ public sealed partial class MRJetOverlay : Overlay
     private static readonly string[] ControlKeys =
     {
         "engine", "throttle", "pitch", "turn", "airbrake", "autolevel", "althold",
-        "radar", "radar-mode", "radar-lock", "radar-unlock", "eject",
+        "radar", "radar-mode", "radar-lock", "radar-unlock", "eject", "laser", "ccip", "tgp"
     };
 
     private const float PitchMax = 30f; // ladder degrees at full climb / dive rate
@@ -82,6 +82,8 @@ public sealed partial class MRJetOverlay : Overlay
         var handle = args.ScreenHandle;
         var bounds = args.ViewportBounds;
         var center = new Vector2(bounds.Left + bounds.Width / 2f, bounds.Top + bounds.Height / 2f);
+        
+        DrawTracers(handle, localXform.MapID, viewerBand == MRAltitudeBand.Ground);
 
         DrawArrows(handle, local, localXform, ownJet, viewerBand, center, MathF.Min(bounds.Width, bounds.Height) * 0.38f);
 
@@ -183,7 +185,7 @@ public sealed partial class MRJetOverlay : Overlay
         if (ap != null)
             Text(handle, _font, ap, new Vector2(c.X + tapeX, topY + 18f), LandColor, 0.5f, 0.5f);
 
-        DrawWeapons(handle, uid, new Vector2(c.X + tapeX + 16f, c.Y + tapeHalf + 30f));
+        DrawWeapons(handle, uid, jet, new Vector2(c.X + tapeX + 16f, c.Y + tapeHalf + 30f));
 
         if (jet.AirbrakeOpen)
         {

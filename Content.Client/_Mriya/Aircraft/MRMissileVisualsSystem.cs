@@ -4,7 +4,7 @@ using Robust.Client.GameObjects;
 namespace Content.Client._Mriya.Aircraft;
 
 /// <summary>
-/// Missiles and decoys: from the ground only the ones in the low band are visible, from the air all of them.
+/// Missiles, bombs, rockets and decoys: from the ground only the ones in the low band are visible, from the air all of them.
 /// </summary>
 public sealed class MRMissileVisualsSystem : EntitySystem
 {
@@ -20,6 +20,12 @@ public sealed class MRMissileVisualsSystem : EntitySystem
         while (missiles.MoveNext(out var uid, out var missile, out var sprite))
         {
             _sprite.SetVisible((uid, sprite), !fromGround || missile.Altitude < missile.LowMax);
+        }
+
+        var bombs = EntityQueryEnumerator<MRBombComponent, SpriteComponent>();
+        while (bombs.MoveNext(out var uid, out var bomb, out var sprite))
+        {
+            _sprite.SetVisible((uid, sprite), !fromGround || bomb.Altitude < bomb.LowMax);
         }
 
         var decoys = EntityQueryEnumerator<MRDecoyComponent, SpriteComponent>();
