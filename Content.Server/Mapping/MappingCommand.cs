@@ -152,16 +152,18 @@ namespace Content.Server.Mapping
             }
 
             // don't interrupt mapping with events or auto-shuttle
-            shell.ExecuteCommand("changecvar events.enabled false");
-            shell.ExecuteCommand("changecvar shuttle.auto_call_time 0");
+            //shell.ExecuteCommand("changecvar events.enabled false"); – Mriya. Вирізаємо зайве
+            //shell.ExecuteCommand("changecvar shuttle.auto_call_time 0"); – Mriya
 
-            if (grid != null)
-                _mappingSystem.ToggleAutosave(grid.Value.Owner, toLoad ?? "NEWGRID");
-            else
-                _mappingSystem.ToggleAutosave(mapId, toLoad ?? "NEWMAP");
+            // Mriya start
+            //if (grid != null)
+            //    _mappingSystem.ToggleAutosave(grid.Value.Owner, toLoad ?? "NEWGRID");
+            //else
+            //    _mappingSystem.ToggleAutosave(mapId, toLoad ?? "NEWMAP");
+            // Mriya end
 
             shell.ExecuteCommand($"tp 0 0 {mapId}");
-            shell.RemoteExecuteCommand("mappingclientsidesetup");
+            //shell.RemoteExecuteCommand("mappingclientsidesetup"); – Mriya
             DebugTools.Assert(_mapSystem.IsPaused(mapId));
 
             if (args.Length != 2)

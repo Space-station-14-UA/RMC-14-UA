@@ -29,7 +29,7 @@ public sealed partial class CMDistressSignalRuleSystem
 {
     private const int LastMarineEquipmentCooldownHours = 2;
 
-    private const int XenoLastStandMinNumber = 1;
+    private const int XenoLastStandMinNumber = 0; // Mriya. 1 в оригіналі. У нас це не рідкість
 
     /// <summary>
     /// Performs all round end condition checks including hijack status, faction live counts,

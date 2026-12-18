@@ -11,6 +11,7 @@
     oldSprite: _Mriya/Mobs/OldXenonids/Queen/bloody_queen.rsi
   # Час ставати червоною
   - type: Sprite
+    sprite: _RMC14/Mobs/Xenonids/Extras/blood_queen.rsi
     layers:
     - map: [ "enum.XenoVisualLayers.Base" ]
       state: alive

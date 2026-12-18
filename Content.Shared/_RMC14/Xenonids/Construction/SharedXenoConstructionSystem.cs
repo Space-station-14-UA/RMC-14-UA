@@ -502,8 +502,10 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
                 cost = GetDensityCost(area.Value, xeno, cost);
 
             if (!hasBoost && !_xenoPlasma.TryRemovePlasmaPopup(xeno.Owner, cost))
+            {
                 TryStartNextQueued(xeno); // Mriya. Додано запуск наступної запланованої будівлі
                 return;
+            }
 
             var msg = hasBoost
                 ? "We regurgitate some resin and thicken the " + Name(upgradeable) + " effortlessly."

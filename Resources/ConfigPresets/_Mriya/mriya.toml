@@ -61,7 +61,7 @@ marines_per_survivor = 15 # 18 в оригіналі
 
 ## Зміни в кількості ксено
 distress_xenos_minimum = 1 # 4 в оригіналі
-marines_per_xeno = 5 # 4.5 в оригіналі
+marines_per_xeno = 5.5 # 4.5 в оригіналі
 auto_balance = false # true в оригіналі, працює через дупу
 disconnected_xeno_ghost_role_time_seconds = 120 # 300 в оригіналі, якщо світло чи інтернету нема – роль швидше переймуть
 
@@ -91,7 +91,7 @@ burrowed_larva_evolution_points_per = 500 # 250 в оригіналі
 
 ## Тупі обмеження РМСів
 ghosts_can_boo = true # false в оригіналі, бо чому ні
-emote_cooldown_seconds = 1 # 20 в оригіналі, щоб всеодно не зловживали
+emote_cooldown_seconds = 1 # 20 в оригіналі, щоб все одно не зловживали
 hide_player_identities = false # true в оригіналі, але по факту не працює (не вимикає)
 loadout_lowest_rank_selectable = true # false в оригіналі, бо чому ні
 
@@ -145,11 +145,13 @@ voter_playtime = 50 # 100 в оригіналі
 # Тікрейт, вимкнення зайвих повідомлень в консоль серверу
 tickrate = 30 # 15 у РМСів, у нас фактично 60
 bindto = "::,0.0.0.0"
+lidgren_log_warning = false
+lidgren_log_error = false
 log_late_msg = false
 
 [build]
 # Версія білду, у РМС вона зазвичай не та, що остання. З часом буде змінюватися
-engine_version = "264.0.2-fix-physics"
+engine_version = "298.0.1"
 
 ## Технічні налаштування білду
 [physics]
@@ -170,7 +172,7 @@ max_process_time = 1
 can_create_vacuum = false
 
 [shuttle]
-#Н алаштування для нормальної праці шатлів та вимикає раундстарт спавн зайвих мап ваніли
+# Налаштування для нормальної праці шатлів та вимикає раундстарт спавн зайвих мап ваніли
 arrivals_planet = false
 arrivals = false
 preload_grids = false

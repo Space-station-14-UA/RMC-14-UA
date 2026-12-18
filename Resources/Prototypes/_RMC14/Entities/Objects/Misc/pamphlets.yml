@@ -372,8 +372,8 @@
 - type: entity
   parent: CMPamphlet
   id: CMPamphletFireman
-  name: fireman carry instructional pamphlet
-  description: A pamphlet used to quickly impart vital knowledge. This one has the image of a figure carrying another person on their shoulders on it.
+  name: цивільний довідник перенесення на плечах
+  description: Тут описується, як правильно переносити людей на собі. Створений для тих, хто зовсім ще не тямить в цьому.
   components:
   - type: Sprite
     state: pamphlet_fireman_carry

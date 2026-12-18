@@ -1,7 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
+using Content.Shared._Mriya.CCVar; // Mriya
 using Content.Shared._RMC14.Ghost;
+using Content.Shared._RMC14.Sprite; // Mriya
 using Robust.Client.GameObjects;
+using Robust.Shared.Configuration; // Mriya
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -14,6 +17,9 @@ public sealed partial class GhostNonHumanoidAppearanceVisualizerSystem : EntityS
     [Dependency] private IComponentFactory _compFactory = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private IConfigurationManager _configuration = default!; // Mriya
+
+    private bool _useOldSprites; // Mriya
 
     private readonly Dictionary<EntProtoId, PrototypeSpriteData?> _prototypeSprites = new();
 
@@ -22,6 +28,7 @@ public sealed partial class GhostNonHumanoidAppearanceVisualizerSystem : EntityS
         SubscribeLocalEvent<GhostNonHumanoidAppearanceComponent, ComponentStartup>(OnAppearanceStartup);
         SubscribeLocalEvent<GhostNonHumanoidAppearanceComponent, AfterAutoHandleStateEvent>(OnAppearanceState);
         SubscribeLocalEvent<GhostNonHumanoidAppearanceComponent, ComponentShutdown>(OnAppearanceShutdown);
+        Subs.CVar(_configuration, MriyaCVars.MRUseOldSprites, OnOldSpritesChanged, true); // Mriya
     }
 
     private void OnAppearanceStartup(Entity<GhostNonHumanoidAppearanceComponent> ent, ref ComponentStartup args)
@@ -123,6 +130,31 @@ public sealed partial class GhostNonHumanoidAppearanceVisualizerSystem : EntityS
         }
 
         cached = ResolveVisibleSprite(sprite);
+
+        // Mriya start. Наші спрайти ксено й у гостів
+        if (prototype.TryComp(out MriyaOldSpriteComponent? mriyaSprite, _compFactory))
+        {
+            var path = _useOldSprites
+                ? mriyaSprite.OldSprite
+                : mriyaSprite.NormalSprite;
+
+            // Якщо для вибраного режиму шлях не заданий — використовуємо інший.
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                path = _useOldSprites
+                    ? mriyaSprite.NormalSprite
+                    : mriyaSprite.OldSprite;
+            }
+
+            if (!string.IsNullOrWhiteSpace(path))
+            {
+                cached = new PrototypeSpriteData(
+                    new ResPath(path),
+                    cached?.State);
+            }
+        }
+        // Mriya end
+
         _prototypeSprites[prototypeId] = cached;
         return true;
     }
@@ -145,6 +177,20 @@ public sealed partial class GhostNonHumanoidAppearanceVisualizerSystem : EntityS
 
         return null;
     }
+
+    // Mriya start
+    private void OnOldSpritesChanged(bool value, in CVarChangeInfo info)
+    {
+        _useOldSprites = value;
+        _prototypeSprites.Clear();
+
+        var query = EntityQueryEnumerator<GhostNonHumanoidAppearanceComponent>();
+        while (query.MoveNext(out var uid, out var appearance))
+        {
+            Refresh((uid, appearance));
+        }
+    }
+    // Mriya end
 
     private sealed record PrototypeSpriteData(ResPath BaseSprite, string? State);
 }

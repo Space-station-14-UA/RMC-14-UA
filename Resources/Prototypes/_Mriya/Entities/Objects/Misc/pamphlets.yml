@@ -29,17 +29,15 @@
           jobProto: CMRifleman
 
 # Навички
-## Я тільки зараз зрозумів, як воно схоже на шерпу, тому це фактично буде те саме, але на мінімалках. . .
 - type: entity
   parent: CMPamphlet
   id: MRPamphletFireman
   name: довідник перенесення на плечах
-  description: Тут описується, як правильно переносити людей на собі.
-  suffix: Мрія
+  description: Тут описується, як правильно переносити людей на собі. Створений для тих, хто вже має базову підготовку, але хоче покращити навичку.
+  suffix: Мрія. 2 рівень
   components:
     - type: Sprite
-      sprite: _Mriya/Objects/Misc/pamphlets.rsi
-      state: pamphlet_sherpa
+      state: pamphlet_fireman_carry
     - type: SkillPamphlet
       addSkills:
         RMCSkillFireman: 2

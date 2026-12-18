@@ -8,7 +8,8 @@ namespace Content.Shared._RMC14.Doors;
 public sealed partial class RMCPodDoorComponent : Component
 {
     [DataField, AutoNetworkedField]
-    public string? Id;
+    [ViewVariables(VVAccess.ReadWrite)] // Mriya. Можливість змінювати у грі
+    public string Id = ""; // Mriya. `string? Id` в оригіналі
 
     /// <summary>
     /// The doafter time multiplier for when a xeno is prying a podlock
