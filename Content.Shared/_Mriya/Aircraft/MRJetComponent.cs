@@ -310,6 +310,51 @@ public sealed partial class MRJetComponent : Component
     [DataField]
     public SoundSpecifier? AirbrakeSound;
 
+    /// <summary>Autopilot: nose returns to level when pitch keys are released. Off = nose holds where it was left.</summary>
+    [DataField, AutoNetworkedField]
+    public bool AutoLevel = true;
+
+    /// <summary>Autopilot: fly to and hold <see cref="TargetAltitude"/>; pitch keys move the target.</summary>
+    [DataField, AutoNetworkedField]
+    public bool AltitudeHold;
+
+    [DataField, AutoNetworkedField]
+    public float TargetAltitude;
+
+    /// <summary>Pitch per meter of altitude error.</summary>
+    [DataField]
+    public float AltitudeHoldGain = 0.01f;
+
+    /// <summary>How fast pitch keys move the target altitude, m/s.</summary>
+    [DataField]
+    public float TargetAltitudeRate = 200f;
+
+    /// <summary>Altitude hold never targets lower than this.</summary>
+    [DataField]
+    public float AltitudeHoldMin = 50f;
+
+    [DataField, AutoNetworkedField]
+    public MRJetEngineState EngineState;
+
+    /// <summary>Length of the startup sound; the engine runs after this.</summary>
+    [DataField]
+    public TimeSpan StartupTime = TimeSpan.FromSeconds(12);
+
+    [DataField, AutoNetworkedField]
+    public TimeSpan EngineReadyAt;
+
+    [DataField]
+    public SoundSpecifier? AfterburnerSound;
+
+    [DataField]
+    public float AfterburnerThreshold = 0.99f;
+
+    [ViewVariables]
+    public EntityUid? StartupStream;
+
+    [ViewVariables]
+    public EntityUid? AfterburnerStream;
+
     #endregion
 }
 
@@ -343,7 +388,7 @@ public enum MRAltitudeBand : byte
 }
 
 [Flags, Serializable, NetSerializable]
-public enum MRJetButtons : byte
+public enum MRJetButtons : ushort
 {
     None = 0,
     ThrottleUp = 1 << 0,
@@ -353,6 +398,9 @@ public enum MRJetButtons : byte
     Left = 1 << 4,
     Right = 1 << 5,
     Airbrake = 1 << 6,
+    AutoLevel = 1 << 7,
+    AltitudeHold = 1 << 8,
+    Engine = 1 << 9,
 }
 
 /// <summary>
@@ -408,4 +456,17 @@ public static class MRJetHelpers
         var t = Math.Clamp(jet.Altitude / jet.LandingPitchAltitude, 0f, 1f);
         return MathHelper.Lerp(jet.LandingPitchScale, 1f, t);
     }
+
+    public static bool EngineWorking(MRJetComponent jet)
+    {
+        return jet.EngineState == MRJetEngineState.Running && !jet.EngineFailed;
+    }
+}
+
+[Serializable, NetSerializable]
+public enum MRJetEngineState : byte
+{
+    Off,
+    Starting,
+    Running,
 }

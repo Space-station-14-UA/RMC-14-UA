@@ -244,8 +244,21 @@ public sealed class MRJetSystem : EntitySystem
             return;
         }
 
-        if ((ev.Buttons & MRJetButtons.Airbrake) != 0 && (jet.Buttons & MRJetButtons.Airbrake) == 0)
+        var pressed = ev.Buttons & ~jet.Buttons;
+        if ((pressed & MRJetButtons.Airbrake) != 0)
             ToggleAirbrake((jetUid.Value, jet));
+
+        if ((pressed & MRJetButtons.AutoLevel) != 0)
+        {
+            jet.AutoLevel = !jet.AutoLevel;
+            Dirty(jetUid.Value, jet);
+        }
+
+        if ((pressed & MRJetButtons.AltitudeHold) != 0)
+            ToggleAltitudeHold((jetUid.Value, jet));
+
+        if ((pressed & MRJetButtons.Engine) != 0)
+            ToggleEngine((jetUid.Value, jet));
 
         jet.Buttons = ev.Buttons;
     }
@@ -288,6 +301,15 @@ public sealed class MRJetSystem : EntitySystem
         var buttons = pilotAlive ? jet.Buttons : MRJetButtons.None;
         var airborne = jet.State == MRJetState.Airborne;
 
+        if (jet.EngineState == MRJetEngineState.Starting && _timing.CurTime >= jet.EngineReadyAt)
+        {
+            jet.EngineState = MRJetEngineState.Running;
+            jet.StartupStream = null;
+            Dirty(uid, jet);
+        }
+
+        var engine = MRJetHelpers.EngineWorking(jet);
+
         // throttle
         var throttle = jet.Throttle;
         if ((buttons & MRJetButtons.ThrottleUp) != 0)
@@ -298,15 +320,15 @@ public sealed class MRJetSystem : EntitySystem
             throttle -= UnmannedThrottleDecay * dt;
 
         throttle = Math.Clamp(throttle, 0f, 1f);
-        if (jet.Throttle < 0.02f && throttle >= 0.02f && !jet.EngineFailed)
-            _audio.PlayPvs(jet.StartupSound, uid);
 
         jet.Throttle = throttle;
+
+        UpdateAfterburner((uid, jet));
 
         // speed
         var maxSpeed = jet.AirbrakeOpen ? jet.MaxSpeed * jet.AirbrakeSpeedFactor : jet.MaxSpeed;
         var drag = jet.AirbrakeOpen ? jet.Drag + jet.AirbrakeDrag : jet.Drag;
-        var target = jet.EngineFailed ? 0f : throttle * maxSpeed;
+        var target = !engine ? 0f : throttle * maxSpeed;
         jet.Speed = jet.Speed < target
             ? MathF.Min(target, jet.Speed + jet.Acceleration * dt)
             : MathF.Max(target, jet.Speed - drag * dt);
@@ -330,8 +352,21 @@ public sealed class MRJetSystem : EntitySystem
         }
 
         // altitude
-        var pitchTarget = ((buttons & MRJetButtons.PitchUp) != 0 ? 1f : 0f) - ((buttons & MRJetButtons.PitchDown) != 0 ? 1f : 0f);
-        jet.PitchInput = Ramp(jet.PitchInput, pitchTarget, jet.InputRampUp, jet.InputRampDown, dt);
+        var pitchKeys = ((buttons & MRJetButtons.PitchUp) != 0 ? 1f : 0f) - ((buttons & MRJetButtons.PitchDown) != 0 ? 1f : 0f);
+        if (jet.AltitudeHold && airborne)
+        {
+            // autopilot flies the nose, W/S move the target
+            jet.TargetAltitude = Math.Clamp(jet.TargetAltitude + pitchKeys * jet.TargetAltitudeRate * dt,
+                jet.AltitudeHoldMin, jet.MaxAltitude);
+            var hold = Math.Clamp((jet.TargetAltitude - jet.Altitude) * jet.AltitudeHoldGain, -1f, 1f);
+            jet.PitchInput = Ramp(jet.PitchInput, hold, jet.InputRampUp, jet.InputRampDown, dt);
+        }
+        else if (pitchKeys != 0f || jet.AutoLevel || !airborne)
+        {
+            jet.PitchInput = Ramp(jet.PitchInput, pitchKeys, jet.InputRampUp, jet.InputRampDown, dt);
+        }
+        // else: auto-level off and keys released, the nose stays where it was
+
         var pitch = jet.PitchInput;
         if (airborne && pitch < 0f)
             pitch *= MRJetHelpers.LandingPitchFactor(jet);
@@ -343,7 +378,7 @@ public sealed class MRJetSystem : EntitySystem
             if (jet.Speed < jet.StallSpeed)
                 vs = MathF.Min(vs, 0f) - jet.StallSink * (1f - jet.Speed / jet.StallSpeed);
 
-            if (jet.EngineFailed)
+            if (!engine)
                 vs -= jet.GlideSink;
 
             jet.VerticalSpeed = vs;
@@ -352,7 +387,7 @@ public sealed class MRJetSystem : EntitySystem
         else
         {
             jet.VerticalSpeed = 0;
-            if (pitch > 0 && jet.Speed >= jet.TakeoffSpeed && !jet.EngineFailed)
+            if (pitch > 0 && jet.Speed >= jet.TakeoffSpeed && engine)
             {
                 jet.State = MRJetState.Airborne;
                 jet.Altitude = 1f;
@@ -398,6 +433,7 @@ public sealed class MRJetSystem : EntitySystem
             }
 
             jet.State = MRJetState.Grounded;
+            jet.AltitudeHold = false;
             jet.VerticalSpeed = 0;
             SetGrounded((uid, jet), true);
         }
@@ -458,11 +494,87 @@ public sealed class MRJetSystem : EntitySystem
         return false;
     }
 
+    private void ToggleAltitudeHold(Entity<MRJetComponent> jet)
+    {
+        if (jet.Comp.AltitudeHold)
+        {
+            jet.Comp.AltitudeHold = false;
+        }
+        else if (jet.Comp.State == MRJetState.Airborne)
+        {
+            jet.Comp.AltitudeHold = true;
+            jet.Comp.TargetAltitude = MathF.Max(jet.Comp.Altitude, jet.Comp.AltitudeHoldMin);
+        }
+
+        Dirty(jet);
+    }
+
     private void ToggleAirbrake(Entity<MRJetComponent> jet)
     {
         jet.Comp.AirbrakeOpen = !jet.Comp.AirbrakeOpen;
         Dirty(jet);
         _audio.PlayPvs(jet.Comp.AirbrakeSound, jet);
+    }
+
+    private void ToggleEngine(Entity<MRJetComponent> jet)
+    {
+        var c = jet.Comp;
+        if (c.EngineState != MRJetEngineState.Off)
+        {
+            StopEngine(jet);
+            return;
+        }
+
+        if (c.EngineFailed)
+        {
+            PilotPopup(jet, "mriya-jet-engine-dead");
+            return;
+        }
+
+        c.EngineState = MRJetEngineState.Starting;
+        c.EngineReadyAt = _timing.CurTime + c.StartupTime;
+        c.StartupStream = _audio.PlayPvs(c.StartupSound, jet)?.Entity;
+        Dirty(jet);
+    }
+
+    private void StopEngine(Entity<MRJetComponent> jet)
+    {
+        var c = jet.Comp;
+        c.EngineState = MRJetEngineState.Off;
+        c.StartupStream = _audio.Stop(c.StartupStream);
+        c.AfterburnerStream = _audio.Stop(c.AfterburnerStream);
+        Dirty(jet);
+        UpdateBand(jet, force: true);
+    }
+
+    private void UpdateAfterburner(Entity<MRJetComponent> jet)
+    {
+        var c = jet.Comp;
+        var band = MRJetHelpers.GetBand(c);
+        var want = c.AfterburnerSound != null &&
+                   MRJetHelpers.EngineWorking(c) &&
+                   c.Throttle >= c.AfterburnerThreshold &&
+                   band != MRAltitudeBand.High;
+
+        var playing = c.AfterburnerStream is { } stream && Exists(stream);
+        if (want == playing)
+            return;
+
+        if (!want)
+        {
+            c.AfterburnerStream = _audio.Stop(c.AfterburnerStream);
+            return;
+        }
+
+        var range = band switch
+        {
+            MRAltitudeBand.Ground => c.GroundSoundRange,
+            MRAltitudeBand.Low => c.LowSoundRange,
+            _ => c.MidSoundRange,
+        };
+        var volume = band == MRAltitudeBand.Mid ? c.MidSoundVolume : 0f;
+        var audioParams = c.AfterburnerSound!.Params.WithLoop(true).WithMaxDistance(range).WithVolume(volume);
+        c.AfterburnerStream = _audio.PlayPvs(c.AfterburnerSound, jet, audioParams)?.Entity;
     }
 
     #endregion
@@ -476,13 +588,16 @@ public sealed class MRJetSystem : EntitySystem
     private void UpdateBand(Entity<MRJetComponent> jet, bool force = false)
     {
         var band = MRJetHelpers.GetBand(jet.Comp);
-        var engineOn = !jet.Comp.EngineFailed && jet.Comp.Throttle > 0.02f;
+        var engineOn = MRJetHelpers.EngineWorking(jet.Comp);
         if (!force && band == jet.Comp.LastBand && engineOn == jet.Comp.LastEngineOn)
             return;
 
         var bandChanged = band != jet.Comp.LastBand;
         jet.Comp.LastBand = band;
         jet.Comp.LastEngineOn = engineOn;
+
+        if (bandChanged)
+            jet.Comp.AfterburnerStream = _audio.Stop(jet.Comp.AfterburnerStream);
 
         if (bandChanged && jet.Comp.Pilot is { } pilot)
             _contentEye.SetZoom(pilot, MRJetHelpers.GetZoom(jet.Comp, band), ignoreLimits: true);
@@ -562,6 +677,7 @@ public sealed class MRJetSystem : EntitySystem
         {
             c.EngineFailed = true;
             PilotPopup(jet, "mriya-jet-engine-failed");
+            StopEngine(jet);
         }
         else
         {

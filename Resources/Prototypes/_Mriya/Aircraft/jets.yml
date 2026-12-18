@@ -52,6 +52,9 @@
   - type: MRJet
     canopy: MRJetCanopyF223
     wreck: MRJetWreckF223
+    startupSound: /Audio/_Mriya/Machines/Jets/engine_startup.ogg
+    afterburnerSound: /Audio/_Mriya/Machines/Jets/afterburner.ogg
+    startupTime: 12
     canopyOffset: 0,-2
     footprintRadius: 2
     collisionRadius: 3

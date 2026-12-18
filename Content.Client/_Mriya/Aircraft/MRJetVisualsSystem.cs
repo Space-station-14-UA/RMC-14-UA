@@ -196,8 +196,7 @@ public sealed class MRJetVisualsSystem : EntitySystem
     {
         var running = ownJet is { } jetUid &&
                       TryComp(jetUid, out MRJetComponent? jet) &&
-                      !jet.EngineFailed &&
-                      jet.Throttle > 0.02f &&
+                      MRJetHelpers.EngineWorking(jet) &&
                       jet.CockpitSound != null;
 
         if (!running)

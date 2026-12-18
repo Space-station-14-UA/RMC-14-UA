@@ -166,7 +166,13 @@ public sealed class MRJetOverlay : Overlay
             Text(handle, _font, Loc.GetString("mriya-jet-hud-landing-pitch"),
                 new Vector2(c.X + tapeX, topY), LandColor, 0.5f, 0.5f);
         }
-        
+
+        var ap = jet.AltitudeHold
+            ? Loc.GetString("mriya-jet-hud-ap-alt", ("altitude", (int) jet.TargetAltitude))
+            : jet.AutoLevel ? Loc.GetString("mriya-jet-hud-ap-level") : null;
+        if (ap != null)
+            Text(handle, _font, ap, new Vector2(c.X + tapeX, topY + 18f), LandColor, 0.5f, 0.5f);
+
         if (jet.AirbrakeOpen)
         {
             Text(handle, _font, Loc.GetString("mriya-jet-hud-airbrake"),
@@ -176,6 +182,15 @@ public sealed class MRJetOverlay : Overlay
         var warnings = Warnings(jet).Select(w => Loc.GetString(w)).ToList();
         if (warnings.Count > 0 && (int) (_timing.RealTime.TotalSeconds * 3) % 2 == 0)
             Text(handle, _fontBig, string.Join("   ", warnings), new Vector2(c.X, topY), WarnColor, 0.5f, 0.5f);
+
+        if (jet.EngineState != MRJetEngineState.Running && !jet.EngineFailed)
+        {
+            var engineText = jet.EngineState == MRJetEngineState.Starting
+                ? Loc.GetString("mriya-jet-hud-engine-starting",
+                    ("seconds", Math.Max(0, (int) Math.Ceiling((jet.EngineReadyAt - _timing.CurTime).TotalSeconds))))
+                : Loc.GetString("mriya-jet-hud-engine-off");
+            Text(handle, _font, engineText, new Vector2(c.X, topY + 22f), CautionColor, 0.5f, 0.5f);
+        }
 
         // under the heading tape: taxi hint or landing cue
         var cueAt = new Vector2(c.X, headingY + 30f);
@@ -362,6 +377,13 @@ public sealed class MRJetOverlay : Overlay
             var y = Y(at);
             Dashed(handle, new Vector2(o.X - 12f, y), new Vector2(o.X + 40f, y), color);
             Text(handle, _fontSmall, Loc.GetString(loc), new Vector2(o.X - 14f, y), color, 1f, 0.5f);
+        }
+
+        if (jet.AltitudeHold)
+        {
+            var ty = Math.Clamp(Y(jet.TargetAltitude), o.Y - tapeHalf, o.Y + tapeHalf);
+            handle.DrawRect(new UIBox2(o.X - 10f, ty - 5f, o.X - 2f, ty + 5f), LandColor, false);
+            handle.DrawLine(new Vector2(o.X - 10f, ty), new Vector2(o.X, ty), LandColor);
         }
 
         var box = new UIBox2(o.X + 16f, o.Y - 12f, o.X + 84f, o.Y + 12f);

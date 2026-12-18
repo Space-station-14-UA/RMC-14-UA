@@ -8,6 +8,7 @@ using Robust.Shared.Input.Binding;
 using Robust.Shared.Player;
 using Content.Client._RMC14.Mobs;
 using Content.Shared._RMC14.Input;
+using Content.Shared.Input;
 
 namespace Content.Client._Mriya.Aircraft;
 
@@ -37,6 +38,11 @@ public sealed class MRJetInputSystem : EntitySystem
         // Mriya. B is the airbrake while piloting: swallow resist so it doesn't unbuckle
         CommandBinds.Builder
             .BindBefore(CMKeyFunctions.RMCResist, new BlockWhilePiloting(this), typeof(RMCResistKeybindSystem))
+            .Register<MRJetInputSystem>();
+
+        CommandBinds.Builder
+            .BindBefore(CMKeyFunctions.RMCResist, new BlockWhilePiloting(this), typeof(RMCResistKeybindSystem))
+            .Bind(ContentKeyFunctions.OpenInventoryMenu, new BlockWhilePiloting(this))
             .Register<MRJetInputSystem>();
     }
 
@@ -113,6 +119,12 @@ public sealed class MRJetInputSystem : EntitySystem
             buttons |= MRJetButtons.Right;
         if (_input.IsKeyDown(Keyboard.Key.B))
             buttons |= MRJetButtons.Airbrake;
+        if (_input.IsKeyDown(Keyboard.Key.L))
+            buttons |= MRJetButtons.AutoLevel;
+        if (_input.IsKeyDown(Keyboard.Key.J))
+            buttons |= MRJetButtons.AltitudeHold;
+        if (_input.IsKeyDown(Keyboard.Key.I))
+            buttons |= MRJetButtons.Engine;
 
         return buttons;
     }
