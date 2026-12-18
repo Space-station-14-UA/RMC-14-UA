@@ -1,0 +1,439 @@
+﻿- type: atmStoreEntry
+  id: ATMModExtendedBarrel
+  proto: RMCAttachmentExtendedBarrel
+  category: ATMAccessories
+  price: 15
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModExtendedCompensator
+  proto: RMCAttachmentExtendedCompensator
+  category: ATMAccessories
+  price: 20
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModRecoilCompensator
+  proto: RMCAttachmentRecoilCompensator
+  category: ATMAccessories
+  price: 12
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModBarrelCharger
+  proto: RMCAttachmentBarrelCharger
+  category: ATMAccessories
+  price: 25
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModShotgunChoke
+  proto: RMCAttachmentShotgunChoke
+  category: ATMAccessories
+  price: 15
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModSuppressor
+  proto: RMCAttachmentSuppressor
+  category: ATMAccessories
+  price: 15
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModSuppressorCompact
+  proto: RMCAttachmentSuppressorCompact
+  category: ATMAccessories
+  price: 12
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModSuppressorXM40
+  proto: RMCAttachmentSuppressorXM40
+  category: ATMAccessories
+  price: 15
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModRecoilCompensatorM13
+  proto: RMCAttachmentRecoilCompensatorM13
+  category: ATMAccessories
+  price: 15
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModRecoilCompensatorM13Spiked
+  proto: RMCAttachmentRecoilCompensatorM13Spiked
+  category: ATMAccessories
+  price: 20
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModMatebaStandard
+  proto: RMCAttachmentMatebaStandard
+  category: ATMAccessories
+  price: 10
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModMatebaMarksman
+  proto: RMCAttachmentMatebaMarksman
+  category: ATMAccessories
+  price: 10
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModMatebaSnubNose
+  proto: RMCAttachmentMatebaSnubNose
+  category: ATMAccessories
+  price: 10
+  maxPerPurchase: 1
+
+# ── Rail ──
+
+- type: atmStoreEntry
+  id: ATMModRailFlashlight
+  proto: RMCAttachmentRailFlashlight
+  category: ATMAccessories
+  price: 5
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModMagneticHarness
+  proto: RMCAttachmentMagneticHarness
+  category: ATMAccessories
+  price: 8
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModTwoPointSling
+  proto: RMCAttachmentTwoPointSling
+  category: ATMAccessories
+  price: 10
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModS5RedDot
+  proto: RMCAttachmentS5RedDotSight
+  category: ATMAccessories
+  price: 12
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModS5MicroRedDot
+  proto: RMCAttachmentS5MicroRedDotSight
+  category: ATMAccessories
+  price: 10
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModS6Reflex
+  proto: RMCAttachmentS6ReflexSight
+  category: ATMAccessories
+  price: 15
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModS42xMiniscope
+  proto: RMCAttachmentS42xTelescopicMiniscope
+  category: ATMAccessories
+  price: 20
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModS42xAdvancedMiniscope
+  proto: RMCAttachmentS42xAdvancedTelescopicMiniscope
+  category: ATMAccessories
+  price: 25
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModHuntingScope
+  proto: RMCAttachmentHuntingScope
+  category: ATMAccessories
+  price: 15
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModFP9000Scope
+  proto: RMCAttachmentFP9000Scope
+  category: ATMAccessories
+  price: 15
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModS84xScope
+  proto: RMCAttachmentS84xTelescopicScope
+  category: ATMAccessories
+  price: 30
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModXS9
+  proto: RMCAttachmentXS-9
+  category: ATMAccessories
+  price: 30
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModB8SmartScope
+  proto: RMCAttachmentB8SmartScope
+  category: ATMAccessories
+  price: 45
+  maxPerPurchase: 1
+
+# ── Stock ──
+
+- type: atmStoreEntry
+  id: ATMModM890Stock
+  proto: RMCAttachmentM890Stock
+  category: ATMAccessories
+  price: 10
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModXM38Stock
+  proto: RMCAttachmentXM38Stock
+  category: ATMAccessories
+  price: 12
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModM42A1WoodenStock
+  proto: RMCAttachmentM42A1WoodenStock
+  category: ATMAccessories
+  price: 10
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModM42A2CollapsibleStock
+  proto: RMCAttachmentM42A2CollapsibleStock
+  category: ATMAccessories
+  price: 12
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModMOU53Stock
+  proto: RMCAttachmentMOU53Stock
+  category: ATMAccessories
+  price: 12
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModXM51Stock
+  proto: RMCAttachmentXM51Stock
+  category: ATMAccessories
+  price: 20
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModM54CStockCollapsible
+  proto: RMCAttachmentM54CStockCollapsible
+  category: ATMAccessories
+  price: 10
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModM54CStockSolid
+  proto: RMCAttachmentM54CStockSolid
+  category: ATMAccessories
+  price: 15
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModM54CStockSolidMarksman
+  proto: RMCAttachmentM54CStockSolidMarksman
+  category: ATMAccessories
+  price: 15
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModM63StockCollapsible
+  proto: RMCAttachmentM63StockCollapsible
+  category: ATMAccessories
+  price: 10
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModM63Stock
+  proto: RMCAttachmentM63Stock
+  category: ATMAccessories
+  price: 15
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModM63ArmBrace
+  proto: RMCAttachmentM63ArmBrace
+  category: ATMAccessories
+  price: 12
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModStockPCAC5Collapsible
+  proto: RMCAttachmentStockPCAC5Collapsible
+  category: ATMAccessories
+  price: 10
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModM13StockCollapsible
+  proto: RMCAttachmentM13StockCollapsible
+  category: ATMAccessories
+  price: 10
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModM13StockSolid
+  proto: RMCAttachmentM13StockSolid
+  category: ATMAccessories
+  price: 15
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModCR16StockCollapsible
+  proto: RMCAttachmentCR16StockCollapsible
+  category: ATMAccessories
+  price: 10
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModM44SharpshooterStock
+  proto: RMCAttachmentM44MagnumSharpshooterStock
+  category: ATMAccessories
+  price: 15
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModXM88Stock
+  proto: RMCAttachmentXM88Stock
+  category: ATMAccessories
+  price: 15
+  maxPerPurchase: 1
+
+# ── Underbarrel ──
+
+- type: atmStoreEntry
+  id: ATMModAngledGrip
+  proto: RMCAttachmentAngledGrip
+  category: ATMAccessories
+  price: 8
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModVerticalGrip
+  proto: RMCAttachmentVerticalGrip
+  category: ATMAccessories
+  price: 10
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModFlashlightGrip
+  proto: RMCAttachmentFlashlightGrip
+  category: ATMAccessories
+  price: 8
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModLaserSight
+  proto: RMCAttachmentLaserSight
+  category: ATMAccessories
+  price: 10
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModMicroLaserSight
+  proto: RMCAttachmentMicroLaserSight
+  category: ATMAccessories
+  price: 8
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModGyroStabilizer
+  proto: RMCAttachmentGyroscopicStabilizer
+  category: ATMAccessories
+  price: 12
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModBipod
+  proto: RMCAttachmentBipod
+  category: ATMAccessories
+  price: 15
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModBurstFire
+  proto: RMCAttachmentBurstFireAssembly
+  category: ATMAccessories
+  price: 20
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModExtinguisher
+  proto: RMCAttachmentUnderbarrelExtinguisher
+  category: ATMAccessories
+  price: 10
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModExtinguisherSpec
+  proto: RMCAttachmentUnderbarrelExtinguisherSpec
+  category: ATMAccessories
+  price: 20
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModM203
+  proto: RMCAttachmentM203GrenadeLauncher
+  category: ATMAccessories
+  price: 25
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModU7Shotgun
+  proto: RMCAttachmentU7UnderbarrelShotgun
+  category: ATMAccessories
+  price: 35
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModL90UBS
+  proto: RMCAttachmentL90UBS
+  category: ATMAccessories
+  price: 35
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModMiniFlamethrower
+  proto: RMCAttachmentMiniFlamethrower
+  category: ATMAccessories
+  price: 40
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModL90UBF
+  proto: RMCAttachmentL90UBF
+  category: ATMAccessories
+  price: 40
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModU1GrenadeLauncher
+  proto: RMCAttachmentU1GrenadeLauncher
+  category: ATMAccessories
+  price: 40
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModL90GL
+  proto: RMCAttachmentL90GL
+  category: ATMAccessories
+  price: 40
+  maxPerPurchase: 1
+
+- type: atmStoreEntry
+  id: ATMModMK1GrenadeLauncher
+  proto: RMCAttachmentMK1GrenadeLauncher
+  category: ATMAccessories
+  price: 45
+  maxPerPurchase: 1

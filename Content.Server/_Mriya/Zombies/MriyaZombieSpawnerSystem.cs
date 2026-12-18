@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Server.NPC.HTN;
+using Content.Server.Station.Systems;
 using Content.Shared._Mriya.Zombies;
 using Content.Shared.GameTicking;
 using Content.Shared.Interaction;
@@ -18,15 +19,16 @@ namespace Content.Server._Mriya.Zombies;
 
 public sealed class MriyaZombieSpawnerSystem : EntitySystem
 {
-    [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private SharedInteractionSystem _interaction = default!;
-    [Dependency] private MriyaZombieHearingSystem _hearing = default!;
-    [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private TurfSystem _turf = default!;
-    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
+    [Dependency] private readonly MriyaZombieHearingSystem _hearing = default!;
+    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] private readonly TagSystem _tag = default!;
+    [Dependency] private readonly StationSpawningSystem _stationSpawning = default!;
 
     private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(1);
 
@@ -41,6 +43,8 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
     private readonly Dictionary<EntityUid, (TimeSpan At, int Packs)> _pendingBonus = new();
 
     private readonly Dictionary<EntityUid, TimeSpan> _retryAt = new();
+    private readonly List<EntityUid> _alivePlayers = new();
+    private readonly List<EntityUid> _spawners = new();
 
     public override void Initialize()
     {
@@ -55,10 +59,14 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
         _deaths.Clear();
         _pendingBonus.Clear();
         _retryAt.Clear();
+        _alivePlayers.Clear();
+        _spawners.Clear();
     }
 
     private void OnMapInit(Entity<MriyaZombieSpawnerComponent> ent, ref MapInitEvent args)
     {
+        _spawners.Add(ent.Owner);
+
         ent.Comp.BornAt = _timing.CurTime;
         ent.Comp.FiredWaves = 0;
         _retryAt.Remove(ent);
@@ -132,6 +140,8 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
         Entity<MriyaZombieSpawnerComponent> source,
         out Entity<MriyaZombieSpawnerComponent> location)
     {
+        RefreshAlivePlayers();
+
         if (!IsSeenByPlayer(source.Owner))
         {
             location = source;
@@ -150,11 +160,15 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
         var sourceCoords = _transform.GetMapCoordinates(source);
         var bestDistance = float.MaxValue;
 
-        var query = EntityQueryEnumerator<MriyaZombieSpawnerComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var spawner, out var xform))
+        foreach (var uid in _spawners)
         {
-            if (uid == source || spawner.Prototypes.Count == 0)
+            if (uid == source || TerminatingOrDeleted(uid)
+                || !TryComp(uid, out MriyaZombieSpawnerComponent? spawner)
+                || !TryComp(uid, out TransformComponent? xform)
+                || spawner.Prototypes.Count == 0)
+            {
                 continue;
+            }
 
             var coords = _transform.ToMapCoordinates(xform.Coordinates);
             if (coords.MapId != sourceCoords.MapId)
@@ -174,16 +188,31 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
         return location.Owner.IsValid();
     }
 
+    private void RefreshAlivePlayers()
+    {
+        _alivePlayers.Clear();
+        var query = EntityQueryEnumerator<ActorComponent, MobStateComponent>();
+        while (query.MoveNext(out var player, out _, out var mobState))
+        {
+            if (_mobState.IsAlive(player, mobState))
+                _alivePlayers.Add(player);
+        }
+    }
+
     private bool IsSeenByPlayer(EntityUid spawner)
     {
         if (!TryComp<MriyaZombieSpawnerComponent>(spawner, out var comp))
             return false;
 
-        var query = EntityQueryEnumerator<ActorComponent, MobStateComponent>();
-        while (query.MoveNext(out var player, out _, out var mobState))
+        var spawnerPos = _transform.GetMapCoordinates(spawner);
+        foreach (var player in _alivePlayers)
         {
-            if (!_mobState.IsAlive(player, mobState))
+            var playerPos = _transform.GetMapCoordinates(player);
+            if (playerPos.MapId != spawnerPos.MapId
+                || (playerPos.Position - spawnerPos.Position).Length() > comp.VisibilityRange)
+            {
                 continue;
+            }
 
             if (_interaction.InRangeUnobstructed(spawner, player, comp.VisibilityRange))
                 return true;
@@ -192,11 +221,20 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
         return false;
     }
 
+    private int ScaleForPlayers(int count)
+    {
+        if (count <= 0 || _alivePlayers.Count <= 0 || _alivePlayers.Count >= 20)
+            return count;
+
+        return Math.Max(1, (int) Math.Ceiling(count * _alivePlayers.Count / 20f));
+    }
+
     private void SpawnWave(Entity<MriyaZombieSpawnerComponent> ent, int count)
     {
         var coords = Transform(ent).Coordinates;
         var nearby = CountNearbyZombies(coords, 30f);
         count = Math.Min(count, Math.Max(0, ent.Comp.MaxAlive - nearby));
+        count = ScaleForPlayers(count);
         if (count <= 0)
             return;
 
@@ -209,8 +247,42 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
 
             var zombie = Spawn(proto, at);
             _minions[zombie] = ent.Owner;
+            EquipOutfit(zombie, ent.Comp);
             RallyNewborn(zombie);
         }
+    }
+
+    private void EquipOutfit(EntityUid zombie, MriyaZombieSpawnerComponent spawner)
+    {
+        if (spawner.Outfits.Count == 0)
+            return;
+
+        var totalWeight = 0f;
+        foreach (var outfit in spawner.Outfits)
+        {
+            if (outfit.Weight > 0f)
+                totalWeight += outfit.Weight;
+        }
+
+        if (totalWeight <= 0f)
+            return;
+
+        var roll = _random.NextFloat(totalWeight);
+        var gear = spawner.Outfits[^1].Gear;
+        foreach (var outfit in spawner.Outfits)
+        {
+            if (outfit.Weight <= 0f)
+                continue;
+
+            roll -= outfit.Weight;
+            if (roll > 0f)
+                continue;
+
+            gear = outfit.Gear;
+            break;
+        }
+
+        _stationSpawning.EquipStartingGear(zombie, gear, raiseEvent: false);
     }
 
     private bool TryFindSpawnTile(EntityCoordinates origin, float radius, out EntityCoordinates at)

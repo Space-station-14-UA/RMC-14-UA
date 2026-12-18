@@ -4,7 +4,7 @@
   id: MRZombieRifleman
   name: Стрілець
   description: Боєць КМПОН. Тримайте стрій і цільте в голову.
-  playTimeTracker: MRJobZombieRifleman
+  playTimeTracker: CMJobRifleman
   startingGear: MRGearZombieRifleman
   icon: "RMCJobIconRifleman"
   joinNotifyCrew: false
@@ -16,6 +16,8 @@
       skills:
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
+        RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
     - type: SquadArmorWearer
     - type: JobPrefix
@@ -30,7 +32,7 @@
   id: MRZombieMedic
   name: Бойовий медик
   description: Медик КМПОН. Латай своїх, поки вони ще теплі.
-  playTimeTracker: MRJobZombieMedic
+  playTimeTracker: CMJobHospitalCorpsman
   startingGear: MRGearZombieMedic
   icon: "CMJobIconHospitalCorpsman"
   joinNotifyCrew: false
@@ -42,6 +44,8 @@
       skills:
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
+        RMCSkillFireman: 2
+        RMCSkillVehicles: 1
         RMCSkillMedical: 2
         RMCSkillSurgery: 1
     - type: SquadArmorWearer
@@ -51,7 +55,7 @@
   id: MRZombieEngineer
   name: Інженер
   description: Колоніальний інженер. Турель, цвяхомет і жодного плану.
-  playTimeTracker: MRJobZombieEngineer
+  playTimeTracker: CMJobCombatTech
   startingGear: MRGearZombieEngineer
   icon: "RMCJobIconGenericColonistEngi"
   joinNotifyCrew: false
@@ -63,12 +67,14 @@
       skills:
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
+        RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
-        RMCSkillConstruction: 1
-        RMCSkillEngineer: 2
+        RMCSkillConstruction: 2
+        RMCSkillEngineer: 3
     - type: NpcFactionMember
       factions:
-      - Civilian
+      - UNMC
     - type: RMCSurvivor
     - type: RMCAllowSuitStorage
 
@@ -89,10 +95,12 @@
       skills:
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
+        RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
     - type: NpcFactionMember
       factions:
-      - Civilian
+      - UNMC
     - type: RMCSurvivor
     - type: RMCAllowSuitStorage
 
@@ -113,10 +121,12 @@
       skills:
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
+        RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
     - type: NpcFactionMember
       factions:
-      - Civilian
+      - UNMC
     - type: RMCSurvivor
     - type: RMCAllowSuitStorage
 
@@ -138,11 +148,13 @@
         RMCSkillCqc: 2
         RMCSkillEndurance: 1
         RMCSkillFirearms: 3
+        RMCSkillFireman: 2
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
         RMCSkillPolice: 2
     - type: NpcFactionMember
       factions:
-      - Civilian
+      - UNMC
     - type: RMCSurvivor
     - type: RMCAllowSuitStorage
 
@@ -151,7 +163,7 @@
   id: MRZombieDoctor
   name: Лікар
   description: Лікар колонії. Латайте поранених, поки вони ще не приєдналися до натовпу.
-  playTimeTracker: MRJobZombieDoctor
+  playTimeTracker: CMJobDoctor
   startingGear: MRGearZombieDoctor
   icon: "RMCJobIconGenericColonistDoctor"
   joinNotifyCrew: false
@@ -163,11 +175,13 @@
       skills:
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
-        RMCSkillMedical: 2
-        RMCSkillSurgery: 1
+        RMCSkillFireman: 2
+        RMCSkillVehicles: 1
+        RMCSkillMedical: 3
+        RMCSkillSurgery: 2
     - type: NpcFactionMember
       factions:
-      - Civilian
+      - UNMC
     - type: RMCSurvivor
     - type: RMCAllowSuitStorage
 
@@ -189,11 +203,13 @@
         RMCSkillCqc: 1
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
+        RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
         RMCSkillPolice: 2
     - type: NpcFactionMember
       factions:
-      - Civilian
+      - UNMC
     - type: RMCSurvivor
     - type: RMCAllowSuitStorage
 
@@ -202,7 +218,7 @@
   id: MRZombieSniper
   name: Снайпер
   description: Снайпер КМПОН. Один постріл - один мертвий зомбі... Зачекайте...
-  playTimeTracker: MRJobZombieSniper
+  playTimeTracker: CMJobWeaponsSpecialist
   startingGear: MRGearZombieSniper
   icon: "CMJobIconWeaponsSpecialist"
   joinNotifyCrew: false
@@ -215,6 +231,8 @@
         RMCSkillCqc: 1
         RMCSkillEndurance: 1
         RMCSkillFirearms: 2
+        RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
         RMCSkillSpecialistWeapons: 1
     - type: SquadArmorWearer
@@ -243,6 +261,8 @@
       skills:
         RMCSkillEndurance: 2
         RMCSkillFirearms: 2
+        RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
         RMCSkillSpecialistWeapons: 1
     - type: SquadArmorWearer
@@ -271,10 +291,12 @@
       skills:
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
+        RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
     - type: NpcFactionMember
       factions:
-      - Civilian
+      - UNMC
     - type: RMCSurvivor
     - type: RMCAllowSuitStorage
 
@@ -288,7 +310,7 @@
     outerClothing: RMCArmorM3LightCarrier
     gloves: CMHandsBlackMarine
     id: CMDogtagRifleman
-    ears: CMHeadsetAlpha
+    ears: CMHeadsetColony
     belt: RMCBeltMarineMK2
     pocket1: MMCPouchMagazineLargeM54CFilled
     pocket2: RMCPouchFirstAidERTFill
@@ -305,7 +327,7 @@
     outerClothing: RMCArmorM3LightCarrier
     gloves: CMHandsBlackMarine
     id: CMDogtagHospitalCorpsman
-    ears: CMHeadsetAlpha
+    ears: CMHeadsetColony
     eyes: RMCGlassesMedicalHUDGlasses
     belt: RMCBeltMedicBagERTFilled
     pocket1: MMCPouchMagazineLargeM54CFilled
@@ -321,6 +343,7 @@
     shoes: CMBootsBlack
     head: RMCHardHat
     eyes: RMCWeldingGoggles
+    ears: CMHeadsetColony
     gloves: CMHandsBrown
     id: CMIDCardColonist
     belt: CMBeltUtilityFilled
@@ -343,6 +366,7 @@
   equipment:
     jumpsuit: CMJumpsuitMessTech
     outerClothing: CMCoatMessTech
+    ears: CMHeadsetColony
     head: ClothingHeadHatChef
     shoes: RMCShoesBlack
     id: CMIDCardColonist
@@ -360,6 +384,7 @@
   id: MRGearZombieCourier
   equipment:
     jumpsuit: RMCJumpsuitPizzaGalaxy
+    ears: CMHeadsetColony
     outerClothing: RMCDailyGrindApron
     head: RMCHeadCapTruckerRed
     shoes: RMCShoesWeYaStompers
@@ -379,10 +404,10 @@
   id: MRGearZombieSpecialAgent
   equipment:
     jumpsuit: RMCSwatCMBUniform
-    shoes: CMBootsBlack
+    shoes: CMBootsBlackFilled
     gloves: RMCHandsCombat
     eyes: CMGlassesM42ScoutSight
-    ears: RMCCameraGearPMC
+    ears: CMHeadsetColony
     outerClothing: RMCArmorVestMP
     belt: MMCBeltPMCMAR40Filled
     id: MMCIDGSpecialAgentPVE
@@ -414,7 +439,7 @@
   id: MRGearZombiePoliceOfficer
   equipment:
     jumpsuit: RMCJumpsuitCivilianSecurity
-    shoes: RMCShoesJackboots
+    shoes: CMBootsBlackFilled
     head: RMCHeadCapTSEPAPeaked
     gloves: CMHandsBlackMarine
     eyes: RMCGlassesHUDSecurity
@@ -431,12 +456,12 @@
   id: MRGearZombieSniper
   equipment:
     jumpsuit: CMJumpsuitOperations
-    shoes: CMBootsBlack
+    shoes: CMBootsBlackFilled
     head: RMCHeadBeretAgentIvan
     outerClothing: RMCArmorM3PVERidged
     gloves: RMCHandsCombat
     id: CMDogtagWeaponsSpecialist
-    ears: RMCHeadsetMarineDistress
+    ears: CMHeadsetColony
     belt: RMCMK80BeltFilled
     pocket1: MMCPouchMagazineLargeSniperMixedFilled
     pocket2: MMCPouchMagazineLargeSniperFilled
@@ -447,12 +472,12 @@
   id: MRGearZombieHeavyGunner
   equipment:
     jumpsuit: JumpsuitMarine
-    shoes: CMBootsBlack
+    shoes: CMBootsBlackFilled
     head: CMArmorHelmetM12
     outerClothing: RMCArmorM3LightPadded
     gloves: RMCHandsCombat
     id: MMCIDGHeavyGunnerPVE
-    ears: RMCHeadsetMarineDistress
+    ears: CMHeadsetColony
     belt: MMCBeltMarineLMGFilled
     pocket1: RMCPouchFlareFilled
     pocket2: MMCPouchMagazineLMGFilled
@@ -465,6 +490,7 @@
   equipment:
     jumpsuit: RMCJumpsuitChaplain
     outerClothing: RMCClothingPriestRobes
+    ears: CMHeadsetColony
     shoes: RMCShoesLaceup
     pocket1: RMCHelmetGarbRosary
     id: CMIDCardColonist
@@ -477,14 +503,6 @@
     - RMCBible
 
 # Трекери часу
-- type: playTimeTracker
-  id: MRJobZombieRifleman
-
-- type: playTimeTracker
-  id: MRJobZombieMedic
-
-- type: playTimeTracker
-  id: MRJobZombieEngineer
 
 - type: playTimeTracker
   id: MRJobZombieChef
@@ -496,13 +514,7 @@
   id: MRJobZombieSpecialAgent
 
 - type: playTimeTracker
-  id: MRJobZombieDoctor
-
-- type: playTimeTracker
   id: MRJobZombiePoliceOfficer
-
-- type: playTimeTracker
-  id: MRJobZombieSniper
 
 - type: playTimeTracker
   id: MRJobZombieHeavyGunner

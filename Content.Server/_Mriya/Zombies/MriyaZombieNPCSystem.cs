@@ -5,10 +5,11 @@ using Content.Server.Chat.Systems;
 using Content.Server.Destructible;
 using Content.Server.Doors.Systems;
 using Content.Shared._RMC14.Doors;
+using Content.Shared._RMC14.Entrenching;
+using Content.Shared._RMC14.Vehicle;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.HTN;
-using Content.Server.NPC.Components;
-using Content.Server.NPC.HTN;
+using Content.Server.NPC.Systems;
 using Content.Shared._Mriya.Zombies;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
@@ -47,30 +48,43 @@ namespace Content.Server._Mriya.Zombies;
 
 public sealed class MriyaZombieNPCSystem : EntitySystem
 {
-    [Dependency] private BodySystem _body = default!;
-    [Dependency] private SharedHandsSystem _hands = default!;
-    [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private StandingStateSystem _standing = default!;
-    [Dependency] private SharedAppearanceSystem _appearance = default!;
-    [Dependency] private MovementSpeedModifierSystem _movement = default!;
-    [Dependency] private ClimbSystem _climb = default!;
-    [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private AutoEmoteSystem _autoEmote = default!;
-    [Dependency] private EmoteOnDamageSystem _emoteOnDamage = default!;
-    [Dependency] private MriyaZombieSpawnerSystem _spawner = default!;
-    [Dependency] private MriyaZombieEconomySystem _economy = default!;
-    [Dependency] private SharedMeleeWeaponSystem _melee = default!;
-    [Dependency] private SharedCombatModeSystem _combat = default!;
-    [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private DoorSystem _doors = default!;
-    [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private readonly BodySystem _body = default!;
+    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly StandingStateSystem _standing = default!;
+    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private readonly ClimbSystem _climb = default!;
+    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private readonly AutoEmoteSystem _autoEmote = default!;
+    [Dependency] private readonly EmoteOnDamageSystem _emoteOnDamage = default!;
+    [Dependency] private readonly MriyaZombieSpawnerSystem _spawner = default!;
+    [Dependency] private readonly MriyaZombieEconomySystem _economy = default!;
+    [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] private readonly SharedCombatModeSystem _combat = default!;
+    [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] private readonly DoorSystem _doors = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] private readonly NPCSystem _npc = default!;
+    [Dependency] private readonly VehicleSystem _vehicle = default!;
+
+    public const string VehicleCoordsKey = "MriyaVehicleCoords";
+    public const string VehicleTargetKey = "MriyaVehicleTarget";
+    public const string FinisherCoordsKey = "MriyaFinisherCoords";
+    public const string FinisherTargetKey = "MriyaFinisherTarget";
+
+    private const float VehiclePursuitRange = 20f;
+    private const float VehicleForceEnterRange = 2f;
 
     private static readonly ProtoId<SoundCollectionPrototype> ZombieSounds = "ZombieScreams";
 
     private readonly Dictionary<EntityUid, (Vector2 LeadPos, float BestDist, TimeSpan Since)> _stuck = new();
+    private readonly HashSet<Entity<DoorComponent>> _nearbyDoors = new();
+    private readonly List<VehicleCandidate> _vehicleCandidates = new();
+    private readonly record struct VehicleCandidate(EntityUid Vehicle, MapId MapId, Vector2 Position);
     private float _stuckAcc;
 
     private static readonly TimeSpan ChewAfter = TimeSpan.FromSeconds(1.5);
@@ -142,7 +156,7 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
         RemComp<AutoEmoteComponent>(ent);
         RemComp<EmoteOnDamageComponent>(ent);
 
-        EnsureComp<TimedDespawnComponent>(ent).Lifetime = 5 * 60f;
+        EnsureComp<TimedDespawnComponent>(ent).Lifetime = 2 * 60f;
 
         _spawner.OnZombieDied(ent);
 
@@ -160,12 +174,24 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
 
         _stuckAcc = 0f;
 
+        var now = _timing.CurTime;
+        CollectVehicleCandidates();
+
         var doorQuery = GetEntityQuery<DoorComponent>();
         var airlockQuery = GetEntityQuery<AirlockComponent>();
-        var query = EntityQueryEnumerator<MriyaZombieNPCComponent, HTNComponent, NPCSteeringComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out _, out var htn, out _, out var xform))
+        var query = EntityQueryEnumerator<MriyaZombieNPCComponent, HTNComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out _, out var htn, out var xform))
         {
             if (_mobState.IsDead(uid) || TerminatingOrDeleted(uid))
+            {
+                _stuck.Remove(uid);
+                continue;
+            }
+
+            UpdateVehicleBehavior(uid, htn, xform);
+            ValidateFinisherKeys(htn);
+
+            if (!TryComp<NPCSteeringComponent>(uid, out _))
             {
                 _stuck.Remove(uid);
                 continue;
@@ -183,9 +209,8 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
 
             var leadPos = lead.Value.Position;
             var dist = (leadPos - pos.Position).Length();
-            var now = _timing.CurTime;
 
-            TryBumpDoors((uid, xform), doorQuery);
+            TryBumpDoors((uid, xform));
 
             if (!_stuck.TryGetValue(uid, out var track)
                 || (track.LeadPos - leadPos).Length() > 0.5f)
@@ -229,6 +254,171 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
         }
     }
 
+    private void CollectVehicleCandidates()
+    {
+        _vehicleCandidates.Clear();
+
+        var query = EntityQueryEnumerator<VehicleEnterComponent, VehicleInteriorComponent, TransformComponent>();
+        while (query.MoveNext(out var vehicle, out _, out var interior, out var xform))
+        {
+            if (TerminatingOrDeleted(vehicle) ||
+                !HasLivingNonZombieOccupant(interior.Passengers) &&
+                !HasLivingNonZombieOccupant(interior.Xenos))
+            {
+                continue;
+            }
+
+            var mapCoords = _transform.ToMapCoordinates(xform.Coordinates);
+            if (mapCoords.MapId == MapId.Nullspace)
+                continue;
+
+            _vehicleCandidates.Add(new VehicleCandidate(vehicle, mapCoords.MapId, mapCoords.Position));
+        }
+    }
+
+    private bool HasLivingNonZombieOccupant(HashSet<EntityUid> occupants)
+    {
+        foreach (var occupant in occupants)
+        {
+            if (TerminatingOrDeleted(occupant) ||
+                HasComp<MriyaZombieNPCComponent>(occupant) ||
+                !TryComp<MobStateComponent>(occupant, out var mobState) ||
+                _mobState.IsDead(occupant, mobState))
+            {
+                continue;
+            }
+
+            return true;
+        }
+
+        return false;
+    }
+
+    private bool TryGetVehicleCandidate(EntityUid vehicle, out VehicleCandidate candidate)
+    {
+        foreach (var existing in _vehicleCandidates)
+        {
+            if (existing.Vehicle != vehicle)
+                continue;
+
+            candidate = existing;
+            return true;
+        }
+
+        candidate = default;
+        return false;
+    }
+
+    private void UpdateVehicleBehavior(EntityUid uid, HTNComponent htn, TransformComponent xform)
+    {
+        if (_vehicle.TryGetVehicleFromInterior(uid, out var occupantVehicle) &&
+            occupantVehicle is { } currentVehicle &&
+            !TerminatingOrDeleted(currentVehicle))
+        {
+            if (!TryGetVehicleCandidate(currentVehicle, out _))
+            {
+                if (_vehicle.TryForceExitVehicle(currentVehicle, uid))
+                {
+                    ClearVehicleKeys(htn);
+                    ClearInteriorCombatKeys(htn);
+                    _stuck.Remove(uid);
+                    _npc.WakeNPC(uid, htn);
+                }
+            }
+            else
+            {
+                ClearVehicleKeys(htn);
+            }
+
+            return;
+        }
+
+        var mapCoords = _transform.ToMapCoordinates(xform.Coordinates);
+        if (mapCoords.MapId == MapId.Nullspace)
+        {
+            ClearVehicleKeys(htn);
+            return;
+        }
+
+        EntityUid? targetVehicle = null;
+        Vector2 targetPosition = default;
+
+        if (htn.Blackboard.TryGetValue<EntityUid>(VehicleTargetKey, out var existingTarget, EntityManager) &&
+            !TerminatingOrDeleted(existingTarget) &&
+            TryGetVehicleCandidate(existingTarget, out var existingCandidate) &&
+            existingCandidate.MapId == mapCoords.MapId &&
+            (existingCandidate.Position - mapCoords.Position).LengthSquared() <= VehiclePursuitRange * VehiclePursuitRange)
+        {
+            targetVehicle = existingTarget;
+            targetPosition = existingCandidate.Position;
+        }
+        else
+        {
+            var bestDistanceSquared = VehiclePursuitRange * VehiclePursuitRange;
+            foreach (var candidate in _vehicleCandidates)
+            {
+                if (candidate.MapId != mapCoords.MapId)
+                    continue;
+
+                var distanceSquared = (candidate.Position - mapCoords.Position).LengthSquared();
+                if (distanceSquared > bestDistanceSquared)
+                    continue;
+
+                bestDistanceSquared = distanceSquared;
+                targetVehicle = candidate.Vehicle;
+                targetPosition = candidate.Position;
+            }
+        }
+
+        if (targetVehicle is not { } vehicle)
+        {
+            ClearVehicleKeys(htn);
+            return;
+        }
+
+        if ((targetPosition - mapCoords.Position).LengthSquared() <= VehicleForceEnterRange * VehicleForceEnterRange &&
+            _vehicle.TryForceEnterVehicle(vehicle, uid))
+        {
+            ClearVehicleKeys(htn);
+            ClearInteriorCombatKeys(htn);
+            _stuck.Remove(uid);
+            _npc.WakeNPC(uid, htn);
+            return;
+        }
+
+        var changed = !htn.Blackboard.TryGetValue<EntityUid>(VehicleTargetKey, out var previous, EntityManager) ||
+                      previous != vehicle;
+        htn.Blackboard.SetValue(VehicleTargetKey, vehicle);
+        htn.Blackboard.SetValue(VehicleCoordsKey, Transform(vehicle).Coordinates);
+
+        if (changed)
+            _npc.WakeNPC(uid, htn);
+    }
+
+    private void ValidateFinisherKeys(HTNComponent htn)
+    {
+        if (!htn.Blackboard.TryGetValue<EntityUid>(FinisherTargetKey, out var target, EntityManager) ||
+            TerminatingOrDeleted(target))
+        {
+            htn.Blackboard.Remove<EntityUid>(FinisherTargetKey);
+            htn.Blackboard.Remove<EntityCoordinates>(FinisherCoordsKey);
+        }
+    }
+
+    private static void ClearVehicleKeys(HTNComponent htn)
+    {
+        htn.Blackboard.Remove<EntityUid>(VehicleTargetKey);
+        htn.Blackboard.Remove<EntityCoordinates>(VehicleCoordsKey);
+    }
+
+    private static void ClearInteriorCombatKeys(HTNComponent htn)
+    {
+        htn.Blackboard.Remove<EntityUid>("Target");
+        htn.Blackboard.Remove<EntityCoordinates>("TargetCoordinates");
+        htn.Blackboard.Remove<EntityUid>(FinisherTargetKey);
+        htn.Blackboard.Remove<EntityCoordinates>(FinisherCoordsKey);
+    }
+
     private MapCoordinates? GetLeadMapPos(HTNComponent htn)
     {
         if (htn.Blackboard.TryGetValue<EntityUid>("Target", out var target, EntityManager)
@@ -236,6 +426,18 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
             && TryComp<TransformComponent>(target, out var targetXform))
         {
             return _transform.ToMapCoordinates(targetXform.Coordinates);
+        }
+
+        if (htn.Blackboard.TryGetValue<EntityCoordinates>(VehicleCoordsKey, out var vehicleCoords, EntityManager)
+            && vehicleCoords.IsValid(EntityManager))
+        {
+            return _transform.ToMapCoordinates(vehicleCoords);
+        }
+
+        if (htn.Blackboard.TryGetValue<EntityCoordinates>(FinisherCoordsKey, out var finisherCoords, EntityManager)
+            && finisherCoords.IsValid(EntityManager))
+        {
+            return _transform.ToMapCoordinates(finisherCoords);
         }
 
         if (htn.Blackboard.TryGetValue<EntityCoordinates>(
@@ -257,7 +459,9 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
 
     private bool HasLiveTarget(HTNComponent htn)
     {
-        return htn.Blackboard.ContainsKey("Target");
+        return htn.Blackboard.ContainsKey("Target")
+            || htn.Blackboard.ContainsKey(VehicleTargetKey)
+            || htn.Blackboard.ContainsKey(FinisherTargetKey);
     }
 
     private bool HasFreshNoise(HTNComponent htn, MriyaZombieHearingComponent? hearing, TimeSpan now)
@@ -268,16 +472,19 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
             && now < hearing.HearUntil;
     }
 
-    private void TryBumpDoors(Entity<TransformComponent> ent, EntityQuery<DoorComponent> doorQuery)
+    private void TryBumpDoors(Entity<TransformComponent> ent)
     {
-        var nearby = new HashSet<EntityUid>();
-        _lookup.GetEntitiesInRange(ent.Owner, 1.8f, nearby);
+        _nearbyDoors.Clear();
+        _lookup.GetEntitiesInRange<DoorComponent>(ent.Comp.Coordinates, 1.8f, _nearbyDoors);
 
-        foreach (var other in nearby)
+        foreach (var doorEnt in _nearbyDoors)
         {
+            var other = doorEnt.Owner;
+            var door = doorEnt.Comp;
+
             if (other == ent.Owner
                 || HasComp<RMCPodDoorComponent>(other)
-                || !doorQuery.TryGetComponent(other, out var door)
+                || HasComp<BarricadeComponent>(other)
                 || !door.BumpOpen
                 || door.State is not (DoorState.Closed or DoorState.Denying))
             {
@@ -489,7 +696,7 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
         foreach (var (childId, _) in _body.GetBodyPartChildren(pick.Id))
         {
             var childDespawn = EnsureComp<TimedDespawnComponent>(childId);
-            childDespawn.Lifetime = 120f;
+            childDespawn.Lifetime = 60f;
         }
 
         if (pick.IsHead)

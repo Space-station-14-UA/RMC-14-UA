@@ -15,10 +15,14 @@ using Content.Shared._Mriya.Zombies;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.TacticalMap;
+using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Zombies;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Localization;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
@@ -30,16 +34,19 @@ namespace Content.Server._Mriya.Rules.Zombies;
 
 public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOutbreakRuleComponent>
 {
-    [Dependency] private GameTicker _gameTicker = default!;
-    [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private RoundEndSystem _roundEnd = default!;
-    [Dependency] private StationJobsSystem _stationJobs = default!;
-    [Dependency] private MriyaDayNightCycleSystem _dayNight = default!;
-    [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private RMCPvsSystem _rmcPvs = default!;
+    [Dependency] private readonly GameTicker _gameTicker = default!;
+    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
+    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private readonly StationJobsSystem _stationJobs = default!;
+    [Dependency] private readonly MriyaDayNightCycleSystem _dayNight = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly RMCPvsSystem _rmcPvs = default!;
 
     private static readonly TimeSpan HudUpdateInterval = TimeSpan.FromSeconds(1);
+
+    private float _humansCheckAcc;
 
     private const string ToriiPrototypeId = "RMCTorii";
 
@@ -48,10 +55,49 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
         base.Initialize();
 
         SubscribeLocalEvent<RoundStartingEvent>(OnRoundStarting);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
+        SubscribeLocalEvent<ActorComponent, MobStateChangedEvent>(OnActorMobStateChanged);
+        SubscribeLocalEvent<RoundEndAwardsEvent>(OnRoundEndAwards);
+    }
+
+    private void OnActorMobStateChanged(Entity<ActorComponent> ent, ref MobStateChangedEvent args)
+    {
+        if (HasComp<MriyaZombieNPCComponent>(ent) || HasComp<ZombieComponent>(ent))
+            return;
+
+        _humansCheckAcc = 1f;
+    }
+
+    private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)
+    {
+        _humansCheckAcc = 0f;
+
+        var query = EntityQueryEnumerator<MriyaZombieOutbreakRuleComponent>();
+        while (query.MoveNext(out _, out var component))
+        {
+            if (component.EvacuationTarget is { } old)
+                _rmcPvs.RemoveGlobalOverride(old);
+
+            component.Phase = MriyaZombieOutbreakPhase.None;
+            component.PhaseIndex = 0;
+            component.PhaseEndsAt = TimeSpan.Zero;
+            component.NextHudUpdate = TimeSpan.Zero;
+            component.HadLivingHumans = false;
+            component.SurvivorsWon = false;
+            component.EvacuationTarget = null;
+            component.PlanetGrid = null;
+            component.Station = null;
+            BroadcastHud(component);
+        }
     }
 
     private void OnRoundStarting(RoundStartingEvent ev)
     {
+        if (_gameTicker.CurrentPreset?.Rules.Contains("MRZombieOutbreak") != true)
+            return;
+
+        _humansCheckAcc = 0f;
+
         var query = EntityQueryEnumerator<MriyaZombieOutbreakRuleComponent>();
         while (query.MoveNext(out var uid, out var component))
         {
@@ -99,12 +145,25 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
 
         if (index >= component.PhaseDurations.Count)
         {
+            var finishedEvacuation = component.Phase == MriyaZombieOutbreakPhase.Evacuation;
+            var evacuationTarget = component.EvacuationTarget;
+
             component.Phase = MriyaZombieOutbreakPhase.None;
             component.PhaseEndsAt = TimeSpan.Zero;
-            if (component.EvacuationTarget is { } old)
+            if (evacuationTarget is { } old)
                 _rmcPvs.RemoveGlobalOverride(old);
             component.EvacuationTarget = null;
             BroadcastHud(component);
+
+            if (finishedEvacuation)
+            {
+                component.SurvivorsWon = true;
+                _roundEnd.EndRound();
+
+                if (_gameTicker.RunLevel == GameRunLevel.PostRound)
+                    RemoveEvacuatedPlayers(evacuationTarget, component.EvacNearRadius);
+            }
+
             return;
         }
 
@@ -125,6 +184,33 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
         BroadcastHud(component);
     }
 
+    private void RemoveEvacuatedPlayers(EntityUid? evacuationTarget, float radius)
+    {
+        if (evacuationTarget is not { } target ||
+            TerminatingOrDeleted(target) ||
+            !TryComp(target, out TransformComponent? targetXform) ||
+            targetXform.MapID == MapId.Nullspace)
+        {
+            return;
+        }
+
+        var targetPosition = targetXform.WorldPosition;
+        var targetMap = targetXform.MapID;
+        var radiusSquared = radius * radius;
+        var players = EntityQueryEnumerator<ActorComponent, MobStateComponent, TransformComponent>();
+        while (players.MoveNext(out var player, out _, out _, out var xform))
+        {
+            if (TerminatingOrDeleted(player) ||
+                xform.MapID != targetMap ||
+                Vector2.DistanceSquared(xform.WorldPosition, targetPosition) > radiusSquared)
+            {
+                continue;
+            }
+
+            QueueDel(player);
+        }
+    }
+
     private void AdvancePhase(MriyaZombieOutbreakRuleComponent component, TimeSpan now)
     {
         StartPhase(component, component.PhaseIndex + 1, now);
@@ -132,6 +218,9 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
 
     public bool ForceEvacuation()
     {
+        if (_gameTicker.CurrentPreset?.Rules.Contains("MRZombieOutbreak") != true)
+            return false;
+
         var query = QueryActiveRules();
         while (query.MoveNext(out var uid, out _, out var component, out _))
         {
@@ -256,6 +345,9 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
     {
         base.ActiveTick(uid, component, gameRule, frameTime);
 
+        if (_gameTicker.CurrentPreset?.Rules.Contains("MRZombieOutbreak") != true)
+            return;
+
         var now = _timing.CurTime;
 
         if (component.Phase != MriyaZombieOutbreakPhase.None &&
@@ -263,6 +355,8 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
             now >= component.PhaseEndsAt)
         {
             AdvancePhase(component, now);
+            if (component.Phase == MriyaZombieOutbreakPhase.None)
+                return;
         }
 
         if (component.Phase != MriyaZombieOutbreakPhase.None && now >= component.NextHudUpdate)
@@ -271,31 +365,19 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
             BroadcastHud(component);
         }
 
-        var anyAlive = false;
-        var query = EntityQueryEnumerator<ActorComponent, MobStateComponent>();
-        while (query.MoveNext(out var actor, out _, out var mobState))
+        _humansCheckAcc += frameTime;
+        if (_humansCheckAcc >= 1f)
         {
-            if (TerminatingOrDeleted(actor))
-                continue;
+            _humansCheckAcc = 0f;
 
-            if (!_mobState.IsAlive(actor, mobState))
-                continue;
-
-            if (HasComp<MriyaZombieNPCComponent>(actor) || HasComp<ZombieComponent>(actor))
-                continue;
-
-            anyAlive = true;
-            break;
-        }
-
-        if (anyAlive)
-            component.HadLivingHumans = true;
-
-        if (component.HadLivingHumans && !anyAlive)
-        {
-            component.SurvivorsWon = false;
-            _roundEnd.EndRound();
-            return;
+            if (HasLivingHumans())
+                component.HadLivingHumans = true;
+            else if (component.HadLivingHumans)
+            {
+                component.SurvivorsWon = false;
+                _roundEnd.EndRound();
+                return;
+            }
         }
 
         if (_gameTicker.RoundDuration() >= component.Duration && component.HadLivingHumans)
@@ -305,10 +387,45 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
         }
     }
 
+    private bool HasLivingHumans()
+    {
+        var query = EntityQueryEnumerator<ActorComponent, MobStateComponent>();
+        while (query.MoveNext(out var actor, out _, out var mobState))
+        {
+            if (TerminatingOrDeleted(actor) ||
+                !_mobState.IsAlive(actor, mobState) ||
+                HasComp<MriyaZombieNPCComponent>(actor) ||
+                HasComp<ZombieComponent>(actor))
+            {
+                continue;
+            }
+
+            return true;
+        }
+
+        return false;
+    }
+
+    private void OnRoundEndAwards(RoundEndAwardsEvent ev)
+    {
+        if (_gameTicker.CurrentPreset?.Rules.Contains("MRZombieOutbreak") != true)
+            return;
+
+        var rules = EntityQueryEnumerator<MriyaZombieOutbreakRuleComponent>();
+        if (!rules.MoveNext(out _, out var component))
+            return;
+
+        var soundPath = component.SurvivorsWon
+            ? "/Audio/_Mriya/Announcements/RoundEnd/colony_win.ogg"
+            : "/Audio/_Mriya/Announcements/RoundEnd/colony_fall.ogg";
+        ev.SoundOverride = _audio.ResolveSound(new SoundPathSpecifier(soundPath));
+    }
+
     protected override void AppendRoundEndText(EntityUid uid, MriyaZombieOutbreakRuleComponent component, GameRuleComponent gameRule, ref RoundEndTextAppendEvent args)
     {
         base.AppendRoundEndText(uid, component, gameRule, ref args);
 
+        component.SurvivorsWon = HasLivingHumans();
         args.AddLine(component.SurvivorsWon
             ? Loc.GetString("mriya-zombie-outbreak-survivors-win")
             : Loc.GetString("mriya-zombie-outbreak-zombies-win"));

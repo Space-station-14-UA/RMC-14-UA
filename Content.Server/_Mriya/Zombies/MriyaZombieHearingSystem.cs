@@ -34,6 +34,7 @@ public sealed class MriyaZombieHearingSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
 
     private readonly Dictionary<EntityUid, TimeSpan> _nextStepNoise = new();
+    private readonly HashSet<EntityUid> _noiseZombies = new();
     private float _stepPollAcc;
     private float _scentPollAcc;
 
@@ -124,6 +125,7 @@ public sealed class MriyaZombieHearingSystem : EntitySystem
     private void DriftHome()
     {
         var now = _timing.CurTime;
+        Dictionary<MapId, List<Vector2>>? beaconsByMap = null;
         var query = EntityQueryEnumerator<MriyaZombieHearingComponent, HTNComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var hearing, out var htn, out var xform))
         {
@@ -131,7 +133,11 @@ public sealed class MriyaZombieHearingSystem : EntitySystem
                 continue;
 
             if (htn.Blackboard.ContainsKey(InvestigateCoordsKey)
-                || htn.Blackboard.ContainsKey("Target"))
+                || htn.Blackboard.ContainsKey("Target")
+                || htn.Blackboard.ContainsKey(MriyaZombieNPCSystem.VehicleCoordsKey)
+                || htn.Blackboard.ContainsKey(MriyaZombieNPCSystem.VehicleTargetKey)
+                || htn.Blackboard.ContainsKey(MriyaZombieNPCSystem.FinisherTargetKey)
+                || htn.Blackboard.ContainsKey(MriyaZombieNPCSystem.FinisherCoordsKey))
             {
                 continue;
             }
@@ -144,48 +150,64 @@ public sealed class MriyaZombieHearingSystem : EntitySystem
                     && (driftMap.Position - zombieMap.Position).Length() <= 2f)
                 {
                     htn.Blackboard.Remove<EntityCoordinates>(DriftCoordsKey);
-                    hearing.NextDrift = now + TimeSpan.FromSeconds(_random.NextFloat(10f, 20f));
+                    hearing.NextDrift = now + TimeSpan.FromSeconds(_random.NextFloat(5f, 10f));
                     Dirty(uid, hearing);
                     continue;
                 }
             }
 
-            TryArmDrift((uid, hearing, htn));
+            beaconsByMap ??= CollectBeaconsByMap();
+            TryArmDrift((uid, hearing, htn), xform, now, beaconsByMap);
         }
     }
 
     public bool TryArmDrift(Entity<MriyaZombieHearingComponent, HTNComponent> ent)
     {
+        if (!TryComp<TransformComponent>(ent, out var xform))
+            return false;
+
+        return TryArmDrift(ent, xform, _timing.CurTime, CollectBeaconsByMap());
+    }
+
+    private bool TryArmDrift(
+        Entity<MriyaZombieHearingComponent, HTNComponent> ent,
+        TransformComponent xform,
+        TimeSpan now,
+        Dictionary<MapId, List<Vector2>> beaconsByMap)
+    {
         var (uid, hearing, htn) = (ent.Owner, ent.Comp1, ent.Comp2);
-        var now = _timing.CurTime;
         if (now < hearing.NextDrift)
             return false;
 
-        if (!TryComp<TransformComponent>(uid, out var xform))
-            return false;
-
         var zombieMap = _transform.ToMapCoordinates(xform.Coordinates);
-        var beacon = NearestBeacon(zombieMap);
+        var beacon = NearestBeacon(zombieMap, beaconsByMap);
         if (beacon == null)
             return false;
 
         var delta = beacon.Value - zombieMap.Position;
-        if (delta.Length() < 25f)
+        if (delta.Length() < 15f)
+        {
+            hearing.NextDrift = now + TimeSpan.FromSeconds(_random.NextFloat(5f, 10f));
             return false;
+        }
 
-        hearing.NextDrift = now + TimeSpan.FromSeconds(_random.NextFloat(45f, 90f));
+        hearing.NextDrift = now + TimeSpan.FromSeconds(_random.NextFloat(20f, 35f));
         Dirty(uid, hearing);
 
-        var step = Math.Min(_random.NextFloat(12f, 18f), delta.Length());
-        var waypoint = new MapCoordinates(zombieMap.Position + delta.Normalized() * step, zombieMap.MapId);
-        htn.Blackboard.SetValue(DriftCoordsKey, _transform.ToCoordinates(waypoint));
+        var scattered = beacon.Value + _random.NextVector2(8f);
+        var waypoint = new MapCoordinates(scattered, zombieMap.MapId);
+        var waypointCoords = xform.GridUid is { } gridUid
+            ? _transform.ToCoordinates(gridUid, waypoint)
+            : _transform.ToCoordinates(waypoint);
+
+        htn.Blackboard.SetValue(DriftCoordsKey, waypointCoords);
         _npc.WakeNPC(uid, htn);
         return true;
     }
 
-    private List<Vector2> PlayerBeacons(MapCoordinates coords)
+    private Dictionary<MapId, List<Vector2>> CollectBeaconsByMap()
     {
-        var positions = new List<Vector2>();
+        var positionsByMap = new Dictionary<MapId, List<Vector2>>();
         var query = EntityQueryEnumerator<ActorComponent, MobStateComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out _, out var xform))
         {
@@ -193,19 +215,42 @@ public sealed class MriyaZombieHearingSystem : EntitySystem
                 continue;
 
             var prey = _transform.ToMapCoordinates(xform.Coordinates);
-            if (prey.MapId != coords.MapId)
+            if (prey.MapId == MapId.Nullspace)
                 continue;
+
+            if (!positionsByMap.TryGetValue(prey.MapId, out var positions))
+                positionsByMap[prey.MapId] = positions = new List<Vector2>();
 
             positions.Add(prey.Position);
         }
 
-        return ClusterBeacons(positions, coords.Position, 30f, 6);
+        var result = new Dictionary<MapId, List<Vector2>>(positionsByMap.Count);
+        foreach (var (mapId, positions) in positionsByMap)
+        {
+            result[mapId] = ClusterBeacons(positions, positions[0], 30f, 6);
+        }
+
+        return result;
     }
 
-    private Vector2? NearestBeacon(MapCoordinates coords)
+    private static Vector2? NearestBeacon(MapCoordinates coords, Dictionary<MapId, List<Vector2>> beaconsByMap)
     {
-        var beacons = PlayerBeacons(coords);
-        return beacons.Count == 0 ? null : beacons[0];
+        if (!beaconsByMap.TryGetValue(coords.MapId, out var beacons) || beacons.Count == 0)
+            return null;
+
+        Vector2? best = null;
+        var bestDistSq = float.MaxValue;
+        foreach (var beacon in beacons)
+        {
+            var distSq = (beacon - coords.Position).LengthSquared();
+            if (distSq >= bestDistSq)
+                continue;
+
+            bestDistSq = distSq;
+            best = beacon;
+        }
+
+        return best;
     }
 
     public static List<Vector2> ClusterBeacons(List<Vector2> points, Vector2 from, float radius, int maxGroups)
@@ -302,10 +347,10 @@ public sealed class MriyaZombieHearingSystem : EntitySystem
             return;
 
         var lookupCoords = _transform.ToCoordinates(sourceCoords);
-        var zombies = new HashSet<EntityUid>();
-        _lookup.GetEntitiesInRange(lookupCoords, 60f, zombies);
+        _noiseZombies.Clear();
+        _lookup.GetEntitiesInRange(lookupCoords, 35f, _noiseZombies);
 
-        foreach (var uid in zombies)
+        foreach (var uid in _noiseZombies)
         {
             if (!TryComp<MriyaZombieHearingComponent>(uid, out var hearing))
                 continue;
