@@ -55,7 +55,7 @@
   id: MRZombieEngineer
   name: Інженер
   description: Колоніальний інженер. Турель, цвяхомет і жодного плану.
-  playTimeTracker: MRJobZombieEngineer
+  playTimeTracker: CMJobCombatTech
   startingGear: MRGearZombieEngineer
   icon: "RMCJobIconGenericColonistEngi"
   joinNotifyCrew: false
@@ -495,14 +495,6 @@
     - RMCBible
 
 # Трекери часу
-- type: playTimeTracker
-  id: MRJobZombieRifleman
-
-- type: playTimeTracker
-  id: MRJobZombieMedic
-
-- type: playTimeTracker
-  id: MRJobZombieEngineer
 
 - type: playTimeTracker
   id: MRJobZombieChef
@@ -514,13 +506,7 @@
   id: MRJobZombieSpecialAgent
 
 - type: playTimeTracker
-  id: MRJobZombieDoctor
-
-- type: playTimeTracker
   id: MRJobZombiePoliceOfficer
-
-- type: playTimeTracker
-  id: MRJobZombieSniper
 
 - type: playTimeTracker
   id: MRJobZombieHeavyGunner
