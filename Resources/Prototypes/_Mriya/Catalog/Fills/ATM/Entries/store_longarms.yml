@@ -278,12 +278,6 @@
   price: 375
 
 - type: atmStoreEntry
-  id: ATMM60
-  proto: RMCWeaponLMGM60
-  category: ATMLongArms
-  price: 375
-
-- type: atmStoreEntry
   id: ATMM4SPRCustom
   proto: WeaponRifleM4SPRCustom
   category: ATMLongArms

@@ -5,6 +5,7 @@
   description: cm-job-description-combat-tech
   newToJobInfo: rmc-new-to-job-combat-tech
   playTimeTracker: CMJobCombatTech
+  basePlaytimeTracker: true # Mriya. Дозволяє кільком ролям використовувати трекер часу
   requirements:
   - !type:DepartmentTimeRequirement
     department: CMSquad

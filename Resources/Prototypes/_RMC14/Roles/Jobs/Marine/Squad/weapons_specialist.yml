@@ -4,6 +4,7 @@
   name: cm-job-name-weapons-specialist
   description: cm-job-description-weapons-specialist
   newToJobInfo: rmc-new-to-job-weapons-specialist
+  basePlaytimeTracker: true # Mriya. Дозволяє кільком ролям використовувати трекер часу
   playTimeTracker: CMJobWeaponsSpecialist
   requirements:
   - !type:DepartmentTimeRequirement

@@ -4,6 +4,7 @@
   name: cm-job-name-hospital-corpsman
   description: cm-job-description-hospital-corpsman
   playTimeTracker: CMJobHospitalCorpsman
+  basePlaytimeTracker: true # Mriya. Дозволяє кільком ролям використовувати трекер часу
   requirements:
   - !type:TotalJobsTimeRequirement
     group: CMJobsMedical
