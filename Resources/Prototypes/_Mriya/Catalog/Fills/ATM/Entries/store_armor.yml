@@ -112,10 +112,3 @@
   category: ATMArmor
   price: 22
   maxPerPurchase: 1
- 
-- type: atmStoreEntry
-  id: ATMArmorM4PMCCommando
-  proto: MRArmorM4PMCCommando
-  category: ATMArmor
-  price: 150
-  maxPerPurchase: 1

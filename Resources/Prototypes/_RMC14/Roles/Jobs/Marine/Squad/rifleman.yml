@@ -5,6 +5,7 @@
   description: cm-job-description-rifleman
   newToJobInfo: rmc-new-to-job-rifleman
   playTimeTracker: CMJobRifleman
+  basePlaytimeTracker: true # Mriya. Дозволяє кільком ролям використовувати трекер часу
   startingGear: CMGearRifleman
   dummyStartingGear: CMGearRiflemanEquipped
   icon: "RMCJobIconRifleman"
