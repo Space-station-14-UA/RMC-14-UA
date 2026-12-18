@@ -1,7 +1,7 @@
 - type: entity
   parent: [ RMCXenoRavagerBerserker, MRContactXenoAIBase ]
   id: MRContactXenoRavagerBerserker
-  suffix: Контакт ШІ, Бос
+  suffix: Контакт ШІ
   components:
   - type: ContactXenoAI
     abilities:
@@ -13,5 +13,31 @@
     - action: ActionXenoApprehend
       minRange: 2
       maxRange: 7
+  - type: XenoTailStab
+    tailDamage:
+      groups:
+        Brute: 48
+    ArmorPiercing: 40
 
 # berserker does berserking :godo:
+
+- type: entity
+  parent: [ RMCXenoRavagerHedgehog, MRContactXenoAIBase ]
+  id: MRContactXenoRavagerHedgehog
+  suffix: Контакт ШІ
+  components:
+  - type: ContactXenoAI
+    abilities:
+    - action: ActionXenoSpikeShield  # instant: 500 shield for 2 s, hits back 3×3 (150 shards)
+      maxRange: 4
+    - action: ActionXenoSpikeShed    # instant: 40 spikes around it, ~2 tiles (needs 50+ shards, uses them all)
+      maxRange: 2
+    - action: ActionXenoFireSpikes   # aimed at a spot: spike spread, up to 15
+      maxRange: 7
+    - action: ActionXenoTailStab
+      maxRange: 2.5
+  - type: XenoTailStab
+    tailDamage:
+      groups:
+        Brute: 48
+    ArmorPiercing: 40

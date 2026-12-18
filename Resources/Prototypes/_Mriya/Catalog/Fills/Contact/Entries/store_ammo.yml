@@ -630,3 +630,33 @@
   proto: RMCBox458SOCOM
   category: MRContactStoreAmmo
   price: 4
+
+- type: contactStoreEntry
+  id: MRContactStoreMagazineSMGNailgun
+  proto: RMCMagazineSMGNailgun
+  category: MRContactStoreAmmo
+  price: 4
+
+- type: contactStoreEntry
+  id: MRContactStoreMagazineMatebaHIAP
+  proto: RMCSpeedLoaderMatebaHIAP
+  category: MRContactStoreAmmo
+  price: 4
+
+- type: contactStoreEntry
+  id: MRContactStoreMagazineMatebaHighImpact
+  proto: RMCSpeedLoaderMatebaHighImpact
+  category: MRContactStoreAmmo
+  price: 4
+
+- type: contactStoreEntry
+  id: MRContactStoreMagazineMatebaHE
+  proto: RMCSpeedLoaderMatebaHE
+  category: MRContactStoreAmmo
+  price: 4
+
+- type: contactStoreEntry
+  id: MRContactStoreMagazineB92FS
+  proto: RMCMagazinePistolB92FS
+  category: MRContactStoreAmmo
+  price: 2

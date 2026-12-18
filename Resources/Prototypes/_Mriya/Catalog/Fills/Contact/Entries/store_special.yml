@@ -1,20 +1,110 @@
 - type: contactStoreEntry
+  id: MRContactStoreGrenadeHE
+  proto: CMGrenadeHighExplosive
+  category: MRContactStoreSpecial
+  price: 2
+
+- type: contactStoreEntry
+  id: MRContactStoreGrenadeFrag
+  proto: CMGrenadeFrag
+  category: MRContactStoreSpecial
+  price: 2
+
+- type: contactStoreEntry
+  id: MRContactStoreGrenadeM84AGMF
+  proto: RMC40MMGrenadeM74AGMF
+  category: MRContactStoreSpecial
+  price: 2
+
+- type: contactStoreEntry
+  id: MRContactStoreGrenadeM84AGMI
+  proto: RMC40MMGrenadeM74AGMI
+  category: MRContactStoreSpecial
+  price: 2
+
+- type: contactStoreEntry
+  id: MRContactStoreGrenadeM84AGMS
+  proto: RMCHornetShellM74AGMS
+  category: MRContactStoreSpecial
+  price: 2
+
+- type: contactStoreEntry
+  id: MRContactStoreGrenadeIncendiary
+  proto: RMCGrenadeIncendiary
+  category: MRContactStoreSpecial
+  price: 2
+
+- type: contactStoreEntry
+  id: MRContactStoreGrenadeWP
+  proto: RMCGrenadeWhitePhosphorus
+  category: MRContactStoreSpecial
+  price: 2
+
+- type: contactStoreEntry
+  id: MRContactStoreGrenadeWPC
+  proto: RMCGrenadeWhitePhosphorusCompound
+  category: MRContactStoreSpecial
+  price: 2
+
+- type: contactStoreEntry
+  id: MRContactStoreGrenadeM15
+  proto: CMGrenadeFragOld
+  category: MRContactStoreSpecial
+  price: 2
+
+- type: contactStoreEntry
   id: MRContactStoreHEPacket
   proto: CMPacketGrenadeHighExplosiveFilled
   category: MRContactStoreSpecial
-  price: 18
+  price: 11
 
 - type: contactStoreEntry
   id: MRContactStoreIncendiary
   proto: RMCPacketGrenadeIncendiaryFilled
   category: MRContactStoreSpecial
-  price: 18
+  price: 11
 
 - type: contactStoreEntry
   id: MRContactStoreFrag
   proto: CMPacketGrenadeFragFilled
   category: MRContactStoreSpecial
-  price: 18
+  price: 11
+
+- type: contactStoreEntry
+  id: MRContactStoreM74AGMF
+  proto: RMCPacketGrenadeM74AGMFFilled
+  category: MRContactStoreSpecial
+  price: 11
+
+- type: contactStoreEntry
+  id: MRContactStoreM74AGMI
+  proto: RMCPacketGrenadeM74AGMIFilled
+  category: MRContactStoreSpecial
+  price: 11
+
+- type: contactStoreEntry
+  id: MRContactStoreM74AGMS
+  proto: RMCPacketGrenadeM74AGMSHornetFilled
+  category: MRContactStoreSpecial
+  price: 11
+
+- type: contactStoreEntry
+  id: MRContactStorePacketGrenadeWP
+  proto: RMCPacketGrenadeWhitePhosphorusFilled
+  category: MRContactStoreSpecial
+  price: 11
+
+- type: contactStoreEntry
+  id: MRContactStorePacketGrenadeWPC
+  proto: RMCPacketGrenadeWhitePhosphorusCompoundFilled
+  category: MRContactStoreSpecial
+  price: 11
+
+- type: contactStoreEntry
+  id: MRContactStorePacketGrenadeM15
+  proto: CMPacketGrenadeFragOldFilled
+  category: MRContactStoreSpecial
+  price: 11
 
 - type: contactStoreEntry
   id: MRContactStoreClaymores
@@ -129,37 +219,49 @@
   id: MRContactPamphletAdminWeaponsSpecialistDemolitionist
   proto: RMCPamphletAdminWeaponsSpecialistDemolitionist
   category: MRContactStoreSpecial
-  price: 100
+  price: 101
 
 - type: contactStoreEntry
   id: MRContactPamphletAdminWeaponsSpecialistPyro
   proto: RMCPamphletAdminWeaponsSpecialistPyro
   category: MRContactStoreSpecial
-  price: 100
+  price: 101
 
 - type: contactStoreEntry
   id: MRContactPamphletAdminSmartGun1
   proto: RMCPamphletAdminSmartGun1
   category: MRContactStoreSpecial
-  price: 100
+  price: 101
 
 - type: contactStoreEntry
   id: MRContactPamphletAdminWeaponsSpecialistScout
   proto: RMCPamphletAdminWeaponsSpecialistScout
   category: MRContactStoreSpecial
-  price: 100
+  price: 101
 
 - type: contactStoreEntry
   id: MRContactPamphletAdminWeaponsSpecialistSniper
   proto: RMCPamphletAdminWeaponsSpecialistSniper
   category: MRContactStoreSpecial
-  price: 100
+  price: 101
 
 - type: contactStoreEntry
   id: MRContactPamphletAdminWeaponsSpecialistGrenadier
   proto: RMCPamphletAdminWeaponsSpecialistGrenadier
   category: MRContactStoreSpecial
-  price: 100
+  price: 101
+
+- type: contactStoreEntry
+  id: MRContactPamphletAdminFirearms3
+  proto: RMCPamphletAdminFirearms3
+  category: MRContactStoreSpecial
+  price: 101
+
+- type: contactStoreEntry
+  id: MRContactPamphletAdminEndurance1
+  proto: RMCPamphletAdminEndurance1
+  category: MRContactStoreSpecial
+  price: 101
 
 - type: contactStoreEntry
   id: MRContactStoreGlassesM42SpotterSight

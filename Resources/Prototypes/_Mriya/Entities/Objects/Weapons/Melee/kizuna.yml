@@ -8,3 +8,22 @@
     damage:
       types:
         Slash: 80
+  - type: RMCMagneticItem
+
+- type: entity
+  parent: RMCScabbardKatana
+  id: MRScabbardKizuna
+  name: піхви 'Кізуни'
+  components:
+  - type: RMCMagneticArmor
+  - type: RMCMagneticItemReceiver
+
+- type: entity
+  parent: MRScabbardKizuna
+  id: MRScabbardKizunaFilled
+  suffix: Повні
+  components:
+  - type: ContainerFill
+    containers:
+      item:
+      - MRContactKizuna

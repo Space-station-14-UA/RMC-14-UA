@@ -22,32 +22,38 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: ContactEconomy
-    killReward: 15
+    killReward: 5
     healReward: 15
     healStep: 20
-    reviveReward: 100
-    terminalReward: 50
+    reviveReward: 50
+    terminalReward: 25
     assistFraction: 0.5
     killRewards:
-      MRContactXenoDrone: 15
-      MRContactXenoDefender: 20
-      MRContactXenoLurker: 20
-      MRContactXenoCrusher: 30
-      MRContactXenoCharger: 30
-      MRContactXenoRavagerBerserker: 150
-      MRContactXenoBoiler: 20
+      MRContactRunner: 10
+      MRContactXenoDrone: 5
+      MRContactXenoDefender: 10
+      MRContactXenoLurker: 15
+      MRContactXenoWarrior: 15
+      MRContactXenoCrusher: 20
+      MRContactXenoCharger: 20
+      MRContactXenoRavagerBerserker: 20
+      MRContactXenoRavagerHedgehog: 30
+      MRContactXenoBoiler: 15
+      MRContactXenoPraetorianDancer: 1000
+      MRContactXenoKing: 1000
+      MRContactXenoPraetorianVanguard: 1000
   - type: ContactShuttle
     boardingCountdown: 30
-    unloadTime: 15
-    refuelTime: 150
+    unloadTime: 90
+    refuelTime: 90
   - type: ContactExtraction
     everyWaves: 10
-    breakTime: 45
+    breakTime: 115
     zoneRadius: 10
     startCountdown: 10
-    holdTime: 150
+    holdTime: 60
     holdWaveInterval: 20
-    boardTime: 30
+    boardTime: 150
   - type: ContactRule
     announcementPreset: MRARES
     planets:
@@ -60,30 +66,41 @@
     milestones:
       20: 2
       40: 2
+      60: 2
 
 - type: contactWaves
   id: MRContactWavesDefault
   spawns:
+  - proto: MRContactRunner
+    startWave: 1
+    rate: 1
+    ratePerWave: 0.25
+    maxAlive: 10
   - proto: MRContactXenoDrone
     startWave: 1
     rate: 2
-    ratePerWave: 0.15
-    maxAlive: 30
+    ratePerWave: 0.5
+    maxAlive: 20
   - proto: MRContactXenoDefender
     startWave: 2
     rate: 1
-    ratePerWave: 0.15
-    maxAlive: 5
-  - proto: MRContactXenoLurker
+    ratePerWave: 0.25
+    maxAlive: 15
+  - proto: MRContactXenoWarrior
     startWave: 5
     every: 2
+    rate: 1
+    ratePerWave: 0.25
+    maxAlive: 10
+  - proto: MRContactXenoLurker
+    startWave: 7
     rate: 1
     ratePerWave: 0
     maxAlive: 2
   - proto: MRContactXenoCrusher
     startWave: 9
     rate: 1
-    ratePerWave: 0.15
+    ratePerWave: 0.25
     maxAlive: 5
   - proto: MRContactXenoCharger
     startWave: 25
@@ -95,13 +112,37 @@
     startWave: 20
     every: 2
     rate: 1
-    ratePerWave: 0.15
-    maxAlive: 4
+    ratePerWave: 0.25
+    maxAlive: 3
+  - proto: MRContactXenoRavagerHedgehog
+    startWave: 21
+    every: 2
+    rate: 1
+    ratePerWave: 0.25
+    maxAlive: 2
   - proto: MRContactXenoBoiler
     startWave: 15
     rate: 1
-    ratePerWave: 0.05
+    ratePerWave: 0.25
     maxAlive: 3
+  - proto: MRContactXenoKing
+    startWave: 60
+    rate: 1
+    ratePerWave: -1
+    maxAlive: 1
+    EndWave: 60
+  - proto: MRContactXenoPraetorianDancer
+    startWave: 20
+    rate: 1
+    ratePerWave: -1
+    maxAlive: 1
+    EndWave: 20
+  - proto: MRContactXenoPraetorianVanguard
+    startWave: 40
+    rate: 1
+    ratePerWave: -1
+    maxAlive: 1
+    EndWave: 40
   # - proto: CMXenoQueen # boss example, spawns only at wave 20
   #   startWave: 20
   #   rate: 1
@@ -167,7 +208,7 @@
     weight: 12
     three: 4
     two: 2
-  blackjackBets: [ 5, 10, 25, 50, 100 ]
+  blackjackBets: [ 5, 10, 25, 50, 100, 1000 ]
   blackjackSeats: 5
   blackjackDecks: 6
   bettingTime: 15

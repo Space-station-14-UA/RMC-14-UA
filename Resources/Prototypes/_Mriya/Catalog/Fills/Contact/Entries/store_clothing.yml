@@ -386,3 +386,10 @@
   category: MRContactStoreClothing
   price: 17
   maxPerPurchase: 1
+ 
+- type: contactStoreEntry
+  id: MRContactStoreMatebaBelt
+  proto: RMCMatebaBelt
+  category: MRContactStoreClothing
+  price: 17
+  maxPerPurchase: 1

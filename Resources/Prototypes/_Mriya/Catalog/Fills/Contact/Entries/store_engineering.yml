@@ -23,6 +23,24 @@
   price: 100
 
 - type: contactStoreEntry
+  id: MRContactStorePlantedFlagExtendedRange
+  proto: RMCPlantedFlagExtendedRange
+  category: MRContactStoreEngineering
+  price: 100
+
+- type: contactStoreEntry
+  id: MRContactStorePlantedFlagWarbanner
+  proto: RMCPlantedFlagWarbanner
+  category: MRContactStoreEngineering
+  price: 100
+
+- type: contactStoreEntry
+  id: MRContactStorePlantedFlag
+  proto: RMCPlantedFlag
+  category: MRContactStoreEngineering
+  price: 100
+
+- type: contactStoreEntry
   id: MRContactStoreSteel
   proto: CMSheetMetal50
   category: MRContactStoreEngineering
@@ -51,6 +69,12 @@
   proto: CMPamphletEngineer
   category: MRContactStoreEngineering
   price: 100
+
+- type: contactStoreEntry
+  id: MRContactStorePamphletEngineer4
+  proto: RMCPamphletAdminEngineer4
+  category: MRContactStoreEngineering
+  price: 500
 
 - type: contactStoreEntry
   id: MRContactStoreMagazineSentry
