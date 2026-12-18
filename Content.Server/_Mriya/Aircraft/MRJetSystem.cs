@@ -31,7 +31,7 @@ namespace Content.Server._Mriya.Aircraft;
 /// The jet is moved by setting its position every tick (no physics while flying), so it ignores everything
 /// on the ground once airborne; the buckled pilot rides along. On the ground it's a static body.
 /// </summary>
-public sealed class MRJetSystem : EntitySystem
+public sealed partial class MRJetSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
@@ -74,10 +74,14 @@ public sealed class MRJetSystem : EntitySystem
         SubscribeLocalEvent<MRJetPilotComponent, GettingAttackedAttemptEvent>(OnPilotAttacked);
 
         SubscribeNetworkEvent<MRJetInputEvent>(OnInput);
+
+        InitializeDamage();
     }
 
     private void OnMapInit(Entity<MRJetComponent> ent, ref MapInitEvent args)
     {
+        InitParts(ent.Comp);
+        Dirty(ent);
         SetGrounded(ent, true);
         UpdateBand(ent, force: true);
 
@@ -100,6 +104,13 @@ public sealed class MRJetSystem : EntitySystem
 
         if (ent.Comp.FuselageBroken)
             args.PushMarkup(Loc.GetString("mriya-jet-examine-fuselage"));
+
+        foreach (var part in ent.Comp.PartMaxHealth.Keys)
+        {
+            var ratio = MRJetHelpers.PartRatio(ent.Comp, part);
+            if (ratio < 1f)
+                args.PushMarkup(Loc.GetString("mriya-jet-examine-part", ("part", PartName(part)), ("percent", (int) MathF.Round(ratio * 100))));
+        }
     }
 
     /// <summary>
@@ -127,7 +138,7 @@ public sealed class MRJetSystem : EntitySystem
 
     private void OnPilotBeforeDamage(Entity<MRJetPilotComponent> ent, ref BeforeDamageChangedEvent args)
     {
-        if (IsFlying(ent))
+        if (IsFlying(ent) && !_pilotDamageAllowed)
             args.Cancelled = true;
     }
 
@@ -275,6 +286,8 @@ public sealed class MRJetSystem : EntitySystem
         var query = EntityQueryEnumerator<MRJetComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var jet, out var xform))
         {
+            if (jet.Crashed)
+                continue;
             if (xform.MapUid == null)
                 continue;
 
@@ -308,6 +321,7 @@ public sealed class MRJetSystem : EntitySystem
             Dirty(uid, jet);
         }
 
+        UpdateFuel((uid, jet), dt);
         var engine = MRJetHelpers.EngineWorking(jet);
 
         // throttle
@@ -328,7 +342,7 @@ public sealed class MRJetSystem : EntitySystem
         // speed
         var maxSpeed = jet.AirbrakeOpen ? jet.MaxSpeed * jet.AirbrakeSpeedFactor : jet.MaxSpeed;
         var drag = jet.AirbrakeOpen ? jet.Drag + jet.AirbrakeDrag : jet.Drag;
-        var target = !engine ? 0f : throttle * maxSpeed;
+        var target = !engine ? 0f : throttle * maxSpeed * MRJetHelpers.EngineThrust(jet);
         jet.Speed = jet.Speed < target
             ? MathF.Min(target, jet.Speed + jet.Acceleration * dt)
             : MathF.Max(target, jet.Speed - drag * dt);
@@ -345,9 +359,9 @@ public sealed class MRJetSystem : EntitySystem
             var turnTarget = ((buttons & MRJetButtons.Left) != 0 ? 1f : 0f) - ((buttons & MRJetButtons.Right) != 0 ? 1f : 0f);
             jet.TurnInput = Ramp(jet.TurnInput, turnTarget, jet.InputRampUp, jet.InputRampDown, dt);
             var turn = jet.TurnInput;
-            var rate = airborne
+            var rate = (airborne
                 ? jet.TurnRate
-                : jet.TaxiTurnRate * MathF.Min(1f, jet.Speed / 2f);
+                : jet.TaxiTurnRate * MathF.Min(1f, jet.Speed / 2f)) * MRJetHelpers.SteeringFactor(jet);
             heading += Angle.FromDegrees(turn * rate * dt);
         }
 
@@ -531,6 +545,12 @@ public sealed class MRJetSystem : EntitySystem
             return;
         }
 
+        if (c.FuelFraction <= 0f)
+        {
+            PilotPopup(jet, "mriya-jet-no-fuel");
+            return;
+        }
+
         c.EngineState = MRJetEngineState.Starting;
         c.EngineReadyAt = _timing.CurTime + c.StartupTime;
         c.StartupStream = _audio.PlayPvs(c.StartupSound, jet)?.Entity;
@@ -674,19 +694,9 @@ public sealed class MRJetSystem : EntitySystem
         }
 
         if (roll < c.CollisionExplodeWeight + c.CollisionEngineWeight)
-        {
-            c.EngineFailed = true;
-            PilotPopup(jet, "mriya-jet-engine-failed");
-            StopEngine(jet);
-        }
+            DamagePart(jet, MRJetPart.Engine, float.MaxValue);
         else
-        {
-            c.FuselageBroken = true;
-            PilotPopup(jet, "mriya-jet-fuselage-broken");
-        }
-
-        Dirty(jet);
-        UpdateBand(jet, force: true);
+            DamagePart(jet, MRJetPart.Fuselage, MathF.Max(0.01f, c.PartHealth.GetValueOrDefault(MRJetPart.Fuselage)));
     }
 
     private void PilotPopup(Entity<MRJetComponent> jet, string message)
@@ -700,6 +710,11 @@ public sealed class MRJetSystem : EntitySystem
     /// </summary>
     private void Crash(Entity<MRJetComponent> jet, bool groundExplosion)
     {
+        if (jet.Comp.Crashed)
+            return;
+
+        jet.Comp.Crashed = true;
+
         var coords = _transform.GetMapCoordinates(jet);
         var heading = _transform.GetWorldRotation(jet);
 

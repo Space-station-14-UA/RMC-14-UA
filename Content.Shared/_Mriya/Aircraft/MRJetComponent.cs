@@ -4,6 +4,10 @@ using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
+using Content.Shared.Chemistry.Components;
+using Content.Shared.Damage.Prototypes;
+using Content.Shared.FixedPoint;
+using Content.Shared.Tools;
 
 namespace Content.Shared._Mriya.Aircraft;
 
@@ -355,6 +359,111 @@ public sealed partial class MRJetComponent : Component
     [ViewVariables]
     public EntityUid? AfterburnerStream;
 
+    [DataField]
+    public Dictionary<MRJetPart, float> PartMaxHealth = new()
+    {
+        { MRJetPart.Fuselage, 300f },
+        { MRJetPart.Engine, 150f },
+        { MRJetPart.FuelTank, 100f },
+        { MRJetPart.Radar, 80f },
+        { MRJetPart.Optics, 60f },
+        { MRJetPart.Steering, 100f },
+    };
+
+    [DataField, AutoNetworkedField]
+    public Dictionary<MRJetPart, float> PartHealth = new();
+
+    /// <summary>Dice weights for what a nearby warhead hits.</summary>
+    [DataField]
+    public Dictionary<MRJetHit, int> HitWeights = new()
+    {
+        { MRJetHit.Nothing, 3 },
+        { MRJetHit.Fuselage, 4 },
+        { MRJetHit.Engine, 2 },
+        { MRJetHit.FuelTank, 2 },
+        { MRJetHit.Electronics, 2 },
+        { MRJetHit.Steering, 2 },
+        { MRJetHit.Pilot, 1 },
+    };
+
+    /// <summary>Fuselage pushed this far below 0 (fraction of max) explodes instead of spinning down.</summary>
+    [DataField]
+    public float FuselageOverkill = 0.5f;
+
+    /// <summary>Multiplier for damage taken on the ground (bullets, explosions) before it hits the fuselage.</summary>
+    [DataField]
+    public float GroundDamageScale = 0.5f;
+
+    [DataField]
+    public ProtoId<DamageTypePrototype> PilotDamageType = "Piercing";
+
+    [DataField]
+    public float PilotDamageScale = 0.5f;
+
+    /// <summary>Thrust at 0 engine health (just before it fails).</summary>
+    [DataField]
+    public float DamagedEngineThrust = 0.5f;
+
+    /// <summary>Turn rate at 0 steering health.</summary>
+    [DataField]
+    public float DamagedSteeringFactor = 0.3f;
+
+    [ViewVariables]
+    public bool Crashed;
+
+    [DataField]
+    public string FuelSolution = "tank";
+
+    [DataField]
+    public string FuelReagent = "WeldingFuel";
+
+    /// <summary>0..1 of the tank, for the HUD.</summary>
+    [DataField, AutoNetworkedField]
+    public float FuelFraction;
+
+    [DataField]
+    public float CruiseThrottle = 0.6f;
+
+    /// <summary>Units/s while the engine runs, on top of throttle burn.</summary>
+    [DataField]
+    public float FuelBurnIdle = 0.05f;
+
+    /// <summary>Units/s at full throttle, before the off-cruise penalty.</summary>
+    [DataField]
+    public float FuelBurnRate = 0.5f;
+
+    /// <summary>Extra burn at idle or full throttle (×(1 + this)); 0 at cruise.</summary>
+    [DataField]
+    public float OffCruisePenalty = 2f;
+
+    [DataField]
+    public float AfterburnerFuelMultiplier = 4f;
+
+    /// <summary>Units/s lost with the fuel tank at 0 health.</summary>
+    [DataField]
+    public float FuelLeakRate = 3f;
+
+    [ViewVariables]
+    public float FuelBurnAccumulator;
+
+    [ViewVariables]
+    public Entity<SolutionComponent>? FuelSolutionEnt;
+
+    [DataField]
+    public ProtoId<ToolQualityPrototype> RepairQuality = "Welding";
+
+    [DataField]
+    public TimeSpan RepairDelay = TimeSpan.FromSeconds(4);
+
+    [DataField]
+    public float RepairAmount = 50f;
+
+    [DataField]
+    public FixedPoint2 RepairFuel = FixedPoint2.New(2);
+
+    [DataField]
+    public SoundSpecifier? RepairSound = new SoundPathSpecifier("/Audio/Items/welder.ogg");
+
     #endregion
 }
 
@@ -460,6 +569,25 @@ public static class MRJetHelpers
     public static bool EngineWorking(MRJetComponent jet)
     {
         return jet.EngineState == MRJetEngineState.Running && !jet.EngineFailed;
+    }
+
+    public static float PartRatio(MRJetComponent jet, MRJetPart part, bool clamp = true)
+    {
+        if (!jet.PartMaxHealth.TryGetValue(part, out var max) || max <= 0f)
+            return 1f;
+
+        var ratio = jet.PartHealth.GetValueOrDefault(part, max) / max;
+        return clamp ? Math.Clamp(ratio, 0f, 1f) : ratio;
+    }
+
+    public static float EngineThrust(MRJetComponent jet)
+    {
+        return MathHelper.Lerp(jet.DamagedEngineThrust, 1f, PartRatio(jet, MRJetPart.Engine));
+    }
+
+    public static float SteeringFactor(MRJetComponent jet)
+    {
+        return MathHelper.Lerp(jet.DamagedSteeringFactor, 1f, PartRatio(jet, MRJetPart.Steering));
     }
 }
 

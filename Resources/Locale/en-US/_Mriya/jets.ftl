@@ -3,8 +3,6 @@ mriya-jet-board-occupied = Кабіна вже зайнята.
 mriya-jet-board-cant = Ви не вмієте цим керувати.
 mriya-jet-exit-moving = Зупиніть літак перед тим, як вилазити.
 mriya-jet-ejected = Катапультування!
-mriya-jet-engine-failed = НЕСПРАВНИЙ ДВИГУН!
-mriya-jet-fuselage-broken = ФЮЗЕЛЯЖ ПОШКОДЖЕННО!
 mriya-jet-examine-engine = [color=red]Двигун несправний.[/color]
 mriya-jet-examine-fuselage = [color=red]Фюзеляж розірвано.[/color]
 
@@ -20,6 +18,8 @@ mriya-jet-warn-engine = НЕСПРАВНИЙ ДВИГУН
 mriya-jet-warn-fuselage = ФЮЗЕЛЯЖ ПОШКОДЖЕНО
 mriya-jet-warn-stall = ЗРИВ ПОТОКУ
 mriya-jet-warn-pull-up = НА СЕБЕ
+mriya-jet-warn-fuel-leak = ВИТІК ПАЛИВА
+mriya-jet-warn-low-fuel = МАЛО ПАЛИВА
 
 mriya-jet-hud-spd = ШВ
 mriya-jet-hud-thr = ТЯГА {$value}%
@@ -37,3 +37,28 @@ mriya-jet-hud-ap-alt = А/П ВИС {$altitude}
 mriya-jet-engine-dead = Двигун зруйновано. Він не запуститься.
 mriya-jet-hud-engine-off = ДВИГУН ВИМК. натисніть I
 mriya-jet-hud-engine-starting = ЗАПУСК ДВИГУНА {$seconds}с
+mriya-jet-hud-fuel = ПАЛ {$value}%
+mriya-jet-hud-part = {$part} {$percent}
+
+mriya-jet-part-fuselage = фюзеляж
+mriya-jet-part-engine = двигун
+mriya-jet-part-fueltank = паливний бак
+mriya-jet-part-radar = радар
+mriya-jet-part-optics = оптична станція
+mriya-jet-part-steering = керування
+mriya-jet-part-fuselage-short = ФЮЗ
+mriya-jet-part-engine-short = ДВГ
+mriya-jet-part-fueltank-short = БАК
+mriya-jet-part-radar-short = РДР
+mriya-jet-part-optics-short = ОПТ
+mriya-jet-part-steering-short = КЕР
+mriya-jet-part-destroyed = {CAPITALIZE($part)} знищено!
+
+mriya-jet-hit-pilot = Уламки влітають у кабіну!
+mriya-jet-no-fuel = Бак порожній.
+mriya-jet-out-of-fuel = Двигун глухне. Немає палива!
+mriya-jet-examine-part = [color=orange]{CAPITALIZE($part)}: {$percent}%[/color]
+mriya-jet-repair-moving = Щоб ремонтувати, літак має стояти на землі.
+mriya-jet-repair-not-damaged = {CAPITALIZE(THE($jet))} не пошкоджено.
+mriya-jet-repair-start = Ви починаєте зварювати {THE($jet)}.
+mriya-jet-repair-part = Ви латаєте: {$part} ({$percent}%).

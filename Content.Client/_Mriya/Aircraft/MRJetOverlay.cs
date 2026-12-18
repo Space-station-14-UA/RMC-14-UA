@@ -204,7 +204,7 @@ public sealed class MRJetOverlay : Overlay
             Text(handle, _font, Loc.GetString(cue.Key), cueAt, cue.Color, 0.5f, 0f);
         }
 
-        Text(handle, _fontSmall, Loc.GetString("mriya-jet-hud-controls"), new Vector2(c.X, viewBottom - 20f),
+        Text(handle, _fontSmall, Loc.GetString("mriya-jet-hud-controls"), new Vector2(c.X, viewBottom - 60f),
             HudColor.WithAlpha(0.6f), 0.5f, 0.5f);
     }
 
@@ -332,6 +332,12 @@ public sealed class MRJetOverlay : Overlay
         var bar = new UIBox2(o.X - 76f, thrY + 16f, o.X - 16f, thrY + 22f);
         handle.DrawRect(bar, thrColor, false);
         handle.DrawRect(new UIBox2(bar.Left, bar.Top, bar.Left + bar.Width * Math.Clamp(jet.Throttle, 0f, 1f), bar.Bottom), thrColor);
+
+        var fuelColor = jet.FuelFraction < 0.1f ? WarnColor : jet.FuelFraction < 0.25f ? CautionColor : HudColor;
+        Text(handle, _fontSmall, Loc.GetString("mriya-jet-hud-fuel", ("value", (int) MathF.Round(jet.FuelFraction * 100))),
+            new Vector2(o.X - 76f, thrY + 28f), fuelColor, 0f, 0f);
+
+        DrawParts(handle, jet, new Vector2(o.X - 76f, thrY + 46f));
     }
 
     private void DrawAltitudeTape(DrawingHandleScreen handle, MRJetComponent jet, Vector2 o, float tapeHalf, bool airborne)
@@ -550,11 +556,35 @@ public sealed class MRJetOverlay : Overlay
         if (jet.State != MRJetState.Airborne)
             yield break;
 
+        if (MRJetHelpers.PartRatio(jet, MRJetPart.FuelTank) < 1f)
+            yield return "mriya-jet-warn-fuel-leak";
+
+        if (jet.FuelFraction < 0.1f)
+            yield return "mriya-jet-warn-low-fuel";
+
         if (jet.Speed < jet.StallSpeed)
             yield return "mriya-jet-warn-stall";
 
         // under ~5 s to the ground
         if (jet.VerticalSpeed < 0 && jet.Altitude / -jet.VerticalSpeed < 5f)
             yield return "mriya-jet-warn-pull-up";
+    }
+
+    private static readonly MRJetPart[] Parts = Enum.GetValues<MRJetPart>();
+
+    private void DrawParts(DrawingHandleScreen handle, MRJetComponent jet, Vector2 at)
+    {
+        foreach (var part in Parts)
+        {
+            if (!jet.PartMaxHealth.ContainsKey(part))
+                continue;
+
+            var ratio = MRJetHelpers.PartRatio(jet, part);
+            var color = ratio <= 0f ? WarnColor : ratio < 0.5f ? CautionColor : HudColor;
+            var name = Loc.GetString($"mriya-jet-part-{part.ToString().ToLowerInvariant()}-short");
+            Text(handle, _fontSmall, Loc.GetString("mriya-jet-hud-part", ("part", name), ("percent", (int) MathF.Ceiling(ratio * 100))),
+                at, color, 0f, 0f);
+            at.Y += 12f;
+        }
     }
 }

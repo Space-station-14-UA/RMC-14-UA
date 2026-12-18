@@ -63,6 +63,18 @@
       - Marine
   - type: WarpPoint
     location: Винищувач Ф-223
+  - type: SolutionContainerManager
+    solutions:
+      tank:
+        maxVol: 600
+        reagents:
+        - ReagentId: WeldingFuel
+          Quantity: 600
+  - type: RefillableSolution
+    solution: tank
+  - type: ExaminableSolution
+    solution: tank
+
 
 - type: entity
   id: MRJetCanopyF223
@@ -85,7 +97,7 @@
 
 - type: entity
   parent: MRJetBase
-  id: MRJetStrike
+  id: MRJetF223
   suffix: Mriya
 
 - type: entity
