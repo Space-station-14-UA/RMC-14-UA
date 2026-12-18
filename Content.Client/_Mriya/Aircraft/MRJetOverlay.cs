@@ -72,6 +72,8 @@ public sealed partial class MRJetOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
+        if (args.Viewport.Eye != _eye.CurrentEye)
+            return;
         if (_player.LocalEntity is not { } local ||
             !_entities.TryGetComponent(local, out TransformComponent? localXform))
         {

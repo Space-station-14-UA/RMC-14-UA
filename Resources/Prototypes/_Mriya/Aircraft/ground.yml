@@ -7,6 +7,10 @@
   - type: MRMissileItem
     missile: MRBombMk82
     hudName: mriya-jet-bomb-mk82
+  - type: Sprite
+    sprite: _RMC14/Objects/dropship_ammo_64.rsi # placeholder
+    state: paveway
+
 
 - type: entity
   parent: MRMissileItemBase
@@ -17,6 +21,9 @@
   - type: MRMissileItem
     missile: MRBombGBU12
     hudName: mriya-jet-bomb-gbu12
+  - type: Sprite
+    sprite: _RMC14/Objects/dropship_ammo_64.rsi # placeholder
+    state: paveway
 
 - type: entity
   parent: MRMissileItemBase
@@ -28,6 +35,9 @@
     missile: MRRocketHydra
     hudName: mriya-jet-rocket-hydra
     shots: 7
+  - type: Sprite
+    sprite: _RMC14/Objects/dropship_attachments.rsi # placeholder
+    state: minirocket_pod
 
 - type: entity
   abstract: true
@@ -107,3 +117,11 @@
     state: base
   - type: MRJetGunAmmoRefill
     amount: 250
+
+- type: entity
+  id: MRJetTgpCamera
+  name: вид із прицільного контейнера
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Eye
+    drawFov: false

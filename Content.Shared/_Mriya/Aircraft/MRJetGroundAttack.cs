@@ -117,6 +117,19 @@ public sealed class MRJetDesignateEvent(NetEntity jet, Vector2? position) : Enti
     public readonly Vector2? Position = position;
 }
 
+/// <summary>
+/// Client -> server: targeting pod window. Open = false closes it.
+/// Look moves the pod camera (null keeps it); zoom is the camera zoom.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class MRJetTgpEvent(NetEntity jet, bool open, Vector2? look, float zoom) : EntityEventArgs
+{
+    public readonly NetEntity Jet = jet;
+    public readonly bool Open = open;
+    public readonly Vector2? Look = look;
+    public readonly float Zoom = zoom;
+}
+
 public static class MRBallistics
 {
     /// <summary>

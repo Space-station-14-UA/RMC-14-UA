@@ -96,13 +96,33 @@ public sealed partial class MRJetWeaponsComponent : Component
     [DataField, AutoNetworkedField]
     public bool LaserOn;
 
+    /// <summary>
+    /// Designated, but the pod can't see the spot right now (turned away / out of range).
+    /// The spot comes back by itself once it can.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool LaserMasked;
+
     /// <summary>Map position of the laser spot.</summary>
     [DataField, AutoNetworkedField]
     public Vector2 LaserPosition;
 
-    /// <summary>Targeting pod range, tiles.</summary>
+    /// <summary>Targeting pod range (look and laser), tiles.</summary>
     [DataField]
-    public float TgpRange = 60f;
+    public float TgpRange = 120f;
+
+    /// <summary>Targeting pod camera, while the pod window is open. Clients render its eye.</summary>
+    [DataField, AutoNetworkedField]
+    public EntityUid? TgpCamera;
+
+    [DataField]
+    public EntProtoId TgpCameraProto = "MRJetTgpCamera";
+
+    [DataField]
+    public float TgpMinZoom = 0.4f;
+
+    [DataField]
+    public float TgpMaxZoom = 1.5f;
 
     /// <summary>Targeting pod gimbal, degrees either side of the nose (it can look well behind).</summary>
     [DataField]

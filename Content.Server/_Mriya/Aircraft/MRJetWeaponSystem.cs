@@ -8,6 +8,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Server.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -38,6 +39,8 @@ public sealed class MRJetWeaponsSystem : EntitySystem
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] private readonly ViewSubscriberSystem _viewSubscriber = default!;
+    [Dependency] private readonly SharedEyeSystem _eye = default!;
 
     private readonly List<Round> _rounds = new();
     private readonly HashSet<Entity<DamageableComponent>> _hitBuffer = new();
@@ -67,11 +70,13 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         SubscribeLocalEvent<MRJetWeaponsComponent, MRJetLoadMissileDoAfterEvent>(OnLoadDoAfter);
         SubscribeLocalEvent<MRJetWeaponsComponent, EntityTerminatingEvent>(OnTerminating);
         SubscribeNetworkEvent<MRJetDesignateEvent>(OnDesignate);
+        SubscribeNetworkEvent<MRJetTgpEvent>(OnTgp);
     }
 
     private void OnTerminating(Entity<MRJetWeaponsComponent> ent, ref EntityTerminatingEvent args)
     {
         LaserOff(ent);
+        CloseTgp(ent);
     }
 
     private void OnMapInit(Entity<MRJetWeaponsComponent> ent, ref MapInitEvent args)
@@ -619,82 +624,177 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         if (!TryGetEntity(ev.Jet, out var jetUid) ||
             !TryComp(jetUid, out MRJetComponent? jet) ||
             !TryComp(jetUid, out MRJetWeaponsComponent? weapons) ||
+            jet.Pilot is not { } pilot ||
+            args.SenderSession.AttachedEntity != pilot)
+        {
+            return;
+        }
+
+        var ent = (jetUid.Value, jet, weapons);
+        if (ev.Position is not { } position)
+        {
+            LaserOff((jetUid.Value, weapons));
+            return;
+        }
+
+        var map = new MapCoordinates(position, Transform(jetUid.Value).MapID);
+        if (!PodWorks(ent) || !PodSees(ent, position) || !_map.TryFindGridAt(map, out _, out _))
+        {
+            _popup.PopupEntity(Loc.GetString("mriya-jet-laser-cant"), pilot, pilot, PopupType.SmallCaution);
+            return;
+        }
+
+        weapons.LaserOn = true;
+        weapons.LaserMasked = false;
+        weapons.LaserPosition = position;
+        PlaceSpot(ent);
+        Dirty(jetUid.Value, weapons);
+    }
+
+    /// <summary>Airborne and the pod (optics) alive. Failing this switches the laser off for good.</summary>
+    private static bool PodWorks(Entity<MRJetComponent, MRJetWeaponsComponent> ent)
+    {
+        return ent.Comp1.State == MRJetState.Airborne && MRJetHelpers.PartRatio(ent.Comp1, MRJetPart.Optics) > 0f;
+    }
+
+    /// <summary>Spot within range and gimbal. Failing this only masks the laser until the jet turns back.</summary>
+    private bool PodSees(Entity<MRJetComponent, MRJetWeaponsComponent> ent, Vector2 position)
+    {
+        var (pos, rot) = _transform.GetWorldPositionRotation(ent.Owner);
+        var delta = position - pos;
+        var distance = delta.Length();
+        if (distance > ent.Comp2.TgpRange)
+            return false;
+
+        return distance < 0.5f ||
+               Vector2.Dot(rot.ToWorldVec(), delta / distance) >= MathF.Cos(ent.Comp2.TgpHalfAngle * MathF.PI / 180f);
+    }
+
+    private void PlaceSpot(Entity<MRJetComponent, MRJetWeaponsComponent> ent)
+    {
+        var weapons = ent.Comp2;
+        if (weapons.LaserSpotEntity is { } old && !TerminatingOrDeleted(old))
+            QueueDel(old);
+
+        var spot = Spawn(weapons.LaserSpot, new MapCoordinates(weapons.LaserPosition, Transform(ent.Owner).MapID));
+        var spotComp = EnsureComp<MRJetLaserSpotComponent>(spot);
+        spotComp.Jet = ent.Owner;
+        Dirty(spot, spotComp);
+        weapons.LaserSpotEntity = spot;
+    }
+
+    private void RemoveSpot(MRJetWeaponsComponent weapons)
+    {
+        if (weapons.LaserSpotEntity is { } spot && !TerminatingOrDeleted(spot))
+            QueueDel(spot);
+
+        weapons.LaserSpotEntity = null;
+    }
+
+    /// <summary>Mask the laser when the pod loses sight of the spot, bring it back when it sees it again.</summary>
+    private void UpdateLasers()
+    {
+        var query = EntityQueryEnumerator<MRJetComponent, MRJetWeaponsComponent>();
+        while (query.MoveNext(out var uid, out var jet, out var weapons))
+        {
+            if (weapons.TgpCamera != null && jet.Pilot == null)
+                CloseTgp((uid, weapons));
+
+            if (!weapons.LaserOn)
+                continue;
+
+            var ent = (uid, jet, weapons);
+            if (!PodWorks(ent))
+            {
+                LaserOff((uid, weapons));
+                if (jet.Pilot is { } pilot)
+                    _popup.PopupEntity(Loc.GetString("mriya-jet-laser-lost"), pilot, pilot, PopupType.SmallCaution);
+
+                continue;
+            }
+
+            var sees = PodSees(ent, weapons.LaserPosition);
+            if (sees == !weapons.LaserMasked)
+                continue;
+
+            weapons.LaserMasked = !sees;
+            if (sees)
+                PlaceSpot(ent);
+            else
+                RemoveSpot(weapons);
+
+            Dirty(uid, weapons);
+        }
+    }
+
+    public void LaserOff(Entity<MRJetWeaponsComponent> ent)
+    {
+        RemoveSpot(ent.Comp);
+        if (!ent.Comp.LaserOn)
+            return;
+
+        ent.Comp.LaserOn = false;
+        ent.Comp.LaserMasked = false;
+        Dirty(ent);
+    }
+
+    /// <summary>
+    /// Pod window: a camera entity on the ground the pilot gets PVS around, so the pod can look far past the screen.
+    /// </summary>
+    private void OnTgp(MRJetTgpEvent ev, EntitySessionEventArgs args)
+    {
+        if (!TryGetEntity(ev.Jet, out var jetUid) ||
+            !TryComp(jetUid, out MRJetComponent? jet) ||
+            !TryComp(jetUid, out MRJetWeaponsComponent? weapons) ||
             jet.Pilot == null ||
             args.SenderSession.AttachedEntity != jet.Pilot)
         {
             return;
         }
 
-        var ent = (jetUid.Value, weapons);
-        if (ev.Position is not { } position)
+        if (!ev.Open)
         {
-            LaserOff(ent);
+            CloseTgp((jetUid.Value, weapons));
             return;
         }
 
         var xform = Transform(jetUid.Value);
-        var map = new MapCoordinates(position, xform.MapID);
-        if (!CanLase((jetUid.Value, jet, weapons), position) || !_map.TryFindGridAt(map, out _, out _))
+        var (pos, rot) = _transform.GetWorldPositionRotation(xform);
+        var look = ev.Look ??
+                   (weapons.TgpCamera is { } current && !TerminatingOrDeleted(current)
+                       ? _transform.GetWorldPosition(current)
+                       : weapons.LaserOn ? weapons.LaserPosition : pos + rot.ToWorldVec() * 20f);
+
+        var delta = look - pos;
+        if (delta.Length() > weapons.TgpRange)
+            look = pos + Vector2.Normalize(delta) * weapons.TgpRange;
+
+        var map = new MapCoordinates(look, xform.MapID);
+        if (weapons.TgpCamera is not { } camera || TerminatingOrDeleted(camera))
         {
-            _popup.PopupEntity(Loc.GetString("mriya-jet-laser-cant"), jet.Pilot.Value, jet.Pilot.Value, PopupType.SmallCaution);
-            return;
+            camera = Spawn(weapons.TgpCameraProto, map);
+            _viewSubscriber.AddViewSubscriber(camera, args.SenderSession);
+            weapons.TgpCamera = camera;
+            Dirty(jetUid.Value, weapons);
+        }
+        else
+        {
+            _transform.SetMapCoordinates(camera, map);
         }
 
-        if (weapons.LaserSpotEntity is { } old && !TerminatingOrDeleted(old))
-            QueueDel(old);
-
-        var spot = Spawn(weapons.LaserSpot, map);
-        var spotComp = EnsureComp<MRJetLaserSpotComponent>(spot);
-        spotComp.Jet = jetUid;
-        Dirty(spot, spotComp);
-
-        weapons.LaserSpotEntity = spot;
-        weapons.LaserOn = true;
-        weapons.LaserPosition = position;
-        Dirty(jetUid.Value, weapons);
+        var zoom = Math.Clamp(ev.Zoom, weapons.TgpMinZoom, weapons.TgpMaxZoom);
+        _eye.SetZoom(camera, new Vector2(zoom, zoom));
     }
 
-    /// <summary>Airborne, pod (optics) alive, spot within range and gimbal.</summary>
-    private bool CanLase(Entity<MRJetComponent, MRJetWeaponsComponent> ent, Vector2 position)
+    public void CloseTgp(Entity<MRJetWeaponsComponent> ent)
     {
-        var (uid, jet, weapons) = ent;
-        if (jet.State != MRJetState.Airborne || MRJetHelpers.PartRatio(jet, MRJetPart.Optics) <= 0f)
-            return false;
-
-        var (pos, rot) = _transform.GetWorldPositionRotation(uid);
-        var delta = position - pos;
-        var distance = delta.Length();
-        if (distance > weapons.TgpRange)
-            return false;
-
-        return distance < 0.5f ||
-               Vector2.Dot(rot.ToWorldVec(), delta / distance) >= MathF.Cos(weapons.TgpHalfAngle * MathF.PI / 180f);
-    }
-
-    private void UpdateLasers()
-    {
-        var query = EntityQueryEnumerator<MRJetComponent, MRJetWeaponsComponent>();
-        while (query.MoveNext(out var uid, out var jet, out var weapons))
-        {
-            if (!weapons.LaserOn || CanLase((uid, jet, weapons), weapons.LaserPosition))
-                continue;
-
-            LaserOff((uid, weapons));
-            if (jet.Pilot is { } pilot)
-                _popup.PopupEntity(Loc.GetString("mriya-jet-laser-lost"), pilot, pilot, PopupType.SmallCaution);
-        }
-    }
-
-    public void LaserOff(Entity<MRJetWeaponsComponent> ent)
-    {
-        if (ent.Comp.LaserSpotEntity is { } spot && !TerminatingOrDeleted(spot))
-            QueueDel(spot);
-
-        ent.Comp.LaserSpotEntity = null;
-        if (!ent.Comp.LaserOn)
+        if (ent.Comp.TgpCamera is not { } camera)
             return;
 
-        ent.Comp.LaserOn = false;
+        if (!TerminatingOrDeleted(camera))
+            QueueDel(camera);
+
+        ent.Comp.TgpCamera = null;
         Dirty(ent);
     }
 

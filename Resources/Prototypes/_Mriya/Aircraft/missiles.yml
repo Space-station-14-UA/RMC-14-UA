@@ -18,6 +18,8 @@
   - type: MRMissileItem
     missile: MRMissileAIM9
     hudName: mriya-jet-missile-aim9
+  - type: Sprite
+    state: banshee
 
 - type: entity
   parent: MRMissileItemBase
@@ -28,6 +30,8 @@
   - type: MRMissileItem
     missile: MRMissileAIM7
     hudName: mriya-jet-missile-aim7
+  - type: Sprite
+    state: harpoon
 
 - type: entity
   parent: MRMissileItemBase

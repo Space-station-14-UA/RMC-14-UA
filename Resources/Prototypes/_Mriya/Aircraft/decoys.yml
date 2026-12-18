@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: MRJetFlareCartridge
-  name: flare cartridge
-  description: 30 flares for a jet's dispenser.
+  name: блок ІЧ пасток
+  description: Блок 30 ІЧ пасток для винищувачів.
   components:
   - type: Item
     size: Normal
@@ -16,8 +16,8 @@
 - type: entity
   parent: BaseItem
   id: MRJetChaffCartridge
-  name: chaff cartridge
-  description: 30 chaff bundles for a jet's dispenser.
+  name: блок діполей
+  description: Блок 30 діполей для винищувачів.
   components:
   - type: Item
     size: Normal
@@ -31,7 +31,7 @@
 
 - type: entity
   id: MRJetFlare
-  name: flare
+  name: пастка
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -49,7 +49,7 @@
 
 - type: entity
   id: MRJetChaff
-  name: chaff
+  name: діполь
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
