@@ -44,7 +44,7 @@
       skills:
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
-        RMCSkillFireman: 1
+        RMCSkillFireman: 2
         RMCSkillVehicles: 1
         RMCSkillMedical: 2
         RMCSkillSurgery: 1
@@ -71,7 +71,7 @@
         RMCSkillVehicles: 1
         RMCSkillMedical: 1
         RMCSkillConstruction: 2
-        RMCSkillEngineer: 2
+        RMCSkillEngineer: 3
     - type: NpcFactionMember
       factions:
       - UNMC
@@ -148,6 +148,8 @@
         RMCSkillCqc: 2
         RMCSkillEndurance: 1
         RMCSkillFirearms: 3
+        RMCSkillFireman: 2
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
         RMCSkillPolice: 2
     - type: NpcFactionMember
@@ -173,7 +175,9 @@
       skills:
         RMCSkillEndurance: 1
         RMCSkillFirearms: 1
-        RMCSkillMedical: 2
+        RMCSkillFireman: 2
+        RMCSkillVehicles: 1
+        RMCSkillMedical: 3
         RMCSkillSurgery: 2
     - type: NpcFactionMember
       factions:
@@ -227,6 +231,8 @@
         RMCSkillCqc: 1
         RMCSkillEndurance: 1
         RMCSkillFirearms: 2
+        RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
         RMCSkillSpecialistWeapons: 1
     - type: SquadArmorWearer
@@ -255,6 +261,8 @@
       skills:
         RMCSkillEndurance: 2
         RMCSkillFirearms: 2
+        RMCSkillFireman: 1
+        RMCSkillVehicles: 1
         RMCSkillMedical: 1
         RMCSkillSpecialistWeapons: 1
     - type: SquadArmorWearer
