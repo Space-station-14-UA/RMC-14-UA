@@ -17,6 +17,14 @@
     },
     {
       "name": "f223_crashed"
+    },
+    {
+      "name": "f223_airbreak-closed",
+      "directions": 4
+    },
+    {
+      "name": "f223_airbreak-open",
+      "directions": 4
     }
   ]
 }

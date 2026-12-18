@@ -244,6 +244,9 @@ public sealed class MRJetSystem : EntitySystem
             return;
         }
 
+        if ((ev.Buttons & MRJetButtons.Airbrake) != 0 && (jet.Buttons & MRJetButtons.Airbrake) == 0)
+            ToggleAirbrake((jetUid.Value, jet));
+
         jet.Buttons = ev.Buttons;
     }
 
@@ -301,10 +304,12 @@ public sealed class MRJetSystem : EntitySystem
         jet.Throttle = throttle;
 
         // speed
-        var target = jet.EngineFailed ? 0f : throttle * jet.MaxSpeed;
+        var maxSpeed = jet.AirbrakeOpen ? jet.MaxSpeed * jet.AirbrakeSpeedFactor : jet.MaxSpeed;
+        var drag = jet.AirbrakeOpen ? jet.Drag + jet.AirbrakeDrag : jet.Drag;
+        var target = jet.EngineFailed ? 0f : throttle * maxSpeed;
         jet.Speed = jet.Speed < target
             ? MathF.Min(target, jet.Speed + jet.Acceleration * dt)
-            : MathF.Max(target, jet.Speed - jet.Drag * dt);
+            : MathF.Max(target, jet.Speed - drag * dt);
 
         // heading: SS14 angles are counter-clockwise, so left is +
         var oldHeading = _transform.GetWorldRotation(xform);
@@ -328,6 +333,8 @@ public sealed class MRJetSystem : EntitySystem
         var pitchTarget = ((buttons & MRJetButtons.PitchUp) != 0 ? 1f : 0f) - ((buttons & MRJetButtons.PitchDown) != 0 ? 1f : 0f);
         jet.PitchInput = Ramp(jet.PitchInput, pitchTarget, jet.InputRampUp, jet.InputRampDown, dt);
         var pitch = jet.PitchInput;
+        if (airborne && pitch < 0f)
+            pitch *= MRJetHelpers.LandingPitchFactor(jet);
         if (airborne)
         {
             var lift = jet.Speed / jet.MaxSpeed;
@@ -449,6 +456,13 @@ public sealed class MRJetSystem : EntitySystem
         }
 
         return false;
+    }
+
+    private void ToggleAirbrake(Entity<MRJetComponent> jet)
+    {
+        jet.Comp.AirbrakeOpen = !jet.Comp.AirbrakeOpen;
+        Dirty(jet);
+        _audio.PlayPvs(jet.Comp.AirbrakeSound, jet);
     }
 
     #endregion

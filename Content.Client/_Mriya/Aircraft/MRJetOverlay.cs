@@ -161,6 +161,18 @@ public sealed class MRJetOverlay : Overlay
         var mode = Loc.GetString(airborne ? "mriya-jet-hud-mode-flight" : "mriya-jet-hud-mode-taxi");
         Text(handle, _font, mode, new Vector2(c.X - tapeX, topY), HudColor, 0.5f, 0.5f);
 
+        if (MRJetHelpers.LandingPitchFactor(jet) < 1f)
+        {
+            Text(handle, _font, Loc.GetString("mriya-jet-hud-landing-pitch"),
+                new Vector2(c.X + tapeX, topY), LandColor, 0.5f, 0.5f);
+        }
+        
+        if (jet.AirbrakeOpen)
+        {
+            Text(handle, _font, Loc.GetString("mriya-jet-hud-airbrake"),
+                new Vector2(c.X - tapeX, topY + 18f), CautionColor, 0.5f, 0.5f);
+        }
+
         var warnings = Warnings(jet).Select(w => Loc.GetString(w)).ToList();
         if (warnings.Count > 0 && (int) (_timing.RealTime.TotalSeconds * 3) % 2 == 0)
             Text(handle, _fontBig, string.Join("   ", warnings), new Vector2(c.X, topY), WarnColor, 0.5f, 0.5f);

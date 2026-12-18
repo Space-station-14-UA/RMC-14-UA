@@ -10,10 +10,13 @@
   - type: InteractionOutline
   - type: Sprite
     sprite: _Mriya/Structures/Vehicles/f223.rsi
-    state: f223_base
     noRot: false
     snapCardinals: false
     drawdepth: Overlays
+    layers:
+    - state: f223_base
+    - state: f223_airbreak-closed
+      map: [ "airbrake" ]
   - type: Physics
     bodyType: Static
   - type: Fixtures

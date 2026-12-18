@@ -15,7 +15,7 @@ mriya-jet-band-high = ВИСОКА
 
 mriya-jet-hud-line = ТЯГ {$throttle}%  ШВИ {$speed}  ВИС {$altitude} м ({$band})  В/Ш {$vs} м/с
 mriya-jet-hud-taxi = РУЛІННЯ: розженіться до {$speed} і тримайте S, щоб злетіти
-mriya-jet-hud-controls = Лівий Шифт\Контрол тяга - W\S нахил - A/D крін
+mriya-jet-hud-controls = Лівий Шифт\Контрол тяга - W\S тангаж - A/D крін - B повітр. гальмо
 mriya-jet-warn-engine = НЕСПРАВНИЙ ДВИГУН
 mriya-jet-warn-fuselage = ФЮЗЕЛЯЖ ПОШКОДЖЕНО
 mriya-jet-warn-stall = ЗРИВ ПОТОКУ
@@ -30,3 +30,5 @@ mriya-jet-hud-mode-flight = ПОЛІТ
 mriya-jet-hud-land-ok = ПОСАДКА OK
 mriya-jet-hud-land-fast = ЗАШВИДКО ДЛЯ ПОСАДКИ
 mriya-jet-hud-land-sink = ЗАШВИДКЕ ЗНИЖЕННЯ
+mriya-jet-hud-landing-pitch = ПОСАДК. ТАНГАЖ
+mriya-jet-hud-airbrake = ПОВІТР. ГАЛЬМО

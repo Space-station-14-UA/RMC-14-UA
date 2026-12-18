@@ -3,6 +3,11 @@ using Robust.Client.Input;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Shared.Timing;
+using Robust.Shared.Input;
+using Robust.Shared.Input.Binding;
+using Robust.Shared.Player;
+using Content.Client._RMC14.Mobs;
+using Content.Shared._RMC14.Input;
 
 namespace Content.Client._Mriya.Aircraft;
 
@@ -24,6 +29,38 @@ public sealed class MRJetInputSystem : EntitySystem
     private EntityUid? _jet;
     private MRJetButtons _sent;
     private TimeSpan _nextResend;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        // Mriya. B is the airbrake while piloting: swallow resist so it doesn't unbuckle
+        CommandBinds.Builder
+            .BindBefore(CMKeyFunctions.RMCResist, new BlockWhilePiloting(this), typeof(RMCResistKeybindSystem))
+            .Register<MRJetInputSystem>();
+    }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        CommandBinds.Unregister<MRJetInputSystem>();
+    }
+
+    private bool IsPiloting()
+    {
+        return HasComp<MRJetPilotComponent>(_player.LocalEntity);
+    }
+
+    private sealed class BlockWhilePiloting(MRJetInputSystem system) : InputCmdHandler
+    {
+        public override bool FireOutsidePrediction => true;
+
+        public override bool HandleCmdMessage(IEntityManager entManager, ICommonSession? session, IFullInputCmdMessage message)
+        {
+            // true = handled, not sent to the server
+            return system.IsPiloting();
+        }
+    }
 
     public override void FrameUpdate(float frameTime)
     {
@@ -74,6 +111,8 @@ public sealed class MRJetInputSystem : EntitySystem
             buttons |= MRJetButtons.Left;
         if (_input.IsKeyDown(Keyboard.Key.D))
             buttons |= MRJetButtons.Right;
+        if (_input.IsKeyDown(Keyboard.Key.B))
+            buttons |= MRJetButtons.Airbrake;
 
         return buttons;
     }

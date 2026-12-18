@@ -23,6 +23,8 @@ public sealed class MRJetVisualsSystem : EntitySystem
     [Dependency] private readonly SpriteSystem _sprite = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
 
+    private readonly Dictionary<EntityUid, bool> _airbrakeShown = new();
+
     private const float GroundLowAlpha = 0.45f;
     private const float AirNearAlpha = 0.9f;
     private const float AirFarAlpha = 0.4f;
@@ -119,6 +121,7 @@ public sealed class MRJetVisualsSystem : EntitySystem
             _sprite.SetColor((uid, sprite), Color.White.WithAlpha(alpha));
             _sprite.SetDrawDepth((uid, sprite), band == MRAltitudeBand.Ground ? baseDepth : (int) DrawDepth.Overlays);
             _sprite.SetScale((uid, sprite), scale);
+            UpdateAirbrake(uid, jet, sprite);
         }
 
         // canopy: same as its jet, drawn just above it
@@ -143,6 +146,18 @@ public sealed class MRJetVisualsSystem : EntitySystem
         }
 
         UpdateCockpit(ownJet);
+    }
+
+    private void UpdateAirbrake(EntityUid uid, MRJetComponent jet, SpriteComponent sprite)
+    {
+        if (_airbrakeShown.TryGetValue(uid, out var shown) && shown == jet.AirbrakeOpen)
+            return;
+
+        if (!_sprite.LayerMapTryGet((uid, sprite), "airbrake", out var layer, false))
+            return;
+
+        _sprite.LayerSetRsiState((uid, sprite), layer, jet.AirbrakeOpen ? jet.AirbrakeOpenState : jet.AirbrakeClosedState);
+        _airbrakeShown[uid] = jet.AirbrakeOpen;
     }
 
     private (int Depth, Vector2 Scale) GetBase(EntityUid uid, SpriteComponent sprite)

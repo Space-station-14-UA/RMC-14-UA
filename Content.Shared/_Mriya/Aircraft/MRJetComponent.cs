@@ -76,6 +76,14 @@ public sealed partial class MRJetComponent : Component
     [DataField]
     public float ClimbRate = 120f;
 
+    /// <summary>Below this altitude nose-down input is scaled down for easier landings.</summary>
+    [DataField]
+    public float LandingPitchAltitude = 150f;
+
+    /// <summary>Nose-down multiplier at the ground; blends to 1 at <see cref="LandingPitchAltitude"/>.</summary>
+    [DataField]
+    public float LandingPitchScale = 0.1f;
+
     /// <summary>Meters per second lost gliding with a dead engine.</summary>
     [DataField]
     public float GlideSink = 8f;
@@ -282,6 +290,26 @@ public sealed partial class MRJetComponent : Component
     [ViewVariables]
     public bool LastEngineOn;
 
+    [DataField, AutoNetworkedField]
+    public bool AirbrakeOpen;
+
+    /// <summary>Extra deceleration per second while the airbrake is open.</summary>
+    [DataField]
+    public float AirbrakeDrag = 2.5f;
+
+    /// <summary>Top speed multiplier while the airbrake is open.</summary>
+    [DataField]
+    public float AirbrakeSpeedFactor = 0.6f;
+
+    [DataField]
+    public string AirbrakeOpenState = "f223_airbreak-open";
+
+    [DataField]
+    public string AirbrakeClosedState = "f223_airbreak-closed";
+
+    [DataField]
+    public SoundSpecifier? AirbrakeSound;
+
     #endregion
 }
 
@@ -324,6 +352,7 @@ public enum MRJetButtons : byte
     PitchDown = 1 << 3,
     Left = 1 << 4,
     Right = 1 << 5,
+    Airbrake = 1 << 6,
 }
 
 /// <summary>
@@ -368,5 +397,15 @@ public static class MRJetHelpers
             return MRAltitudeBand.Low;
 
         return jet.Altitude < jet.MidMax ? MRAltitudeBand.Mid : MRAltitudeBand.High;
+    }
+
+
+    public static float LandingPitchFactor(MRJetComponent jet)
+    {
+        if (jet.State != MRJetState.Airborne || jet.Altitude >= jet.LandingPitchAltitude)
+            return 1f;
+
+        var t = Math.Clamp(jet.Altitude / jet.LandingPitchAltitude, 0f, 1f);
+        return MathHelper.Lerp(jet.LandingPitchScale, 1f, t);
     }
 }
