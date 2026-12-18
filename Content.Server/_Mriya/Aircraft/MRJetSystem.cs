@@ -315,7 +315,9 @@ public sealed class MRJetSystem : EntitySystem
         }
         else
         {
-            var turn = ((buttons & MRJetButtons.Left) != 0 ? 1f : 0f) - ((buttons & MRJetButtons.Right) != 0 ? 1f : 0f);
+            var turnTarget = ((buttons & MRJetButtons.Left) != 0 ? 1f : 0f) - ((buttons & MRJetButtons.Right) != 0 ? 1f : 0f);
+            jet.TurnInput = Ramp(jet.TurnInput, turnTarget, jet.InputRampUp, jet.InputRampDown, dt);
+            var turn = jet.TurnInput;
             var rate = airborne
                 ? jet.TurnRate
                 : jet.TaxiTurnRate * MathF.Min(1f, jet.Speed / 2f);
@@ -323,7 +325,9 @@ public sealed class MRJetSystem : EntitySystem
         }
 
         // altitude
-        var pitch = ((buttons & MRJetButtons.PitchUp) != 0 ? 1f : 0f) - ((buttons & MRJetButtons.PitchDown) != 0 ? 1f : 0f);
+        var pitchTarget = ((buttons & MRJetButtons.PitchUp) != 0 ? 1f : 0f) - ((buttons & MRJetButtons.PitchDown) != 0 ? 1f : 0f);
+        jet.PitchInput = Ramp(jet.PitchInput, pitchTarget, jet.InputRampUp, jet.InputRampDown, dt);
+        var pitch = jet.PitchInput;
         if (airborne)
         {
             var lift = jet.Speed / jet.MaxSpeed;
@@ -610,6 +614,19 @@ public sealed class MRJetSystem : EntitySystem
         }
 
         QueueDel(jet);
+    }
+
+    #endregion
+    
+    #region Helpers
+
+    private static float Ramp(float current, float target, float up, float down, float dt)
+    {
+        // letting go or reversing uses the faster return rate
+        var rate = target == 0f || MathF.Sign(target) != MathF.Sign(current) ? down : up;
+        return MathF.Abs(target - current) <= rate * dt
+            ? target
+            : current + MathF.Sign(target - current) * rate * dt;
     }
 
     #endregion

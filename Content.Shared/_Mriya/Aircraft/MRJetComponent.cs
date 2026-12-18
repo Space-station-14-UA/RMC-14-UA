@@ -254,6 +254,22 @@ public sealed partial class MRJetComponent : Component
     [ViewVariables]
     public MRJetButtons Buttons;
 
+    /// <summary>How fast turn/pitch input grows toward a held key, per second (1 = full in 1 s).</summary>
+    [DataField]
+    public float InputRampUp = 2.5f;
+
+    /// <summary>How fast turn/pitch input returns to centre after letting go, per second.</summary>
+    [DataField]
+    public float InputRampDown = 4f;
+
+    /// <summary>Server: smoothed turn input, -1..1 (positive = left).</summary>
+    [ViewVariables]
+    public float TurnInput;
+
+    /// <summary>Server: smoothed pitch input, -1..1 (positive = nose up).</summary>
+    [ViewVariables]
+    public float PitchInput;
+
     [ViewVariables]
     public bool PilotHadFov = true;
 

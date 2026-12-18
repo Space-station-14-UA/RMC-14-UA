@@ -66,9 +66,9 @@ public sealed class MRJetInputSystem : EntitySystem
             buttons |= MRJetButtons.ThrottleUp;
         if (_input.IsKeyDown(Keyboard.Key.Control))
             buttons |= MRJetButtons.ThrottleDown;
-        if (_input.IsKeyDown(Keyboard.Key.W))
-            buttons |= MRJetButtons.PitchUp;
         if (_input.IsKeyDown(Keyboard.Key.S))
+            buttons |= MRJetButtons.PitchUp;
+        if (_input.IsKeyDown(Keyboard.Key.W))
             buttons |= MRJetButtons.PitchDown;
         if (_input.IsKeyDown(Keyboard.Key.A))
             buttons |= MRJetButtons.Left;
