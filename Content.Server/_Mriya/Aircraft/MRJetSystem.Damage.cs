@@ -8,6 +8,7 @@ using Content.Shared.Popups;
 using Content.Shared.Tools.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using System.Linq;
 
 namespace Content.Server._Mriya.Aircraft;
 
@@ -106,24 +107,23 @@ public sealed partial class MRJetSystem
 
     private void HitPilot(Entity<MRJetComponent> jet, float damage)
     {
-        if (jet.Comp.Pilot is not { } pilot ||
-            !_prototype.TryIndex(jet.Comp.PilotDamageType, out var type))
-        {
+        var crew = MRJetHelpers.Crew(jet.Comp).ToList();
+        if (crew.Count == 0 || !_prototype.TryIndex(jet.Comp.PilotDamageType, out var type))
             return;
-        }
 
+        var victim = _random.Pick(crew);
         var spec = new DamageSpecifier(type, damage * jet.Comp.PilotDamageScale);
         _pilotDamageAllowed = true;
         try
         {
-            _damageable.TryChangeDamage(pilot, spec);
+            _damageable.TryChangeDamage(victim, spec);
         }
         finally
         {
             _pilotDamageAllowed = false;
         }
 
-        PilotPopup(jet, "mriya-jet-hit-pilot");
+        _popup.PopupEntity(Loc.GetString("mriya-jet-hit-pilot"), victim, victim, PopupType.LargeCaution);
     }
 
     /// <summary>

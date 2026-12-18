@@ -23,6 +23,8 @@ using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Content.Shared._RMC14.Atmos;
 using Content.Shared._RMC14.Weapons.Ranged.IFF;
+using System.Linq;
+using System.Numerics;
 
 namespace Content.Server._Mriya.Aircraft;
 
@@ -122,11 +124,11 @@ public sealed partial class MRJetSystem : EntitySystem
     /// </summary>
     private void OnTerminating(Entity<MRJetComponent> ent, ref EntityTerminatingEvent args)
     {
-        if (ent.Comp.Pilot is not { } pilot)
-            return;
-
-        ReleasePilot(ent);
-        _buckle.Unbuckle((pilot, null), null);
+        foreach (var crew in MRJetHelpers.Crew(ent.Comp).ToList())
+        {
+            ReleaseCrew(ent, crew);
+            _buckle.Unbuckle((crew, null), null);
+        }
     }
 
     #region Pseudo z-level
@@ -169,7 +171,7 @@ public sealed partial class MRJetSystem : EntitySystem
         LocId? reason = null;
         if (jet.State != MRJetState.Grounded || jet.Speed > 0.5f)
             reason = "mriya-jet-board-moving";
-        else if (jet.Pilot != null)
+        else if (jet.Pilot != null && (!jet.HasWso || jet.Wso != null))
             reason = "mriya-jet-board-occupied";
         else if (jet.PilotWhitelist is { } whitelist && _whitelist.IsWhitelistFail(whitelist, args.Buckle))
             reason = "mriya-jet-board-cant";
@@ -187,25 +189,44 @@ public sealed partial class MRJetSystem : EntitySystem
         if (!TryComp(ent.Comp.Jet, out MRJetComponent? jet))
             return;
 
-        var pilot = args.Buckle.Owner;
-        jet.Pilot = pilot;
-        jet.Buttons = MRJetButtons.None;
+        var who = args.Buckle.Owner;
+        var seat = jet.Pilot == null ? MRJetSeat.Pilot : MRJetSeat.Wso;
+        if (seat == MRJetSeat.Pilot)
+        {
+            jet.Pilot = who;
+            jet.Buttons = MRJetButtons.None;
+        }
+        else
+        {
+            jet.Wso = who;
+            jet.WsoButtons = MRJetButtons.None;
+        }
+
         Dirty(ent.Comp.Jet, jet);
 
-        var pilotComp = EnsureComp<MRJetPilotComponent>(pilot);
-        pilotComp.Jet = ent.Comp.Jet;
-        Dirty(pilot, pilotComp);
+        var crewComp = EnsureComp<MRJetPilotComponent>(who);
+        crewComp.Jet = ent.Comp.Jet;
+        crewComp.Seat = seat;
+        Dirty(who, crewComp);
 
         // sits inside the fuselage: no bumping into it
-        _physics.SetCanCollide(pilot, false);
+        _physics.SetCanCollide(who, false);
 
-        if (TryComp(pilot, out EyeComponent? eye))
-            jet.PilotHadFov = eye.DrawFov;
+        if (TryComp(who, out EyeComponent? eye))
+        {
+            if (seat == MRJetSeat.Pilot)
+                jet.PilotHadFov = eye.DrawFov;
+            else
+                jet.WsoHadFov = eye.DrawFov;
+        }
 
-        _contentEye.SetZoom(pilot, MRJetHelpers.GetZoom(jet, MRJetHelpers.GetBand(jet)), ignoreLimits: true);
+        _contentEye.SetZoom(who, MRJetHelpers.GetZoom(jet, MRJetHelpers.GetBand(jet)), ignoreLimits: true);
+        _popup.PopupEntity(Loc.GetString(seat == MRJetSeat.Pilot ? "mriya-jet-seat-pilot" : "mriya-jet-seat-wso"), who, who);
 
+        // IFF transponder: the pilot's faction, or the WSO's if nobody set it yet
         if (TryComp(ent.Comp.Jet, out MRJetRadarComponent? radar) &&
-            _iff.TryGetFaction(pilot, out var faction))
+            (seat == MRJetSeat.Pilot || radar.IffFaction == null) &&
+            _iff.TryGetFaction(who, out var faction))
         {
             radar.IffFaction = faction;
             Dirty(ent.Comp.Jet, radar);
@@ -217,74 +238,90 @@ public sealed partial class MRJetSystem : EntitySystem
     /// </summary>
     private void OnUnstrapped(Entity<MRJetCanopyComponent> ent, ref UnstrappedEvent args)
     {
-        var pilot = args.Buckle.Owner;
-        if (!TryComp(ent.Comp.Jet, out MRJetComponent? jet) || jet.Pilot != pilot)
+        var who = args.Buckle.Owner;
+        if (!TryComp(ent.Comp.Jet, out MRJetComponent? jet) || !MRJetHelpers.IsCrew(jet, who))
             return;
 
         var eject = jet.State == MRJetState.Airborne;
-        ReleasePilot((ent.Comp.Jet, jet));
+        ReleaseCrew((ent.Comp.Jet, jet), who);
 
-        if (!eject || TerminatingOrDeleted(pilot))
+        if (!eject || TerminatingOrDeleted(who))
             return;
 
         var coords = Transform(ent.Comp.Jet).Coordinates;
         _audio.PlayPvs(jet.EjectSound, coords);
-        _popup.PopupEntity(Loc.GetString("mriya-jet-ejected"), pilot, pilot, PopupType.LargeCaution);
-        _paraDrop.DoParaDrop(pilot, coords, 1.5f, 4f, null, dropScatter: 2);
+        _popup.PopupEntity(Loc.GetString("mriya-jet-ejected"), who, who, PopupType.LargeCaution);
+        _paraDrop.DoParaDrop(who, coords, 1.5f, 4f, null, dropScatter: 2);
     }
 
-    /// <summary>
-    /// Undo everything boarding did. Pilot is cleared first, so a following unbuckle doesn't eject.
-    /// </summary>
-    private void ReleasePilot(Entity<MRJetComponent> jet)
+    /// <summary>Undo everything boarding did for one seat. Cleared first, so a following unbuckle doesn't eject.</summary>
+    private void ReleaseCrew(Entity<MRJetComponent> jet, EntityUid who)
     {
-        if (jet.Comp.Pilot is not { } pilot)
+        bool hadFov;
+        if (jet.Comp.Pilot == who)
+        {
+            jet.Comp.Pilot = null;
+            jet.Comp.Buttons = MRJetButtons.None;
+            hadFov = jet.Comp.PilotHadFov;
+        }
+        else if (jet.Comp.Wso == who)
+        {
+            jet.Comp.Wso = null;
+            jet.Comp.WsoButtons = MRJetButtons.None;
+            hadFov = jet.Comp.WsoHadFov;
+        }
+        else
+        {
             return;
+        }
 
-        jet.Comp.Pilot = null;
-        jet.Comp.Buttons = MRJetButtons.None;
         Dirty(jet);
-
-        if (TerminatingOrDeleted(pilot))
+        if (TerminatingOrDeleted(who))
             return;
 
-        RemComp<MRJetPilotComponent>(pilot);
-        _physics.SetCanCollide(pilot, true);
-        _contentEye.ResetZoom(pilot);
+        RemComp<MRJetPilotComponent>(who);
+        _physics.SetCanCollide(who, true);
+        _contentEye.ResetZoom(who);
 
-        if (TryComp(pilot, out EyeComponent? eye))
-            _eye.SetDrawFov(pilot, jet.Comp.PilotHadFov, eye);
+        if (TryComp(who, out EyeComponent? eye))
+            _eye.SetDrawFov(who, hadFov, eye);
     }
 
     private void OnInput(MRJetInputEvent ev, EntitySessionEventArgs args)
     {
         if (!TryGetEntity(ev.Jet, out var jetUid) ||
             !TryComp(jetUid, out MRJetComponent? jet) ||
-            jet.Pilot == null ||
-            args.SenderSession.AttachedEntity != jet.Pilot)
+            args.SenderSession.AttachedEntity is not { } sender ||
+            !MRJetHelpers.IsCrew(jet, sender))
         {
             return;
         }
 
-        var pressed = ev.Buttons & ~jet.Buttons;
+        var seat = sender == jet.Pilot ? MRJetSeat.Pilot : MRJetSeat.Wso;
+        var previous = seat == MRJetSeat.Pilot ? jet.Buttons : jet.WsoButtons;
+        var buttons = ev.Buttons & MRJetHelpers.AllowedButtons(jet, seat);
+        var pressed = buttons & ~previous;
+        var uid = jetUid.Value;
+
+        // toggles fire on key press, not hold
         if ((pressed & MRJetButtons.Airbrake) != 0)
-            ToggleAirbrake((jetUid.Value, jet));
+            ToggleAirbrake((uid, jet));
 
         if ((pressed & MRJetButtons.AutoLevel) != 0)
         {
             jet.AutoLevel = !jet.AutoLevel;
-            Dirty(jetUid.Value, jet);
+            Dirty(uid, jet);
         }
 
         if ((pressed & MRJetButtons.AltitudeHold) != 0)
-            ToggleAltitudeHold((jetUid.Value, jet));
+            ToggleAltitudeHold((uid, jet));
 
         if ((pressed & MRJetButtons.Engine) != 0)
-            ToggleEngine((jetUid.Value, jet));
+            ToggleEngine((uid, jet));
 
-        if (TryComp(jetUid, out MRJetRadarComponent? radar))
+        if (TryComp(uid, out MRJetRadarComponent? radar))
         {
-            var r = (jetUid.Value, radar);
+            var r = (uid, radar);
             if ((pressed & MRJetButtons.Radar) != 0)
                 _radar.Toggle(r);
             if ((pressed & MRJetButtons.RadarMode) != 0)
@@ -295,20 +332,25 @@ public sealed partial class MRJetSystem : EntitySystem
                 _radar.Unlock(r);
         }
 
-        if (TryComp(jetUid, out MRJetWeaponsComponent? weapons))
+        if (TryComp(uid, out MRJetWeaponsComponent? weapons))
         {
             if ((pressed & MRJetButtons.WeaponCycle) != 0)
-                _weapons.CycleWeapon((jetUid.Value, weapons));
-            if ((pressed & MRJetButtons.Fire) != 0)
-                _weapons.Fire((jetUid.Value, jet, weapons));
+                _weapons.CycleWeapon((uid, weapons), includeGun: jet.Wso == null);
+
+            // pylons: the WSO, or the pilot flying alone (with a WSO the pilot's trigger is the gun)
+            if ((pressed & MRJetButtons.Fire) != 0 && (seat == MRJetSeat.Wso || jet.Wso == null))
+                _weapons.Fire((uid, jet, weapons), sender);
+
             if ((pressed & MRJetButtons.Flare) != 0)
-                _weapons.Release((jetUid.Value, jet, weapons), MRDecoyKind.Flare);
+                _weapons.Release((uid, jet, weapons), MRDecoyKind.Flare);
             if ((pressed & MRJetButtons.Chaff) != 0)
-                _weapons.Release((jetUid.Value, jet, weapons), MRDecoyKind.Chaff);
+                _weapons.Release((uid, jet, weapons), MRDecoyKind.Chaff);
         }
 
-
-        jet.Buttons = ev.Buttons;
+        if (seat == MRJetSeat.Pilot)
+            jet.Buttons = buttons;
+        else
+            jet.WsoButtons = buttons;
     }
 
     #endregion
@@ -512,6 +554,9 @@ public sealed partial class MRJetSystem : EntitySystem
 
         if (jet.Comp.Pilot is { } pilot && TryComp(pilot, out EyeComponent? eye))
             _eye.SetDrawFov(pilot, grounded && jet.Comp.PilotHadFov, eye);
+
+        if (jet.Comp.Wso is { } wso && TryComp(wso, out EyeComponent? wsoEye))
+            _eye.SetDrawFov(wso, grounded && jet.Comp.WsoHadFov, wsoEye);
     }
 
     /// <summary>
@@ -656,8 +701,13 @@ public sealed partial class MRJetSystem : EntitySystem
         if (bandChanged)
             jet.Comp.AfterburnerStream = _audio.Stop(jet.Comp.AfterburnerStream);
 
-        if (bandChanged && jet.Comp.Pilot is { } pilot)
-            _contentEye.SetZoom(pilot, MRJetHelpers.GetZoom(jet.Comp, band), ignoreLimits: true);
+        if (bandChanged)
+        {
+            foreach (var crew in MRJetHelpers.Crew(jet.Comp))
+            {
+                _contentEye.SetZoom(crew, MRJetHelpers.GetZoom(jet.Comp, band), ignoreLimits: true);
+            }
+        }
 
         if (!HasComp<AmbientSoundComponent>(jet))
             return;
@@ -738,8 +788,10 @@ public sealed partial class MRJetSystem : EntitySystem
 
     private void PilotPopup(Entity<MRJetComponent> jet, string message)
     {
-        if (jet.Comp.Pilot is { } pilot)
-            _popup.PopupEntity(Loc.GetString(message), pilot, pilot, PopupType.LargeCaution);
+        foreach (var crew in MRJetHelpers.Crew(jet.Comp))
+        {
+            _popup.PopupEntity(Loc.GetString(message), crew, crew, PopupType.LargeCaution);
+        }
     }
 
     /// <summary>
@@ -755,12 +807,12 @@ public sealed partial class MRJetSystem : EntitySystem
         var coords = _transform.GetMapCoordinates(jet);
         var heading = _transform.GetWorldRotation(jet);
 
-        if (jet.Comp.Pilot is { } pilot)
+        // released first: the unbuckle below must not count as an ejection
+        foreach (var crew in MRJetHelpers.Crew(jet.Comp).ToList())
         {
-            // released first: the unbuckle below must not count as an ejection
-            ReleasePilot(jet);
-            _buckle.Unbuckle((pilot, null), null);
-            _body.GibBody(pilot);
+            ReleaseCrew(jet, crew);
+            _buckle.Unbuckle((crew, null), null);
+            _body.GibBody(crew);
         }
 
         _audio.PlayPvs(jet.Comp.CrashSound, Transform(jet).Coordinates);

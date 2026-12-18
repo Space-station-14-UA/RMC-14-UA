@@ -464,6 +464,20 @@ public sealed partial class MRJetComponent : Component
     [DataField]
     public SoundSpecifier? RepairSound = new SoundPathSpecifier("/Audio/Items/welder.ogg");
 
+    /// <summary>Two-seater: the second person buckled into the canopy is the weapons officer.</summary>
+    [DataField]
+    public bool HasWso;
+
+    [DataField, AutoNetworkedField]
+    public EntityUid? Wso;
+
+    /// <summary>Server: what the WSO is holding.</summary>
+    [ViewVariables]
+    public MRJetButtons WsoButtons;
+
+    [ViewVariables]
+    public bool WsoHadFov = true;
+
     #endregion
 }
 
@@ -475,6 +489,9 @@ public sealed partial class MRJetPilotComponent : Component
 {
     [DataField, AutoNetworkedField]
     public EntityUid Jet;
+
+    [DataField, AutoNetworkedField]
+    public MRJetSeat Seat;
 }
 
 [Serializable, NetSerializable]
@@ -597,6 +614,45 @@ public static class MRJetHelpers
     {
         return MathHelper.Lerp(jet.DamagedSteeringFactor, 1f, PartRatio(jet, MRJetPart.Steering));
     }
+
+    public const MRJetButtons FlightButtons =
+        MRJetButtons.ThrottleUp | MRJetButtons.ThrottleDown | MRJetButtons.PitchUp | MRJetButtons.PitchDown |
+        MRJetButtons.Left | MRJetButtons.Right | MRJetButtons.Airbrake | MRJetButtons.AutoLevel |
+        MRJetButtons.AltitudeHold | MRJetButtons.Engine;
+
+    public const MRJetButtons WsoButtons =
+        MRJetButtons.Radar | MRJetButtons.RadarMode | MRJetButtons.RadarLock | MRJetButtons.RadarUnlock |
+        MRJetButtons.WeaponCycle | MRJetButtons.Fire | MRJetButtons.Flare | MRJetButtons.Chaff;
+
+    /// <summary>Alone: everything. With a WSO the pilot keeps flight, the gun trigger and countermeasures.</summary>
+    public static MRJetButtons AllowedButtons(MRJetComponent jet, MRJetSeat seat)
+    {
+        if (seat == MRJetSeat.Wso)
+            return WsoButtons;
+
+        return jet.Wso == null
+            ? (MRJetButtons) uint.MaxValue
+            : FlightButtons | MRJetButtons.Fire | MRJetButtons.Flare | MRJetButtons.Chaff;
+    }
+
+    public static bool IsCrew(MRJetComponent jet, EntityUid? who)
+    {
+        return who != null && (who == jet.Pilot || who == jet.Wso);
+    }
+
+    public static bool HasCrew(MRJetComponent jet)
+    {
+        return jet.Pilot != null || jet.Wso != null;
+    }
+
+    public static IEnumerable<EntityUid> Crew(MRJetComponent jet)
+    {
+        if (jet.Pilot is { } pilot)
+            yield return pilot;
+
+        if (jet.Wso is { } wso)
+            yield return wso;
+    }
 }
 
 [Serializable, NetSerializable]
@@ -605,4 +661,11 @@ public enum MRJetEngineState : byte
     Off,
     Starting,
     Running,
+}
+
+[Serializable, NetSerializable]
+public enum MRJetSeat : byte
+{
+    Pilot,
+    Wso,
 }

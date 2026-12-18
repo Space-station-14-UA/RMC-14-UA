@@ -262,10 +262,25 @@ public sealed class MRJetWeaponsSystem : EntitySystem
 
     #region Controls (called from MRJetSystem input)
 
-    /// <summary>GUN → each loaded pylon type → GUN ...</summary>
-    public void CycleWeapon(Entity<MRJetWeaponsComponent> ent)
+    /// <summary>
+    /// GUN → each loaded pylon type → GUN ... With a WSO aboard the gun is the pilot's (always on the trigger)
+    /// and the WSO only cycles the pylons.
+    /// </summary>
+    public void CycleWeapon(Entity<MRJetWeaponsComponent> ent, bool includeGun = true)
     {
         var types = Loaded(ent).Select(x => x.Proto).Where(x => x != null).Distinct().ToList();
+        if (!includeGun && ent.Comp.GunSelected)
+            ent.Comp.Selected = null;
+
+        if (!includeGun && types.Count > 0)
+        {
+            ent.Comp.GunSelected = false;
+            var current = ent.Comp.Selected is { } sel ? types.IndexOf(sel.Id) : -1;
+            ent.Comp.Selected = new EntProtoId(types[(current + 1) % types.Count]!);
+            UpdateSelectedCount(ent);
+            return;
+        }
+
         if (ent.Comp.GunSelected)
         {
             if (types.Count > 0)
@@ -286,14 +301,16 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         UpdateSelectedCount(ent);
     }
 
-    public void Fire(Entity<MRJetComponent, MRJetWeaponsComponent> ent)
+    /// <summary>Pylon release by <paramref name="user"/> (WSO, or the pilot flying alone).</summary>
+    public void Fire(Entity<MRJetComponent, MRJetWeaponsComponent> ent, EntityUid user)
     {
         var (uid, jet, weapons) = ent;
-        if (jet.State != MRJetState.Airborne || jet.Pilot is not { } pilot)
+        var pilot = user;
+        if (jet.State != MRJetState.Airborne)
             return;
 
         // the gun fires while Space is held, see UpdateGun
-        if (weapons.GunSelected)
+        if (weapons.GunSelected && jet.Wso == null)
             return;
 
         var selected = weapons.Selected?.Id;
@@ -449,11 +466,11 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         while (query.MoveNext(out var uid, out var jet, out var weapons))
         {
             var ready = false;
-            if (weapons.GunSelected)
+            if (weapons.GunSelected && jet.Wso == null)
             {
                 ready = jet.State == MRJetState.Airborne && weapons.GunAmmo > 0;
             }
-            else if (jet.Pilot != null &&
+            else if (MRJetHelpers.HasCrew(jet) &&
                 jet.State == MRJetState.Airborne &&
                 weapons.Selected is { } selected &&
                 _prototype.TryIndex(selected, out var itemProto) &&
@@ -490,7 +507,7 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         var query = EntityQueryEnumerator<MRJetComponent, MRJetWeaponsComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var jet, out var weapons, out var xform))
         {
-            var firing = weapons.GunSelected &&
+            var firing = (weapons.GunSelected || jet.Wso != null) &&
                          jet.State == MRJetState.Airborne &&
                          jet.Pilot != null &&
                          (jet.Buttons & MRJetButtons.Fire) != 0 &&
@@ -624,8 +641,8 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         if (!TryGetEntity(ev.Jet, out var jetUid) ||
             !TryComp(jetUid, out MRJetComponent? jet) ||
             !TryComp(jetUid, out MRJetWeaponsComponent? weapons) ||
-            jet.Pilot is not { } pilot ||
-            args.SenderSession.AttachedEntity != pilot)
+            args.SenderSession.AttachedEntity is not { } pilot ||
+            !MRJetHelpers.IsCrew(jet, pilot))
         {
             return;
         }
@@ -697,7 +714,7 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         var query = EntityQueryEnumerator<MRJetComponent, MRJetWeaponsComponent>();
         while (query.MoveNext(out var uid, out var jet, out var weapons))
         {
-            if (weapons.TgpCamera != null && jet.Pilot == null)
+            if (weapons.TgpCamera != null && !MRJetHelpers.HasCrew(jet))
                 CloseTgp((uid, weapons));
 
             if (!weapons.LaserOn)
@@ -707,8 +724,10 @@ public sealed class MRJetWeaponsSystem : EntitySystem
             if (!PodWorks(ent))
             {
                 LaserOff((uid, weapons));
-                if (jet.Pilot is { } pilot)
-                    _popup.PopupEntity(Loc.GetString("mriya-jet-laser-lost"), pilot, pilot, PopupType.SmallCaution);
+                foreach (var crew in MRJetHelpers.Crew(jet))
+                {
+                    _popup.PopupEntity(Loc.GetString("mriya-jet-laser-lost"), crew, crew, PopupType.SmallCaution);
+                }
 
                 continue;
             }
@@ -746,8 +765,7 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         if (!TryGetEntity(ev.Jet, out var jetUid) ||
             !TryComp(jetUid, out MRJetComponent? jet) ||
             !TryComp(jetUid, out MRJetWeaponsComponent? weapons) ||
-            jet.Pilot == null ||
-            args.SenderSession.AttachedEntity != jet.Pilot)
+            !MRJetHelpers.IsCrew(jet, args.SenderSession.AttachedEntity))
         {
             return;
         }

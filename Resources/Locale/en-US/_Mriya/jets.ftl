@@ -142,3 +142,6 @@ mriya-jet-tgp-laser-off-button = Вимкнути лазер
 mriya-jet-tgp-help = ЛКМ: лазер | ПКМ: центрувати | стрілки: огляд
 mriya-jet-weapon-laser-masked = ЛАЗЕР ЗАТІНЕНО
 mriya-jet-control-tgp = O - прицільний контейнер
+
+mriya-jet-seat-pilot = Ви сідаєте на місце пілота.
+mriya-jet-seat-wso = Ви сідаєте на місце оператора озброєння.

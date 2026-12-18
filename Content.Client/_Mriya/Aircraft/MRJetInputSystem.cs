@@ -16,6 +16,7 @@ using System.Numerics;
 using Content.Client.Construction;
 using Content.Shared.Input;
 using Content.Shared.Storage.EntitySystems;
+using Content.Shared.Movement.Systems;
 
 namespace Content.Client._Mriya.Aircraft;
 
@@ -61,8 +62,17 @@ public sealed class MRJetInputSystem : EntitySystem
             .BindBefore(CMKeyFunctions.RMCResist, new BlockWhilePiloting(this), typeof(RMCResistKeybindSystem))
             .BindBefore(ContentKeyFunctions.OpenCraftingMenu, new BlockWhilePiloting(this), typeof(ConstructionSystem))
             .BindBefore(ContentKeyFunctions.OpenBackpack, new BlockWhilePiloting(this), typeof(SharedStorageSystem))
-            .Bind(ContentKeyFunctions.OpenInventoryMenu, new BlockWhilePiloting(this));
-
+            .BindBefore(EngineKeyFunctions.MoveUp, new BlockWhilePiloting(this), typeof(SharedMoverController))
+            .BindBefore(EngineKeyFunctions.MoveDown, new BlockWhilePiloting(this), typeof(SharedMoverController))
+            .BindBefore(EngineKeyFunctions.MoveLeft, new BlockWhilePiloting(this), typeof(SharedMoverController))
+            .BindBefore(EngineKeyFunctions.MoveRight, new BlockWhilePiloting(this), typeof(SharedMoverController))
+            .BindBefore(EngineKeyFunctions.CameraRotateLeft, new BlockWhilePiloting(this), typeof(SharedMoverController))
+            .BindBefore(EngineKeyFunctions.CameraRotateRight, new BlockWhilePiloting(this), typeof(SharedMoverController))
+            .BindBefore(EngineKeyFunctions.CameraReset, new BlockWhilePiloting(this), typeof(SharedMoverController))
+            .Bind(ContentKeyFunctions.OpenInventoryMenu, new BlockWhilePiloting(this))
+            .Bind(ContentKeyFunctions.RotateObjectClockwise, new BlockWhilePiloting(this))
+            .Bind(CMKeyFunctions.RMCPickUpDroppedItems, new BlockWhilePiloting(this));
+            
         foreach (var function in new[] { "Drop", "CMUniqueAction", "FlipObject", "CMHolsterPrimary", "RMCInteractWithOtherHand" })
         {
             builder.Bind(new BoundKeyFunction(function), new BlockWhilePiloting(this));

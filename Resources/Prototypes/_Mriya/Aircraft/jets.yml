@@ -141,3 +141,21 @@
         - MachineMask
         layer:
         - MachineLayer
+
+- type: entity
+  parent: MRJetCanopyF223
+  id: MRJetCanopyF223D
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Strap
+    size: 200
+
+- type: entity
+  parent: MRJetBase
+  id: MRJetF223D
+  name: Ф-223Д
+  description: Двомісна ударна версія Ф-223.
+  components:
+  - type: MRJet
+    canopy: MRJetCanopyF223D
+    hasWso: true
