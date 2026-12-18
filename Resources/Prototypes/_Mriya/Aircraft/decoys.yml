@@ -1,0 +1,64 @@
+- type: entity
+  parent: BaseItem
+  id: MRJetFlareCartridge
+  name: блок ІЧ пасток
+  description: Блок 30 ІЧ пасток для винищувачів.
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _RMC14/Objects/Storage/boxes.rsi # placeholder
+    state: m94
+  - type: MRJetCountermeasureRefill
+    kind: Flare
+    amount: 30
+
+- type: entity
+  parent: BaseItem
+  id: MRJetChaffCartridge
+  name: блок діполей
+  description: Блок 30 діполей для винищувачів.
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _RMC14/Objects/Storage/boxes.rsi # placeholder
+    state: m94
+    color: "#c0c0c0"
+  - type: MRJetCountermeasureRefill
+    kind: Chaff
+    amount: 30
+
+- type: entity
+  id: MRJetFlare
+  name: пастка
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/Misc/flares.rsi
+    state: starshell_ash-on
+    drawdepth: Overlays
+  - type: PointLight
+    radius: 4
+    energy: 4
+    color: "#ff9a3c"
+  - type: MRDecoy
+    kind: Flare
+    heat: 2.5
+    lifetime: 3
+
+- type: entity
+  id: MRJetChaff
+  name: діполь
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/Misc/flares.rsi
+    state: starshell_ash-on
+    color: "#c0c0c0aa"
+    drawdepth: Overlays
+  - type: MRDecoy
+    kind: Chaff
+    heat: 0
+    sinkRate: 5
+    lifetime: 4

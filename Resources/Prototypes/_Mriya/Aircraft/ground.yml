@@ -1,0 +1,127 @@
+- type: entity
+  parent: MRMissileItemBase
+  id: MRBombMk82Item
+  name: Мк-82 бомба
+  description: 227 кг некерована бомба.
+  components:
+  - type: MRMissileItem
+    missile: MRBombMk82
+    hudName: mriya-jet-bomb-mk82
+  - type: Sprite
+    sprite: _RMC14/Objects/dropship_ammo_64.rsi # placeholder
+    state: paveway
+
+
+- type: entity
+  parent: MRMissileItemBase
+  id: MRBombGBU12Item
+  name: ГБУ-12 бомба
+  description: 227 кг керована бомба з лазерним наведенням.
+  components:
+  - type: MRMissileItem
+    missile: MRBombGBU12
+    hudName: mriya-jet-bomb-gbu12
+  - type: Sprite
+    sprite: _RMC14/Objects/dropship_ammo_64.rsi # placeholder
+    state: paveway
+
+- type: entity
+  parent: MRMissileItemBase
+  id: MRRocketPodItem
+  name: ракетний блок
+  description: Блок 7 некерованих авіаційних ракет (НАР). Пускайте і моліться, щоби попасти.
+  components:
+  - type: MRMissileItem
+    missile: MRRocketHydra
+    hudName: mriya-jet-rocket-hydra
+    shots: 7
+  - type: Sprite
+    sprite: _RMC14/Objects/dropship_attachments.rsi # placeholder
+    state: minirocket_pod
+
+- type: entity
+  abstract: true
+  id: MRBombBase
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/dropship_ammo_64.rsi # placeholder
+    state: paveway
+    noRot: false
+    drawdepth: Overlays
+
+- type: entity
+  parent: MRBombBase
+  id: MRBombMk82
+  name: Мк-82
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MRBomb
+    gravity: 120
+    intensity: 120
+    slope: 8
+    maxTileIntensity: 25
+
+- type: entity
+  parent: MRBombBase
+  id: MRBombGBU12
+  name: ГБУ-12
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MRBomb
+    gravity: 120
+    laserGuided: true
+    seekerRange: 45
+    seekerHalfAngle: 60
+    maxSteer: 6
+    intensity: 120
+    slope: 8
+    maxTileIntensity: 25
+
+- type: entity
+  parent: MRBombBase
+  id: MRRocketHydra
+  name: Гідра ракета
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MRBomb
+    launchSpeed: 25
+    followNose: true
+    gravity: 25
+    intensity: 30
+    slope: 6
+    maxTileIntensity: 12
+    lifetime: 8
+  - type: PointLight
+    radius: 1.5
+    energy: 1.5
+    color: "#ffb060"
+
+
+- type: entity
+  id: MRJetLaserSpot
+  name: лазер
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MRJetLaserSpot
+
+- type: entity
+  parent: BaseItem
+  id: MRJetGunAmmoBox
+  name: коробка снарядів 20мм
+  description: 250 снарядів для автогармати винищувача.
+  components:
+  - type: Item
+    size: Large
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Boxes/pistol.rsi # placeholder
+    state: base
+  - type: MRJetGunAmmoRefill
+    amount: 250
+
+- type: entity
+  id: MRJetTgpCamera
+  name: вид із прицільного контейнера
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Eye
+    drawFov: false

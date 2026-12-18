@@ -1,0 +1,161 @@
+- type: entity
+  abstract: true
+  id: MRJetBase
+  name: Ф-223 винищувач
+  description: Многофункційний винищувач КМПОН.
+  components:
+  - type: Transform
+    anchored: false
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _Mriya/Structures/Vehicles/f223.rsi
+    noRot: false
+    snapCardinals: false
+    drawdepth: Overlays
+    layers:
+    - state: f223_base
+    - state: f223_airbreak-closed
+      map: [ "airbrake" ]
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1,-0.5,1,4"   # 4×4 tiles
+        density: 500
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ContainerContainer
+    containers:
+      mr_jet_pilot: !type:ContainerSlot
+      pylon_1: !type:ContainerSlot
+      pylon_2: !type:ContainerSlot
+      pylon_3: !type:ContainerSlot
+      pylon_4: !type:ContainerSlot
+      pylon_5: !type:ContainerSlot
+      pylon_6: !type:ContainerSlot
+  - type: AmbientSound
+    enabled: false
+    range: 12
+    volume: 0
+    sound:
+      path: /Audio/_RMC14/Machines/Shuttle/dropship_travel.ogg
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MRJet
+    canopy: MRJetCanopyF223
+    wreck: MRJetWreckF223
+    startupSound: /Audio/_Mriya/Machines/Jets/engine_startup.ogg
+    afterburnerSound: /Audio/_Mriya/Machines/Jets/afterburner.ogg
+    startupTime: 12
+    canopyOffset: 0,-2
+    footprintRadius: 2
+    collisionRadius: 3
+    pilotWhitelist:
+      components:
+      - Marine
+  - type: WarpPoint
+    location: Винищувач Ф-223
+  - type: SolutionContainerManager
+    solutions:
+      tank:
+        maxVol: 600
+        reagents:
+        - ReagentId: WeldingFuel
+          Quantity: 600
+  - type: RefillableSolution
+    solution: tank
+  - type: ExaminableSolution
+    solution: tank
+  - type: MRJetRadar
+  - type: MRJetWeapons
+
+- type: entity
+  id: MRJetCanopyF223
+  categories: [ HideSpawnMenu ]
+  name: фонарь
+  description: Фонарь винищувача Ф-223.
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _Mriya/Structures/Vehicles/f223.rsi
+    state: f223_canopy-closed
+    offset: 0,2 # = -canopyOffset, so the art stays on the jet
+    noRot: false
+    snapCardinals: false
+    drawdepth: Overlays
+  - type: Strap
+    modifyBuckleDrawDepth: false
+    buckleDoafterTime: 1
+
+- type: entity
+  parent: MRJetBase
+  id: MRJetF223
+  suffix: Mriya
+
+- type: entity
+  id: MRJetWreckF223
+  name: Ф-223 уламки
+  description: Все, що лишилося від цього літаючого потвора... Досі теплий.
+  components:
+  - type: Transform
+    anchored: false
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _Mriya/Structures/Vehicles/f223.rsi
+    state: f223_crashed
+    noRot: false
+    snapCardinals: false
+    drawdepth: Overlays
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PolygonShape
+          vertices: # same fuselage polygon as the jet
+          - 0.3,-4.5
+          - 0.8,-2.5
+          - 0.8,4
+          - -0.8,4
+          - -0.8,-2.5
+          - -0.3,-4.5
+        density: 500
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+
+- type: entity
+  parent: MRJetCanopyF223
+  id: MRJetCanopyF223D
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Strap
+    size: 200
+
+- type: entity
+  parent: MRJetBase
+  id: MRJetF223D
+  name: Ф-223Д
+  description: Двомісна ударна версія Ф-223.
+  components:
+  - type: MRJet
+    canopy: MRJetCanopyF223D
+    hasWso: true

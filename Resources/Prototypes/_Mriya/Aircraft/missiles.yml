@@ -1,0 +1,107 @@
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: MRMissileItemBase
+  components:
+  - type: Item
+    size: Ginormous
+  - type: Sprite
+    sprite: _RMC14/Objects/dropship_ammo_64.rsi # placeholder
+    state: single
+
+- type: entity
+  parent: MRMissileItemBase
+  id: MRMissileAIM9Item
+  name: АІМ-9 ракета
+  description: Ракета ближньої дальності з ІЧ ГСН. Наводиться на тепло.
+  components:
+  - type: MRMissileItem
+    missile: MRMissileAIM9
+    hudName: mriya-jet-missile-aim9
+  - type: Sprite
+    state: banshee
+
+- type: entity
+  parent: MRMissileItemBase
+  id: MRMissileAIM7Item
+  name: АІМ-7 ракета
+  description: Ракета середьної дальності з полуактивною РЛ ГСН. Потребує наведення з літака-носія до самого влучання.
+  components:
+  - type: MRMissileItem
+    missile: MRMissileAIM7
+    hudName: mriya-jet-missile-aim7
+  - type: Sprite
+    state: harpoon
+
+- type: entity
+  parent: MRMissileItemBase
+  id: MRMissileAIM120Item
+  name: АІМ-120 ракета
+  description: Ракета середьної дальності з активною РЛ ГСН. Наводиться РЛС літака до моменту увімкнена власного, слабкого радару.
+  components:
+  - type: MRMissileItem
+    missile: MRMissileAIM120
+    hudName: mriya-jet-missile-aim120
+
+- type: entity
+  abstract: true
+  id: MRMissileBase
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/dropship_ammo_64.rsi # placeholder
+    state: single
+    noRot: false
+    rotation: 180
+    drawdepth: Overlays
+  - type: PointLight
+    radius: 1.5
+    energy: 1.5
+    color: "#ffb060"
+
+- type: entity
+  parent: MRMissileBase
+  id: MRMissileAIM9
+  name: АІМ-9
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MRMissile
+    seeker: Infrared
+    he: 60
+    maxSpeed: 30
+    turnRate: 160
+    seekerHalfAngle: 15
+    seekerRange: 25
+    burnTime: 3
+    lifetime: 10
+
+- type: entity
+  parent: MRMissileBase
+  id: MRMissileAIM7
+  name: АІМ-7
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MRMissile
+    seeker: SemiActive
+    he: 150
+    maxSpeed: 32
+    turnRate: 110
+    guidanceHalfAngle: 70
+    burnTime: 5
+    lifetime: 16
+
+- type: entity
+  parent: MRMissileBase
+  id: MRMissileAIM120
+  name: АІМ-120
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MRMissile
+    seeker: Active
+    he: 250
+    maxSpeed: 34
+    turnRate: 120
+    seekerHalfAngle: 20
+    activeRange: 15
+    chaffChance: 0.4
+    burnTime: 6
+    lifetime: 20
