@@ -478,6 +478,10 @@ public sealed partial class MRJetComponent : Component
     [ViewVariables]
     public bool WsoHadFov = true;
 
+    /// <summary>Below this altitude ground damage (explosions etc.) still reaches the flying jet.</summary>
+    [DataField]
+    public float GroundHitAltitude = 50f;
+
     #endregion
 }
 

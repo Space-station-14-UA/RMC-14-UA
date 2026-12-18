@@ -172,19 +172,24 @@ public sealed partial class MRJetSystem
     }
 
     /// <summary>
-    /// Ground hits (bullets, explosions) land on the fuselage instead of the damageable pool,
-    /// which is zeroed again right away. Airborne damage is already cancelled earlier.
+    /// Damage on the jet's damageable pool is converted and the pool zeroed again.
+    /// On the ground it lands on the fuselage; flying low it rolls like a warhead hit.
     /// </summary>
     private void OnJetDamageChanged(Entity<MRJetComponent> ent, ref DamageChangedEvent args)
     {
         if (!args.DamageIncreased || args.DamageDelta is not { } delta || ent.Comp.Crashed)
             return;
 
-        var total = (float) delta.GetTotal();
+        var total = (float) delta.GetTotal() * ent.Comp.GroundDamageScale;
         _damageable.SetAllDamage(ent, args.Damageable, 0);
 
-        if (total > 0f)
-            DamagePart(ent, MRJetPart.Fuselage, total * ent.Comp.GroundDamageScale);
+        if (total <= 0f)
+            return;
+
+        if (ent.Comp.State == MRJetState.Airborne)
+            HitJet(ent, total);
+        else
+            DamagePart(ent, MRJetPart.Fuselage, total);
     }
 
     private string PartName(MRJetPart part)

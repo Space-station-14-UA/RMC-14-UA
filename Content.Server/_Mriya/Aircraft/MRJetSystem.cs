@@ -138,7 +138,8 @@ public sealed partial class MRJetSystem : EntitySystem
     /// </summary>
     private void OnJetBeforeDamage(Entity<MRJetComponent> ent, ref BeforeDamageChangedEvent args)
     {
-        if (ent.Comp.State == MRJetState.Airborne)
+        // high enough: on another "z-level", nothing from the ground reaches it
+        if (ent.Comp.State == MRJetState.Airborne && ent.Comp.Altitude >= ent.Comp.GroundHitAltitude)
             args.Cancelled = true;
     }
 
