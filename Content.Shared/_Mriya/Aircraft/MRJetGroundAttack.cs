@@ -165,4 +165,4 @@ public static class MRBallistics
         time = (verticalSpeed + MathF.Sqrt(verticalSpeed * verticalSpeed + 2f * gravity * altitude)) / gravity;
         return true;
     }
-}і
+}
