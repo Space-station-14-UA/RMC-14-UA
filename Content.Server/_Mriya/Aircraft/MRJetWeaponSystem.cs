@@ -568,6 +568,9 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         for (var i = _rounds.Count - 1; i >= 0; i--)
         {
             var round = _rounds[i];
+            var from = round.Position;
+            var fromAltitude = round.Altitude;
+
             round.Life -= dt;
             round.VerticalSpeed -= round.Gravity * dt;
             round.Altitude += round.VerticalSpeed * dt;
@@ -580,7 +583,7 @@ public sealed class MRJetWeaponsSystem : EntitySystem
                 continue;
             }
 
-            if (round.Life <= 0f || AirImpact(round))
+            if (round.Life <= 0f || AirImpact(round, from, (fromAltitude + round.Altitude) / 2f))
             {
                 _rounds.RemoveAt(i);
                 continue;
@@ -590,7 +593,8 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         }
     }
 
-    private bool AirImpact(Round round)
+    /// <summary>Any jet close to the path this round flew this tick (not just where it ended up).</summary>
+    private bool AirImpact(Round round, Vector2 from, float altitude)
     {
         var gun = round.Gun.Comp;
         var query = EntityQueryEnumerator<MRJetComponent, TransformComponent>();
@@ -600,11 +604,17 @@ public sealed class MRJetWeaponsSystem : EntitySystem
                 jet.State != MRJetState.Airborne ||
                 jet.Crashed ||
                 xform.MapID != round.Map ||
-                MathF.Abs(jet.Altitude - round.Altitude) > gun.GunAirAltitude ||
-                (_transform.GetWorldPosition(xform) - round.Position).Length() > gun.GunAirRadius)
+                MathF.Abs(jet.Altitude - altitude) > gun.GunAirAltitude)
             {
                 continue;
             }
+
+            var p = _transform.GetWorldPosition(xform);
+            var path = round.Position - from;
+            var lengthSquared = path.LengthSquared();
+            var t = lengthSquared < 0.000001f ? 0f : Math.Clamp(Vector2.Dot(p - from, path) / lengthSquared, 0f, 1f);
+            if ((from + path * t - p).Length() > gun.GunAirRadius)
+                continue;
 
             _jet.HitJet((uid, jet), gun.GunAirHE);
             return true;

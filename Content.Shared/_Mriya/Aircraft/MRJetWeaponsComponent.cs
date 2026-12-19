@@ -63,14 +63,14 @@ public sealed partial class MRJetWeaponsComponent : Component
 
     /// <summary>Warhead strength per round against jets (MRJetSystem.HitJet).</summary>
     [DataField]
-    public float GunAirHE = 12f;
+    public float GunAirHE = 22f;
 
     /// <summary>Hits on a jet within this many tiles / meters.</summary>
     [DataField]
-    public float GunAirRadius = 1.2f;
+    public float GunAirRadius = 1.5f;
 
     [DataField]
-    public float GunAirAltitude = 30f;
+    public float GunAirAltitude = 50f;
 
     /// <summary>Damage to everything damageable around a ground impact.</summary>
     [DataField]
