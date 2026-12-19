@@ -76,8 +76,8 @@ public sealed class MRMissileSystem : EntitySystem
 
             var heat = Heat(jet);
             var delta = _transform.GetWorldPosition(otherXform) - pos;
-            if (!InCone(forward, delta, missile.SeekerHalfAngle, missile.SeekerRange * MathF.Sqrt(heat), out var distance) ||
-                MathF.Abs(jet.Altitude - launcher.Comp.Altitude) > missile.SeekerRange * 20f)
+            if (!InCone(forward, delta, jet.Altitude - launcher.Comp.Altitude, missile.SeekerHalfAngle,
+                    missile.SeekerRange * MathF.Sqrt(heat), out var distance))
             {
                 continue;
             }
@@ -112,7 +112,8 @@ public sealed class MRMissileSystem : EntitySystem
                 continue;
 
             var (pos, rot) = _transform.GetWorldPositionRotation(xform);
-            if (!InCone(rot.ToWorldVec(), decoyPos - pos, missile.SeekerHalfAngle, missile.SeekerRange * 2f, out _))
+            if (!InCone(rot.ToWorldVec(), decoyPos - pos, decoy.Comp.Altitude - missile.Altitude, missile.SeekerGimbal,
+                    missile.SeekerRange * 2f, out _))
                 continue;
 
             var chance = decoy.Comp.Kind switch
@@ -174,21 +175,32 @@ public sealed class MRMissileSystem : EntitySystem
         var (pos, heading) = _transform.GetWorldPositionRotation(xform);
         var forward = heading.ToWorldVec();
 
-        if (Guide(ent, pos, forward, out var aim, out var aimAlt))
+        if (Guide(ent, pos, forward, out var aim, out var targetPos, out var aimAlt))
         {
-            // turn toward the aim point
-            var want = aim - pos;
-            if (want.LengthSquared() > 0.0001f)
-            {
-                var wantAngle = new Angle(new Angle(want).Theta + Math.PI / 2); // world vec -> SS14 rotation (0 = south)
-                var diff = Angle.ShortestDistance(heading, wantAngle);
-                var maxTurn = Angle.FromDegrees(m.TurnRate * dt);
-                heading = new Angle(heading.Theta + Math.Clamp(diff.Theta, -maxTurn.Theta, maxTurn.Theta));
-                forward = heading.ToWorldVec();
-            }
+            // proportional navigation: turn N times as fast as the line of sight rotates (= collision course),
+            // plus a little pull toward the lead point so it doesn't drift off when the LOS barely moves
+            var los = ToRotation(targetPos - pos);
+            var losRate = m.LastLos is { } lastLos && dt > 0f
+                ? Angle.ShortestDistance(lastLos, los).Theta / dt
+                : 0.0;
+            m.LastLos = los;
 
-            var climb = Math.Clamp(aimAlt - m.Altitude, -m.ClimbRate * dt, m.ClimbRate * dt);
+            var pursuit = Angle.ShortestDistance(heading, ToRotation(aim - pos)).Theta;
+            var command = m.Navigation * losRate + m.PursuitGain * pursuit;
+            var maxRate = m.TurnRate * Math.PI / 180.0;
+            heading = new Angle(heading.Theta + Math.Clamp(command, -maxRate, maxRate) * dt);
+            forward = heading.ToWorldVec();
+
+            // climbing is limited by speed (it can't go straight up) and costs speed
+            var maxClimb = MathF.Min(m.ClimbRate, m.Speed * MRBallistics.MetersPerTile * m.MaxClimbRatio) * dt;
+            var climb = Math.Clamp(aimAlt - m.Altitude, -maxClimb, maxClimb);
             m.Altitude += climb;
+            if (climb > 0f)
+                m.Speed -= climb / MRBallistics.MetersPerTile * m.ClimbBleed;
+        }
+        else
+        {
+            m.LastLos = null;
         }
 
         var next = pos + forward * m.Speed * dt;
@@ -207,8 +219,7 @@ public sealed class MRMissileSystem : EntitySystem
         // decoy reached: pops harmlessly
         if (m.Target is { } decoyTarget &&
             TryComp(decoyTarget, out MRDecoyComponent? decoy) &&
-            (_transform.GetWorldPosition(decoyTarget) - next).Length() <= m.ProximityRadius &&
-            MathF.Abs(decoy.Altitude - m.Altitude) <= m.ProximityAltitude)
+            Distance3D(pos, next, _transform.GetWorldPosition(decoyTarget), decoy.Altitude - m.Altitude) <= m.ProximityRadius)
         {
             Detonate(ent, next);
             return;
@@ -224,11 +235,9 @@ public sealed class MRMissileSystem : EntitySystem
             if (jet.State != MRJetState.Airborne || jet.Crashed || jetXform.MapID != xform.MapID)
                 continue;
 
-            if ((_transform.GetWorldPosition(jetXform) - next).Length() > m.ProximityRadius ||
-                MathF.Abs(jet.Altitude - m.Altitude) > m.ProximityAltitude)
-            {
+            // closest approach along this tick's path (height included), so a fast pass can't skip the fuze
+            if (Distance3D(pos, next, _transform.GetWorldPosition(jetXform), jet.Altitude - m.Altitude) > m.ProximityRadius)
                 continue;
-            }
 
             Detonate(ent, next);
             return;
@@ -236,25 +245,36 @@ public sealed class MRMissileSystem : EntitySystem
     }
 
     /// <summary>Where to steer this tick. False = no guidance, fly straight.</summary>
-    private bool Guide(Entity<MRMissileComponent, TransformComponent> ent, Vector2 pos, Vector2 forward, out Vector2 aim, out float aimAlt)
+    /// <summary>
+    /// Where to steer this tick: <paramref name="aim"/> = lead point, <paramref name="targetPos"/> = where the target is
+    /// (for the line of sight). False = no guidance, fly straight.
+    /// </summary>
+    private bool Guide(Entity<MRMissileComponent, TransformComponent> ent, Vector2 pos, Vector2 forward,
+        out Vector2 aim, out Vector2 targetPos, out float aimAlt)
     {
         var m = ent.Comp1;
         aim = default;
+        targetPos = default;
         aimAlt = m.Altitude;
 
         switch (m.Seeker)
         {
             case MRMissileSeeker.Infrared:
             {
-                if (m.Target is not { } target || !TryGetTargetState(target, out var tPos, out var tAlt, out var tVel))
+                if (m.Target is not { } target ||
+                    !TryGetTargetState(target, out var tPos, out var tAlt, out var tVel, out var tVs))
+                {
                     return Lost(m);
+                }
 
+                // once locked the seeker head swivels: it tracks well off the nose (gimbal), not just in the lock cone
                 var range = m.SeekerRange * MathF.Sqrt(TargetHeat(target));
-                if (!InCone(forward, tPos - pos, m.SeekerHalfAngle, range, out var distance))
+                if (!InCone(forward, tPos - pos, tAlt - m.Altitude, m.SeekerGimbal, range, out var distance))
                     return Lost(m);
 
                 aim = Lead(m, pos, tPos, tVel, distance);
-                aimAlt = tAlt;
+                targetPos = tPos;
+                aimAlt = LeadAltitude(m, tAlt, tVs, distance);
                 return true;
             }
 
@@ -268,14 +288,15 @@ public sealed class MRMissileSystem : EntitySystem
                     !MRRadarModes.Working(launcherJet, radar) ||
                     radar.Mode != MRRadarMode.STT ||
                     radar.Lock != target ||
-                    !TryGetTargetState(target, out var tPos, out var tAlt, out var tVel) ||
-                    !InCone(forward, tPos - pos, m.GuidanceHalfAngle, float.MaxValue, out var distance))
+                    !TryGetTargetState(target, out var tPos, out var tAlt, out var tVel, out var tVs) ||
+                    !InCone(forward, tPos - pos, tAlt - m.Altitude, m.GuidanceHalfAngle, float.MaxValue, out var distance))
                 {
                     return false;
                 }
 
                 aim = Lead(m, pos, tPos, tVel, distance);
-                aimAlt = tAlt;
+                targetPos = tPos;
+                aimAlt = LeadAltitude(m, tAlt, tVs, distance);
                 return true;
             }
 
@@ -300,17 +321,19 @@ public sealed class MRMissileSystem : EntitySystem
                         m.Pitbull = true;
 
                     aim = known;
+                    targetPos = known;
                     aimAlt = m.LastKnownAltitude;
                     return true;
                 }
 
                 // pitbull: own small radar, small cone
                 if (m.Target is { } own &&
-                    TryGetTargetState(own, out var ownPos, out var ownAlt, out var ownVel) &&
-                    InCone(forward, ownPos - pos, m.SeekerHalfAngle, m.ActiveRange * 1.5f, out var ownDistance))
+                    TryGetTargetState(own, out var ownPos, out var ownAlt, out var ownVel, out var ownVs) &&
+                    InCone(forward, ownPos - pos, ownAlt - m.Altitude, m.SeekerGimbal, m.ActiveRange * 1.5f, out var ownDistance))
                 {
                     aim = Lead(m, pos, ownPos, ownVel, ownDistance);
-                    aimAlt = ownAlt;
+                    targetPos = ownPos;
+                    aimAlt = LeadAltitude(m, ownAlt, ownVs, ownDistance);
                     return true;
                 }
 
@@ -333,6 +356,13 @@ public sealed class MRMissileSystem : EntitySystem
     {
         var timeToGo = distance / MathF.Max(m.Speed, 1f);
         return targetPos + targetVel * timeToGo * m.Lead;
+    }
+
+    /// <summary>Aim where the target's altitude will be on arrival, not where it is now.</summary>
+    private static float LeadAltitude(MRMissileComponent m, float targetAltitude, float targetVerticalSpeed, float distance)
+    {
+        var timeToGo = distance / MathF.Max(m.Speed, 1f);
+        return MathF.Max(0f, targetAltitude + targetVerticalSpeed * timeToGo * m.Lead);
     }
 
     private bool LauncherHasTrack(MRMissileComponent m, EntityUid target)
@@ -366,13 +396,11 @@ public sealed class MRMissileSystem : EntitySystem
         var query = EntityQueryEnumerator<MRJetComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var jet, out var xform))
         {
-            if (uid == m.Launcher || jet.State != MRJetState.Airborne || xform.MapID != ent.Comp2.MapID ||
-                MathF.Abs(jet.Altitude - m.Altitude) > 1000f)
-            {
+            if (uid == m.Launcher || jet.State != MRJetState.Airborne || xform.MapID != ent.Comp2.MapID)
                 continue;
-            }
 
-            if (!InCone(forward, _transform.GetWorldPosition(xform) - pos, m.SeekerHalfAngle, m.ActiveRange * 1.5f, out var distance) ||
+            if (!InCone(forward, _transform.GetWorldPosition(xform) - pos, jet.Altitude - m.Altitude, m.SeekerHalfAngle,
+                    m.ActiveRange * 1.5f, out var distance) ||
                 distance >= bestDistance)
             {
                 continue;
@@ -397,8 +425,9 @@ public sealed class MRMissileSystem : EntitySystem
             if (jet.State != MRJetState.Airborne || jet.Crashed || jetXform.MapID != xform.MapID)
                 continue;
 
-            var distance = (_transform.GetWorldPosition(jetXform) - pos).Length();
-            if (distance > m.BlastRadius || MathF.Abs(jet.Altitude - m.Altitude) > m.BlastAltitude)
+            var horizontal = (_transform.GetWorldPosition(jetXform) - pos).Length();
+            var vertical = (jet.Altitude - m.Altitude) / MRBallistics.MetersPerTile;
+            if (MathF.Sqrt(horizontal * horizontal + vertical * vertical) > m.BlastRadius)
                 continue;
 
             hits.Add((jetUid, jet, jetUid == m.Target ? 1f : 0.5f));
@@ -457,9 +486,16 @@ public sealed class MRMissileSystem : EntitySystem
     /// <summary>Position, altitude and velocity of a jet or a decoy. False if it's gone or landed.</summary>
     private bool TryGetTargetState(EntityUid target, out Vector2 pos, out float altitude, out Vector2 velocity)
     {
+        return TryGetTargetState(target, out pos, out altitude, out velocity, out _);
+    }
+
+    /// <summary>Position, altitude, velocity and vertical speed (m/s) of a jet or a decoy. False if it's gone or landed.</summary>
+    private bool TryGetTargetState(EntityUid target, out Vector2 pos, out float altitude, out Vector2 velocity, out float verticalSpeed)
+    {
         pos = default;
         altitude = 0f;
         velocity = default;
+        verticalSpeed = 0f;
         if (TerminatingOrDeleted(target) || !TryComp(target, out TransformComponent? xform))
             return false;
 
@@ -472,6 +508,7 @@ public sealed class MRMissileSystem : EntitySystem
             pos = p;
             altitude = jet.Altitude;
             velocity = rot.ToWorldVec() * jet.Speed;
+            verticalSpeed = jet.VerticalSpeed;
             return true;
         }
 
@@ -480,22 +517,58 @@ public sealed class MRMissileSystem : EntitySystem
             pos = _transform.GetWorldPosition(xform);
             altitude = decoy.Altitude;
             velocity = decoy.Velocity;
+            verticalSpeed = -decoy.SinkRate;
             return true;
         }
 
         return false;
     }
 
-    private static bool InCone(Vector2 forward, Vector2 delta, float halfAngle, float range, out float distance)
+    /// <summary>World direction -> SS14 rotation (0 = facing south).</summary>
+    private static Angle ToRotation(Vector2 direction)
     {
-        distance = delta.Length();
+        return new Angle(new Angle(direction).Theta + Math.PI / 2);
+    }
+
+    /// <summary>Distance from <paramref name="point"/> to the segment a-b.</summary>
+    private static float SegmentDistance(Vector2 a, Vector2 b, Vector2 point)
+    {
+        var ab = b - a;
+        var lengthSquared = ab.LengthSquared();
+        var t = lengthSquared < 0.000001f ? 0f : Math.Clamp(Vector2.Dot(point - a, ab) / lengthSquared, 0f, 1f);
+        return (a + ab * t - point).Length();
+    }
+
+    /// <summary>
+    /// Seeker / beam check in 3D: the target must be within <paramref name="halfAngle"/> of the nose both sideways and
+    /// up/down (the missile looks level), and within <paramref name="range"/> counting the height difference.
+    /// <paramref name="distance"/> is that 3D distance in tiles.
+    /// </summary>
+    private static bool InCone(Vector2 forward, Vector2 delta, float altitudeDiff, float halfAngle, float range, out float distance)
+    {
+        var horizontal = delta.Length();
+        var vertical = altitudeDiff / MRBallistics.MetersPerTile;
+        distance = MathF.Sqrt(horizontal * horizontal + vertical * vertical);
         if (distance > range)
             return false;
 
         if (distance < 0.01f)
             return true;
 
-        return Vector2.Dot(forward, delta / distance) >= MathF.Cos(halfAngle * MathF.PI / 180f);
+        // up/down: elevation angle off the level nose
+        var elevation = MathF.Atan2(MathF.Abs(vertical), horizontal) * 180f / MathF.PI;
+        if (elevation > halfAngle)
+            return false;
+
+        return horizontal < 0.01f || Vector2.Dot(forward, delta / horizontal) >= MathF.Cos(halfAngle * MathF.PI / 180f);
+    }
+
+    /// <summary>3D distance in tiles between a point and this tick's path, height difference included.</summary>
+    private static float Distance3D(Vector2 a, Vector2 b, Vector2 point, float altitudeDiff)
+    {
+        var horizontal = SegmentDistance(a, b, point);
+        var vertical = altitudeDiff / MRBallistics.MetersPerTile;
+        return MathF.Sqrt(horizontal * horizontal + vertical * vertical);
     }
 
     #endregion

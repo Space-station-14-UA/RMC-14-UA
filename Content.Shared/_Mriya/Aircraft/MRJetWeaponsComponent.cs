@@ -280,20 +280,24 @@ public sealed partial class MRMissileComponent : Component
     [DataField]
     public float ClimbRate = 500f;
 
-    /// <summary>Fuze: goes off when any airborne jet is this close (tiles) ...</summary>
+    /// <summary>
+    /// Fuze: goes off when any airborne jet is this close, in tiles, counting the height difference
+    /// (<see cref="MRBallistics.MetersPerTile"/> m of height = 1 tile).
+    /// </summary>
     [DataField]
-    public float ProximityRadius = 2f;
+    public float ProximityRadius = 2.5f;
 
-    /// <summary>... and within this many meters of altitude.</summary>
-    [DataField]
-    public float ProximityAltitude = 40f;
-
-    /// <summary>Jets this close (tiles) to the blast get hit. Ones that aren't the target take half.</summary>
+    /// <summary>Jets this close (tiles, 3D) to the blast get hit. Ones that aren't the target take half.</summary>
     [DataField]
     public float BlastRadius = 3f;
 
+    /// <summary>Steepest climb as a fraction of its speed (0.8 ≈ 53°).</summary>
     [DataField]
-    public float BlastAltitude = 60f;
+    public float MaxClimbRatio = 0.8f;
+
+    /// <summary>Speed (tiles/s) lost per tile of height climbed.</summary>
+    [DataField]
+    public float ClimbBleed = 0.3f;
 
     /// <summary>No fuzing for this long after launch (so it doesn't blow up its own jet).</summary>
     [DataField]
@@ -302,6 +306,24 @@ public sealed partial class MRMissileComponent : Component
     /// <summary>Seeker cone, degrees either side of the missile's nose (IR seeker / active radar).</summary>
     [DataField]
     public float SeekerHalfAngle = 15f;
+
+    /// <summary>
+    /// How far off the nose the seeker keeps tracking once it has the target (degrees).
+    /// The lock cone above is only for picking up a target.
+    /// </summary>
+    [DataField]
+    public float SeekerGimbal = 60f;
+
+    /// <summary>Proportional navigation constant: turn this many times the line-of-sight rate (3–5 is typical).</summary>
+    [DataField]
+    public float Navigation = 4f;
+
+    /// <summary>Extra pull toward the lead point, per second of angle error.</summary>
+    [DataField]
+    public float PursuitGain = 1.5f;
+
+    [ViewVariables]
+    public Angle? LastLos;
 
     /// <summary>Seeker range in tiles (IR: for an engine at normal heat; active: its own radar).</summary>
     [DataField]
