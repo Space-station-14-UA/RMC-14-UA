@@ -426,18 +426,18 @@ public sealed partial class MRJetComponent : Component
 
     /// <summary>Units/s while the engine runs, on top of throttle burn.</summary>
     [DataField]
-    public float FuelBurnIdle = 0.01f;
+    public float FuelBurnIdle = 0.05f;
 
     /// <summary>Units/s at full throttle, before the off-cruise penalty.</summary>
     [DataField]
-    public float FuelBurnRate = 0.1f;
+    public float FuelBurnRate = 0.3f;
 
     /// <summary>Extra burn at idle or full throttle (×(1 + this)); 0 at cruise.</summary>
     [DataField]
-    public float OffCruisePenalty = 1f;
+    public float OffCruisePenalty = 1.5f;
 
     [DataField]
-    public float AfterburnerFuelMultiplier = 2f;
+    public float AfterburnerFuelMultiplier = 4f;
 
     /// <summary>Units/s lost with the fuel tank at 0 health.</summary>
     [DataField]
