@@ -63,14 +63,14 @@ public sealed partial class MRJetWeaponsComponent : Component
 
     /// <summary>Warhead strength per round against jets (MRJetSystem.HitJet).</summary>
     [DataField]
-    public float GunAirHE = 22f;
+    public float GunAirHE = 12f;
 
     /// <summary>Hits on a jet within this many tiles / meters.</summary>
     [DataField]
-    public float GunAirRadius = 1.5f;
+    public float GunAirRadius = 1.2f;
 
     [DataField]
-    public float GunAirAltitude = 50f;
+    public float GunAirAltitude = 30f;
 
     /// <summary>Damage to everything damageable around a ground impact.</summary>
     [DataField]
@@ -202,12 +202,30 @@ public sealed partial class MRMissileItemComponent : Component
     [DataField(required: true)]
     public LocId HudName;
 
+    /// <summary>Can go on an ejector rack. False = only straight on a pylon (big stuff).</summary>
+    [DataField]
+    public bool Rackable = true;
+
     /// <summary>Rocket pods: how many times it can fire before the pod is spent.</summary>
     [DataField]
     public int Shots = 1;
 
     [ViewVariables]
     public int ShotsFired;
+}
+
+/// <summary>
+/// Double / triple ejector rack: goes on an empty pylon like a munition and holds up to <see cref="Capacity"/>
+/// rackable munitions of its own. Comes off only when empty.
+/// </summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class MRJetEjectorRackComponent : Component
+{
+    [DataField]
+    public int Capacity = 3;
+
+    [DataField]
+    public string ContainerId = "rack";
 }
 
 /// <summary>Refills flares or chaff when used on a jet.</summary>
@@ -408,15 +426,16 @@ public sealed partial class MRDecoyComponent : Component
 [Serializable, NetSerializable]
 public sealed partial class MRJetLoadMissileDoAfterEvent : SimpleDoAfterEvent;
 
+/// <summary>Take one munition (or an empty rack) off the jet into the user's hand.</summary>
 [Serializable, NetSerializable]
 public sealed partial class MRJetUnloadMissileDoAfterEvent : DoAfterEvent
 {
     [DataField]
-    public string Pylon = string.Empty;
+    public NetEntity Item;
 
-    public MRJetUnloadMissileDoAfterEvent(string pylon)
+    public MRJetUnloadMissileDoAfterEvent(NetEntity item)
     {
-        Pylon = pylon;
+        Item = item;
     }
 
     public MRJetUnloadMissileDoAfterEvent()

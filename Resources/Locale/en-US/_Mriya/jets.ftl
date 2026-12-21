@@ -109,6 +109,7 @@ mriya-jet-load-start = Ви починаєте підвішувати {THE($miss
 mriya-jet-load-done = {CAPITALIZE(THE($missile))} встає на місце.
 mriya-jet-unload-verb = Зняти {$missile} (пілон {$pylon})
 mriya-jet-unload-done = Ви знімаєте {THE($missile)} з пілона.
+mriya-jet-pylons-racks = Встановлено стійок: {$count}
 mriya-jet-fire-empty = Нічим стріляти.
 mriya-jet-fire-no-tone = Немає захоплення ГСН. Наведіть ніс на джерело тепла.
 mriya-jet-fire-no-lock = Потрібне захоплення радаром (STT).

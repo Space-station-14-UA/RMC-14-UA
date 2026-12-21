@@ -179,3 +179,29 @@
     pilotWhitelist:
       components:
       - Xeno
+
+- type: entity
+  parent: BaseItem
+  id: MRJetRackDouble
+  name: подвійна стійка
+  description: Стійка, яка дозволяє ставити відразу дві ракети чи бомби на пілон.
+  components:
+  - type: Item
+    size: Huge
+  - type: Sprite
+    sprite: _RMC14/Objects/dropship_ammo_64.rsi # placeholder
+    state: single
+  - type: MRJetEjectorRack
+    capacity: 2
+  - type: ContainerContainer
+    containers:
+      rack: !type:Container
+
+- type: entity
+  parent: MRJetRackDouble
+  id: MRJetRackTriple
+  name: потрійна стійка
+  description: Стійка, яка дозволяє ставити відразу три ракети чи бомби на пілон.
+  components:
+  - type: MRJetEjectorRack
+    capacity: 3
