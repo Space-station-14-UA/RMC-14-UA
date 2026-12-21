@@ -407,3 +407,21 @@ public sealed partial class MRDecoyComponent : Component
 
 [Serializable, NetSerializable]
 public sealed partial class MRJetLoadMissileDoAfterEvent : SimpleDoAfterEvent;
+
+[Serializable, NetSerializable]
+public sealed partial class MRJetUnloadMissileDoAfterEvent : DoAfterEvent
+{
+    [DataField]
+    public string Pylon = string.Empty;
+
+    public MRJetUnloadMissileDoAfterEvent(string pylon)
+    {
+        Pylon = pylon;
+    }
+
+    public MRJetUnloadMissileDoAfterEvent()
+    {
+    }
+
+    public override DoAfterEvent Clone() => this;
+}

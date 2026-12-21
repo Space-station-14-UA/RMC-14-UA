@@ -14,6 +14,8 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Verbs;
 
 namespace Content.Server._Mriya.Aircraft;
 
@@ -41,6 +43,7 @@ public sealed class MRJetWeaponsSystem : EntitySystem
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly ViewSubscriberSystem _viewSubscriber = default!;
     [Dependency] private readonly SharedEyeSystem _eye = default!;
+    [Dependency] private readonly SharedHandsSystem _hands = default!;
 
     private readonly List<Round> _rounds = new();
     private readonly HashSet<Entity<DamageableComponent>> _hitBuffer = new();
@@ -71,6 +74,8 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         SubscribeLocalEvent<MRJetWeaponsComponent, EntityTerminatingEvent>(OnTerminating);
         SubscribeNetworkEvent<MRJetDesignateEvent>(OnDesignate);
         SubscribeNetworkEvent<MRJetTgpEvent>(OnTgp);
+        SubscribeLocalEvent<MRJetWeaponsComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
+        SubscribeLocalEvent<MRJetWeaponsComponent, MRJetUnloadMissileDoAfterEvent>(OnUnloadDoAfter);
     }
 
     private void OnTerminating(Entity<MRJetWeaponsComponent> ent, ref EntityTerminatingEvent args)
@@ -256,6 +261,72 @@ public sealed class MRJetWeaponsSystem : EntitySystem
     private int Shots(Entity<MRJetWeaponsComponent> ent, string proto)
     {
         return Loaded(ent).Where(x => x.Proto == proto).Sum(x => Math.Max(0, x.Item.Shots - x.Item.ShotsFired));
+    }
+
+    /// <summary>One "Unload" verb per loaded pylon, only on a jet stopped on the ground.</summary>
+    private void OnGetVerbs(Entity<MRJetWeaponsComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
+    {
+        if (!args.CanAccess || !args.CanInteract || args.Hands == null)
+            return;
+
+        if (!TryComp(ent, out MRJetComponent? jet) || jet.State != MRJetState.Grounded || jet.Speed > 0.5f)
+            return;
+
+        var user = args.User;
+        for (var i = 0; i < ent.Comp.Pylons.Count; i++)
+        {
+            var pylon = ent.Comp.Pylons[i];
+            if (!_container.TryGetContainer(ent, pylon, out var container) ||
+                container is not ContainerSlot { ContainedEntity: { } item })
+            {
+                continue;
+            }
+
+            args.Verbs.Add(new AlternativeVerb
+            {
+                Text = Loc.GetString("mriya-jet-unload-verb", ("missile", item), ("pylon", i + 1)),
+                Act = () => StartUnload(ent, user, pylon),
+                Priority = -i,
+            });
+        }
+    }
+
+    private void StartUnload(Entity<MRJetWeaponsComponent> ent, EntityUid user, string pylon)
+    {
+        var doAfter = new DoAfterArgs(EntityManager, user, ent.Comp.LoadDelay, new MRJetUnloadMissileDoAfterEvent(pylon), ent, ent)
+        {
+            NeedHand = true,
+            BreakOnMove = true,
+            BlockDuplicate = true,
+            DuplicateCondition = DuplicateConditions.SameEvent,
+        };
+
+        _doAfter.TryStartDoAfter(doAfter);
+    }
+
+    private void OnUnloadDoAfter(Entity<MRJetWeaponsComponent> ent, ref MRJetUnloadMissileDoAfterEvent args)
+    {
+        if (args.Cancelled || args.Handled)
+            return;
+
+        args.Handled = true;
+        if (!TryComp(ent, out MRJetComponent? jet) || jet.State != MRJetState.Grounded ||
+            !_container.TryGetContainer(ent, args.Pylon, out var container) ||
+            container is not ContainerSlot { ContainedEntity: { } item } slot ||
+            !_container.Remove(item, slot))
+        {
+            return;
+        }
+
+        _hands.PickupOrDrop(args.User, item);
+        _audio.PlayPvs(ent.Comp.LoadSound, ent);
+        _popup.PopupEntity(Loc.GetString("mriya-jet-unload-done", ("missile", item)), ent, args.User);
+
+        if (ent.Comp.LaserOn) // nothing to do with the laser; keep selection in sync below
+        {
+        }
+
+        UpdateSelectedCount(ent);
     }
 
     #endregion

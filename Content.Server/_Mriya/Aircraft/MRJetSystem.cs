@@ -26,6 +26,7 @@ using Content.Shared._RMC14.Weapons.Ranged.IFF;
 using System.Linq;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Containers;
+using Content.Shared._RMC14.Explosion;
 
 namespace Content.Server._Mriya.Aircraft;
 
@@ -84,6 +85,7 @@ public sealed partial class MRJetSystem : EntitySystem
         SubscribeLocalEvent<MRJetPilotComponent, GettingAttackedAttemptEvent>(OnPilotAttacked);
 
         SubscribeNetworkEvent<MRJetInputEvent>(OnInput);
+        SubscribeLocalEvent<MRJetPilotComponent, BeforeExplosionRecievedEvent>(OnPilotBeforeExplosion);
 
         InitializeDamage();
     }
@@ -165,6 +167,16 @@ public sealed partial class MRJetSystem : EntitySystem
         return TryComp(pilot.Comp.Jet, out MRJetComponent? jet) && jet.State == MRJetState.Airborne;
     }
 
+    /// <summary>
+    /// RMC's explosion reactions (stun, knockback, gib) read this damage. Zero it for a flying crew:
+    /// a low blast hits the plane (HitJet), not the people inside.
+    /// </summary>
+    private void OnPilotBeforeExplosion(Entity<MRJetPilotComponent> ent, ref BeforeExplosionRecievedEvent args)
+    {
+        if (IsFlying(ent))
+            args.Damage = new DamageSpecifier();
+    }
+
     #endregion
 
     #region Seat
@@ -213,6 +225,15 @@ public sealed partial class MRJetSystem : EntitySystem
         var crewComp = EnsureComp<MRJetPilotComponent>(who);
         crewComp.Jet = ent.Comp.Jet;
         crewComp.Seat = seat;
+
+        // Static while seated: explosions and other throws skip static bodies, so nothing pushes them off the seat
+        // (a forced unbuckle in the air would count as an ejection)
+        if (TryComp(who, out PhysicsComponent? body))
+        {
+            crewComp.PreviousBodyType = body.BodyType;
+            _physics.SetBodyType(who, BodyType.Static, body: body);
+        }
+
         Dirty(who, crewComp);
 
         // sits inside the fuselage: no bumping into it
@@ -290,6 +311,9 @@ public sealed partial class MRJetSystem : EntitySystem
         Dirty(jet);
         if (TerminatingOrDeleted(who))
             return;
+
+        if (TryComp(who, out MRJetPilotComponent? crewComp) && TryComp(who, out PhysicsComponent? body))
+            _physics.SetBodyType(who, crewComp.PreviousBodyType, body: body);
 
         RemComp<MRJetPilotComponent>(who);
         _physics.SetCanCollide(who, true);

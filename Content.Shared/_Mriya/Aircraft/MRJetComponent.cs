@@ -8,6 +8,7 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
 using Content.Shared.Tools;
+using Robust.Shared.Physics;
 
 namespace Content.Shared._Mriya.Aircraft;
 
@@ -496,6 +497,10 @@ public sealed partial class MRJetPilotComponent : Component
 
     [DataField, AutoNetworkedField]
     public MRJetSeat Seat;
+
+    /// <summary>Server: body type before boarding; the crew is Static while seated so nothing can throw them out.</summary>
+    [ViewVariables]
+    public BodyType PreviousBodyType = BodyType.KinematicController;
 }
 
 [Serializable, NetSerializable]
