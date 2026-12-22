@@ -5,7 +5,7 @@ meta:
   forkId: rmc14
   forkVersion: 411bffbd0e444bdca64d9ab518e28006dd1595fa
   time: 10/27/2026 17:57:45
-  entityCount: 26268
+  entityCount: 26400
 maps:
 - 1
 grids:
@@ -1025,7 +1025,7 @@ entities:
           version: 7
         -12,-10:
           ind: -12,-10
-          tiles: AQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA==
+          tiles: AQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADAAAAAAAAAwAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA==
           version: 7
         -11,-10:
           ind: -11,-10
@@ -1073,7 +1073,7 @@ entities:
           version: 7
         -12,-9:
           ind: -12,-9
-          tiles: DgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA8AAAAAAAAPAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAPAAAAAAAADwAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAA2AAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA4AAAAAAAAOAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAOAAAAAAAADgAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAA6AAAAAAAADwAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADgAAAAAAAA4AAAAAAAAPAAAAAAAADwAAAAAAABkBAAAAAAAZAQAAAAAAGQEAAAAAABkBAAAAAAAPAAAAAAAAOgAAAAAAAA8AAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAA4AAAAAAAAOAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAADoAAAAAAAAPAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAOAAAAAAAADgAAAAAAACAAAAAAAAAPAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAALAAAAAAAADgAAAAAAAA4AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAAOgAAAAAAAA8AAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAALAAAAAAAACwAAAAAAAA4AAAAAAAAOAAAAAAAADwAAAAAAAA8AAAAAAAAVAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAFQAAAAAAADoAAAAAAAAPAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAACwAAAAAAAAsAAAAAAAAOAAAAAAAADgAAAAAAAA8AAAAAAAAPAAAAAAAAFQAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAABUAAAAAAAA6AAAAAAAADwAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADgAAAAAAAA4AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAAOgAAAAAAAA8AAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAA4AAAAAAAAOAAAAAAAAIAAAAAAAAA8AAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAOAAAAAAAADgAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAA6AAAAAAAADwAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADgAAAAAAAA4AAAAAAAAPAAAAAAAADwAAAAAAABUAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAVAAAAAAAAOgAAAAAAAA8AAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAA==
+          tiles: DgAAAAAAAA4AAAAAAAAOAAAAAAAADAAAAAAAAAwAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA8AAAAAAAAPAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAPAAAAAAAADwAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAA2AAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA4AAAAAAAAOAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAOAAAAAAAADgAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAA6AAAAAAAADwAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADgAAAAAAAA4AAAAAAAAPAAAAAAAADwAAAAAAABkBAAAAAAAZAQAAAAAAGQEAAAAAABkBAAAAAAAPAAAAAAAAOgAAAAAAAA8AAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAA4AAAAAAAAOAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAADoAAAAAAAAPAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAOAAAAAAAADgAAAAAAACAAAAAAAAAPAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAALAAAAAAAADgAAAAAAAA4AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAAOgAAAAAAAA8AAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAALAAAAAAAACwAAAAAAAA4AAAAAAAAOAAAAAAAADwAAAAAAAA8AAAAAAAAVAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAFQAAAAAAADoAAAAAAAAPAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAACwAAAAAAAAsAAAAAAAAOAAAAAAAADgAAAAAAAA8AAAAAAAAPAAAAAAAAFQAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAABUAAAAAAAA6AAAAAAAADwAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADgAAAAAAAA4AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAAOgAAAAAAAA8AAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAA4AAAAAAAAOAAAAAAAAIAAAAAAAAA8AAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAOAAAAAAAADgAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAA6AAAAAAAADwAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADgAAAAAAAA4AAAAAAAAPAAAAAAAADwAAAAAAABUAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAVAAAAAAAAOgAAAAAAAA8AAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAA==
           version: 7
         -11,-9:
           ind: -11,-9
@@ -48993,6 +48993,11 @@ entities:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: -118.5,-29.5
+      parent: 1
+  - uid: 208881
+    components:
+    - type: Transform
+      pos: -63.5,-58.5
       parent: 1
 - proto: CMChemMaster
   entities:
@@ -106235,11 +106240,6 @@ entities:
     - type: Transform
       pos: -189.5,-146.5
       parent: 1
-  - uid: 204187
-    components:
-    - type: Transform
-      pos: -190.5,-145.5
-      parent: 1
   - uid: 204188
     components:
     - type: Transform
@@ -106249,11 +106249,6 @@ entities:
     components:
     - type: Transform
       pos: -190.5,-143.5
-      parent: 1
-  - uid: 204190
-    components:
-    - type: Transform
-      pos: -189.5,-145.5
       parent: 1
   - uid: 204191
     components:
@@ -110217,16 +110212,6 @@ entities:
     - type: Transform
       pos: -22.5,-140.5
       parent: 1
-  - uid: 205174
-    components:
-    - type: Transform
-      pos: -189.5,-144.5
-      parent: 1
-  - uid: 205175
-    components:
-    - type: Transform
-      pos: -189.5,-143.5
-      parent: 1
   - uid: 205176
     components:
     - type: Transform
@@ -110241,21 +110226,6 @@ entities:
     components:
     - type: Transform
       pos: -189.5,-140.5
-      parent: 1
-  - uid: 205181
-    components:
-    - type: Transform
-      pos: -188.5,-145.5
-      parent: 1
-  - uid: 205182
-    components:
-    - type: Transform
-      pos: -188.5,-144.5
-      parent: 1
-  - uid: 205183
-    components:
-    - type: Transform
-      pos: -188.5,-143.5
       parent: 1
   - uid: 205184
     components:
@@ -110272,16 +110242,6 @@ entities:
     - type: Transform
       pos: -188.5,-140.5
       parent: 1
-  - uid: 205188
-    components:
-    - type: Transform
-      pos: -187.5,-144.5
-      parent: 1
-  - uid: 205189
-    components:
-    - type: Transform
-      pos: -187.5,-143.5
-      parent: 1
   - uid: 205190
     components:
     - type: Transform
@@ -110296,11 +110256,6 @@ entities:
     components:
     - type: Transform
       pos: -187.5,-140.5
-      parent: 1
-  - uid: 205193
-    components:
-    - type: Transform
-      pos: -187.5,-145.5
       parent: 1
   - uid: 205194
     components:
@@ -118205,6 +118160,36 @@ entities:
       pos: -161.5,-113.5
       parent: 1
       rot: 3.141592653589793 rad
+  - uid: 208902
+    components:
+    - type: Transform
+      pos: -189.5,-143.5
+      parent: 1
+  - uid: 208903
+    components:
+    - type: Transform
+      pos: -189.5,-144.5
+      parent: 1
+  - uid: 208904
+    components:
+    - type: Transform
+      pos: -190.5,-145.5
+      parent: 1
+  - uid: 208905
+    components:
+    - type: Transform
+      pos: -189.5,-145.5
+      parent: 1
+  - uid: 208906
+    components:
+    - type: Transform
+      pos: -188.5,-145.5
+      parent: 1
+  - uid: 208907
+    components:
+    - type: Transform
+      pos: -187.5,-145.5
+      parent: 1
 - proto: CMWallShuttleOrange
   entities:
   - uid: 7565
@@ -134847,6 +134832,11 @@ entities:
     components:
     - type: Transform
       pos: -130.55345,-52.399494
+      parent: 1
+  - uid: 208899
+    components:
+    - type: Transform
+      pos: -187.40251348113196,-143.22529956857753
       parent: 1
 - proto: KitchenSpike
   entities:
@@ -156623,6 +156613,16 @@ entities:
     components:
     - type: Transform
       pos: -102.5,-59.5
+      parent: 1
+  - uid: 208877
+    components:
+    - type: Transform
+      pos: -63.5,-59.5
+      parent: 1
+  - uid: 208878
+    components:
+    - type: Transform
+      pos: -63.5,-60.5
       parent: 1
 - proto: RMCTablePrisonBrown
   entities:
@@ -182172,6 +182172,16 @@ entities:
     - type: Transform
       parent: 1
       pos: -55.5,90.5
+  - uid: 208888
+    components:
+    - type: Transform
+      pos: -188.5,-144.5
+      parent: 1
+  - uid: 208908
+    components:
+    - type: Transform
+      pos: -26.5,-140.5
+      parent: 1
 - proto: RMCMatchboxFull
   entities:
   - uid: 165569
@@ -184592,7 +184602,7 @@ entities:
     - type: Transform
       pos: -103.5,-110.5
       parent: 1
-- proto: RMCWallInvisibleBulletPassible
+- proto: RMCWallInvisibleBulletBlocker
   entities:
   - uid: 185706
     components:
@@ -187367,6 +187377,626 @@ entities:
     - type: Transform
       pos: -159.5,-100.5
       parent: 1
+  - uid: 208731
+    components:
+    - type: Transform
+      pos: -152.5,-100.5
+      parent: 1
+  - uid: 208732
+    components:
+    - type: Transform
+      pos: -151.5,-100.5
+      parent: 1
+  - uid: 208733
+    components:
+    - type: Transform
+      pos: -150.5,-100.5
+      parent: 1
+  - uid: 208734
+    components:
+    - type: Transform
+      pos: -149.5,-100.5
+      parent: 1
+  - uid: 208735
+    components:
+    - type: Transform
+      pos: -149.5,-101.5
+      parent: 1
+  - uid: 208736
+    components:
+    - type: Transform
+      pos: -149.5,-102.5
+      parent: 1
+  - uid: 208737
+    components:
+    - type: Transform
+      pos: -150.5,-102.5
+      parent: 1
+  - uid: 208738
+    components:
+    - type: Transform
+      pos: -150.5,-103.5
+      parent: 1
+  - uid: 208739
+    components:
+    - type: Transform
+      pos: -151.5,-103.5
+      parent: 1
+  - uid: 208740
+    components:
+    - type: Transform
+      pos: -151.5,-104.5
+      parent: 1
+  - uid: 208741
+    components:
+    - type: Transform
+      pos: -152.5,-104.5
+      parent: 1
+  - uid: 208742
+    components:
+    - type: Transform
+      pos: -152.5,-105.5
+      parent: 1
+  - uid: 208743
+    components:
+    - type: Transform
+      pos: -153.5,-105.5
+      parent: 1
+  - uid: 208744
+    components:
+    - type: Transform
+      pos: -154.5,-105.5
+      parent: 1
+  - uid: 208745
+    components:
+    - type: Transform
+      pos: -155.5,-105.5
+      parent: 1
+  - uid: 208746
+    components:
+    - type: Transform
+      pos: -156.5,-105.5
+      parent: 1
+  - uid: 208747
+    components:
+    - type: Transform
+      pos: -157.5,-105.5
+      parent: 1
+  - uid: 208748
+    components:
+    - type: Transform
+      pos: -158.5,-105.5
+      parent: 1
+  - uid: 208749
+    components:
+    - type: Transform
+      pos: -159.5,-105.5
+      parent: 1
+  - uid: 208750
+    components:
+    - type: Transform
+      pos: -160.5,-105.5
+      parent: 1
+  - uid: 208751
+    components:
+    - type: Transform
+      pos: -160.5,-104.5
+      parent: 1
+  - uid: 208752
+    components:
+    - type: Transform
+      pos: -161.5,-104.5
+      parent: 1
+  - uid: 208753
+    components:
+    - type: Transform
+      pos: -161.5,-103.5
+      parent: 1
+  - uid: 208754
+    components:
+    - type: Transform
+      pos: -162.5,-103.5
+      parent: 1
+  - uid: 208755
+    components:
+    - type: Transform
+      pos: -162.5,-102.5
+      parent: 1
+  - uid: 208756
+    components:
+    - type: Transform
+      pos: -163.5,-102.5
+      parent: 1
+  - uid: 208757
+    components:
+    - type: Transform
+      pos: -163.5,-101.5
+      parent: 1
+  - uid: 208758
+    components:
+    - type: Transform
+      pos: -163.5,-100.5
+      parent: 1
+  - uid: 208759
+    components:
+    - type: Transform
+      pos: -163.5,-99.5
+      parent: 1
+  - uid: 208760
+    components:
+    - type: Transform
+      pos: -163.5,-98.5
+      parent: 1
+  - uid: 208761
+    components:
+    - type: Transform
+      pos: -163.5,-97.5
+      parent: 1
+  - uid: 208762
+    components:
+    - type: Transform
+      pos: -163.5,-96.5
+      parent: 1
+  - uid: 208763
+    components:
+    - type: Transform
+      pos: -163.5,-95.5
+      parent: 1
+  - uid: 208764
+    components:
+    - type: Transform
+      pos: -163.5,-94.5
+      parent: 1
+  - uid: 208765
+    components:
+    - type: Transform
+      pos: -162.5,-94.5
+      parent: 1
+  - uid: 208766
+    components:
+    - type: Transform
+      pos: -162.5,-93.5
+      parent: 1
+  - uid: 208767
+    components:
+    - type: Transform
+      pos: -161.5,-93.5
+      parent: 1
+  - uid: 208768
+    components:
+    - type: Transform
+      pos: -161.5,-92.5
+      parent: 1
+  - uid: 208769
+    components:
+    - type: Transform
+      pos: -160.5,-92.5
+      parent: 1
+  - uid: 208770
+    components:
+    - type: Transform
+      pos: -160.5,-91.5
+      parent: 1
+  - uid: 208771
+    components:
+    - type: Transform
+      pos: -159.5,-91.5
+      parent: 1
+  - uid: 208772
+    components:
+    - type: Transform
+      pos: -158.5,-91.5
+      parent: 1
+  - uid: 208773
+    components:
+    - type: Transform
+      pos: -157.5,-91.5
+      parent: 1
+  - uid: 208774
+    components:
+    - type: Transform
+      pos: -156.5,-91.5
+      parent: 1
+  - uid: 208775
+    components:
+    - type: Transform
+      pos: -155.5,-91.5
+      parent: 1
+  - uid: 208776
+    components:
+    - type: Transform
+      pos: -154.5,-91.5
+      parent: 1
+  - uid: 208777
+    components:
+    - type: Transform
+      pos: -153.5,-91.5
+      parent: 1
+  - uid: 208778
+    components:
+    - type: Transform
+      pos: -152.5,-91.5
+      parent: 1
+  - uid: 208779
+    components:
+    - type: Transform
+      pos: -152.5,-92.5
+      parent: 1
+  - uid: 208780
+    components:
+    - type: Transform
+      pos: -151.5,-92.5
+      parent: 1
+  - uid: 208781
+    components:
+    - type: Transform
+      pos: -151.5,-93.5
+      parent: 1
+  - uid: 208782
+    components:
+    - type: Transform
+      pos: -150.5,-93.5
+      parent: 1
+  - uid: 208783
+    components:
+    - type: Transform
+      pos: -150.5,-94.5
+      parent: 1
+  - uid: 208784
+    components:
+    - type: Transform
+      pos: -149.5,-94.5
+      parent: 1
+  - uid: 208785
+    components:
+    - type: Transform
+      pos: -149.5,-95.5
+      parent: 1
+  - uid: 208786
+    components:
+    - type: Transform
+      pos: -149.5,-96.5
+      parent: 1
+  - uid: 208787
+    components:
+    - type: Transform
+      pos: -160.5,-100.5
+      parent: 1
+  - uid: 208788
+    components:
+    - type: Transform
+      pos: -161.5,-100.5
+      parent: 1
+  - uid: 208789
+    components:
+    - type: Transform
+      pos: -162.5,-100.5
+      parent: 1
+  - uid: 208790
+    components:
+    - type: Transform
+      pos: -157.5,-100.5
+      parent: 1
+  - uid: 208791
+    components:
+    - type: Transform
+      pos: -156.5,-100.5
+      parent: 1
+  - uid: 208792
+    components:
+    - type: Transform
+      pos: -155.5,-100.5
+      parent: 1
+  - uid: 208793
+    components:
+    - type: Transform
+      pos: -156.5,-101.5
+      parent: 1
+  - uid: 208794
+    components:
+    - type: Transform
+      pos: -156.5,-102.5
+      parent: 1
+  - uid: 208795
+    components:
+    - type: Transform
+      pos: -156.5,-103.5
+      parent: 1
+  - uid: 208796
+    components:
+    - type: Transform
+      pos: -156.5,-104.5
+      parent: 1
+  - uid: 208799
+    components:
+    - type: Transform
+      pos: -182.5,-102.5
+      parent: 1
+  - uid: 208800
+    components:
+    - type: Transform
+      pos: -182.5,-103.5
+      parent: 1
+  - uid: 208821
+    components:
+    - type: Transform
+      pos: -45.5,7.5
+      parent: 1
+  - uid: 208822
+    components:
+    - type: Transform
+      pos: -46.5,7.5
+      parent: 1
+  - uid: 208823
+    components:
+    - type: Transform
+      pos: -47.5,7.5
+      parent: 1
+  - uid: 208824
+    components:
+    - type: Transform
+      pos: -45.5,6.5
+      parent: 1
+  - uid: 208825
+    components:
+    - type: Transform
+      pos: -44.5,6.5
+      parent: 1
+  - uid: 208826
+    components:
+    - type: Transform
+      pos: -43.5,6.5
+      parent: 1
+  - uid: 208827
+    components:
+    - type: Transform
+      pos: -42.5,6.5
+      parent: 1
+  - uid: 208828
+    components:
+    - type: Transform
+      pos: -41.5,6.5
+      parent: 1
+  - uid: 208829
+    components:
+    - type: Transform
+      pos: -40.5,6.5
+      parent: 1
+  - uid: 208830
+    components:
+    - type: Transform
+      pos: -39.5,6.5
+      parent: 1
+  - uid: 208831
+    components:
+    - type: Transform
+      pos: -38.5,6.5
+      parent: 1
+  - uid: 208832
+    components:
+    - type: Transform
+      pos: -37.5,6.5
+      parent: 1
+  - uid: 208833
+    components:
+    - type: Transform
+      pos: -36.5,6.5
+      parent: 1
+  - uid: 208834
+    components:
+    - type: Transform
+      pos: -35.5,6.5
+      parent: 1
+  - uid: 208835
+    components:
+    - type: Transform
+      pos: -34.5,6.5
+      parent: 1
+  - uid: 208836
+    components:
+    - type: Transform
+      pos: -33.5,6.5
+      parent: 1
+  - uid: 208837
+    components:
+    - type: Transform
+      pos: -32.5,6.5
+      parent: 1
+  - uid: 208838
+    components:
+    - type: Transform
+      pos: -31.5,6.5
+      parent: 1
+  - uid: 208839
+    components:
+    - type: Transform
+      pos: -30.5,6.5
+      parent: 1
+  - uid: 208840
+    components:
+    - type: Transform
+      pos: -29.5,6.5
+      parent: 1
+  - uid: 208841
+    components:
+    - type: Transform
+      pos: -29.5,7.5
+      parent: 1
+  - uid: 208842
+    components:
+    - type: Transform
+      pos: -28.5,7.5
+      parent: 1
+  - uid: 208843
+    components:
+    - type: Transform
+      pos: -27.5,7.5
+      parent: 1
+  - uid: 208844
+    components:
+    - type: Transform
+      pos: -26.5,7.5
+      parent: 1
+  - uid: 208845
+    components:
+    - type: Transform
+      pos: -26.5,8.5
+      parent: 1
+  - uid: 208846
+    components:
+    - type: Transform
+      pos: -26.5,9.5
+      parent: 1
+  - uid: 208847
+    components:
+    - type: Transform
+      pos: -26.5,10.5
+      parent: 1
+  - uid: 208848
+    components:
+    - type: Transform
+      pos: -26.5,11.5
+      parent: 1
+  - uid: 208849
+    components:
+    - type: Transform
+      pos: -27.5,11.5
+      parent: 1
+  - uid: 208850
+    components:
+    - type: Transform
+      pos: -28.5,11.5
+      parent: 1
+  - uid: 208851
+    components:
+    - type: Transform
+      pos: -29.5,11.5
+      parent: 1
+  - uid: 208852
+    components:
+    - type: Transform
+      pos: -29.5,12.5
+      parent: 1
+  - uid: 208853
+    components:
+    - type: Transform
+      pos: -30.5,12.5
+      parent: 1
+  - uid: 208854
+    components:
+    - type: Transform
+      pos: -31.5,12.5
+      parent: 1
+  - uid: 208855
+    components:
+    - type: Transform
+      pos: -32.5,12.5
+      parent: 1
+  - uid: 208856
+    components:
+    - type: Transform
+      pos: -33.5,12.5
+      parent: 1
+  - uid: 208857
+    components:
+    - type: Transform
+      pos: -34.5,12.5
+      parent: 1
+  - uid: 208858
+    components:
+    - type: Transform
+      pos: -35.5,12.5
+      parent: 1
+  - uid: 208859
+    components:
+    - type: Transform
+      pos: -36.5,12.5
+      parent: 1
+  - uid: 208860
+    components:
+    - type: Transform
+      pos: -37.5,12.5
+      parent: 1
+  - uid: 208861
+    components:
+    - type: Transform
+      pos: -38.5,12.5
+      parent: 1
+  - uid: 208862
+    components:
+    - type: Transform
+      pos: -39.5,12.5
+      parent: 1
+  - uid: 208863
+    components:
+    - type: Transform
+      pos: -40.5,12.5
+      parent: 1
+  - uid: 208864
+    components:
+    - type: Transform
+      pos: -41.5,12.5
+      parent: 1
+  - uid: 208865
+    components:
+    - type: Transform
+      pos: -42.5,12.5
+      parent: 1
+  - uid: 208866
+    components:
+    - type: Transform
+      pos: -43.5,12.5
+      parent: 1
+  - uid: 208867
+    components:
+    - type: Transform
+      pos: -44.5,12.5
+      parent: 1
+  - uid: 208868
+    components:
+    - type: Transform
+      pos: -45.5,12.5
+      parent: 1
+  - uid: 208869
+    components:
+    - type: Transform
+      pos: -45.5,11.5
+      parent: 1
+  - uid: 208870
+    components:
+    - type: Transform
+      pos: -46.5,11.5
+      parent: 1
+  - uid: 208871
+    components:
+    - type: Transform
+      pos: -47.5,11.5
+      parent: 1
+  - uid: 208872
+    components:
+    - type: Transform
+      pos: -48.5,11.5
+      parent: 1
+  - uid: 208873
+    components:
+    - type: Transform
+      pos: -48.5,10.5
+      parent: 1
+  - uid: 208874
+    components:
+    - type: Transform
+      pos: -48.5,9.5
+      parent: 1
+  - uid: 208875
+    components:
+    - type: Transform
+      pos: -48.5,8.5
+      parent: 1
+  - uid: 208876
+    components:
+    - type: Transform
+      pos: -48.5,7.5
+      parent: 1
 - proto: RMCBarrelBrown
   entities:
   - uid: 206880
@@ -188969,5 +189599,45 @@ entities:
     components:
     - type: Transform
       pos: -52.5,-129.5
+      parent: 1
+- proto: FoodBurgerPlain
+  entities:
+  - uid: 208882
+    components:
+    - type: Transform
+      pos: -63.5,-59.5
+      parent: 1
+- proto: FoodBurgerMothRoach
+  entities:
+  - uid: 208891
+    components:
+    - type: Transform
+      pos: -188.5,-144.12710375789868
+      parent: 1
+- proto: MatchstickSpent
+  entities:
+  - uid: 208895
+    components:
+    - type: Transform
+      pos: -180.5,-123.5
+      parent: 1
+  - uid: 208896
+    components:
+    - type: Transform
+      pos: -95.5,-141.5
+      parent: 1
+      rot: 4.71238898038469 rad
+  - uid: 208897
+    components:
+    - type: Transform
+      pos: -52.5,-129.5
+      parent: 1
+      rot: 4.71238898038469 rad
+- proto: FoodBoxDonkpocketMoth
+  entities:
+  - uid: 208901
+    components:
+    - type: Transform
+      pos: -187.4216423338384,-143.30519065929275
       parent: 1
 ...
