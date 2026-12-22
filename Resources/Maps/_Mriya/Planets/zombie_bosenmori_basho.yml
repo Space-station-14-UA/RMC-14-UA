@@ -184592,7 +184592,7 @@ entities:
     - type: Transform
       pos: -103.5,-110.5
       parent: 1
-- proto: RMCWallInvisibleBulletBlocker
+- proto: RMCWallInvisibleBulletPassible
   entities:
   - uid: 185706
     components:
