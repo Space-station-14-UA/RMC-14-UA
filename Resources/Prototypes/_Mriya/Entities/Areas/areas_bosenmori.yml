@@ -65,6 +65,8 @@
   id: MMCAreaBosenmoriBashoForest
   name: Лісові околиці
   components:
+  - type: Sprite
+    state: green
   - type: Area
     CAS: true
     fulton: true
