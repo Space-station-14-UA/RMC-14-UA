@@ -5,24 +5,6 @@
   price: 50
 
 - type: atmStoreEntry
-  id: ATMSentryConstruct
-  proto: RMCSentry
-  category: ATMEngineering
-  price: 100
-
-- type: atmStoreEntry
-  id: ATMSentryFire
-  proto: RMCSentryFire
-  category: ATMEngineering
-  price: 100
-
-- type: atmStoreEntry
-  id: ATMSentryTesla
-  proto: RMCTesla
-  category: ATMEngineering
-  price: 100
-
-- type: atmStoreEntry
   id: ATMSteel
   proto: CMSheetMetal50
   category: ATMEngineering
@@ -51,36 +33,6 @@
   proto: CMPamphletEngineer
   category: ATMEngineering
   price: 100
-
-- type: atmStoreEntry
-  id: ATMMagazineSentry
-  proto: RMCMagazineSentry
-  category: ATMEngineering
-  price: 20
-
-- type: atmStoreEntry
-  id: ATMMagazineSentryShotgun
-  proto: RMCMagazineSentryShotgun
-  category: ATMEngineering
-  price: 20
-
-- type: atmStoreEntry
-  id: ATMMagazineSentryFire
-  proto: RMCMagazineSentryFire
-  category: ATMEngineering
-  price: 20
-
-- type: atmStoreEntry
-  id: ATMMagazineSentryFireBlue
-  proto: RMCMagazineSentryFireBlue
-  category: ATMEngineering
-  price: 20
-
-- type: atmStoreEntry
-  id: ATMMagazineSentryFireSmoke
-  proto: RMCMagazineSentryFireSmoke
-  category: ATMEngineering
-  price: 20
 
 - type: atmStoreEntry
   id: ATMM2CCase
