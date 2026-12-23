@@ -6,7 +6,7 @@
             <BoxContainer Orientation="Vertical" Margin="8 8 8 8">
                 <!-- Mriya. Наше та на найвиднішому місці -->
                 <Label Text="{Loc 'mriya-ui-options-mriya-label'}" StyleClasses="LabelKeyText"/>
-                <CheckBox Name="OldSpritesCheckBox" Text="{Loc 'mriya-ui-options-old-sprites'}" />
+                <ui:OptionDropDown Name="DropDownUsedSpriteMode" Title="{Loc 'mriya-ui-options-sprite-mode'}" />
 
                 <!-- Display -->
                 <Label Text="{Loc 'ui-options-display-label'}" StyleClasses="LabelKeyText"/>

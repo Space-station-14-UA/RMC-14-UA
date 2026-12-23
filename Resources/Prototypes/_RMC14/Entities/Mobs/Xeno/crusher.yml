@@ -122,6 +122,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Crusher/crusher.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Crusher/crusher.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Crusher/crusher.rsi
   - type: Xeno
     actionIds:
     - ActionXenoRest
@@ -161,6 +162,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Crusher/charger_crusher.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Crusher/charger_crusher.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Crusher/charger_crusher.rsi
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Crusher/charger_crusher.rsi
   - type: MobThresholds

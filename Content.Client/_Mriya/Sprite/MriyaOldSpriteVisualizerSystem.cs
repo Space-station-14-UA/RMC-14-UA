@@ -14,8 +14,9 @@ public sealed class MriyaOldSpriteVisualizerSystem : VisualizerSystem<MriyaOldSp
 
     [Dependency] private IConfigurationManager _configuration = default!;
     [Dependency] private IResourceCache _resourceCache = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
-    private bool _useOldSprites;
+    private UsedSpriteMode _spriteMode;
 
     public override void Initialize()
     {
@@ -26,9 +27,9 @@ public sealed class MriyaOldSpriteVisualizerSystem : VisualizerSystem<MriyaOldSp
         Subs.CVar(_configuration, MriyaCVars.MRUseOldSprites, OnAlternateSpriteChange, true);
     }
 
-    private void OnAlternateSpriteChange(bool value, in CVarChangeInfo info)
+    private void OnAlternateSpriteChange(int value, in CVarChangeInfo info)
     {
-        _useOldSprites = value;
+        _spriteMode = (UsedSpriteMode) value;
 
         var query = EntityQueryEnumerator<MriyaOldSpriteComponent>();
 
@@ -55,7 +56,18 @@ public sealed class MriyaOldSpriteVisualizerSystem : VisualizerSystem<MriyaOldSp
         if (!TryComp<SpriteComponent>(ent, out var sprite))
             return;
 
-        var newSprite = _useOldSprites ? ent.Comp.OldSprite : ent.Comp.NormalSprite;
+        var newSprite = _spriteMode switch
+        {
+            UsedSpriteMode.Old => ent.Comp.OldSprite,
+            UsedSpriteMode.Classic => ent.Comp.ClassicSprite,
+            _ => ent.Comp.NormalSprite,
+        };
+
+        if (string.IsNullOrWhiteSpace(newSprite))
+            newSprite = ent.Comp.NormalSprite;
+
+        if (string.IsNullOrWhiteSpace(newSprite))
+            return;
 
         if (!_resourceCache.TryGetResource<RSIResource>(SpriteSpecifierSerializer.TextureRoot / newSprite, out var res))
         {
@@ -67,11 +79,21 @@ public sealed class MriyaOldSpriteVisualizerSystem : VisualizerSystem<MriyaOldSp
         {
             sprite.BaseRSI = res.RSI;
 
-            //Reset frames
-            for (var i = 0; i < sprite.AllLayers.Count(); i++)
+        for (var i = 0; i < sprite.AllLayers.Count(); i++)
+        {
+            var layer = sprite[i];
+
+            // rsi size could've changed, so we update the bounds
+            if (layer.Rsi == null &&
+                layer.RsiState.IsValid &&
+                _sprite.TryGetLayer((ent.Owner, sprite), i, out var spriteLayer, false))
             {
-                sprite.LayerSetAnimationTime(i, 0);
+                _sprite.LayerSetRsiState(spriteLayer, layer.RsiState, refresh: true);
             }
+
+            //Reset frames
+            sprite.LayerSetAnimationTime(i, 0);
+        }
         }
     }
 }

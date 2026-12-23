@@ -178,6 +178,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Boiler/boiler.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Boiler/boiler.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Boiler/boiler.rsi
   - type: Xeno
     actionIds:
     - ActionXenoRest
@@ -209,6 +210,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Boiler/boiler.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Boiler/boiler_sapper.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Boiler/boiler.rsi
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Boiler/boiler_sapper.rsi
   - type: Xeno

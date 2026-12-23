@@ -146,6 +146,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Runner/runner.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Runner/runner.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Runner/runner.rsi
   - type: GuideHelp
     guides:
     - RMCGuideRoleRunner
@@ -195,6 +196,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Runner/acider_runner.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Runner/acider_runner.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Runner/acider_runner.rsi
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Runner/acider_runner.rsi
     layers:
@@ -256,8 +258,10 @@
   - type: ForTheHive
     baseSprite: _RMC14/Mobs/Xenonids/Runner/acider_runner.rsi
     baseOldSprite: _Mriya/Mobs/OldXenonids/Runner/acider_runner.rsi # Mriya. Старі/наші версії спрайтів
+    baseClassicSprite: _Mriya/Mobs/ClassicXenonids/Runner/acider_runner.rsi
     activeSprite: _RMC14/Mobs/Xenonids/Runner/acider_runner_primed.rsi
     activeOldSprite: _Mriya/Mobs/OldXenonids/Runner/acider_runner_primed.rsi # Mriya. Старі/наші версії спрайтів
+    activeClassicSprite: _Mriya/Mobs/ClassicXenonids/Runner/acider_runner_primed.rsi
     baseDamage:
       types:
         Heat: 1

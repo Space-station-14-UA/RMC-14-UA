@@ -10,6 +10,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Larva/larva.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Larva/larva.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Larva/larva.rsi
   - type: GuideHelp
     guides:
     - RMCGuideRoleDrone
@@ -129,6 +130,7 @@
     - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
       normalSprite: _RMC14/Mobs/Xenonids/Larva/larva.rsi
       oldSprite: _Mriya/Mobs/OldXenonids/Larva/larva.rsi
+      classicSprite: _Mriya/Mobs/ClassicXenonids/Larva/larva.rsi
     - type: Sprite
       sprite: _RMC14/Mobs/Xenonids/Larva/larva.rsi
       noRot: true

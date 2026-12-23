@@ -48,7 +48,7 @@ public sealed partial class XenoHudOverlay : Overlay
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IConfigurationManager _config = default!; // Mriya
 
-    private bool _onOldSpriteChange = true; // Mriya
+    private UsedSpriteMode _spriteMode = 0; // Mriya
 
     private readonly ContainerSystem _container;
     private readonly CMHealthIconsSystem _healthIcons;
@@ -92,10 +92,7 @@ public sealed partial class XenoHudOverlay : Overlay
         IoCManager.InjectDependencies(this);
 
         // Mriya start
-        _config.OnValueChanged(
-        MriyaCVars.MRUseOldSprites,
-        value => _onOldSpriteChange = value,
-        invokeImmediately: true);
+        _spriteMode = (UsedSpriteMode) _config.GetCVar(MriyaCVars.MRUseOldSprites);
         // Mriya end
 
         _container = _entity.System<ContainerSystem>();
@@ -634,9 +631,12 @@ public sealed partial class XenoHudOverlay : Overlay
     {
         var (uid, xeno, sprite, mobState) = ent;
         // Mriya start. Наш/офіційний спрайт в залежності від налаштувань
-        var hudOffset = _onOldSpriteChange
-            ? xeno.OldHudOffset
-            : xeno.HudOffset;
+        var hudOffset = _spriteMode switch
+        {
+            UsedSpriteMode.Old => xeno.OldHudOffset,
+            UsedSpriteMode.Classic => xeno.ClassicHudOffset ?? xeno.HudOffset,
+            _ => xeno.HudOffset,
+        };
         // Mriya end
         if (!_damageableQuery.TryComp(uid, out var damageable))
             return;
@@ -696,9 +696,12 @@ public sealed partial class XenoHudOverlay : Overlay
     {
         var (uid, xeno, sprite) = ent;
         // Mriya start. Наш/офіційний спрайт в залежності від налаштувань
-        var hudOffset = _onOldSpriteChange
-            ? xeno.OldHudOffset
-            : xeno.HudOffset;
+        var hudOffset = _spriteMode switch
+        {
+            UsedSpriteMode.Old => xeno.OldHudOffset,
+            UsedSpriteMode.Classic => xeno.ClassicHudOffset ?? xeno.HudOffset,
+            _ => xeno.HudOffset,
+        };
         // Mriya end
         if (!_xenoPlasmaQuery.TryComp(uid, out var comp) ||
             comp.MaxPlasma == 0)
@@ -743,9 +746,12 @@ public sealed partial class XenoHudOverlay : Overlay
     {
         var (uid, xeno, sprite) = ent;
         // Mriya start. Наш/офіційний спрайт в залежності від налаштувань
-        var hudOffset = _onOldSpriteChange
-            ? xeno.OldHudOffset
-            : xeno.HudOffset;
+        var hudOffset = _spriteMode switch
+        {
+            UsedSpriteMode.Old => xeno.OldHudOffset,
+            UsedSpriteMode.Classic => xeno.ClassicHudOffset ?? xeno.HudOffset,
+            _ => xeno.HudOffset,
+        };
         // Mriya end
 
         FixedPoint2 shieldAmount = 0;
@@ -797,9 +803,12 @@ public sealed partial class XenoHudOverlay : Overlay
     {
         var (_, xeno, sprite) = ent;
         // Mriya start. Наш/офіційний спрайт в залежності від налаштувань
-        var hudOffset = _onOldSpriteChange
-            ? xeno.OldHudOffset
-            : xeno.HudOffset;
+        var hudOffset = _spriteMode switch
+        {
+            UsedSpriteMode.Old => xeno.OldHudOffset,
+            UsedSpriteMode.Classic => xeno.ClassicHudOffset ?? xeno.HudOffset,
+            _ => xeno.HudOffset,
+        };
         // Mriya end
         var level = ContentHelpers.RoundToLevels(energy, max, 11);
         var name = level > 0 ? $"{level * 10}" : "0";

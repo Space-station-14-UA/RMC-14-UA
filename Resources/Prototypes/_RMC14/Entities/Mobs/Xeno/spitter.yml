@@ -119,6 +119,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Spitter/spitter.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Spitter/spitter.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Spitter/spitter.rsi
   - type: GuideHelp
     guides:
     - RMCGuideRoleSpitter
@@ -159,6 +160,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _Mriya/Mobs/Xenonids/Spitter/spitter_dissolver.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Spitter/spitter_dissolver.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Spitter/venator_spitter.rsi
   - type: Sprite
     sprite: _Mriya/Mobs/Xenonids/Spitter/spitter_dissolver.rsi # Mriya. Версія Міюгі
   - type: Xeno

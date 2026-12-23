@@ -126,6 +126,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Drone/drone.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Drone/drone.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Drone/drone.rsi
   - type: GuideHelp
     guides:
     - RMCGuideRoleDrone
@@ -176,6 +177,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Drone/gardener_drone.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Drone/gardener_drone.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Drone/gardener_drone.rsi
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Drone/gardener_drone.rsi
     layers:
@@ -246,6 +248,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Drone/healer_drone.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Drone/healer_drone.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Drone/healer_drone.rsi
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Drone/healer_drone.rsi
     layers:

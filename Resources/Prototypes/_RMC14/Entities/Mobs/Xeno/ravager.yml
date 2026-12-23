@@ -150,6 +150,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Ravager/ravager.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Ravager/ravager.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Ravager/Ravager.rsi
   - type: XenoShield
   - type: XenoLeap
     delay: 0
@@ -189,6 +190,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Ravager/berserker_ravager.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Ravager/berserker_ravager.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Ravager/berserker_ravager.rsi
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Ravager/berserker_ravager.rsi
   - type: XenoCappedPheromones
@@ -271,6 +273,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Ravager/hedgehog_ravager.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Ravager/hedgehog_ravager.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Ravager/hedgehog_ravager.rsi
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Ravager/hedgehog_ravager.rsi
   - type: Xeno

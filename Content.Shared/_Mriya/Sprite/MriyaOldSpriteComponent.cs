@@ -10,8 +10,11 @@ namespace Content.Shared._RMC14.Sprite;
 public sealed partial class MriyaOldSpriteComponent : Component
 {
     [DataField]
-    public string NormalSprite;
+    public string? NormalSprite;
 
     [DataField]
-    public string OldSprite;
+    public string? OldSprite;
+
+    [DataField]
+    public string? ClassicSprite;
 }

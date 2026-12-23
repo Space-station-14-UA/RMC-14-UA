@@ -108,6 +108,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Hivelord/hivelord.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Hivelord/hivelord.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Hivelord/hivelord.rsi
   - type: CanBuildThickFromConstructNode
   - type: GuideHelp
     guides:
@@ -170,6 +171,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Hivelord/resin_whisperer_hivelord.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Hivelord/resin_whisperer_hivelord.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Hivelord/resin_whisperer_hivelord.rsi
   - type: CanBuildThickFromConstructNode
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Hivelord/resin_whisperer_hivelord.rsi
@@ -232,6 +234,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Hivelord/designer_hivelord.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Hivelord/designer_hivelord.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Hivelord/designer_hivelord.rsi
   - type: GuideHelp
     guides:
     - RMCGuideRoleDesigner

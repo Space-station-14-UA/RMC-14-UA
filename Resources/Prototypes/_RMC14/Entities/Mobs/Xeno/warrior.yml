@@ -13,6 +13,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Warrior/warrior.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Warrior/warrior.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Warrior/warrior.rsi
   - type: GuideHelp
     guides:
     - RMCGuideRoleWarrior

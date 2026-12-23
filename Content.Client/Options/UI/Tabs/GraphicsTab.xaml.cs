@@ -21,7 +21,12 @@ public sealed partial class GraphicsTab : Control
         RobustXamlLoader.Load(this);
 
         // Mriya start. Наші спрайти
-        Control.AddOptionCheckBox(MriyaCVars.MRUseOldSprites, OldSpritesCheckBox);
+        Control.AddOptionDropDown(MriyaCVars.MRUseOldSprites, DropDownUsedSpriteMode,
+        [
+            new OptionDropDownCVar<int>.ValueOption((int) UsedSpriteMode.Normal, Loc.GetString("mriya-ui-options-sprite-mode-normal")),
+            new OptionDropDownCVar<int>.ValueOption((int) UsedSpriteMode.Old, Loc.GetString("mriya-ui-options-sprite-mode-old")),
+            new OptionDropDownCVar<int>.ValueOption((int) UsedSpriteMode.Classic, Loc.GetString("mriya-ui-options-sprite-mode-classic")),
+        ]);
         // Mriya end
         Control.AddOptionCheckBox(CVars.DisplayVSync, VSyncCheckBox);
         Control.AddOptionCheckBox(CCVars.AmbientOcclusion, AmbientOcclusionCheckBox);

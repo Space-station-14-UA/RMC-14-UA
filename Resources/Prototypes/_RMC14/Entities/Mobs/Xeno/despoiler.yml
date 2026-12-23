@@ -13,6 +13,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Despoiler/despoiler.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Despoiler/despoiler.rsi
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler.rsi
     layers:

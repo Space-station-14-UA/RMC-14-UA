@@ -34,6 +34,8 @@
     # Mriya start. Старі/наші версії спрайтів
     - map: [ "enum.XenoVisualLayers.OldOvipositor" ]
       sprite: _Mriya/Mobs/OldXenonids/Queen/ovipositor.rsi
+    - map: [ "enum.XenoVisualLayers.ClassicOvipositor" ]
+      sprite: _Mriya/Mobs/ClassicXenonids/Queen/ovipositor.rsi
     # Mriya end
     - map: [ "enum.RMCDamageVisualLayers.Base" ]
       visible: false
@@ -324,6 +326,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Queen/queen.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Queen/queen.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Queen/queen.rsi
   # XenoMaturing moves this ordering onto CMXenoQueen once they mature
   - type: RMCActionOrder
     id: CMXenoQueenImmature

@@ -113,6 +113,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Lurker/lurker.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Lurker/lurker.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Lurker/lurker.rsi
   - type: GuideHelp
     guides:
     - RMCGuideRoleLurker
@@ -157,6 +158,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Lurker/vampire_lurker.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Lurker/vampire_lurker.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Lurker/vampire_lurker.rsi
   - type: GuideHelp
     guides:
     - RMCGuideRoleVampire

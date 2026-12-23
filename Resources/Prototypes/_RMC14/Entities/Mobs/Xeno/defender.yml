@@ -123,6 +123,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Defender/defender.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Defender/defender.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Defender/defender.rsi
   - type: GuideHelp
     guides:
     - RMCGuideRoleDefender
@@ -156,6 +157,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Defender/steelcrest_defender.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Defender/steelcrest_defender.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Defender/steelcrest_defender.rsi
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Defender/steelcrest_defender.rsi
   - type: Xeno
