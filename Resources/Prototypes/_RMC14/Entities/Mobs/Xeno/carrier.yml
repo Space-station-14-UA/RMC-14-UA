@@ -171,6 +171,7 @@
   components:
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Carrier/eggsac_carrier.rsi
+    oldSprite: _Mriya/Mobs/OldXenonids/Carrier/eggsac_carrier.rsi
     classicSprite: _Mriya/Mobs/ClassicXenonids/Carrier/eggsac_carrier.rsi
   - type: CanBuildThickFromConstructNode
   - type: GuideHelp
