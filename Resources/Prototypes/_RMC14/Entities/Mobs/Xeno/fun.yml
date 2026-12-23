@@ -90,6 +90,7 @@
     tier: 0
     hudOffset: -0.45,-0.03
     oldHudOffset: -0.2,-0.03 # Mriya. Старі/наші версії спрайтів
+    classicHudOffset: -0.3,0.1 # Mriya.
     hudRankIconScale: 0.85
     hudRankIconOffset: 0.06,0.15
     contributesToVictory: false
@@ -219,6 +220,7 @@
   - type: MriyaOldSprite # Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Extras/lesser_carrier.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/LesserDrone/lesser_carrier.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/LesserDrone/lesser_carrier.rsi
   - type: RMCSpeciesSlowdownModifier # Сповільнення від крику квіни
     slowModifier: 3.5 # Сповільнення на ~55% (там піздець, а не формула під капотом)
     durationMultiplier: 0.625 # 8 в базі, 5 в результаті

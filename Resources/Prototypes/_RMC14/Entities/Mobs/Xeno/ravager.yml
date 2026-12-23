@@ -52,6 +52,7 @@
     tier: 3
     hudOffset: 0,0.1
     oldHudOffset: 0.05,0.3 # Mriya. Старі/наші версії спрайтів
+    classicHudOffset: -0.3,0.3 # Mriya.
     #hudRankIconScale: 0.95 – Mriya
     #hudRankIconOffset: 0,0.15 – Mriya
     unlockAt: 1200 # Mriya. 20 хвилин. 15 (900) в оригіналі

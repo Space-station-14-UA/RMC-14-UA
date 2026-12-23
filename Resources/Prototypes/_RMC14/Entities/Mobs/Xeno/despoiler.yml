@@ -46,6 +46,7 @@
     role: RMCXenoDespoiler
     tier: 3
     hudOffset: 0,0
+    classicHudOffset: -0.3,0.1 # Mriya.
     unlockAt: 1200 # Mriya. 20 хвилин. 15 (900) в оригіналі
     actionIds:
     - ActionXenoRest

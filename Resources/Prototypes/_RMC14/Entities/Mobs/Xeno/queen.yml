@@ -86,6 +86,7 @@
     unlockAt: 0
     hudOffset: -0.1,0
     oldHudOffset: -0.15,0.25 # Mriya. Старі/наші версії спрайтів
+    classicHudOffset: -0.2,0.3 # Mriya.
     #hudRankIconScale: 0.95 – Mriya
     #hudRankIconOffset: 0,0.15 – Mriya
   - type: XenoHeavy
@@ -472,6 +473,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Extras/blood_queen.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Queen/bloody_queen.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Queen/bloody_queen.rsi
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Extras/blood_queen.rsi
   - type: XenoStrain

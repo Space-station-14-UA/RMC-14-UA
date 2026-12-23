@@ -33,6 +33,7 @@
     tier: 2
     hudOffset: -0.15,0.025
     oldHudOffset: -0.15,0.2 # Mriya. Старі/наші версії спрайтів
+    classicHudOffset: -0.3,0.1 # Mriya.
     #hudRankIconScale: 0.95 – Mriya
     #hudRankIconOffset: 0,0.15 – Mriya
     unlockAt: 540 # 9 minutes
@@ -138,6 +139,7 @@
     tier: 2
     hudOffset: -0.15,0.025
     oldHudOffset: -0.15,0.2 # Mriya. Старі/наші версії спрайтів
+    classicHudOffset: -0.3,0.1 # Mriya.
     #hudRankIconScale: 0.95 – Mriya
     #hudRankIconOffset: 0,0.15 – Mriya
   - type: XenoSpit
