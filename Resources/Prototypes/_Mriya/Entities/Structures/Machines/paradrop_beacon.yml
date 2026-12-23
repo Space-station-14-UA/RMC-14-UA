@@ -1,0 +1,48 @@
+- type: entity
+  parent: BaseItem
+  id: MriyaParadropBeacon
+  name: військовий маяк
+  description: Маяк для відправлення односторонніх локальних сигналів по планеті.
+  suffix: Мрія. Зомбі
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/thief_beacon.rsi
+    drawdepth: SmallObjects
+    noRot: true
+    layers:
+    - state: extraction_point
+      map: [ "foldedLayer" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.FoldedVisuals.State:
+        foldedLayer:
+          True: { state: folded_extraction }
+          False: { state: extraction_point }
+  - type: Item
+    size: Normal
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.4,0.25,0.1"
+        density: 20
+        mask:
+        - Impassable
+  - type: Foldable
+    folded: true
+    isLocked: true
+  - type: ActivatableUI
+    key: enum.MriyaParadropBeaconUiKey.Key
+    inHandsOnly: true
+    requireActiveHand: true
+  - type: UserInterface
+    interfaces:
+      enum.MriyaParadropBeaconUiKey.Key:
+        type: MriyaParadropBeaconBoundUserInterface
+  - type: MriyaParadropBeacon
+    delay: 600
+    radius: 6
