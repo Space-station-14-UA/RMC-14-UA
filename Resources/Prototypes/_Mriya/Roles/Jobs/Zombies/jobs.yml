@@ -369,7 +369,7 @@
     ears: CMHeadsetColony
     outerClothing: RMCArmourM4TSEPA
     belt: RMCBeltHolsterPistolTSEFilledL54
-    id: RMCIDCardTSEPAGold
+    id: MMCIDCardTSEPACommander
     pocket2: MMCPouchMagazineLargePMCMAR40Filled
     back: RMCSatchelTSEPA
   inhand:
@@ -389,7 +389,7 @@
     ears: CMHeadsetColony
     outerClothing: RMCArmorVestTSEPA
     belt: RMCBeltMedicalDefibAnalyzerFilled
-    id: RMCIDCardTSEPA
+    id: MMCIDCardTSEPAMedic
     pocket1: RMCPouchFirstResponderFill
     pocket2: MMCPouchMagazineLargePMCMAR40Filled
     back: RMCSatchelTSEPA

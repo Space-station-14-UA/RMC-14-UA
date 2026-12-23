@@ -1,0 +1,19 @@
+- type: entity
+  parent: RMCIDCardTSEPAGold
+  id: MMCIDCardTSEPACommander
+  name: Зірка командира ІТС
+  suffix: Мрія. Зомбі
+  description: Золотий значок командира загону планетарних операцій ІТС. Символ влади, порядку та відповідальності за особовий склад.
+  components:
+  - type: PresetIdCard
+    job: MRZombieSpecialForcesLeader
+
+- type: entity
+  parent: RMCIDCardTSEPA
+  id: MMCIDCardTSEPAMedic
+  name: Зірка бойового медика ІТС
+  suffix: Мрія. Зомбі
+  description: Срібний значок бойового медика ІТС. Символ допомоги пораненим та порятунку вцілілих.
+  components:
+  - type: PresetIdCard
+    job: MRZombieSpecialForcesMedic
