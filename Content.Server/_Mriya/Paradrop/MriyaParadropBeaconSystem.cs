@@ -1,6 +1,7 @@
-using Content.Server.Chat.Managers;
+using Content.Server._CMU14.Announce;
 using Content.Server.Humanoid.Components;
 using Content.Server.Humanoid.Systems;
+using Content.Shared._CMU14.Announce;
 using Content.Shared._Mriya.Paradrop;
 using Content.Shared._RMC14.Folded;
 using Content.Server.Ghost.Roles;
@@ -34,7 +35,7 @@ public sealed class MriyaParadropBeaconSystem : EntitySystem
     [Dependency] private readonly IComponentFactory _componentFactory = default!;
     [Dependency] private readonly RandomHumanoidSystem _randomHumanoid = default!;
     [Dependency] private readonly GhostRoleSystem _ghostRoles = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
+    [Dependency] private readonly GeneralAnnounceSystem _announce = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
@@ -174,8 +175,15 @@ public sealed class MriyaParadropBeaconSystem : EntitySystem
         if (TryComp<FoldableComponent>(ent.Owner, out var foldable))
             SetFoldLocked(ent.Owner, foldable, true);
 
-        _chat.DispatchServerAnnouncement(
-            ent.Comp.Faction == "ITS" ? ItcAnnouncement : KmpOnAnnouncement);
+        var isIts = ent.Comp.Faction == "ITS";
+        _announce.AnnounceAdvanced(new AnnouncementRequest
+        {
+            Preset = "MarineCommand",
+            Message = isIts ? ItcAnnouncement : KmpOnAnnouncement,
+            Target = AnnouncementTarget.All,
+            Speaker = ent.Owner,
+            SpeakerNameOverride = isIts ? "Командир Загону" : "Капітан Корабля",
+        });
         _audio.PlayPvs(ent.Comp.DeploySound, ent.Owner);
         _popup.PopupEntity(
             $"Маяк розгорнуто. Підкріплення прибуде за {ent.Comp.Delay.TotalMinutes:0} хвилин.",
