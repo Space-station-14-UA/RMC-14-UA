@@ -110,6 +110,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Sentinel/sentinel.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Sentinel/sentinel.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Sentinel/sentinel.rsi
   - type: Xeno
     role: CMXenoSentinel
     actionIds:
@@ -141,6 +142,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _Mriya/Mobs/Xenonids/Sentinel/sentinel_toxic.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Sentinel/sentinel_toxic.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Sentinel/sentinel_venator.rsi
   - type: Sprite
     sprite: _Mriya/Mobs/Xenonids/Sentinel/sentinel_toxic.rsi
   - type: MobThresholds
