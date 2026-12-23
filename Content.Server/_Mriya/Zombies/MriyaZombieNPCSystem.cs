@@ -82,6 +82,7 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
     private static readonly ProtoId<SoundCollectionPrototype> ZombieSounds = "ZombieScreams";
 
     private readonly Dictionary<EntityUid, (Vector2 LeadPos, float BestDist, TimeSpan Since)> _stuck = new();
+    private readonly Dictionary<EntityUid, TimeSpan> _barricadeSince = new();
     private readonly HashSet<Entity<DoorComponent>> _nearbyDoors = new();
     private readonly List<VehicleCandidate> _vehicleCandidates = new();
     private readonly record struct VehicleCandidate(EntityUid Vehicle, MapId MapId, Vector2 Position);
@@ -239,6 +240,22 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
 
             if (HasLiveTarget(htn) || HasFreshNoise(htn, hearing, now))
             {
+                if (IsNearBarricade((uid, xform)))
+                {
+                    if (!_barricadeSince.TryGetValue(uid, out var barricadeStarted))
+                    {
+                        barricadeStarted = now;
+                        _barricadeSince[uid] = barricadeStarted;
+                    }
+
+                    if (now - barricadeStarted >= ChewAfter)
+                        SmashAhead((uid, xform), doorQuery, airlockQuery);
+                }
+                else
+                {
+                    _barricadeSince.Remove(uid);
+                }
+
                 if (held >= ChewAfter && dist > 1.6f)
                     SmashAhead((uid, xform), doorQuery, airlockQuery);
                 continue;
@@ -470,6 +487,20 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
             && htn.Blackboard.ContainsKey(MriyaZombieHearingSystem.InvestigateCoordsKey)
             && hearing.HeardEntity != null
             && now < hearing.HearUntil;
+    }
+
+    private bool IsNearBarricade(Entity<TransformComponent> ent)
+    {
+        var nearby = new HashSet<EntityUid>();
+        _lookup.GetEntitiesInRange(ent.Owner, 2f, nearby);
+
+        foreach (var other in nearby)
+        {
+            if (HasComp<BarricadeComponent>(other))
+                return true;
+        }
+
+        return false;
     }
 
     private void TryBumpDoors(Entity<TransformComponent> ent)
