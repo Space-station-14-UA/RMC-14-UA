@@ -5,6 +5,8 @@
   description: mriya-department-zombie-colonists-description
   color: "#C38312"
   roles:
+  - MRZombieSpecialForcesLeader
+  - MRZombieSpecialForcesMedic
   - MRZombieRifleman
   - MRZombieMedic
   - MRZombieDoctor
