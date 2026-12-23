@@ -570,3 +570,28 @@
   priority: 6
   name: "Іконки мапи Ксеноїдів"
   text: "/ServerInfo/Guidebook/_Mriya/Guides/Xenonid/RMCGuideXenonidMapIcons.xml"
+
+# Спалах зомбі
+- type: guideEntry
+  parent: MR
+  id: MRZombieOutbreakGuide
+  priority: 2
+  name: "Спалах Зомбі"
+  text: "/ServerInfo/Guidebook/_Mriya/Guides/ZombieOutbreak.xml"
+  children:
+  - MRLNV19Guide
+  - MRColonyBosenmoriBasho
+
+- type: guideEntry
+  parent: MR
+  id: MRLNV19Guide
+  priority: 1
+  name: "ЛНВ-19"
+  text: "/ServerInfo/Guidebook/_Mriya/Guides/LNV19.xml"
+
+- type: guideEntry
+  parent: MR
+  id: MRColonyBosenmoriBasho
+  priority: 2
+  name: "Путівник колонії"
+  text: "/ServerInfo/Guidebook/_Mriya/Guides/Colonies/BosenmoriBasho.xml"
