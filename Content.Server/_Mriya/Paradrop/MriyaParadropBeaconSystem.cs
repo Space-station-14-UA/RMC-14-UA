@@ -1,6 +1,9 @@
 using Content.Server._CMU14.Announce;
+using Content.Server._RMC14.ParaDrop;
 using Content.Server.Humanoid.Components;
 using Content.Server.Humanoid.Systems;
+using Content.Server.Mind;
+using Content.Server.Roles;
 using Content.Shared._CMU14.Announce;
 using Content.Shared._Mriya.Paradrop;
 using Content.Shared._RMC14.Folded;
@@ -41,6 +44,11 @@ public sealed class MriyaParadropBeaconSystem : EntitySystem
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly FoldableSystem _foldable = default!;
     [Dependency] private readonly RMCFoldableSystem _rmcFoldable = default!;
+    [Dependency] private readonly ParaDropSystem _paraDrop = default!;
+    [Dependency] private readonly MindSystem _mind = default!;
+    [Dependency] private readonly RoleSystem _role = default!;
+
+    private static readonly EntProtoId OfferProtoId = "MMCParadropOffer";
 
     private static readonly string KmpOnAnnouncement =
         "На зв'язку черговий капітан Стельмах - КМПОН, патрульний корабель Атлант. Ваш сигнал лиха прийнято, висилаємо штатну десантну групу морпіхів. Орієнтовний час прибуття: 10 хвилин. І не надто там годуйте мерців.";
@@ -59,6 +67,7 @@ public sealed class MriyaParadropBeaconSystem : EntitySystem
         });
 
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
+        SubscribeLocalEvent<MriyaParadropOfferComponent, TakeGhostRoleEvent>(OnTakeOffer);
         SubscribeLocalEvent<MriyaParadropBeaconComponent, FoldAttemptEvent>(OnFoldAttempt);
         SubscribeLocalEvent<MriyaParadropBeaconComponent, FoldedEvent>(OnFolded);
         SubscribeLocalEvent<MriyaParadropBeaconComponent, ActivatableUIOpenAttemptEvent>(OnUiOpenAttempt);
@@ -345,36 +354,80 @@ public sealed class MriyaParadropBeaconSystem : EntitySystem
 
             var coords = _map.GridTileToLocal(gridUid, grid, tile);
             var roleId = _random.Pick(spawnComp.Roles);
-            var human = SpawnParadropRole(roleId, coords, spawnerProto.Name, spawnComp);
-            if (human == EntityUid.Invalid)
-                continue;
-
-            if (!TryComp(human, out GhostRoleComponent? ghostRole))
-            {
-                ghostRole = _ghostRoles.CreateTakeoverRole(human, spawnerProto.Name,
-                    $"Роль десантника: {spawnerProto.Name}", makeSentient: false,
-                    reregisterOnGhost: false);
-            }
-
-            if (ghostRole != null)
-                ghostRole.MindRoles.Clear();
+            if (TryGetParadropSettings(roleId, spawnComp, out var settingsId))
+                SpawnParadropOffer(settingsId, coords, spawnerProto.Name);
         }
     }
 
-    private EntityUid SpawnParadropRole(EntProtoId roleId, EntityCoordinates coords, string fallbackName,
-        MriyaParadropSpawnComponent spawnComp)
+    private bool TryGetParadropSettings(EntProtoId roleId, MriyaParadropSpawnComponent spawnComp,
+        out ProtoId<RandomHumanoidSettingsPrototype> settingsId)
     {
         if (_prototypes.TryIndex(roleId, out EntityPrototype? roleProto) &&
             roleProto.TryComp<RandomHumanoidSpawnerComponent>(out var humanoidSpawner, _componentFactory) &&
-            !string.IsNullOrWhiteSpace(humanoidSpawner.SettingsPrototypeId))
+            humanoidSpawner.SettingsPrototypeId is { } spawnerSettings)
         {
-            return _randomHumanoid.SpawnRandomHumanoid(humanoidSpawner.SettingsPrototypeId, coords, fallbackName);
+            settingsId = spawnerSettings;
+            return true;
         }
 
-        if (spawnComp.RandomHumanoidSettings is { } settingsId)
-            return _randomHumanoid.SpawnRandomHumanoid(settingsId, coords, fallbackName);
+        if (spawnComp.RandomHumanoidSettings is { } settings)
+        {
+            settingsId = settings;
+            return true;
+        }
 
-        return Spawn(roleId, coords);
+        settingsId = default;
+        return false;
+    }
+
+    private void SpawnParadropOffer(ProtoId<RandomHumanoidSettingsPrototype> settingsId,
+        EntityCoordinates coords, string name)
+    {
+        if (!_prototypes.TryIndex<RandomHumanoidSettingsPrototype>(settingsId, out var settings) ||
+            settings.Components?.TryGetComponent("GhostRole", out var ghostComponent) != true ||
+            ghostComponent is not GhostRoleComponent settingsGhost)
+        {
+            return;
+        }
+
+        var offer = Spawn(OfferProtoId, coords);
+        var offerComp = EnsureComp<MriyaParadropOfferComponent>(offer);
+        offerComp.Settings = settingsId;
+        offerComp.Name = name;
+
+        var ghostRole = EnsureComp<GhostRoleComponent>(offer);
+        ghostRole.RoleName = settingsGhost.RoleName;
+        ghostRole.RoleDescription = settingsGhost.RoleDescription;
+        ghostRole.RoleRules = settingsGhost.RoleRules;
+        ghostRole.JobProto = settingsGhost.JobProto;
+        ghostRole.MindRoles.Clear();
+    }
+
+    private void OnTakeOffer(Entity<MriyaParadropOfferComponent> ent, ref TakeGhostRoleEvent args)
+    {
+        if (args.TookRole ||
+            Paused(ent.Owner) ||
+            !TryComp<GhostRoleComponent>(ent.Owner, out var ghost) ||
+            !_prototypes.HasIndex<RandomHumanoidSettingsPrototype>(ent.Comp.Settings))
+        {
+            return;
+        }
+
+        var coords = _transform.GetMoverCoordinates(ent.Owner);
+        var mob = _randomHumanoid.SpawnRandomHumanoid(ent.Comp.Settings, coords, ent.Comp.Name);
+
+        RemComp<GhostRoleComponent>(mob);
+        RemComp<GhostTakeoverAvailableComponent>(mob);
+
+        _paraDrop.DoParaDrop(mob, coords, 0f, 4f, null, dropScatter: 0);
+
+        _ghostRoles.GhostRoleInternalCreateMindAndTransfer(args.Player, ent.Owner, mob, ghost);
+        if (_mind.TryGetMind(args.Player, out var mindId, out _))
+            _role.MindAddJobRole(mindId, jobPrototype: ghost.JobProto);
+
+        _ghostRoles.UnregisterGhostRole((ent.Owner, ghost));
+        QueueDel(ent.Owner);
+        args.TookRole = true;
     }
 
     private bool TryFindGrid(EntityUid uid, out EntityUid gridUid, out MapGridComponent grid)

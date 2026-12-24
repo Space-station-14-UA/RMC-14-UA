@@ -57,3 +57,10 @@
   - type: MriyaParadropSpawn
     roles:
     - MMCRandomHumanoidParadropITSAgent
+
+- type: entity
+  id: MMCParadropOffer
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MriyaParadropOffer

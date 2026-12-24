@@ -39,3 +39,13 @@ public sealed partial class MriyaParadropSpawnComponent : Component
     [DataField]
     public ProtoId<RandomHumanoidSettingsPrototype>? RandomHumanoidSettings;
 }
+
+[RegisterComponent]
+public sealed partial class MriyaParadropOfferComponent : Component
+{
+    [DataField]
+    public ProtoId<RandomHumanoidSettingsPrototype> Settings;
+
+    [DataField]
+    public string Name = string.Empty;
+}
