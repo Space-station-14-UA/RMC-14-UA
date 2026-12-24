@@ -28,7 +28,7 @@ public sealed class MRAutomodCaptchaEui(MRAutomodSystem automod) : BaseEui
         switch (msg)
         {
             case MRAutomodCaptchaAnswerMsg answer:
-                automod.AnswerCaptcha(Player, answer.Answer);
+                automod.AnswerCaptcha(Player, answer.Index, answer.Answer);
                 break;
             case MRAutomodCaptchaSwitchMsg:
                 automod.SwitchCaptchaQuestion(Player.UserId);

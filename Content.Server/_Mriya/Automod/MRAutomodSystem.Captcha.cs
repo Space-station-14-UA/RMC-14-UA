@@ -20,14 +20,14 @@ public sealed partial class MRAutomodSystem
     public MRAutomodCaptchaEuiState GetCaptchaState(NetUserId user)
     {
         if (!_captchas.TryGetValue(user, out var captcha))
-            return new MRAutomodCaptchaEuiState(string.Empty, string.Empty, false, null);
+            return new MRAutomodCaptchaEuiState(0, string.Empty, string.Empty, false, null);
 
         var questions = captcha.Prototype.Questions;
         var status = captcha.WrongAnswers == 0
             ? string.Empty
             : Loc.GetString("mriya-automod-captcha-wrong", ("left", captcha.Prototype.Attempts - captcha.WrongAnswers));
 
-        return new MRAutomodCaptchaEuiState(Loc.GetString(questions[captcha.Question].Text), status, questions.Count > 1, captcha.Deadline - _timing.RealTime);
+        return new MRAutomodCaptchaEuiState(captcha.Question, Loc.GetString(questions[captcha.Question].Text), status, questions.Count > 1, captcha.Deadline - _timing.RealTime);
     }
 
     /// <summary>
@@ -62,9 +62,10 @@ public sealed partial class MRAutomodSystem
         captcha.Eui?.StateDirty();
     }
 
-    public void AnswerCaptcha(ICommonSession player, string answer)
+    public void AnswerCaptcha(ICommonSession player, int index, string answer)
     {
         if (!_captchas.TryGetValue(player.UserId, out var captcha) ||
+            !captcha.Prototype.Questions.TryGetValue(index, out var question) ||
             _chatManager.HandleRateLimit(player) != RateLimitStatus.Allowed)
         {
             return;
@@ -73,7 +74,7 @@ public sealed partial class MRAutomodSystem
         if (answer.Length > MaxQuoteLength)
             answer = answer[..MaxQuoteLength];
 
-        if (captcha.Prototype.Questions[captcha.Question].Answers.Any(a => IsAnswerCorrect(answer, a, captcha.Prototype.MaxTypos)))
+        if (question.Answers.Any(a => IsAnswerCorrect(answer, a, captcha.Prototype.MaxTypos)))
         {
             _adminLog.Add(LogType.Chat, LogImpact.Low, $"{player:Player} passed automod captcha {captcha.Prototype.ID}: {answer}");
             _records.GetOrNew(player.UserId).PassedCaptchas[captcha.Prototype.ID] = DateTimeOffset.UtcNow;
@@ -89,6 +90,7 @@ public sealed partial class MRAutomodSystem
         }
 
         _adminLog.Add(LogType.Chat, LogImpact.Low, $"{player:Player} gave a wrong answer to automod captcha {captcha.Prototype.ID}: {answer}");
+        captcha.Question = (index + 1) % captcha.Prototype.Questions.Count;
         captcha.WrongAnswers++;
         if (captcha.WrongAnswers >= captcha.Prototype.Attempts)
         {

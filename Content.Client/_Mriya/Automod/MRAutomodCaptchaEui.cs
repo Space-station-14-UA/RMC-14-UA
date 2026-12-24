@@ -19,6 +19,7 @@ public sealed class MRAutomodCaptchaEui : BaseEui
     private readonly LineEdit _answer = new();
     private readonly Button _switch = new() { Text = Loc.GetString("mriya-automod-captcha-switch"), HorizontalExpand = true };
     private bool _closedByServer;
+    private int _index;
 
     public MRAutomodCaptchaEui()
     {
@@ -67,7 +68,7 @@ public sealed class MRAutomodCaptchaEui : BaseEui
         if (string.IsNullOrWhiteSpace(_answer.Text))
             return;
 
-        SendMessage(new MRAutomodCaptchaAnswerMsg(_answer.Text));
+        SendMessage(new MRAutomodCaptchaAnswerMsg(_index, _answer.Text));
         _answer.Clear();
     }
 
@@ -82,6 +83,7 @@ public sealed class MRAutomodCaptchaEui : BaseEui
         if (state is not MRAutomodCaptchaEuiState s)
             return;
 
+        _index = s.Index;
         _question.SetMessage(s.Question);
         _status.SetMessage(s.Status, Color.Orange);
         _switch.Visible = s.CanSwitch;

@@ -12,7 +12,7 @@ public sealed partial class MRAutomodCaptchaPrototype : IPrototype
     public string ID { get; private set; } = default!;
 
     /// <summary>
-    ///     The first one is asked by default, the player can switch between them. Answering any of them is enough.
+    ///     The first one is asked by default, the player can switch between them. A wrong answer moves on to the next one. Answering any of them is enough.
     /// </summary>
     [DataField(required: true)]
     public List<MRAutomodCaptchaQuestion> Questions = new();

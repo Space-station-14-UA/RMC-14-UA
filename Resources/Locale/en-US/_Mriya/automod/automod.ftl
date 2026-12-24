@@ -22,7 +22,7 @@ mriya-automod-mute-text =
        *[other] Ви не можете писати в IC та OOC. Тривалість у хвилинах: { $minutes }.
     } Наступне порушення - бан.
 mriya-automod-violation = Автомод зафіксував порушення: { $reason } Зупиніться, інакше покарання буде суворішим.
-mriya-automod-muted = Вас замучено автомодом.
+mriya-automod-muted = Вам було обмежено чат.
 mriya-automod-muted-emote = відкриває рота, але не може вимовити ні слова.
 mriya-automod-ban-reason = Автомод: { $reason } Повідомлення: "{ $message }"
 
