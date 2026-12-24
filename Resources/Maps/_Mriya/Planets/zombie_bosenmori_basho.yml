@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/22/2026 21:44:17
-  entityCount: 26364
+  entityCount: 26365
 maps:
 - 1
 grids:
@@ -59583,6 +59583,13 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -39.5,91.5
+  - uid: 26411
+    components:
+    - type: MetaData
+      name: ПЗ №4
+    - type: Transform
+      parent: 1
+      pos: -136.5,-144.5
 - proto: CMDropshipDestinationAlamo
   entities:
   - uid: 25154

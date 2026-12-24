@@ -1,10 +1,4 @@
 ﻿- type: atmStoreEntry
-  id: ATMEngineeringUpgrade
-  proto: RMCEngineeringUpgrade
-  category: ATMEngineering
-  price: 50
-
-- type: atmStoreEntry
   id: ATMSteel
   proto: CMSheetMetal50
   category: ATMEngineering
@@ -27,12 +21,6 @@
   proto: RMCToolboxMechanicalGreenFilled
   category: ATMEngineering
   price: 15 
-
-- type: atmStoreEntry
-  id: ATMPamphletEngineer
-  proto: CMPamphletEngineer
-  category: ATMEngineering
-  price: 100
 
 - type: atmStoreEntry
   id: ATMM2CCase
@@ -63,18 +51,6 @@
   proto: RMCPowerCellHigh
   category: ATMEngineering
   price: 15
-
-- type: atmStoreEntry
-  id: ATMFulton
-  proto: RMCFulton20
-  category: ATMEngineering
-  price: 50
-
-- type: atmStoreEntry
-  id: ATMIntelDetector
-  proto: RMCIntelDetector
-  category: ATMEngineering
-  price: 50
 
 - type: atmStoreEntry
   id: ATMFoldingBarricadesMB6x3

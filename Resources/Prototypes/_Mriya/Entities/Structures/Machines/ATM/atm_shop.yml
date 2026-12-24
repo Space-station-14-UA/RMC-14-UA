@@ -19,10 +19,6 @@
       cost: 400
       case: MRATMCaseM4SPR
       preview: WeaponRifleM4SPR
-    - name: Вогнемет M34
-      cost: 500
-      case: MRATMCaseFlamer
-      preview: RMCWeaponFlamer
     - name: Важка гвинтівка ТМГ-88
       cost: 700
       case: RMCCaseXM88

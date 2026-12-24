@@ -383,25 +383,6 @@
   category: ATMAmmo
   price: 10
 
-# RMCWeaponRifleType77
-- type: atmStoreEntry
-  id: ATMMagazineRifleType77AP
-  proto: RMCMagazineRifleType77AP
-  category: ATMAmmo
-  price: 6
-
-- type: atmStoreEntry
-  id: ATMMagazineRifleType77HEAP
-  proto: RMCMagazineRifleType77HEAP
-  category: ATMAmmo
-  price: 10
-
-- type: atmStoreEntry
-  id: ATMMagazineRifleType77Incendiary
-  proto: RMCMagazineRifleType77Incendiary
-  category: ATMAmmo
-  price: 8
-
 # RMCWeaponRifleMAR30
 - type: atmStoreEntry
   id: ATMMagazineRifleMAR40
@@ -441,13 +422,6 @@
   category: ATMAmmo
   price: 6
 
-# RMCWeaponSMGType64
-- type: atmStoreEntry
-  id: ATMMagazineSMGType64
-  proto: RMCMagazineSMGType64
-  category: ATMAmmo
-  price: 4
-
 # WeaponSMGMAC15
 - type: atmStoreEntry
   id: ATMMagazineSMGMAC15Ext
@@ -461,13 +435,6 @@
   proto: RMCMagazineSMGMP27Extend
   category: ATMAmmo
   price: 3
-
-# RMCWeaponSMGType19
-- type: atmStoreEntry
-  id: ATMMagazineSMGType19Drum
-  proto: RMCMagazineSMGType19Drum
-  category: ATMAmmo
-  price: 4
 
 # RMCWeaponSMGUZI
 - type: atmStoreEntry
@@ -514,20 +481,6 @@
   proto: RMCMagazineSMGNailgun
   category: ATMAmmo
   price: 4
-
-# RMCWeaponFlamer
-- type: atmStoreEntry
-  id: ATMAmmoTankFlamer
-  proto: RMCTankFlamer
-  category: ATMAmmo
-  price: 8
-
-# RMCWeaponFlamerColony
-- type: atmStoreEntry
-  id: ATMTankFlamerColony
-  proto: RMCTankFlamerColony
-  category: ATMAmmo
-  price: 8
 
 # RMCWeaponRifleCR16
 - type: atmStoreEntry
@@ -615,20 +568,6 @@
   proto: RMCMagazineRifleM4SPRA19Incendiary
   category: ATMAmmo
   price: 10
-
-# smartgun
-
-- type: atmStoreEntry
-  id: ATMMagazineSmartGun
-  proto: RMCMagazineSmartGun
-  category: ATMAmmo
-  price: 10
-
-- type: atmStoreEntry
-  id: ATMMagazineSmartGunirradiated
-  proto: RMCMagazineSmartGunirradiated
-  category: ATMAmmo
-  price: 15
 
 # m42c
 

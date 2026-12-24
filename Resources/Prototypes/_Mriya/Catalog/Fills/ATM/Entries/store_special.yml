@@ -5,12 +5,6 @@
   price: 18
 
 - type: atmStoreEntry
-  id: ATMIncendiary
-  proto: RMCPacketGrenadeIncendiaryFilled
-  category: ATMSpecial
-  price: 18
-
-- type: atmStoreEntry
   id: ATMFrag
   proto: CMPacketGrenadeFragFilled
   category: ATMSpecial
@@ -29,12 +23,6 @@
   price: 25
 
 - type: atmStoreEntry
-  id: ATMLauncherRPV22
-  proto: MRWeaponLauncherRPV22
-  category: ATMSpecial
-  price: 30
-
-- type: atmStoreEntry
   id: ATMLauncherM5ATL
   proto: RMCWeaponLauncherM5ATL
   category: ATMSpecial
@@ -49,54 +37,6 @@
 - type: atmStoreEntry
   id: ATMRocket84mmAP
   proto: RMCRocket84mmAntiArmor
-  category: ATMSpecial
-  price: 15
-
-- type: atmStoreEntry
-  id: ATMRocket84mmWP
-  proto: RMCRocket84mmWhitePhosphorus
-  category: ATMSpecial
-  price: 15
-
-- type: atmStoreEntry
-  id: ATMFlamer
-  proto: RMCWeaponFlamer
-  category: ATMSpecial
-  price: 50
-
-- type: atmStoreEntry
-  id: ATMTankFlamer
-  proto: RMCTankFlamer
-  category: ATMSpecial
-  price: 10
-
-- type: atmStoreEntry
-  id: ATMTankFlamerBGel
-  proto: RMCTankFlamerBGel
-  category: ATMSpecial
-  price: 10
-
-- type: atmStoreEntry
-  id: ATMTankFlamerLarge
-  proto: RMCTankFlamerLarge
-  category: ATMSpecial
-  price: 15
-
-- type: atmStoreEntry
-  id: ATMTankFlamerLargeX
-  proto: RMCTankFlamerLargeX
-  category: ATMSpecial
-  price: 15
-
-- type: atmStoreEntry
-  id: ATMTankFlamerLargeB
-  proto: RMCTankFlamerLargeB
-  category: ATMSpecial
-  price: 15
-
-- type: atmStoreEntry
-  id: ATMTankFlamerLargeEX
-  proto: RMCTankFlamerLargeEX
   category: ATMSpecial
   price: 15
 
@@ -119,12 +59,6 @@
   price: 15
 
 - type: atmStoreEntry
-  id: MRContactMotionDetector
-  proto: RMCMotionDetector
-  category: ATMSpecial
-  price: 15
-
-- type: atmStoreEntry
   id: ATMMonitoring
   proto: MRMonitoringDevice
   category: ATMSpecial
@@ -132,68 +66,8 @@
   name: mriya-contact-store-monitoring
 
 - type: atmStoreEntry
-  id: MRContactPamphletAdminWeaponsSpecialistDemolitionist
-  proto: RMCPamphletAdminWeaponsSpecialistDemolitionist
-  category: ATMSpecial
-  price: 100
-
-- type: atmStoreEntry
-  id: MRContactPamphletAdminWeaponsSpecialistPyro
-  proto: RMCPamphletAdminWeaponsSpecialistPyro
-  category: ATMSpecial
-  price: 100
-
-- type: atmStoreEntry
-  id: MRContactPamphletAdminSmartGun1
-  proto: RMCPamphletAdminSmartGun1
-  category: ATMSpecial
-  price: 100
-
-- type: atmStoreEntry
-  id: MRContactPamphletAdminWeaponsSpecialistScout
-  proto: RMCPamphletAdminWeaponsSpecialistScout
-  category: ATMSpecial
-  price: 100
-
-- type: atmStoreEntry
-  id: MRContactPamphletAdminWeaponsSpecialistSniper
-  proto: RMCPamphletAdminWeaponsSpecialistSniper
-  category: ATMSpecial
-  price: 100
-
-- type: atmStoreEntry
-  id: MRContactPamphletAdminWeaponsSpecialistGrenadier
-  proto: RMCPamphletAdminWeaponsSpecialistGrenadier
-  category: ATMSpecial
-  price: 100
-
-- type: atmStoreEntry
   id: ATMGlassesM42SpotterSight
   proto: CMGlassesM42SpotterSight
-  category: ATMSpecial
-  price: 100
-
-- type: atmStoreEntry
-  id: ATMPowerCellSmartgun
-  proto: RMCPowerCellSmartgun
-  category: ATMSpecial
-  price: 20
-
-- type: atmStoreEntry
-  id: ATMSmartGun
-  proto: RMCSmartGun
-  category: ATMSpecial
-  price: 100
-
-- type: atmStoreEntry
-  id: ATMWeaponLauncherM83
-  proto: WeaponLauncherM83
-  category: ATMSpecial
-  price: 100
-
-- type: atmStoreEntry
-  id: ATMWeaponFlamerSpec
-  proto: RMCWeaponFlamerSpec
   category: ATMSpecial
   price: 100
 

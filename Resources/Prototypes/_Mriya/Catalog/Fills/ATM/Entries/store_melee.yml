@@ -10,26 +10,3 @@
   category: ATMMelee
   price: 20
 
-- type: atmStoreEntry
-  id: ATMSynthBreachingHammer
-  proto: RMCSynthBreachingHammer
-  category: ATMMelee
-  price: 150
-
-- type: atmStoreEntry
-  id: ATMSwordHEFA
-  proto: RMCSwordHEFA
-  category: ATMMelee
-  price: 150
-
-- type: atmStoreEntry
-  id: ATMKatana
-  proto: RMCKatana
-  category: ATMMelee
-  price: 50
-
-- type: atmStoreEntry
-  id: ATMPamphletAdminMeleeWeapons2
-  proto: RMCPamphletAdminMeleeWeapons2
-  category: ATMMelee
-  price: 100
