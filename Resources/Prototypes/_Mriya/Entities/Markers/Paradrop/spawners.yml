@@ -62,5 +62,3 @@
   id: MMCParadropOffer
   parent: MarkerBase
   categories: [ HideSpawnMenu ]
-  components:
-  - type: MriyaParadropOffer
