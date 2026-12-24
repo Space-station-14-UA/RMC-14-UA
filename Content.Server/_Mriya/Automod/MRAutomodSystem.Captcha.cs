@@ -30,6 +30,29 @@ public sealed partial class MRAutomodSystem
         return new MRAutomodCaptchaEuiState(Loc.GetString(questions[captcha.Question].Text), status, questions.Count > 1, captcha.Deadline - _timing.RealTime);
     }
 
+    /// <summary>
+    ///     Makes a player answer a captcha, even if they already passed it.
+    ///     Failing it is a violation of the rule that uses this captcha. If there is none, admins are only notified.
+    /// </summary>
+    public void SendCaptcha(ICommonSession player, MRAutomodCaptchaPrototype prototype, ICommonSession? admin)
+    {
+        Violation? violation = null;
+        foreach (var (rule, _) in _rules)
+        {
+            if (rule.Captcha != prototype.ID)
+                continue;
+
+            var max = rule.MaxPunishment > rule.MinPunishment ? rule.MaxPunishment : rule.MinPunishment;
+            violation = new Violation(rule, prototype.ID, false, rule.MinPunishment, max);
+            break;
+        }
+
+        _adminLog.Add(LogType.Chat, LogImpact.Medium, $"{admin?.Name ?? "Server"} sent automod captcha {prototype.ID} to {player:Player}");
+        RemoveCaptcha(player.UserId);
+        _captchas[player.UserId] = new ActiveCaptcha(prototype, violation, Loc.GetString("mriya-automod-captcha-by-admin"), true);
+        ShowCaptcha(player);
+    }
+
     public void SwitchCaptchaQuestion(NetUserId user)
     {
         if (!_captchas.TryGetValue(user, out var captcha))
@@ -57,7 +80,12 @@ public sealed partial class MRAutomodSystem
             _records.GetOrNew(player.UserId).PassedCaptchas[captcha.Prototype.ID] = DateTimeOffset.UtcNow;
             SaveRecords();
             RemoveCaptcha(player.UserId);
-            _chatManager.DispatchServerMessage(player, Loc.GetString("mriya-automod-captcha-passed"), true);
+
+            var key = captcha.ByAdmin ? "mriya-automod-captcha-passed-by-admin" : "mriya-automod-captcha-passed";
+            _chatManager.DispatchServerMessage(player, Loc.GetString(key), true);
+            if (captcha.ByAdmin)
+                NotifyCaptcha("mriya-automod-admin-captcha-passed", player, captcha);
+
             return;
         }
 
@@ -68,7 +96,7 @@ public sealed partial class MRAutomodSystem
             // They still have to pass it afterwards.
             captcha.WrongAnswers = 0;
             captcha.Deadline = _timing.RealTime + captcha.Prototype.TimeLimit;
-            HandleViolation(player, captcha.Message, captcha.Violation);
+            FailCaptcha(player, captcha);
         }
 
         captcha.Eui?.StateDirty();
@@ -106,8 +134,22 @@ public sealed partial class MRAutomodSystem
 
             _adminLog.Add(LogType.Chat, LogImpact.Low, $"{player:Player} ran out of time for automod captcha {captcha.Prototype.ID}");
             _chatManager.DispatchServerMessage(player, Loc.GetString("mriya-automod-captcha-timeout"), true);
-            HandleViolation(player, captcha.Message, captcha.Violation);
+            FailCaptcha(player, captcha);
         }
+    }
+
+    private void FailCaptcha(ICommonSession player, ActiveCaptcha captcha)
+    {
+        // Admins can be sent a captcha to try it out, but they shouldn't get banned by it.
+        if (captcha.Violation == null || IsExempt(player))
+            NotifyCaptcha("mriya-automod-admin-captcha-failed", player, captcha);
+        else
+            HandleViolation(player, captcha.Message, captcha.Violation);
+    }
+
+    private void NotifyCaptcha(string key, ICommonSession player, ActiveCaptcha captcha)
+    {
+        _chatManager.SendAdminAnnouncement(Loc.GetString(key, ("player", player.Name), ("captcha", captcha.Prototype.ID)));
     }
 
     private bool HasPassedCaptcha(NetUserId user, MRAutomodRulePrototype rule)
@@ -134,7 +176,7 @@ public sealed partial class MRAutomodSystem
         }
 
         _adminLog.Add(LogType.Chat, LogImpact.Low, $"{player:Player} has to pass automod captcha {prototype.ID} because of rule {violation.Rule.ID}: {message}");
-        _captchas[player.UserId] = new ActiveCaptcha(prototype, violation, message);
+        _captchas[player.UserId] = new ActiveCaptcha(prototype, violation, message, false);
         ShowCaptcha(player);
         return true;
     }
@@ -184,11 +226,12 @@ public sealed partial class MRAutomodSystem
         return builder.ToString();
     }
 
-    private sealed class ActiveCaptcha(MRAutomodCaptchaPrototype prototype, Violation violation, string message)
+    private sealed class ActiveCaptcha(MRAutomodCaptchaPrototype prototype, Violation? violation, string message, bool byAdmin)
     {
         public readonly MRAutomodCaptchaPrototype Prototype = prototype;
-        public readonly Violation Violation = violation;
+        public readonly Violation? Violation = violation;
         public readonly string Message = message;
+        public readonly bool ByAdmin = byAdmin;
         public MRAutomodCaptchaEui? Eui;
         public int Question;
         public int WrongAnswers;

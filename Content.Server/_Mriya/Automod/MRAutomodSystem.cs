@@ -103,7 +103,7 @@ public sealed partial class MRAutomodSystem : EntitySystem
             return false;
         }
 
-        if (_config.GetCVar(MRAutomodCVars.IgnoreAdmins) && _admin.IsAdmin(player))
+        if (IsExempt(player))
             return true;
 
         if (ShowCaptcha(player))
@@ -126,6 +126,12 @@ public sealed partial class MRAutomodSystem : EntitySystem
 
         HandleViolation(player, message, violation);
         return !violation.Rule.BlockMessage;
+    }
+
+    private bool IsExempt(ICommonSession player)
+    {
+        return !_config.GetCVar(MRAutomodCVars.Enabled) ||
+               _config.GetCVar(MRAutomodCVars.IgnoreAdmins) && _admin.IsAdmin(player);
     }
 
     public bool IsMuted(NetUserId user)
