@@ -104,7 +104,7 @@
   id: ATMParadropBeacon
   proto: MriyaParadropBeacon
   category: ATMSpecial
-  price: 200
+  price: 1000
 
 - type: atmStoreEntry
   id: ATMFireExtinguisher
