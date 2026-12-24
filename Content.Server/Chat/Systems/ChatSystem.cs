@@ -229,6 +229,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         // Mriya. Automod
         if (player != null && !_mriyaAutomod.CanSend(player, message, source))
             return;
+        // Mriya end
 
         ignoreActionBlocker = CheckIgnoreSpeechBlocker(source, ignoreActionBlocker);
 
@@ -363,6 +364,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         // Mriya. Automod
         if (!_mriyaAutomod.CanSend(player, message))
             return;
+        // Mriya end
 
         message = SanitizeInGameOOCMessage(message);
 

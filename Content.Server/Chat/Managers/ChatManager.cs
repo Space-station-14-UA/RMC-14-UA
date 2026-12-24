@@ -307,6 +307,7 @@ internal sealed partial class ChatManager : IChatManager
         // Mriya. Automod
         if (_entityManager.SystemOrNull<MRAutomodSystem>()?.CanSend(player, message) == false)
             return;
+        // Mriya end
 
         Color? colorOverride = null;
         var wrappedMessage = Loc.GetString("chat-manager-send-ooc-wrap-message", ("playerName",player.Name), ("message", FormattedMessage.EscapeText(message)));
