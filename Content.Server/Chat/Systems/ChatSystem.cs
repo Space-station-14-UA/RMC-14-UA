@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using Content.Server._Mriya.Automod; // Mriya
 using Content.Server._RMC14.Chat.Chat;
 using Content.Server._RMC14.Emote;
 using Content.Server._RMC14.Language.Systems;
@@ -76,6 +77,8 @@ public sealed partial class ChatSystem : SharedChatSystem
     [Dependency] private RMCChatSystem _rmcChat = default!;
     [Dependency] private RMCEmoteSystem _rmcEmote = default!;
     // RMC14
+
+    [Dependency] private MRAutomodSystem _mriyaAutomod = default!; // Mriya
 
     public const int VoiceRange = 10; // how far voice goes in world units
     public const int WhisperClearRange = 2; // how far whisper goes while still being understandable, in world units
@@ -223,6 +226,10 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (!CanSendInGame(message, shell, player))
             return;
 
+        // Mriya. Automod
+        if (player != null && !_mriyaAutomod.CanSend(player, message, source))
+            return;
+
         ignoreActionBlocker = CheckIgnoreSpeechBlocker(source, ignoreActionBlocker);
 
         // this method is a disaster
@@ -351,6 +358,10 @@ public sealed partial class ChatSystem : SharedChatSystem
         // It doesn't make any sense for a non-player to send in-game OOC messages, whereas non-players may be sending
         // in-game IC messages.
         if (player?.AttachedEntity is not { Valid: true } entity || source != entity)
+            return;
+
+        // Mriya. Automod
+        if (!_mriyaAutomod.CanSend(player, message))
             return;
 
         message = SanitizeInGameOOCMessage(message);

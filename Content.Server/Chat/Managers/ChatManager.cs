@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.InteropServices;
+using Content.Server._Mriya.Automod; // Mriya
 using Content.Server._RMC14.Discord;
 using Content.Server._RMC14.LinkAccount;
 using Content.Server._RMC14.Mentor;
@@ -302,6 +303,10 @@ internal sealed partial class ChatManager : IChatManager
             ChatMessageToOne(ChatChannel.Server, popup, popup, default, false, player.Channel);
             return;
         }
+
+        // Mriya. Automod
+        if (_entityManager.SystemOrNull<MRAutomodSystem>()?.CanSend(player, message) == false)
+            return;
 
         Color? colorOverride = null;
         var wrappedMessage = Loc.GetString("chat-manager-send-ooc-wrap-message", ("playerName",player.Name), ("message", FormattedMessage.EscapeText(message)));
