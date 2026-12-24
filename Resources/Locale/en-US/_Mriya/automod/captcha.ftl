@@ -9,5 +9,5 @@ mriya-automod-captcha-passed = Перевірку пройдено, можете
 
 mriya-automod-reason-russian-letters = Не пройдено перевірку на російські літери.
 
-mriya-automod-captcha-ukrainian-ukraine = Слава Україні!
-mriya-automod-captcha-ukrainian-enemies = Слава Нації!
+mriya-automod-captcha-ukrainian-ukraine = Слава Україні
+mriya-automod-captcha-ukrainian-enemies = Слава Нації
