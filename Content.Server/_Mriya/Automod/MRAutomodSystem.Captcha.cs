@@ -73,8 +73,7 @@ public sealed partial class MRAutomodSystem
         if (answer.Length > MaxQuoteLength)
             answer = answer[..MaxQuoteLength];
 
-        var normalized = NormalizeAnswer(answer);
-        if (captcha.Prototype.Questions[captcha.Question].Answers.Any(a => NormalizeAnswer(a) == normalized))
+        if (captcha.Prototype.Questions[captcha.Question].Answers.Any(a => IsAnswerCorrect(answer, a, captcha.Prototype.MaxTypos)))
         {
             _adminLog.Add(LogType.Chat, LogImpact.Low, $"{player:Player} passed automod captcha {captcha.Prototype.ID}: {answer}");
             _records.GetOrNew(player.UserId).PassedCaptchas[captcha.Prototype.ID] = DateTimeOffset.UtcNow;
@@ -209,6 +208,40 @@ public sealed partial class MRAutomodSystem
 
         captcha.Eui?.Close();
         return true;
+    }
+
+    private static bool IsAnswerCorrect(string answer, string expected, int maxTypos)
+    {
+        answer = NormalizeAnswer(answer);
+        expected = NormalizeAnswer(expected);
+        return CountTypos(answer, expected) <= Math.Min(maxTypos, expected.Length / 5);
+    }
+
+    /// <summary>
+    ///     Levenshtein distance: how many letters have to be replaced, added or removed to get the other string.
+    /// </summary>
+    private static int CountTypos(string a, string b)
+    {
+        var previous = new int[b.Length + 1];
+        var current = new int[b.Length + 1];
+        for (var j = 0; j <= b.Length; j++)
+        {
+            previous[j] = j;
+        }
+
+        for (var i = 1; i <= a.Length; i++)
+        {
+            current[0] = i;
+            for (var j = 1; j <= b.Length; j++)
+            {
+                var replace = previous[j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1);
+                current[j] = Math.Min(replace, Math.Min(previous[j], current[j - 1]) + 1);
+            }
+
+            (previous, current) = (current, previous);
+        }
+
+        return previous[b.Length];
     }
 
     private static string NormalizeAnswer(string answer)

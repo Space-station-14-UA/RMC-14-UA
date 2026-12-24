@@ -24,6 +24,13 @@ public sealed partial class MRAutomodCaptchaPrototype : IPrototype
     public int Attempts = 3;
 
     /// <summary>
+    ///     How many letters can be wrong, missing or extra in an answer.
+    ///     Short answers allow less: one per 5 letters, so "Київ" has to be exact.
+    /// </summary>
+    [DataField]
+    public int MaxTypos = 2;
+
+    /// <summary>
     ///     Not answering in this time counts as a violation of the rule. If null, there is no time limit.
     /// </summary>
     [DataField]
