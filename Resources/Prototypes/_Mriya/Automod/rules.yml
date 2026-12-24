@@ -32,6 +32,8 @@
   - хохлуш*
   - хохл*
   - жид*
+  exceptions:
+  - інвалідн*
 
 - type: mriyaAutomodRule
   id: MRAutomodAds
