@@ -1,0 +1,22 @@
+using Content.Shared.Eui;
+using Robust.Shared.Serialization;
+
+namespace Content.Shared._Mriya.Automod;
+
+[Serializable, NetSerializable]
+public sealed class MRAutomodCaptchaEuiState(string question, string status, bool canSwitch, TimeSpan? timeLeft) : EuiStateBase
+{
+    public readonly string Question = question;
+    public readonly string Status = status;
+    public readonly bool CanSwitch = canSwitch;
+    public readonly TimeSpan? TimeLeft = timeLeft;
+}
+
+[Serializable, NetSerializable]
+public sealed class MRAutomodCaptchaAnswerMsg(string answer) : EuiMessageBase
+{
+    public readonly string Answer = answer;
+}
+
+[Serializable, NetSerializable]
+public sealed class MRAutomodCaptchaSwitchMsg : EuiMessageBase;

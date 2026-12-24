@@ -65,6 +65,8 @@ public sealed partial class MRAutomodSystem : EntitySystem
 
     public override void Update(float frameTime)
     {
+        UpdateCaptchas();
+
         if (_pending.Count == 0)
             return;
 
@@ -104,6 +106,9 @@ public sealed partial class MRAutomodSystem : EntitySystem
         if (_config.GetCVar(MRAutomodCVars.IgnoreAdmins) && _admin.IsAdmin(player))
             return true;
 
+        if (ShowCaptcha(player))
+            return false;
+
         // Otherwise the channel key would be glued to the first word.
         var text = message.Trim();
         if (speaker != null)
@@ -111,9 +116,13 @@ public sealed partial class MRAutomodSystem : EntitySystem
 
         // Some announcements allow markup, which could be used to split a word: "wo[bold][/bold]rd".
         var ic = speaker != null;
-        var violation = FindViolation(text, ic) ?? FindViolation(FormattedMessage.RemoveMarkupPermissive(text), ic);
+        var violation = FindViolation(player.UserId, text, ic) ??
+                        FindViolation(player.UserId, FormattedMessage.RemoveMarkupPermissive(text), ic);
         if (violation == null)
             return true;
+
+        if (violation.Rule.Captcha != null)
+            return !TryStartCaptcha(player, message, violation);
 
         HandleViolation(player, message, violation);
         return !violation.Rule.BlockMessage;
@@ -125,14 +134,15 @@ public sealed partial class MRAutomodSystem : EntitySystem
     }
 
     /// <summary>
-    ///     Clears strikes, the mute and any punishment waiting to be applied. Doesn't lift bans.
+    ///     Clears strikes, the mute, captchas and any punishment waiting to be applied. Doesn't lift bans.
     /// </summary>
     /// <returns>False if there was nothing to clear.</returns>
     public bool Reset(NetUserId user)
     {
         var hadPending = _pending.Remove(user);
+        var hadCaptcha = RemoveCaptcha(user);
         if (!_records.Remove(user))
-            return hadPending;
+            return hadPending || hadCaptcha;
 
         SaveRecords();
         return true;
@@ -141,12 +151,12 @@ public sealed partial class MRAutomodSystem : EntitySystem
     /// <summary>
     ///     Finds the most severe rule that the message violates.
     /// </summary>
-    private Violation? FindViolation(string text, bool ic)
+    private Violation? FindViolation(NetUserId user, string text, bool ic)
     {
         Violation? worst = null;
         foreach (var (rule, filter) in _rules)
         {
-            if (ic ? !rule.IC : !rule.OOC)
+            if ((ic ? !rule.IC : !rule.OOC) || HasPassedCaptcha(user, rule))
                 continue;
 
             try
@@ -402,5 +412,10 @@ public sealed partial class MRAutomodSystem : EntitySystem
         public MRAutomodPunishment? Last { get; set; }
 
         public DateTimeOffset? MutedUntil { get; set; }
+
+        /// <summary>
+        ///     Ids of passed captchas and when that happened.
+        /// </summary>
+        public Dictionary<string, DateTimeOffset> PassedCaptchas { get; set; } = new();
     }
 }

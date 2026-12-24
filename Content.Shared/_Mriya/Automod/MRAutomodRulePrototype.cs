@@ -47,6 +47,13 @@ public sealed partial class MRAutomodRulePrototype : IPrototype
     public MRAutomodPunishment? BypassMinPunishment;
 
     /// <summary>
+    ///     If set, the player has to pass this captcha instead of being punished right away.
+    ///     The message is always blocked, and the rule no longer applies to them once they pass.
+    /// </summary>
+    [DataField]
+    public ProtoId<MRAutomodCaptchaPrototype>? Captcha;
+
+    /// <summary>
     ///     Whether the violating message is stopped from being sent.
     /// </summary>
     [DataField]

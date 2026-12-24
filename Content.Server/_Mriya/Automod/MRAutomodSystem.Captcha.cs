@@ -1,0 +1,197 @@
+using System.Linq;
+using System.Text;
+using Content.Shared._Mriya.Automod;
+using Content.Shared.Database;
+using Content.Shared.Players.RateLimiting;
+using Robust.Shared.Enums;
+using Robust.Shared.Network;
+using Robust.Shared.Player;
+using Robust.Shared.Utility;
+
+namespace Content.Server._Mriya.Automod;
+
+public sealed partial class MRAutomodSystem
+{
+    /// <summary>
+    ///     Captchas that have to be answered. Kept by user id, so reconnecting doesn't get rid of them.
+    /// </summary>
+    private readonly Dictionary<NetUserId, ActiveCaptcha> _captchas = new();
+
+    public MRAutomodCaptchaEuiState GetCaptchaState(NetUserId user)
+    {
+        if (!_captchas.TryGetValue(user, out var captcha))
+            return new MRAutomodCaptchaEuiState(string.Empty, string.Empty, false, null);
+
+        var questions = captcha.Prototype.Questions;
+        var status = captcha.WrongAnswers == 0
+            ? string.Empty
+            : Loc.GetString("mriya-automod-captcha-wrong", ("left", captcha.Prototype.Attempts - captcha.WrongAnswers));
+
+        return new MRAutomodCaptchaEuiState(Loc.GetString(questions[captcha.Question].Text), status, questions.Count > 1, captcha.Deadline - _timing.RealTime);
+    }
+
+    public void SwitchCaptchaQuestion(NetUserId user)
+    {
+        if (!_captchas.TryGetValue(user, out var captcha))
+            return;
+
+        captcha.Question = (captcha.Question + 1) % captcha.Prototype.Questions.Count;
+        captcha.Eui?.StateDirty();
+    }
+
+    public void AnswerCaptcha(ICommonSession player, string answer)
+    {
+        if (!_captchas.TryGetValue(player.UserId, out var captcha) ||
+            _chatManager.HandleRateLimit(player) != RateLimitStatus.Allowed)
+        {
+            return;
+        }
+
+        if (answer.Length > MaxQuoteLength)
+            answer = answer[..MaxQuoteLength];
+
+        var normalized = NormalizeAnswer(answer);
+        if (captcha.Prototype.Questions[captcha.Question].Answers.Any(a => NormalizeAnswer(a) == normalized))
+        {
+            _adminLog.Add(LogType.Chat, LogImpact.Low, $"{player:Player} passed automod captcha {captcha.Prototype.ID}: {answer}");
+            _records.GetOrNew(player.UserId).PassedCaptchas[captcha.Prototype.ID] = DateTimeOffset.UtcNow;
+            SaveRecords();
+            RemoveCaptcha(player.UserId);
+            _chatManager.DispatchServerMessage(player, Loc.GetString("mriya-automod-captcha-passed"), true);
+            return;
+        }
+
+        _adminLog.Add(LogType.Chat, LogImpact.Low, $"{player:Player} gave a wrong answer to automod captcha {captcha.Prototype.ID}: {answer}");
+        captcha.WrongAnswers++;
+        if (captcha.WrongAnswers >= captcha.Prototype.Attempts)
+        {
+            // They still have to pass it afterwards.
+            captcha.WrongAnswers = 0;
+            captcha.Deadline = _timing.RealTime + captcha.Prototype.TimeLimit;
+            HandleViolation(player, captcha.Message, captcha.Violation);
+        }
+
+        captcha.Eui?.StateDirty();
+    }
+
+    public void OnCaptchaClosed(MRAutomodCaptchaEui eui)
+    {
+        if (!_captchas.TryGetValue(eui.Player.UserId, out var captcha) || captcha.Eui != eui)
+            return;
+
+        captcha.Eui = null;
+
+        // Don't punish for a lost connection. The chat stays blocked, and the timer starts again on their next message.
+        if (eui.Player.Status == SessionStatus.Disconnected)
+            captcha.Deadline = null;
+    }
+
+    private void UpdateCaptchas()
+    {
+        if (_captchas.Count == 0)
+            return;
+
+        foreach (var (user, captcha) in _captchas.ToArray())
+        {
+            if (captcha.Deadline is not { } deadline || _timing.RealTime < deadline)
+                continue;
+
+            // Starts again on their next message, so being AFK is only punished once.
+            captcha.Deadline = null;
+            captcha.WrongAnswers = 0;
+            captcha.Eui?.Close();
+
+            if (!_player.TryGetSessionById(user, out var player))
+                continue;
+
+            _adminLog.Add(LogType.Chat, LogImpact.Low, $"{player:Player} ran out of time for automod captcha {captcha.Prototype.ID}");
+            _chatManager.DispatchServerMessage(player, Loc.GetString("mriya-automod-captcha-timeout"), true);
+            HandleViolation(player, captcha.Message, captcha.Violation);
+        }
+    }
+
+    private bool HasPassedCaptcha(NetUserId user, MRAutomodRulePrototype rule)
+    {
+        if (rule.Captcha is not { } id ||
+            !_records.TryGetValue(user, out var record) ||
+            !record.PassedCaptchas.TryGetValue(id, out var passedAt))
+        {
+            return false;
+        }
+
+        return !_prototype.TryIndex(id, out var captcha) ||
+               captcha.RepeatAfter is not { } repeat ||
+               DateTimeOffset.UtcNow < passedAt + repeat;
+    }
+
+    /// <returns>False if the captcha isn't set up properly.</returns>
+    private bool TryStartCaptcha(ICommonSession player, string message, Violation violation)
+    {
+        if (!_prototype.TryIndex(violation.Rule.Captcha, out var prototype) || prototype.Questions.Count == 0)
+        {
+            Log.Error($"Automod rule {violation.Rule.ID} has an invalid captcha: {violation.Rule.Captcha}");
+            return false;
+        }
+
+        _adminLog.Add(LogType.Chat, LogImpact.Low, $"{player:Player} has to pass automod captcha {prototype.ID} because of rule {violation.Rule.ID}: {message}");
+        _captchas[player.UserId] = new ActiveCaptcha(prototype, violation, message);
+        ShowCaptcha(player);
+        return true;
+    }
+
+    /// <summary>
+    ///     Reminds the player about their captcha, opening its window again if they closed it.
+    /// </summary>
+    /// <returns>False if the player has no captcha to answer.</returns>
+    private bool ShowCaptcha(ICommonSession player)
+    {
+        if (!_captchas.TryGetValue(player.UserId, out var captcha))
+            return false;
+
+        captcha.Deadline ??= _timing.RealTime + captcha.Prototype.TimeLimit;
+
+        if (captcha.Eui == null)
+        {
+            captcha.Eui = new MRAutomodCaptchaEui(this);
+            _eui.OpenEui(captcha.Eui, player);
+        }
+
+        _chatManager.DispatchServerMessage(player, Loc.GetString("mriya-automod-captcha-required"), true);
+        return true;
+    }
+
+    private bool RemoveCaptcha(NetUserId user)
+    {
+        if (!_captchas.Remove(user, out var captcha))
+            return false;
+
+        captcha.Eui?.Close();
+        return true;
+    }
+
+    private static string NormalizeAnswer(string answer)
+    {
+        var builder = new StringBuilder(answer.Length);
+        foreach (var c in answer.Normalize(NormalizationForm.FormC).ToLowerInvariant())
+        {
+            // Some layouts have no Ukrainian і, and type the apostrophe as a modifier letter.
+            if (c == 'i')
+                builder.Append('і');
+            else if (char.IsLetterOrDigit(c) && c != '\u02BC')
+                builder.Append(c);
+        }
+
+        return builder.ToString();
+    }
+
+    private sealed class ActiveCaptcha(MRAutomodCaptchaPrototype prototype, Violation violation, string message)
+    {
+        public readonly MRAutomodCaptchaPrototype Prototype = prototype;
+        public readonly Violation Violation = violation;
+        public readonly string Message = message;
+        public MRAutomodCaptchaEui? Eui;
+        public int Question;
+        public int WrongAnswers;
+        public TimeSpan? Deadline;
+    }
+}
