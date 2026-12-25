@@ -59,10 +59,6 @@
   - type: NightVision
   - type: ZombieImmune
   - type: Insulated
-  - type: AutoEmote
-    emotes: [ZombieGroan]
-  - type: EmoteOnDamage
-    emotes: [Scream]
   - type: Tag
     tags:
     - FootstepSound

@@ -150,17 +150,17 @@ public sealed partial class ZombieSystem
             nameof(MeleeWeaponComponent.Angle),
             nameof(MeleeWeaponComponent.HitSound),
         ]);
-
-        if (mobState.CurrentState == MobState.Alive)
-        {
-            // Groaning when damaged
-            EnsureComp<EmoteOnDamageComponent>(target);
-            _emoteOnDamage.AddEmote(target, "Scream");
-
-            // Random groaning
-            EnsureComp<AutoEmoteComponent>(target);
-            _autoEmote.AddEmote(target, "ZombieGroan");
-        }
+        // Mriya. Прибрано емоути зомбі
+//        if (mobState.CurrentState == MobState.Alive)
+//        {
+//            // Groaning when damaged
+//            EnsureComp<EmoteOnDamageComponent>(target);
+//            _emoteOnDamage.AddEmote(target, "Scream");
+//
+//            // Random groaning
+//            EnsureComp<AutoEmoteComponent>(target);
+//            _autoEmote.AddEmote(target, "ZombieGroan");
+//        }
 
         //We have specific stuff for humanoid zombies because they matter more
         if (TryComp<HumanoidAppearanceComponent>(target, out var huApComp)) //huapcomp
