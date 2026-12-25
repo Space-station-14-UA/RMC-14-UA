@@ -151,7 +151,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Ravager/ravager.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Ravager/ravager.rsi
-    classicSprite: _Mriya/Mobs/ClassicXenonids/Ravager/Ravager.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Ravager/ravager.rsi
   - type: XenoShield
   - type: XenoLeap
     delay: 0
