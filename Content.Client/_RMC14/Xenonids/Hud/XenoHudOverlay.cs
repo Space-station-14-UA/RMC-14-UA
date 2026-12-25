@@ -91,10 +91,6 @@ public sealed partial class XenoHudOverlay : Overlay
     {
         IoCManager.InjectDependencies(this);
 
-        // Mriya start
-        _spriteMode = (UsedSpriteMode) _config.GetCVar(MriyaCVars.MRUseOldSprites);
-        // Mriya end
-
         _container = _entity.System<ContainerSystem>();
         _healthIcons = _entity.System<CMHealthIconsSystem>();
         _mobState = _entity.System<MobStateSystem>();
@@ -123,6 +119,8 @@ public sealed partial class XenoHudOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
+        _spriteMode = (UsedSpriteMode) _config.GetCVar(MriyaCVars.MRUseOldSprites); // Mriya
+
         var isAdminGhost = _entity.TryGetComponent(_players.LocalEntity, out GhostComponent? ghost) &&
                            ghost.CanGhostInteract;
         var isXeno = _entity.HasComponent<XenoComponent>(_players.LocalEntity);
