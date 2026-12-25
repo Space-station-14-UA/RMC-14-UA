@@ -501,7 +501,7 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
             if (_area.TryGetArea(snapped, out var area, out _))
                 cost = GetDensityCost(area.Value, xeno, cost);
 
-            if (!hasBoost && !_xenoPlasma.TryRemovePlasmaPopup(xeno.Owner, cost))
+            if (!_xenoPlasma.TryRemovePlasmaPopup(xeno.Owner, cost)) // Mriya. `!hasBoost` прибрано. Тепер будівництво квіни не безкоштовне
             {
                 TryStartNextQueued(xeno); // Mriya. Додано запуск наступної запланованої будівлі
                 return;
@@ -805,8 +805,7 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
         }
 
         var hasBoost = _queenBoostQuery.HasComp(xeno.Owner);
-        if (!hasBoost &&
-            _area.TryGetArea(GetCoordinates(args.Coordinates), out var area, out _) &&
+        if (_area.TryGetArea(GetCoordinates(args.Coordinates), out var area, out _) && // Mriya. `!hasBoost &&` прибрано. Тепер будівництво квіни не безкоштовне
             GetStructurePlasmaCost(args.StructureId) is { } baseCost)
         {
             var cost = baseCost;
@@ -832,9 +831,7 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
 
         if (_net.IsServer)
         {
-            var structureToSpawn = args.StructureId;
-            structureToSpawn = ResolveDesignerDesignNodeChoice(xeno.Owner, structureToSpawn);
-
+            var structureToSpawn = ResolveDesignerDesignNodeChoice(xeno.Owner, args.StructureId);
             if (hasBoost)
             {
                 var queenVariant = GetQueenVariant(args.StructureId);

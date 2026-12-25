@@ -429,6 +429,11 @@ public sealed partial class HiveBoonSystem : EntitySystem
 
     private void ReplaceCluster(Entity<HiveClusterComponent> cluster, Entity<CommunicationsTowerComponent> tower)
     {
+        // Mriya start. Щоб пілон з'явився – та сама вимога, як до використання бонусів (12 живих морпіхів на землі)
+        if (!HasEnoughAliveMarines())
+            return;
+        // Mriya end
+
         if (tower.Comp.XenoControlled || tower.Comp.State != CommunicationsTowerState.Broken)
             return;
 

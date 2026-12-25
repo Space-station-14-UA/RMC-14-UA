@@ -92,7 +92,7 @@ public sealed partial class HiveComponent : Component
     /// In case there are too many xenos spawned, prevent this many burrowed from being created from late joins.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public int BurrowedLarvaDebt;
+    public int BurrowedLarvaDebt = 1; // Mriya. 0 в оригіналі, компенсація мавпи
 
     [DataField, AutoNetworkedField]
     public bool LateJoinGainLarva;

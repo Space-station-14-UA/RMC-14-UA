@@ -184,18 +184,59 @@
   parent: WallXenoResinThick
   id: WallXenoResinQueen
   name: королевська смоляна стіна
-  description: Багато дивного слизу, що застиг у формі стіни. Створено та укріплено Королевою за допомогою її здібностей.
+  description: Багато дивного слизу, що застиг у формі стіни. Створено та укріплено Королевою за допомогою її здібностей. Краще за звичайну, але гірше за густу версію.
   components:
   - type: Sprite
+  # Mriya start. Зменшення ХП до рівня посередині між звичайною та володарки
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1125 # 1350 в володарки та 900 в звичайної
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: XenoConstructionPlasmaCost
+    plasma: 95
+    scalingCost: true
+  # Mriya end
 
 - type: entity
   parent: WallXenoMembraneThick
   id: WallXenoMembraneQueen
   name: королевська смоляна мембрана
-  description: Багато дивний слиз, що застиг у формі напівпрозорої стіни.. Створено та укріплено Королевою за допомогою її здібностей.
+  description: Багато дивний слиз, що застиг у формі напівпрозорої стіни.. Створено та укріплено Королевою за допомогою її здібностей. Краще за звичайну, але гірше за густу версію.
+  # Mriya start
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 450 # 600 в володарки та 300 в звичайної
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: XenoConstructionPlasmaCost
+    plasma: 60
+    scalingCost: true
+  # Mriya end
 
 - type: entity
   parent: DoorXenoResinThick
   id: DoorXenoResinQueen
   name: королівські смоляні двері
-  description: Багато дивної чорної смола, що застигла у дуже дивній формі. Створено та укріплено Королевою за допомогою її здібностей.
+  description: Багато дивної чорної смола, що застигла у дуже дивній формі. Створено та укріплено Королевою за допомогою її здібностей. Краще за звичайну, але гірше за густу версію.
+  # Mriya start
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 750 # 900 в володарки та 600 в звичайної
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: XenoConstructionPlasmaCost
+    plasma: 95
+    scalingCost: true
+  # Mriya end

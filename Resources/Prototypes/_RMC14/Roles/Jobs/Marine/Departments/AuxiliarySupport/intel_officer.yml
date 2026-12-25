@@ -24,7 +24,7 @@
   supervisors: cm-job-supervisors-aso
   accessGroups:
   - IntelOfficer
-  roleWeight: 0.25
+  roleWeight: 1 # Mriya. 0.25 в оригіналі
   special:
   - !type:AddComponentSpecial
     components:

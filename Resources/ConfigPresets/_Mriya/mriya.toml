@@ -61,7 +61,7 @@ marines_per_survivor = 15 # 18 в оригіналі
 
 ## Зміни в кількості ксено
 distress_xenos_minimum = 1 # 4 в оригіналі
-marines_per_xeno = 5.5 # 4.5 в оригіналі
+marines_per_xeno = 5 # 4.5 в оригіналі
 auto_balance = false # true в оригіналі, працює через дупу
 disconnected_xeno_ghost_role_time_seconds = 120 # 300 в оригіналі, якщо світло чи інтернету нема – роль швидше переймуть
 
@@ -75,6 +75,7 @@ larva_queue_wait_seconds = 0 # 300 в оригіналі
 
 ## Такс. 20 хвилин підготовки та такс до 30
 dropship_initial_delay_minutes = 20 # 15 в оригіналі
+burrowed_larva_sacrifice_time_minutes = 20 # 15 в оригіналі
 evolution_points_accumulate_before_minutes = 30 # 20 в оригіналі
 evolution_early_evo_point_boost_minutes = 30 # 20 в оригіналі
 
@@ -84,7 +85,7 @@ bioscan_base_cooldown_seconds = 900 # 1800 в оригіналі
 
 ## Пілони
 king_vote_candidate_time_requirement = 10 # 50 в оригіналі
-boons_live_marine_requirement = 6 # 12 в оригіналі
+boons_live_marine_requirement = 12 # як в оригіналі
 royal_resin_every_minutes = 5 # Як в оригіналі
 communication_tower_xeno_takeover_minutes = 55 # як в оригіналі
 burrowed_larva_evolution_points_per = 500 # 250 в оригіналі
@@ -96,6 +97,7 @@ hide_player_identities = false # true в оригіналі, але по фак�
 loadout_lowest_rank_selectable = true # false в оригіналі, бо чому ні
 
 ## Всяке
+resin_construction_density_cost_increase_threshold = 0.3 # 0.4 в оригіналі
 job_slot_scaling = true # як в оригіналі
 force_hijack_end_time_minutes = 15 # 25 в оригіналі, щоб не затягували
 vehicle_roundstart_threshold_players = 30 # 200 в оригіналі, ми теж хочемо
