@@ -86,8 +86,8 @@
 - type: entity
   id: MRJetCanopyF223
   categories: [ HideSpawnMenu ]
-  name: фонарь
-  description: Фонарь винищувача Ф-223.
+  name: ліхтар
+  description: Ліхтар винищувача Ф-223.
   components:
   - type: Clickable
   - type: InteractionOutline
@@ -159,3 +159,49 @@
   - type: MRJet
     canopy: MRJetCanopyF223D
     hasWso: true
+
+
+- type: entity
+  parent: MRJetBase
+  id: MRJetF223XENO
+  name: Ф-223Х
+  description: Ксеноморфна версія літаку Ф-223.
+  components:
+  - type: MRJet
+    canopy: MRJetCanopyF223
+    wreck: MRJetWreckF223
+    startupSound: /Audio/_Mriya/Machines/Jets/engine_startup.ogg
+    afterburnerSound: /Audio/_Mriya/Machines/Jets/afterburner.ogg
+    startupTime: 12
+    canopyOffset: 0,-2
+    footprintRadius: 2
+    collisionRadius: 3
+    pilotWhitelist:
+      components:
+      - Xeno
+
+- type: entity
+  parent: BaseItem
+  id: MRJetRackDouble
+  name: подвійна стійка
+  description: Стійка, яка дозволяє ставити відразу дві ракети чи бомби на пілон.
+  components:
+  - type: Item
+    size: Huge
+  - type: Sprite
+    sprite: _RMC14/Objects/dropship_ammo_64.rsi # placeholder
+    state: single
+  - type: MRJetEjectorRack
+    capacity: 2
+  - type: ContainerContainer
+    containers:
+      rack: !type:Container
+
+- type: entity
+  parent: MRJetRackDouble
+  id: MRJetRackTriple
+  name: потрійна стійка
+  description: Стійка, яка дозволяє ставити відразу три ракети чи бомби на пілон.
+  components:
+  - type: MRJetEjectorRack
+    capacity: 3

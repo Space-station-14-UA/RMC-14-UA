@@ -24,7 +24,9 @@ using Robust.Shared.Timing;
 using Content.Shared._RMC14.Atmos;
 using Content.Shared._RMC14.Weapons.Ranged.IFF;
 using System.Linq;
-using System.Numerics;
+using Robust.Shared.Audio.Components;
+using Robust.Shared.Containers;
+using Content.Shared._RMC14.Explosion;
 
 namespace Content.Server._Mriya.Aircraft;
 
@@ -56,6 +58,9 @@ public sealed partial class MRJetSystem : EntitySystem
     [Dependency] private readonly MRJetRadarSystem _radar = default!;
     [Dependency] private readonly GunIFFSystem _iff = default!;
     [Dependency] private readonly MRJetWeaponsSystem _weapons = default!;
+    [Dependency] private readonly SharedContainerSystem _container = default!;
+
+    private readonly List<EntityUid> _toDrop = new();
 
     /// <summary>Throttle lost per second with nobody (alive) at the controls.</summary>
     private const float UnmannedThrottleDecay = 0.1f;
@@ -80,6 +85,7 @@ public sealed partial class MRJetSystem : EntitySystem
         SubscribeLocalEvent<MRJetPilotComponent, GettingAttackedAttemptEvent>(OnPilotAttacked);
 
         SubscribeNetworkEvent<MRJetInputEvent>(OnInput);
+        SubscribeLocalEvent<MRJetPilotComponent, BeforeExplosionRecievedEvent>(OnPilotBeforeExplosion);
 
         InitializeDamage();
     }
@@ -129,6 +135,7 @@ public sealed partial class MRJetSystem : EntitySystem
             ReleaseCrew(ent, crew);
             _buckle.Unbuckle((crew, null), null);
         }
+        DropLoose(ent);
     }
 
     #region Pseudo z-level
@@ -158,6 +165,16 @@ public sealed partial class MRJetSystem : EntitySystem
     private bool IsFlying(Entity<MRJetPilotComponent> pilot)
     {
         return TryComp(pilot.Comp.Jet, out MRJetComponent? jet) && jet.State == MRJetState.Airborne;
+    }
+
+    /// <summary>
+    /// RMC's explosion reactions (stun, knockback, gib) read this damage. Zero it for a flying crew:
+    /// a low blast hits the plane (HitJet), not the people inside.
+    /// </summary>
+    private void OnPilotBeforeExplosion(Entity<MRJetPilotComponent> ent, ref BeforeExplosionRecievedEvent args)
+    {
+        if (IsFlying(ent))
+            args.Damage = new DamageSpecifier();
     }
 
     #endregion
@@ -208,6 +225,15 @@ public sealed partial class MRJetSystem : EntitySystem
         var crewComp = EnsureComp<MRJetPilotComponent>(who);
         crewComp.Jet = ent.Comp.Jet;
         crewComp.Seat = seat;
+
+        // Static while seated: explosions and other throws skip static bodies, so nothing pushes them off the seat
+        // (a forced unbuckle in the air would count as an ejection)
+        if (TryComp(who, out PhysicsComponent? body))
+        {
+            crewComp.PreviousBodyType = body.BodyType;
+            _physics.SetBodyType(who, BodyType.Static, body: body);
+        }
+
         Dirty(who, crewComp);
 
         // sits inside the fuselage: no bumping into it
@@ -246,7 +272,13 @@ public sealed partial class MRJetSystem : EntitySystem
         var eject = jet.State == MRJetState.Airborne;
         ReleaseCrew((ent.Comp.Jet, jet), who);
 
-        if (!eject || TerminatingOrDeleted(who))
+        if (TerminatingOrDeleted(who))
+            return;
+
+        // unbuckling leaves them parented to the canopy: put them back on the ground
+        _transform.AttachToGridOrMap(who);
+
+        if (!eject)
             return;
 
         var coords = Transform(ent.Comp.Jet).Coordinates;
@@ -279,6 +311,9 @@ public sealed partial class MRJetSystem : EntitySystem
         Dirty(jet);
         if (TerminatingOrDeleted(who))
             return;
+
+        if (TryComp(who, out MRJetPilotComponent? crewComp) && TryComp(who, out PhysicsComponent? body))
+            _physics.SetBodyType(who, crewComp.PreviousBodyType, body: body);
 
         RemComp<MRJetPilotComponent>(who);
         _physics.SetCanCollide(who, true);
@@ -352,6 +387,41 @@ public sealed partial class MRJetSystem : EntitySystem
             jet.Buttons = buttons;
         else
             jet.WsoButtons = buttons;
+    }
+
+    /// <summary>
+    /// Buckling parents people to the canopy (a child of the jet), and unbuckling leaves them there,
+    /// so they'd ride along. Anything loose on the jet or canopy goes back onto the ground.
+    /// Kept: the canopy, the crew, pylon contents, the jet's own sounds.
+    /// </summary>
+    private void DropLoose(Entity<MRJetComponent> jet)
+    {
+        DropChildren(jet.Owner, jet.Comp);
+        if (jet.Comp.CanopyEntity is { } canopy && !TerminatingOrDeleted(canopy))
+            DropChildren(canopy, jet.Comp);
+    }
+
+    private void DropChildren(EntityUid parent, MRJetComponent jet)
+    {
+        _toDrop.Clear();
+        var children = Transform(parent).ChildEnumerator;
+        while (children.MoveNext(out var child))
+        {
+            if (child == jet.CanopyEntity ||
+                MRJetHelpers.IsCrew(jet, child) ||
+                _container.IsEntityInContainer(child) ||
+                HasComp<AudioComponent>(child))
+            {
+                continue;
+            }
+
+            _toDrop.Add(child);
+        }
+
+        foreach (var uid in _toDrop)
+        {
+            _transform.AttachToGridOrMap(uid);
+        }
     }
 
     #endregion
@@ -546,6 +616,8 @@ public sealed partial class MRJetSystem : EntitySystem
     /// </summary>
     private void SetGrounded(Entity<MRJetComponent> jet, bool grounded)
     {
+        if (!grounded)
+            DropLoose(jet);
         if (TryComp(jet, out PhysicsComponent? physics))
         {
             _physics.SetBodyType(jet, BodyType.Static, body: physics);
