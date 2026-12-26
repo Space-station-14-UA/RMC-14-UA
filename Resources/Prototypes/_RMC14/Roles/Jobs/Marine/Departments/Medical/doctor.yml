@@ -19,7 +19,7 @@
   accessGroups:
   - CMMedbay
   - Researcher # Mriya
-  roleWeight: 0.25
+  roleWeight: 1 # Mriya. 0.25 в оригіналі
   special:
   - !type:AddComponentSpecial
     components:

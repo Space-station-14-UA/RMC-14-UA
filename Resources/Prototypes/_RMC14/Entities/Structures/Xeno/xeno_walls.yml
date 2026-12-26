@@ -23,7 +23,7 @@
   - type: XenoNestSurface
   - type: XenoConstructionMinRange
   - type: XenoConstructionPlasmaCost
-    plasma: 90
+    plasma: 120
     scalingCost: true
   - type: XenoStructureUpgradeable
     to: WallXenoResinThick

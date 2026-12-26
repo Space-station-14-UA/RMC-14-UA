@@ -40,7 +40,7 @@
   overwatchSortPriority: -6
   overwatchShowName: true
   overwatchRoleName: rmc-overwatch-role-squad-leader
-  roleWeight: 1
+  roleWeight: 1.5 # Mriya. 1 в оригіналі
   displayWeight: 6
   special:
   - !type:AddComponentSpecial

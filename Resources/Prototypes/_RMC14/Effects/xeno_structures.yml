@@ -192,7 +192,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 1125 # 1350 в володарки та 900 в звичайної
+        damage: 1125 # 1350 в володарки та 900 в звичайної. На 1 удар ножем менше
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]
@@ -212,7 +212,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 450 # 600 в володарки та 300 в звичайної
+        damage: 450 # 600 в володарки та 300 в звичайної. На 1 удар ножем менше
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]
@@ -232,7 +232,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 750 # 900 в володарки та 600 в звичайної
+        damage: 750 # 900 в володарки та 600 в звичайної. На 1 удар ножем менше
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]

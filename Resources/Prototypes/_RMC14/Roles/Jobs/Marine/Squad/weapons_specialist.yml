@@ -31,7 +31,7 @@
   overwatchSortPriority: -4
   overwatchShowName: true
   overwatchRoleName: rmc-overwatch-role-specialist
-  roleWeight: 1
+  roleWeight: 2 # Mriya. 1 в оригіналі
   displayWeight: 4
   special:
   - !type:AddComponentSpecial

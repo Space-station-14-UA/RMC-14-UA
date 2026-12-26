@@ -26,7 +26,7 @@
   supervisors: cm-job-supervisors-aso
   accessGroups:
   - Pilot
-  roleWeight: 0.5 # Mriya. 0.25 в оригіналі
+  roleWeight: 1.25 # Mriya. 0.25 в оригіналі
   special:
   - !type:AddComponentSpecial
     components:

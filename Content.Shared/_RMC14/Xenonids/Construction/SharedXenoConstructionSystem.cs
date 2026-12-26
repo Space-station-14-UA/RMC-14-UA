@@ -805,13 +805,19 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
         }
 
         var hasBoost = _queenBoostQuery.HasComp(xeno.Owner);
+        // Mriya start
+        var queenVariant = GetQueenVariant(args.StructureId);
+        var useQueenVariant = hasBoost && _prototype.HasIndex(queenVariant);
+        var costStructureId = useQueenVariant ? queenVariant : args.StructureId;
+        // Mriya end
+
         if (_area.TryGetArea(GetCoordinates(args.Coordinates), out var area, out _) && // Mriya. `!hasBoost &&` прибрано. Тепер будівництво квіни не безкоштовне
-            GetStructurePlasmaCost(args.StructureId) is { } baseCost)
+            GetStructurePlasmaCost(costStructureId) is { } baseCost) // Mriya. `costStructureId` замінило `args.StructureId`
         {
             var cost = baseCost;
             if (area.Value.Comp.ResinConstructCount != 0 &&
                 !area.Value.Comp.Unweedable &&
-                _prototype.TryIndex(args.StructureId, out var structure) &&
+                _prototype.TryIndex(costStructureId, out var structure) && // Mriya. `costStructureId` замінило `args.StructureId`
                 structure.TryComp(out XenoConstructionPlasmaCostComponent? plasmaCost, _compFactory) &&
                 plasmaCost.ScalingCost)
             {
@@ -834,7 +840,7 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
             var structureToSpawn = ResolveDesignerDesignNodeChoice(xeno.Owner, args.StructureId);
             if (hasBoost)
             {
-                var queenVariant = GetQueenVariant(args.StructureId);
+                //var queenVariant = GetQueenVariant(args.StructureId); – Mriya. Проголошено нами раніше
                 if (_prototype.HasIndex(queenVariant))
                 {
                     structureToSpawn = queenVariant;

@@ -50,7 +50,7 @@
   whitelisted: true
   accessGroups:
   - ShipMasterAccess
-  roleWeight: 1 # Mriya. 0.25 в оригіналі
+  roleWeight: 2 # Mriya. 0.25 в оригіналі
   special:
   - !type:AddComponentSpecial
     components:
