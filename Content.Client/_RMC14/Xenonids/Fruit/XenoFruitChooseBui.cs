@@ -19,7 +19,7 @@ public sealed partial class XenoFruitChooseBui : BoundUserInterface
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IConfigurationManager _config = default!; // Mriya
 
-    private bool _onOldSpriteChange = true; // Mriya
+    private UsedSpriteMode _spriteMode = 0; // Mriya
 
     private readonly SpriteSystem _sprite;
     private readonly SharedXenoFruitSystem _xenoFruit;
@@ -40,10 +40,7 @@ public sealed partial class XenoFruitChooseBui : BoundUserInterface
         base.Open();
 
         // Mriya start
-        _config.OnValueChanged(
-        MriyaCVars.MRUseOldSprites,
-        value => _onOldSpriteChange = value,
-        invokeImmediately: true);
+        var spriteMode = (UsedSpriteMode) _config.GetCVar(MriyaCVars.MRUseOldSprites);
         // Mriya end
 
         _window = this.CreateWindow<XenoFruitChooseWindow>();
@@ -67,7 +64,7 @@ public sealed partial class XenoFruitChooseBui : BoundUserInterface
                 var name = fruit.Name;
 
                 // Mriya start. Наш/офіційний спрайт в залежності від налаштувань
-                var fruitSprites = _onOldSpriteChange
+                var fruitSprites = _spriteMode == UsedSpriteMode.Old
                     ? "_Mriya/Structures/Xenos/old_xeno_fruit.rsi"
                     : "_RMC14/Structures/Xenos/xeno_fruit.rsi";
                 // Mriya end

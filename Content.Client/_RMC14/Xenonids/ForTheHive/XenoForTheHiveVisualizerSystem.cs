@@ -11,7 +11,7 @@ public sealed partial class XenoForTheHiveVisualizerSystem : VisualizerSystem<Fo
 
     [Dependency] private IConfigurationManager _config = default!; // Mriya
 
-    private bool _onOldSpriteChange; // Mriya
+    private UsedSpriteMode _spriteMode; // Mriya
     public override void Initialize()
     {
         base.Initialize();
@@ -19,16 +19,19 @@ public sealed partial class XenoForTheHiveVisualizerSystem : VisualizerSystem<Fo
         SubscribeLocalEvent<ForTheHiveComponent, ForTheHiveActivatedEvent>(OnForTheHiveAdded);
         SubscribeLocalEvent<ForTheHiveComponent, ForTheHiveCancelledEvent>(OnForTheHiveRemoved);
 
-        Subs.CVar(_config, MriyaCVars.MRUseOldSprites, v => _onOldSpriteChange = v, true); // Mriya
+        Subs.CVar(_config, MriyaCVars.MRUseOldSprites, v => _spriteMode = (UsedSpriteMode) v, true); // Mriya
     }
 
 
     private void OnForTheHiveAdded(Entity<ForTheHiveComponent> xeno, ref ForTheHiveActivatedEvent args)
     {
         // Mriya start. Наш/офіційний спрайт в залежності від налаштувань
-        var forTheHiveSprite = _onOldSpriteChange
-            ? xeno.Comp.ActiveOldSprite
-            : xeno.Comp.ActiveSprite;
+        var forTheHiveSprite = _spriteMode switch
+        {
+            UsedSpriteMode.Old => xeno.Comp.ActiveOldSprite,
+            UsedSpriteMode.Classic => xeno.Comp.ActiveClassicSprite ?? xeno.Comp.ActiveSprite,
+            _ => xeno.Comp.ActiveSprite,
+        };
         // Mriya end
 
         if (!TryComp<SpriteComponent>(xeno, out var sprite))
@@ -48,9 +51,12 @@ public sealed partial class XenoForTheHiveVisualizerSystem : VisualizerSystem<Fo
     private void OnForTheHiveRemoved(Entity<ForTheHiveComponent> xeno, ref ForTheHiveCancelledEvent args)
     {
         // Mriya start. Наш/офіційний спрайт в залежності від налаштувань
-        var BaseSprite = _onOldSpriteChange
-            ? xeno.Comp.BaseOldSprite
-            : xeno.Comp.BaseSprite;
+        var BaseSprite = _spriteMode switch
+        {
+            UsedSpriteMode.Old => xeno.Comp.BaseOldSprite,
+            UsedSpriteMode.Classic => xeno.Comp.BaseClassicSprite ?? xeno.Comp.BaseSprite,
+            _ => xeno.Comp.BaseSprite,
+        };
         // Mriya end
 
         if (!TryComp<SpriteComponent>(xeno, out var sprite))

@@ -19,7 +19,7 @@ public sealed partial class GhostNonHumanoidAppearanceVisualizerSystem : EntityS
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private IConfigurationManager _configuration = default!; // Mriya
 
-    private bool _useOldSprites; // Mriya
+    private UsedSpriteMode _spriteMode; // Mriya
 
     private readonly Dictionary<EntProtoId, PrototypeSpriteData?> _prototypeSprites = new();
 
@@ -134,24 +134,19 @@ public sealed partial class GhostNonHumanoidAppearanceVisualizerSystem : EntityS
         // Mriya start. Наші спрайти ксено й у гостів
         if (prototype.TryComp(out MriyaOldSpriteComponent? mriyaSprite, _compFactory))
         {
-            var path = _useOldSprites
-                ? mriyaSprite.OldSprite
-                : mriyaSprite.NormalSprite;
+            var path = _spriteMode switch
+            {
+                UsedSpriteMode.Old => mriyaSprite.OldSprite,
+                UsedSpriteMode.Classic => mriyaSprite.ClassicSprite,
+                _ => mriyaSprite.NormalSprite,
+            };
 
             // Якщо для вибраного режиму шлях не заданий — використовуємо інший.
             if (string.IsNullOrWhiteSpace(path))
-            {
-                path = _useOldSprites
-                    ? mriyaSprite.NormalSprite
-                    : mriyaSprite.OldSprite;
-            }
+                path = mriyaSprite.NormalSprite;
 
             if (!string.IsNullOrWhiteSpace(path))
-            {
-                cached = new PrototypeSpriteData(
-                    new ResPath(path),
-                    cached?.State);
-            }
+                cached = new PrototypeSpriteData(new ResPath(path), cached?.State);
         }
         // Mriya end
 
@@ -179,9 +174,9 @@ public sealed partial class GhostNonHumanoidAppearanceVisualizerSystem : EntityS
     }
 
     // Mriya start
-    private void OnOldSpritesChanged(bool value, in CVarChangeInfo info)
+    private void OnOldSpritesChanged(int value, in CVarChangeInfo info)
     {
-        _useOldSprites = value;
+        _spriteMode = (UsedSpriteMode) value;
         _prototypeSprites.Clear();
 
         var query = EntityQueryEnumerator<GhostNonHumanoidAppearanceComponent>();

@@ -63,6 +63,7 @@
     tier: 3
     hudOffset: -0.15,0.05
     oldHudOffset: -0.2,0.35 # Mriya. Старі/наші версії спрайтів
+    classicHudOffset: -0.3,0.1 # Mriya.
     #hudRankIconScale: 0.95 – Mriya
     #hudRankIconOffset: 0,0.15 – Mriya
     unlockAt: 1200 # Mriya. 20 хвилин. 15 (900) в оригіналі
@@ -178,6 +179,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Boiler/boiler.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Boiler/boiler.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Boiler/boiler.rsi
   - type: Xeno
     actionIds:
     - ActionXenoRest
@@ -209,6 +211,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Boiler/boiler.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Boiler/boiler_sapper.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Boiler/boiler.rsi
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Boiler/boiler_sapper.rsi
   - type: Xeno

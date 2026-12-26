@@ -8,6 +8,7 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
 using Content.Shared.Tools;
+using Robust.Shared.Physics;
 
 namespace Content.Shared._Mriya.Aircraft;
 
@@ -426,18 +427,18 @@ public sealed partial class MRJetComponent : Component
 
     /// <summary>Units/s while the engine runs, on top of throttle burn.</summary>
     [DataField]
-    public float FuelBurnIdle = 0.01f;
+    public float FuelBurnIdle = 0.05f;
 
     /// <summary>Units/s at full throttle, before the off-cruise penalty.</summary>
     [DataField]
-    public float FuelBurnRate = 0.1f;
+    public float FuelBurnRate = 0.3f;
 
     /// <summary>Extra burn at idle or full throttle (×(1 + this)); 0 at cruise.</summary>
     [DataField]
-    public float OffCruisePenalty = 1f;
+    public float OffCruisePenalty = 1.5f;
 
     [DataField]
-    public float AfterburnerFuelMultiplier = 2f;
+    public float AfterburnerFuelMultiplier = 4f;
 
     /// <summary>Units/s lost with the fuel tank at 0 health.</summary>
     [DataField]
@@ -496,6 +497,10 @@ public sealed partial class MRJetPilotComponent : Component
 
     [DataField, AutoNetworkedField]
     public MRJetSeat Seat;
+
+    /// <summary>Server: body type before boarding; the crew is Static while seated so nothing can throw them out.</summary>
+    [ViewVariables]
+    public BodyType PreviousBodyType = BodyType.KinematicController;
 }
 
 [Serializable, NetSerializable]

@@ -66,10 +66,10 @@
   components:
   - type: MRMissile
     seeker: Infrared
-    he: 60
+    he: 90
     maxSpeed: 30
-    turnRate: 160
-    seekerHalfAngle: 15
+    turnRate: 220
+    seekerHalfAngle: 30
     seekerRange: 25
     burnTime: 3
     lifetime: 10
@@ -82,9 +82,9 @@
   components:
   - type: MRMissile
     seeker: SemiActive
-    he: 150
+    he: 200
     maxSpeed: 32
-    turnRate: 110
+    turnRate: 160
     guidanceHalfAngle: 70
     burnTime: 5
     lifetime: 16
@@ -97,9 +97,9 @@
   components:
   - type: MRMissile
     seeker: Active
-    he: 250
+    he: 320
     maxSpeed: 34
-    turnRate: 120
+    turnRate: 180
     seekerHalfAngle: 20
     activeRange: 15
     chaffChance: 0.4

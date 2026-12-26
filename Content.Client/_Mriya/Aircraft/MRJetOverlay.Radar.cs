@@ -40,7 +40,7 @@ public sealed partial class MRJetOverlay
         DrawLockBox(handle, radar, xform.MapID, pos);
 
         var unit = MathF.Min(view.Width, view.Height);
-        DrawFriendArrows(handle, radar, pos, view.Center, unit * 0.38f);
+        DrawFriendArrows(handle, radar, pos, view.Center, unit * 0.38f, jet.Altitude);
     }
 
     /// <summary>World offset -> scope offset: x = right of the nose, y = ahead (screen up).</summary>
@@ -79,7 +79,7 @@ public sealed partial class MRJetOverlay
         {
             // radar off: the IFF datalink still shows friendlies on the scope
             DrawContacts(handle, radar, pos, forward, right, origin, ScopeSize - 16f,
-                MRRadarModes.Get(MRRadarMode.RWS).Range * radar.RangeScale);
+                MRRadarModes.Get(MRRadarMode.RWS).Range * radar.RangeScale, jet.Altitude);
             return;
         }
 
@@ -108,7 +108,7 @@ public sealed partial class MRJetOverlay
             DrawSweep(handle, origin, r, half);
         }
 
-        DrawContacts(handle, radar, pos, forward, right, origin, r, range);
+        DrawContacts(handle, radar, pos, forward, right, origin, r, range, jet.Altitude);
 
         // locked target readout
         if (radar.Mode == MRRadarMode.STT && radar.Contacts.Count > 0 && !radar.Contacts[0].Friendly)
@@ -128,7 +128,7 @@ public sealed partial class MRJetOverlay
     }
 
     private void DrawContacts(DrawingHandleScreen handle, MRJetRadarComponent radar, Vector2 pos, Vector2 forward,
-        Vector2 right, Vector2 origin, float r, float range)
+        Vector2 right, Vector2 origin, float r, float range, float ownAltitude)
     {
         var scale = range > 0f ? r / range : 0f;
         foreach (var contact in radar.Contacts)
@@ -141,6 +141,7 @@ public sealed partial class MRJetOverlay
             if (contact.Friendly)
             {
                 handle.DrawCircle(at, 4f, FriendColor, false);
+                DrawAltitudeMarker(handle, at, 2f, ownAltitude, contact.Altitude, FriendColor);
                 var friendDir = ToLocal(contact.Heading.ToWorldVec(), forward, right);
                 handle.DrawLine(at, at + friendDir * 10f, FriendColor);
                 Text(handle, _fontSmall, $"{contact.Altitude / 100f:0}", at + new Vector2(6f, 2f), FriendColor, 0f, 0f);
@@ -161,19 +162,18 @@ public sealed partial class MRJetOverlay
 
             if (contact.Tracked || locked)
             {
-                handle.DrawRect(new UIBox2(at - new Vector2(3f, 3f), at + new Vector2(3f, 3f)), color, false);
+                DrawAltitudeMarker(handle, at, 4f, ownAltitude, contact.Altitude, color, filled: false);
                 var dir = ToLocal(contact.Heading.ToWorldVec(), forward, right);
                 handle.DrawLine(at, at + dir * 10f, color);
             }
             else
             {
-                handle.DrawRect(new UIBox2(at - new Vector2(2f, 2f), at + new Vector2(2f, 2f)), color);
+                DrawAltitudeMarker(handle, at, 3f, ownAltitude, contact.Altitude, color);
             }
 
             // altitude in hundreds of meters
             Text(handle, _fontSmall, $"{contact.Altitude / 100f:0}", at + new Vector2(6f, 2f), color, 0f, 0f);
         }
-
     }
 
     /// <summary>Back-and-forth scan line with a fading trail behind it.</summary>
@@ -199,7 +199,8 @@ public sealed partial class MRJetOverlay
     /// <summary>
     /// IFF: arrows to friendly jets around the screen edge, beyond eyeball range (closer ones get normal arrows).
     /// </summary>
-    private void DrawFriendArrows(DrawingHandleScreen handle, MRJetRadarComponent radar, Vector2 pos, Vector2 center, float radius)
+    private void DrawFriendArrows(DrawingHandleScreen handle, MRJetRadarComponent radar, Vector2 pos, Vector2 center,
+        float radius, float ownAltitude)
     {
         var eyeRotation = _eye.CurrentEye.Rotation;
         foreach (var contact in radar.Contacts)
@@ -221,6 +222,7 @@ public sealed partial class MRJetOverlay
             _triangle[1] = at - dir * 5f + side * 7f;
             _triangle[2] = at - dir * 5f - side * 7f;
             handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, _triangle, FriendColor);
+            DrawAltitudeMarker(handle, at + side * 12f + new Vector2(-8f, 0f), 4f, ownAltitude, contact.Altitude, FriendColor);
             Text(handle, _fontSmall, Loc.GetString("mriya-jet-iff-friend", ("altitude", (int) contact.Altitude)),
                 at + side * 12f, FriendColor, 0f, 0.5f);
         }
@@ -289,5 +291,41 @@ public sealed partial class MRJetOverlay
         var screen = _eye.MapToScreen(new MapCoordinates(target.Position, map)).Position;
         handle.DrawRect(new UIBox2(screen - new Vector2(14f, 14f), screen + new Vector2(14f, 14f)), WarnColor, false);
         Text(handle, _fontSmall, $"{(target.Position - pos).Length():0}", screen + new Vector2(16f, -14f), WarnColor, 0f, 0f);
+    }
+
+    /// <summary>Within this many meters a contact counts as "same height" (square).</summary>
+    private const float SameAltitude = 100f;
+
+    /// <summary>▲ higher than us, ▼ lower, ■ about the same. Filled = plain contact, outline = tracked.</summary>
+    private void DrawAltitudeMarker(DrawingHandleScreen handle, Vector2 at, float size, float ownAltitude,
+        float altitude, Color color, bool filled = true)
+    {
+        var diff = altitude - ownAltitude;
+        if (MathF.Abs(diff) <= SameAltitude)
+        {
+            var box = new UIBox2(at - new Vector2(size, size), at + new Vector2(size, size));
+            handle.DrawRect(box, color, filled);
+            return;
+        }
+
+        // screen y points down: "higher" points up
+        var up = diff > 0f ? -1f : 1f;
+        var tip = at + new Vector2(0f, up * size * 1.2f);
+        var left = at + new Vector2(-size, -up * size * 0.8f);
+        var right = at + new Vector2(size, -up * size * 0.8f);
+
+        if (filled)
+        {
+            _triangle[0] = tip;
+            _triangle[1] = left;
+            _triangle[2] = right;
+            handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, _triangle, color);
+        }
+        else
+        {
+            handle.DrawLine(tip, left, color);
+            handle.DrawLine(left, right, color);
+            handle.DrawLine(right, tip, color);
+        }
     }
 }

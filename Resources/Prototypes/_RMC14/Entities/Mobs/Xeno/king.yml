@@ -12,6 +12,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/King/king.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/King/king.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/King/king.rsi
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/King/king.rsi
   - type: MobState

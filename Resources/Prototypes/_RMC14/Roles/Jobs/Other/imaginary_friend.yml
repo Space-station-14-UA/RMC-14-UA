@@ -99,6 +99,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/LesserDrone/lesser_drone.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/LesserDrone/lesser_drone.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/LesserDrone/lesser_drone.rsi
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/LesserDrone/lesser_drone.rsi
     color: "#FFFFFF"

@@ -4,8 +4,10 @@ using Content.Shared._Mriya.Aircraft;
 using Content.Shared.Damage;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
+using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Server.GameObjects;
@@ -18,7 +20,8 @@ using Robust.Shared.Timing;
 namespace Content.Server._Mriya.Aircraft;
 
 /// <summary>
-/// Pylons: missile items are loaded by hand on the ground (do-after), fired with Space, Q cycles types.
+/// Pylons: missile items (or ejector racks holding 2-3 of them) are loaded by hand on the ground (do-after),
+/// unloaded with alt verbs, fired with Space, Q cycles types.
 /// Flares (F) and chaff (C) are spawned as decoys; refilled with cartridge items.
 /// </summary>
 public sealed class MRJetWeaponsSystem : EntitySystem
@@ -41,6 +44,7 @@ public sealed class MRJetWeaponsSystem : EntitySystem
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly ViewSubscriberSystem _viewSubscriber = default!;
     [Dependency] private readonly SharedEyeSystem _eye = default!;
+    [Dependency] private readonly SharedHandsSystem _hands = default!;
 
     private readonly List<Round> _rounds = new();
     private readonly HashSet<Entity<DamageableComponent>> _hitBuffer = new();
@@ -68,6 +72,8 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         SubscribeLocalEvent<MRJetWeaponsComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<MRJetWeaponsComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<MRJetWeaponsComponent, MRJetLoadMissileDoAfterEvent>(OnLoadDoAfter);
+        SubscribeLocalEvent<MRJetWeaponsComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
+        SubscribeLocalEvent<MRJetWeaponsComponent, MRJetUnloadMissileDoAfterEvent>(OnUnloadDoAfter);
         SubscribeLocalEvent<MRJetWeaponsComponent, EntityTerminatingEvent>(OnTerminating);
         SubscribeNetworkEvent<MRJetDesignateEvent>(OnDesignate);
         SubscribeNetworkEvent<MRJetTgpEvent>(OnTgp);
@@ -103,6 +109,20 @@ public sealed class MRJetWeaponsSystem : EntitySystem
             }
         }
 
+        var racks = 0;
+        foreach (var pylon in ent.Comp.Pylons)
+        {
+            if (_container.TryGetContainer(ent, pylon, out var container) &&
+                container is ContainerSlot { ContainedEntity: { } mounted } &&
+                HasComp<MRJetEjectorRackComponent>(mounted))
+            {
+                racks++;
+            }
+        }
+
+        if (racks > 0)
+            args.PushMarkup(Loc.GetString("mriya-jet-pylons-racks", ("count", racks)));
+
         args.PushMarkup(Loc.GetString("mriya-jet-countermeasures",
             ("flares", ent.Comp.Flares), ("chaff", ent.Comp.Chaff)));
         args.PushMarkup(Loc.GetString("mriya-jet-gun-ammo", ("ammo", ent.Comp.GunAmmo), ("max", ent.Comp.GunMaxAmmo)));
@@ -137,7 +157,7 @@ public sealed class MRJetWeaponsSystem : EntitySystem
             return;
         }
 
-        if (!HasComp<MRMissileItemComponent>(args.Used))
+        if (!HasComp<MRMissileItemComponent>(args.Used) && !HasComp<MRJetEjectorRackComponent>(args.Used))
             return;
 
         args.Handled = true;
@@ -147,7 +167,7 @@ public sealed class MRJetWeaponsSystem : EntitySystem
             return;
         }
 
-        if (FreePylon(ent) == null)
+        if (FreeSpot(ent, args.Used) == null)
         {
             _popup.PopupEntity(Loc.GetString("mriya-jet-load-full"), ent, args.User, PopupType.SmallCaution);
             return;
@@ -167,21 +187,26 @@ public sealed class MRJetWeaponsSystem : EntitySystem
 
     private void OnLoadDoAfter(Entity<MRJetWeaponsComponent> ent, ref MRJetLoadMissileDoAfterEvent args)
     {
-        if (args.Cancelled || args.Handled || args.Used is not { } used || !HasComp<MRMissileItemComponent>(used))
+        if (args.Cancelled || args.Handled || args.Used is not { } used)
+            return;
+
+        if (!HasComp<MRMissileItemComponent>(used) && !HasComp<MRJetEjectorRackComponent>(used))
             return;
 
         args.Handled = true;
-        if (FreePylon(ent) is not { } slot)
-            return;
-
-        if (!_container.Insert(used, slot))
+        if (FreeSpot(ent, used) is not { } spot || !_container.Insert(used, spot))
             return;
 
         _audio.PlayPvs(ent.Comp.LoadSound, ent);
         _popup.PopupEntity(Loc.GetString("mriya-jet-load-done", ("missile", used)), ent, args.User);
 
-        if (ent.Comp.Selected == null && MetaData(used).EntityPrototype?.ID is { } loadedId)
+        if (HasComp<MRMissileItemComponent>(used) &&
+            ent.Comp.Selected == null &&
+            MetaData(used).EntityPrototype?.ID is { } loadedId)
+        {
             ent.Comp.Selected = new EntProtoId(loadedId);
+        }
+
         UpdateSelectedCount(ent);
     }
 
@@ -210,8 +235,28 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         QueueDel(refill);
     }
 
-    private ContainerSlot? FreePylon(Entity<MRJetWeaponsComponent> ent)
+    /// <summary>
+    /// Where <paramref name="item"/> goes. A rack only on an empty pylon.
+    /// A munition: free room on a rack that takes it first (keeps bare pylons free for more racks), then an empty pylon.
+    /// </summary>
+    private BaseContainer? FreeSpot(Entity<MRJetWeaponsComponent> ent, EntityUid item)
     {
+        var isRack = HasComp<MRJetEjectorRackComponent>(item);
+        if (!isRack && TryComp(item, out MRMissileItemComponent? munition) && munition.Rackable)
+        {
+            foreach (var pylon in ent.Comp.Pylons)
+            {
+                if (_container.TryGetContainer(ent, pylon, out var container) &&
+                    container is ContainerSlot { ContainedEntity: { } mounted } &&
+                    TryComp(mounted, out MRJetEjectorRackComponent? rack))
+                {
+                    var stations = _container.EnsureContainer<Container>(mounted, rack.ContainerId);
+                    if (stations.ContainedEntities.Count < rack.Capacity)
+                        return stations;
+                }
+            }
+        }
+
         foreach (var pylon in ent.Comp.Pylons)
         {
             var slot = _container.EnsureContainer<ContainerSlot>(ent, pylon);
@@ -222,18 +267,34 @@ public sealed class MRJetWeaponsSystem : EntitySystem
         return null;
     }
 
+    /// <summary>Every munition on the jet: straight on a pylon or on a rack's stations.</summary>
     private IEnumerable<(EntityUid Uid, MRMissileItemComponent Item, string? Proto)> Loaded(Entity<MRJetWeaponsComponent> ent)
     {
         foreach (var pylon in ent.Comp.Pylons)
         {
             if (!_container.TryGetContainer(ent, pylon, out var container) ||
-                container is not ContainerSlot { ContainedEntity: { } item } ||
-                !TryComp(item, out MRMissileItemComponent? missile))
+                container is not ContainerSlot { ContainedEntity: { } mounted })
             {
                 continue;
             }
 
-            yield return (item, missile, MetaData(item).EntityPrototype?.ID);
+            if (TryComp(mounted, out MRMissileItemComponent? missile))
+            {
+                yield return (mounted, missile, MetaData(mounted).EntityPrototype?.ID);
+                continue;
+            }
+
+            if (!TryComp(mounted, out MRJetEjectorRackComponent? rack) ||
+                !_container.TryGetContainer(mounted, rack.ContainerId, out var stations))
+            {
+                continue;
+            }
+
+            foreach (var item in stations.ContainedEntities.ToList())
+            {
+                if (TryComp(item, out MRMissileItemComponent? racked))
+                    yield return (item, racked, MetaData(item).EntityPrototype?.ID);
+            }
         }
     }
 
@@ -256,6 +317,120 @@ public sealed class MRJetWeaponsSystem : EntitySystem
     private int Shots(Entity<MRJetWeaponsComponent> ent, string proto)
     {
         return Loaded(ent).Where(x => x.Proto == proto).Sum(x => Math.Max(0, x.Item.Shots - x.Item.ShotsFired));
+    }
+
+    #endregion
+
+    #region Unloading
+
+    /// <summary>
+    /// "Unload" verbs on a jet stopped on the ground: one per munition (on a pylon or a rack),
+    /// and one per empty rack.
+    /// </summary>
+    private void OnGetVerbs(Entity<MRJetWeaponsComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
+    {
+        if (!args.CanAccess || !args.CanInteract || args.Hands == null)
+            return;
+
+        if (!TryComp(ent, out MRJetComponent? jet) || jet.State != MRJetState.Grounded || jet.Speed > 0.5f)
+            return;
+
+        var user = args.User;
+        for (var i = 0; i < ent.Comp.Pylons.Count; i++)
+        {
+            if (!_container.TryGetContainer(ent, ent.Comp.Pylons[i], out var container) ||
+                container is not ContainerSlot { ContainedEntity: { } mounted })
+            {
+                continue;
+            }
+
+            var pylonNumber = i + 1;
+            if (TryComp(mounted, out MRJetEjectorRackComponent? rack) &&
+                _container.TryGetContainer(mounted, rack.ContainerId, out var stations) &&
+                stations.ContainedEntities.Count > 0)
+            {
+                foreach (var item in stations.ContainedEntities)
+                {
+                    AddUnloadVerb(ref args, ent, user, item, pylonNumber);
+                }
+
+                continue;
+            }
+
+            // a bare munition, or an empty rack
+            AddUnloadVerb(ref args, ent, user, mounted, pylonNumber);
+        }
+    }
+
+    private void AddUnloadVerb(ref GetVerbsEvent<AlternativeVerb> args, Entity<MRJetWeaponsComponent> ent,
+        EntityUid user, EntityUid item, int pylon)
+    {
+        var netItem = GetNetEntity(item);
+        args.Verbs.Add(new AlternativeVerb
+        {
+            Text = Loc.GetString("mriya-jet-unload-verb", ("missile", item), ("pylon", pylon)),
+            Act = () => StartUnload(ent, user, netItem),
+            Priority = -pylon,
+        });
+    }
+
+    private void StartUnload(Entity<MRJetWeaponsComponent> ent, EntityUid user, NetEntity item)
+    {
+        var doAfter = new DoAfterArgs(EntityManager, user, ent.Comp.LoadDelay, new MRJetUnloadMissileDoAfterEvent(item), ent, ent)
+        {
+            NeedHand = true,
+            BreakOnMove = true,
+            BlockDuplicate = true,
+            DuplicateCondition = DuplicateConditions.SameEvent,
+        };
+
+        _doAfter.TryStartDoAfter(doAfter);
+    }
+
+    private void OnUnloadDoAfter(Entity<MRJetWeaponsComponent> ent, ref MRJetUnloadMissileDoAfterEvent args)
+    {
+        if (args.Cancelled || args.Handled)
+            return;
+
+        args.Handled = true;
+        if (!TryComp(ent, out MRJetComponent? jet) || jet.State != MRJetState.Grounded ||
+            !TryGetEntity(args.Item, out var item) ||
+            !IsMountedOn(ent, item.Value) ||
+            !_container.TryGetContainingContainer((item.Value, null), out var container))
+        {
+            return;
+        }
+
+        // a rack only comes off empty
+        if (TryComp(item, out MRJetEjectorRackComponent? rack) &&
+            _container.TryGetContainer(item.Value, rack.ContainerId, out var stations) &&
+            stations.ContainedEntities.Count > 0)
+        {
+            return;
+        }
+
+        if (!_container.Remove(item.Value, container))
+            return;
+
+        _hands.PickupOrDrop(args.User, item.Value);
+        _audio.PlayPvs(ent.Comp.LoadSound, ent);
+        _popup.PopupEntity(Loc.GetString("mriya-jet-unload-done", ("missile", item.Value)), ent, args.User);
+        UpdateSelectedCount(ent);
+    }
+
+    /// <summary>On one of this jet's pylons, directly or on a rack there.</summary>
+    private bool IsMountedOn(Entity<MRJetWeaponsComponent> ent, EntityUid item)
+    {
+        if (!_container.TryGetContainingContainer((item, null), out var container))
+            return false;
+
+        if (container.Owner == ent.Owner)
+            return ent.Comp.Pylons.Contains(container.ID);
+
+        return HasComp<MRJetEjectorRackComponent>(container.Owner) &&
+               _container.TryGetContainingContainer((container.Owner, null), out var pylon) &&
+               pylon.Owner == ent.Owner &&
+               ent.Comp.Pylons.Contains(pylon.ID);
     }
 
     #endregion

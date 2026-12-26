@@ -27,6 +27,7 @@
     tier: 2
     hudOffset: 0,0.19
     oldHudOffset: 0,0.35 # Mriya. Старі/наші версії спрайтів
+    classicHudOffset: -0.15,0.1 # Mriya.
     #hudRankIconScale: 0.95 – Mriya
     #hudRankIconOffset: 0,0.15 – Mriya
     unlockAt: 300 # 5 minutes
@@ -116,6 +117,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Carrier/carrier.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Carrier/carrier.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Carrier/carrier.rsi
   - type: GuideHelp
     guides:
     - RMCGuideRoleCarrier
@@ -171,6 +173,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Carrier/eggsac_carrier.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Carrier/eggsac_carrier.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Carrier/eggsac_carrier.rsi
   - type: CanBuildThickFromConstructNode
   - type: GuideHelp
     guides:

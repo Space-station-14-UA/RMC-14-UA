@@ -13,11 +13,17 @@ public sealed partial class ForTheHiveComponent : Component
     [DataField, AutoNetworkedField] // Mriya. Старі/наші версії спрайтів
     public string? BaseOldSprite;
 
+    [DataField]
+    public string? BaseClassicSprite; // Mriya
+
     [DataField, AutoNetworkedField]
     public string? ActiveSprite;
 
     [DataField, AutoNetworkedField] // Mriya. Старі/наші версії спрайтів
     public string? ActiveOldSprite;
+
+    [DataField]
+    public string? ActiveClassicSprite; // Mriya
 
     [DataField, AutoNetworkedField]
     public TimeSpan AnimationTimeBase = TimeSpan.FromSeconds(1.6);

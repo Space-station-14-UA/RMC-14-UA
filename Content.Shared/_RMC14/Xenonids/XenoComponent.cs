@@ -35,6 +35,9 @@ public sealed partial class XenoComponent : Component
     [DataField, AutoNetworkedField] // Mriya
     public Vector2 OldHudOffset;
 
+    [DataField] // Mriya
+    public Vector2? ClassicHudOffset; 
+
     [DataField, AutoNetworkedField]
     public float HudRankIconScale = 1f;
 

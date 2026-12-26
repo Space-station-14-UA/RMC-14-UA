@@ -76,6 +76,14 @@ public sealed partial class NPCSteeringSystem
             var obstacleEnts = new List<EntityUid>();
 
             GetObstacleEntities(poly, mask, layer, obstacleEnts);
+
+            // Mriya start. An open (or opening) door isn't in the way: never attack it, just walk through
+            obstacleEnts.RemoveAll(ent => TryComp<DoorComponent>(ent, out var openDoor) &&
+                                          openDoor.State is DoorState.Open or DoorState.Opening);
+
+            if (obstacleEnts.Count == 0)
+                return SteeringObstacleStatus.Completed; // Mriya end
+
             var isDoor = (poly.Data.Flags & PathfindingBreadcrumbFlag.Door) != 0x0;
             var isAccessRequired = (poly.Data.Flags & PathfindingBreadcrumbFlag.Access) != 0x0;
             var isClimbable = (poly.Data.Flags & PathfindingBreadcrumbFlag.Climb) != 0x0;

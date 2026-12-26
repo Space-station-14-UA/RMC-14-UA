@@ -133,6 +133,11 @@ public sealed class MRJetTgpEvent(NetEntity jet, bool open, Vector2? look, float
 public static class MRBallistics
 {
     /// <summary>
+    /// How many meters of altitude count as one tile when height and map distance are mixed (3D seeker / fuze range).
+    /// </summary>
+    public const float MetersPerTile = 20f;
+
+    /// <summary>
     /// Initial vertical speed of something leaving the jet at horizontal speed <paramref name="speed"/>.
     /// Along the nose: the jet's flight path angle (dive = steep). Otherwise: just the jet's vertical speed.
     /// </summary>

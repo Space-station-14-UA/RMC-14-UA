@@ -41,6 +41,7 @@
     tier: 2
     hudOffset: -0.15,0.05
     oldHudOffset: -0.05,0.2 # Mriya. Старі/наші версії спрайтів
+    classicHudOffset: -0.3,0.1 # Mriya.
     #hudRankIconScale: 0.9 – Mriya
     #hudRankIconOffset: 0,0.15 – Mriya
     unlockAt: 540 # 9 minutes
@@ -113,6 +114,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Lurker/lurker.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Lurker/lurker.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Lurker/lurker.rsi
   - type: GuideHelp
     guides:
     - RMCGuideRoleLurker
@@ -157,6 +159,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Lurker/vampire_lurker.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Lurker/vampire_lurker.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Lurker/vampire_lurker.rsi
   - type: GuideHelp
     guides:
     - RMCGuideRoleVampire

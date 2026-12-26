@@ -46,6 +46,7 @@
     tier: 1
     hudOffset: -0.15,0.157
     oldHudOffset: -0.15,0.25 # Mriya. Старі/наші версії спрайтів
+    classicHudOffset: -0.3,0.1 # Mriya.
     unlockAt: 300 # 5 minutes
   - type: XenoLight
   - type: XenoDevolve
@@ -110,6 +111,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Sentinel/sentinel.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Sentinel/sentinel.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Sentinel/sentinel.rsi
   - type: Xeno
     role: CMXenoSentinel
     actionIds:
@@ -141,6 +143,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _Mriya/Mobs/Xenonids/Sentinel/sentinel_toxic.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Sentinel/sentinel_toxic.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Sentinel/sentinel_toxic.rsi
   - type: Sprite
     sprite: _Mriya/Mobs/Xenonids/Sentinel/sentinel_toxic.rsi
   - type: MobThresholds

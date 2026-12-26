@@ -15,6 +15,6 @@ public sealed partial class MriyaCVars : CVars
     /// <summary>
     /// Використовується для відображення старих/наших спрайтів, замість РМСних у клієнта
     /// </summary>
-    public static readonly CVarDef<bool> MRUseOldSprites =
-        CVarDef.Create("mriya.use_old_sprites", true, CVar.REPLICATED | CVar.CLIENT | CVar.ARCHIVE);
+    public static readonly CVarDef<int> MRUseOldSprites =
+        CVarDef.Create("mriya.use_old_sprites", (int) UsedSpriteMode.Old, CVar.REPLICATED | CVar.CLIENT | CVar.ARCHIVE);
 }

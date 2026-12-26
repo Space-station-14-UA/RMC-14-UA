@@ -11,5 +11,6 @@ public enum XenoVisualLayers : byte
     Fortify,
     Ovipositor,
     OldOvipositor, // Mriya
+    ClassicOvipositor, // Mriya
     Burrow
 }
