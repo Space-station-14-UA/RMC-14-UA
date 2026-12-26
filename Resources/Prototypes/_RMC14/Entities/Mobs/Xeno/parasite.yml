@@ -45,6 +45,7 @@
     tier: 0
     hudOffset: -0.1,0.1
     oldHudOffset: 0,0.4 # Mriya. Старі/наші версії спрайтів
+    classicHudOffset: -0.3,0.1 # Mriya.
     hudRankIconScale: 0.85
     hudRankIconOffset: 0.06,0.15
     contributesToVictory: false
@@ -182,6 +183,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Parasite/parasite.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Parasite/parasite.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Parasite/parasite.rsi
   - type: SleepNPC
   - type: ParasiteAI
   - type: XenoEvolution
@@ -198,6 +200,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Parasite/watcher_parasite.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Parasite/watcher_parasite.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Parasite/parasite.rsi
   - type: Xeno
     actionIds:
     - ActionXenoRest

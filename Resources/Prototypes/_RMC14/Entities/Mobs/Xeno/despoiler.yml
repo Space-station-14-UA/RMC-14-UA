@@ -13,6 +13,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Despoiler/despoiler.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Despoiler/despoiler.rsi
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler.rsi
     layers:
@@ -45,6 +46,7 @@
     role: RMCXenoDespoiler
     tier: 3
     hudOffset: 0,0
+    classicHudOffset: -0.3,0.1 # Mriya.
     unlockAt: 1200 # Mriya. 20 хвилин. 15 (900) в оригіналі
     actionIds:
     - ActionXenoRest

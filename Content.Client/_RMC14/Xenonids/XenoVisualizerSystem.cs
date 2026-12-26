@@ -28,7 +28,7 @@ public sealed partial class XenoVisualizerSystem : VisualizerSystem<XenoComponen
     [Dependency] private RMCSpriteSystem _rmcSprite = default!;
     [Dependency] private IConfigurationManager _config = default!; // Mriya
 
-    private bool _onOldSpriteChange; // Mriya
+    private UsedSpriteMode _spriteMode; // Mriya
 
     private EntityQuery<XenoAnimateMovementComponent> _animateQuery;
 
@@ -42,7 +42,7 @@ public sealed partial class XenoVisualizerSystem : VisualizerSystem<XenoComponen
 
         _animateQuery = GetEntityQuery<XenoAnimateMovementComponent>();
 
-        Subs.CVar(_config, MriyaCVars.MRUseOldSprites, v => _onOldSpriteChange = v, true); // Mriya
+Subs.CVar(_config, MriyaCVars.MRUseOldSprites, v => _spriteMode = (UsedSpriteMode) v, true); // Mriya
     }
 
     private void OnXenoKnockedDown(Entity<XenoComponent> xeno, ref KnockedDownEvent args)
@@ -179,6 +179,10 @@ public sealed partial class XenoVisualizerSystem : VisualizerSystem<XenoComponen
             XenoVisualLayers.Ovipositor,
             out var newOvipositorLayer);
 
+        var hasClassicOvipositor = sprite.LayerMapTryGet(
+            XenoVisualLayers.ClassicOvipositor,
+            out var classicOvipositorLayer);
+
         // Завжди вимикаємо обидва шари, щоб вони не накладалися
         if (hasOldOvipositor)
             sprite.LayerSetVisible(oldOvipositorLayer, false);
@@ -186,13 +190,15 @@ public sealed partial class XenoVisualizerSystem : VisualizerSystem<XenoComponen
         if (hasNewOvipositor)
             sprite.LayerSetVisible(newOvipositorLayer, false);
 
-        var ovipositorLayer = _onOldSpriteChange
-            ? oldOvipositorLayer
-            : newOvipositorLayer;
+        if (hasClassicOvipositor)
+            sprite.LayerSetVisible(classicOvipositorLayer, false);
 
-        var hasOvipositorLayer = _onOldSpriteChange
-            ? hasOldOvipositor
-            : hasNewOvipositor;
+        var (hasOvipositorLayer, ovipositorLayer) = _spriteMode switch
+        {
+            UsedSpriteMode.Old when hasOldOvipositor => (true, oldOvipositorLayer),
+            UsedSpriteMode.Classic when hasClassicOvipositor => (true, classicOvipositorLayer),
+            _ => (hasNewOvipositor, newOvipositorLayer),
+        };
         // Mriya end
 
         if (!hasOvipositorLayer) // Mriya. `(!sprite.LayerMapTryGet(XenoVisualLayers.Ovipositor, out var oviLayer)` в оригіналі

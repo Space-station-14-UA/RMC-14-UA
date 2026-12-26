@@ -48,6 +48,7 @@
     tier: 0
     hudOffset: -0.45,-0.03
     oldHudOffset: -0.2,-0.03 # Mriya. Старі/наші версії спрайтів
+    classicHudOffset: -0.3,0.03 # Mriya.
     #hudRankIconScale: 0.85 – Mriya
     #hudRankIconOffset: 0.06,0.15 – Mriya
     contributesToVictory: false
@@ -151,4 +152,5 @@
   - type: MriyaOldSprite # Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/LesserDrone/lesser_drone.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/LesserDrone/lesser_drone.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/LesserDrone/lesser_drone.rsi
   # Mriya end

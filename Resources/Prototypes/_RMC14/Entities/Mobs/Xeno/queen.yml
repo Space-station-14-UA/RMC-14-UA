@@ -34,6 +34,8 @@
     # Mriya start. Старі/наші версії спрайтів
     - map: [ "enum.XenoVisualLayers.OldOvipositor" ]
       sprite: _Mriya/Mobs/OldXenonids/Queen/ovipositor.rsi
+    - map: [ "enum.XenoVisualLayers.ClassicOvipositor" ]
+      sprite: _Mriya/Mobs/ClassicXenonids/Queen/ovipositor.rsi
     # Mriya end
     - map: [ "enum.RMCDamageVisualLayers.Base" ]
       visible: false
@@ -84,6 +86,7 @@
     unlockAt: 0
     hudOffset: -0.1,0
     oldHudOffset: -0.15,0.25 # Mriya. Старі/наші версії спрайтів
+    classicHudOffset: -0.2,0.3 # Mriya.
     #hudRankIconScale: 0.95 – Mriya
     #hudRankIconOffset: 0,0.15 – Mriya
   - type: XenoHeavy
@@ -324,6 +327,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Queen/queen.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Queen/queen.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Queen/queen.rsi
   # XenoMaturing moves this ordering onto CMXenoQueen once they mature
   - type: RMCActionOrder
     id: CMXenoQueenImmature
@@ -469,6 +473,7 @@
   - type: MriyaOldSprite # Mriya. Старі/наші версії спрайтів
     normalSprite: _RMC14/Mobs/Xenonids/Extras/blood_queen.rsi
     oldSprite: _Mriya/Mobs/OldXenonids/Queen/bloody_queen.rsi
+    classicSprite: _Mriya/Mobs/ClassicXenonids/Queen/bloody_queen.rsi
   - type: Sprite
     sprite: _RMC14/Mobs/Xenonids/Extras/blood_queen.rsi
   - type: XenoStrain
