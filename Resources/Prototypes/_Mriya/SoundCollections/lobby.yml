@@ -1,0 +1,12 @@
+- type: soundCollection
+  id: MRLobbyMusic
+  files:
+  - /Audio/_Mriya/Lobby/bad_boys.ogg
+  - /Audio/_Mriya/Lobby/boys_back_town.ogg
+  - /Audio/_Mriya/Lobby/for_what_its_worth.ogg
+  - /Audio/_Mriya/Lobby/green_onions.ogg
+  - /Audio/_Mriya/Lobby/heights.ogg
+  - /Audio/_Mriya/Lobby/loser.ogg
+  - /Audio/_Mriya/Lobby/preacher.ogg
+  - /Audio/_Mriya/Lobby/creep.ogg
+  - /Audio/_Mriya/Lobby/fell_in_love.ogg
