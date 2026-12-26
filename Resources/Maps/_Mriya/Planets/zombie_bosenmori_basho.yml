@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/22/2026 21:44:17
-  entityCount: 26365
+  entityCount: 26390
 maps:
 - 1
 grids:
@@ -52616,6 +52616,19 @@ entities:
       - ratio: 0.75
         direction: 3,-0.1
         alpha: 0.5
+    - type: RMCWeatherCycle
+      minTimeBetweenEvents: 0
+      startChance: 0
+      weatherEvents:
+      - name: Snow
+        displayName: rmc-weather-name-snow
+        weatherType: RMCStrataSnowing
+        cleansDecals: False
+        warningMode: None
+        startSound: !type:SoundPathSpecifier
+          path: "/Audio/_Mriya/Ambience/Planet/BosenMori/winter season/Shchedryk.ogg"
+          params:
+            volume: -2
     - type: Map
       mapPaused: True
     - type: SpreaderGrid
@@ -53448,7 +53461,7 @@ entities:
           version: 7
         -2,-9:
           ind: -2,-9
-          tiles: CwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAwAAAAAAAAMAAAAAAAAAQAAAAAAAAsAAAAAAAALAAAAAAAADAAAAAAAAAwAAAAAAAALAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAMAAAAAAAADAAAAAAAAAEAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAsAAAAAAAALAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADAAAAAAAAAwAAAAAAAABAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADgAAAAAAAAwAAAAAAAAMAAAAAAAAAQAAAAAAAAsAAAAAAAAMAAAAAAAADQAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAALAAAAAAAACwAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAA4AAAAAAAAMAAAAAAAADAAAAAAAAAEAAAAAAAAMAAAAAAAADQAAAAAAAA0AAAAAAAANAAAAAAAADQAAAAAAAA0AAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAABAAAAAAAADAAAAAAAAA0AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAANAAAAAAAADQAAAAAAAOMAAAAAAADjAAAAAAAA4wAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAAQAAAAAAAA0AAAAAAAANAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAADjAAAAAAAA4wAAAAAAAOMAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAEAAAAAAAANAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAA4wAAAAAAAA4AAAAAAADjAAAAAAAADQAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAABAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAOMAAAAAAADjAAAAAAAA4wAAAAAAAA0AAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAAQAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAEAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADAAAAAAAAAwAAAAAAAABAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAAwAAAAAAAAMAAAAAAAAAQAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAMAAAAAAAADAAAAAAAAAEAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADAAAAAAAAAwAAAAAAAABAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAAwAAAAAAAAMAAAAAAAAAQAAAAAAAA==
+          tiles: CwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAALAAAAAAAACwAAAAAAAAwAAAAAAAAMAAAAAAAAAQAAAAAAAAsAAAAAAAALAAAAAAAADAAAAAAAAAwAAAAAAAALAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAMAAAAAAAADAAAAAAAAAEAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAsAAAAAAAALAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADAAAAAAAAAwAAAAAAAABAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAALAAAAAAAACwAAAAAAAAsAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADgAAAAAAAAwAAAAAAAAMAAAAAAAAAQAAAAAAAAsAAAAAAAAMAAAAAAAADQAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAALAAAAAAAACwAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAA4AAAAAAAAMAAAAAAAADAAAAAAAAAEAAAAAAAAMAAAAAAAADQAAAAAAAA0AAAAAAAANAAAAAAAADQAAAAAAAA0AAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAABAAAAAAAADAAAAAAAAA0AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAANAAAAAAAADQAAAAAAAOMAAAAAAADjAAAAAAAA4wAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAAQAAAAAAAA0AAAAAAAANAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAADjAAAAAAAA4wAAAAAAAOMAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAEAAAAAAAANAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAA4wAAAAAAAOMAAAAAAADjAAAAAAAADQAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAABAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAOMAAAAAAADjAAAAAAAA4wAAAAAAAA0AAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAAAQAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADAAAAAAAAAwAAAAAAAAMAAAAAAAADAAAAAAAAAEAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADAAAAAAAAAwAAAAAAAABAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAAwAAAAAAAAMAAAAAAAAAQAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAMAAAAAAAADAAAAAAAAAEAAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADAAAAAAAAAwAAAAAAAABAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAA4AAAAAAAAOAAAAAAAADgAAAAAAAAwAAAAAAAAMAAAAAAAAAQAAAAAAAA==
           version: 7
         -13,-8:
           ind: -13,-8
@@ -53485,6 +53498,10 @@ entities:
         - 0
         - 0
         immutable: True
+    - type: DecalGrid
+      chunkCollection:
+        version: 2
+        nodes: []
   - uid: 3
     mapInit: true
     paused: true
@@ -58865,42 +58882,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -139.5,-73.5
-  - uid: 345
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -133.5,-53.5
-  - uid: 346
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -135.5,-53.5
-  - uid: 347
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -134.5,-53.5
-  - uid: 348
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -135.5,-54.5
-  - uid: 349
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -134.5,-54.5
-  - uid: 350
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -133.5,-54.5
   - uid: 351
     components:
     - type: Transform
@@ -58971,6 +58952,29 @@ entities:
     - type: Transform
       parent: 1
       pos: -175.5,-126.5
+  - uid: 26434
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -136.5,-52.5
+  - uid: 26435
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -137.5,-54.5
+  - uid: 26436
+    components:
+    - type: Transform
+      parent: 1
+      pos: -132.5,-52.5
+  - uid: 26437
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -131.5,-53.5
 - proto: CMChairComfy
   entities:
   - uid: 363
@@ -59382,14 +59386,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -107.5,-49.5
-- proto: CMClipboard
-  entities:
-  - uid: 416
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -81.87485,-66.35323
 - proto: CMClosetBase
   entities:
   - uid: 417
@@ -92814,11 +92810,6 @@ entities:
       pos: -63.5,-59.5
 - proto: FoodCakeBlackForest
   entities:
-  - uid: 17130
-    components:
-    - type: Transform
-      parent: 1
-      pos: -138.51115,-52.90823
   - uid: 17131
     components:
     - type: Transform
@@ -132889,13 +132880,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -39.5,91.5
-- proto: RMCMotionDetectorCompact
-  entities:
-  - uid: 20053
-    components:
-    - type: Transform
-      parent: 1
-      pos: -131.5034,-46.491467
 - proto: RMCMRECLF
   entities:
   - uid: 23579
@@ -142306,18 +142290,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -65.5,-99.5
-- proto: RMCSpawnerRandomGunCMBLow
-  entities:
-  - uid: 20655
-    components:
-    - type: Transform
-      parent: 1
-      pos: -104.5,-105.5
-  - uid: 20656
-    components:
-    - type: Transform
-      parent: 1
-      pos: -108.5,-104.5
 - proto: RMCSpawnerRandomGunCorpLow
   entities:
   - uid: 20657
@@ -142344,13 +142316,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -86.5,-86.5
-- proto: RMCSpawnerRandomGunPistolLow
-  entities:
-  - uid: 20659
-    components:
-    - type: Transform
-      parent: 1
-      pos: -104.5,-106.5
 - proto: RMCSpawnerRandomGunRifleLow
   entities:
   - uid: 20660
@@ -142372,13 +142337,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -58.5,-67.5
-- proto: RMCSpawnerRandomGunSpecial
-  entities:
-  - uid: 25858
-    components:
-    - type: Transform
-      parent: 1
-      pos: -87.5,-86.5
 - proto: RMCSpawnerRandomGunSpecialMed
   entities:
   - uid: 20661
@@ -144778,11 +144736,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -189.5,-132.5
-  - uid: 26266
-    components:
-    - type: Transform
-      parent: 1
-      pos: -176.37703,-125.966354
 - proto: RMCToolboxSyndicateFilled
   entities:
   - uid: 21034
@@ -144968,15 +144921,6 @@ entities:
       parent: 1
       pos: -80.5,47.5
     - type: UniversalRecorderRuntime
-- proto: RMCVanWheel
-  entities:
-  - uid: 21120
-    components:
-    - type: Transform
-      parent: 1
-      pos: -140.5,-81.5
-    - type: HardpointIntegrity
-      integrity: 250
 - proto: RMCVendorCigsElectro
   entities:
   - uid: 21054
@@ -145084,106 +145028,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -187.5,-106.5
-  - uid: 25476
-    components:
-    - type: Transform
-      parent: 1
-      pos: -71.5,-43.5
-  - uid: 25477
-    components:
-    - type: Transform
-      parent: 1
-      pos: -71.5,-44.5
-  - uid: 25478
-    components:
-    - type: Transform
-      parent: 1
-      pos: -71.5,-45.5
-  - uid: 25479
-    components:
-    - type: Transform
-      parent: 1
-      pos: -71.5,-46.5
-  - uid: 25480
-    components:
-    - type: Transform
-      parent: 1
-      pos: -71.5,-47.5
-  - uid: 25481
-    components:
-    - type: Transform
-      parent: 1
-      pos: -70.5,-47.5
-  - uid: 25482
-    components:
-    - type: Transform
-      parent: 1
-      pos: -70.5,-48.5
-  - uid: 25483
-    components:
-    - type: Transform
-      parent: 1
-      pos: -69.5,-48.5
-  - uid: 25484
-    components:
-    - type: Transform
-      parent: 1
-      pos: -68.5,-48.5
-  - uid: 25485
-    components:
-    - type: Transform
-      parent: 1
-      pos: -67.5,-48.5
-  - uid: 25486
-    components:
-    - type: Transform
-      parent: 1
-      pos: -67.5,-47.5
-  - uid: 25487
-    components:
-    - type: Transform
-      parent: 1
-      pos: -66.5,-47.5
-  - uid: 25488
-    components:
-    - type: Transform
-      parent: 1
-      pos: -66.5,-46.5
-  - uid: 25489
-    components:
-    - type: Transform
-      parent: 1
-      pos: -66.5,-45.5
-  - uid: 25490
-    components:
-    - type: Transform
-      parent: 1
-      pos: -66.5,-44.5
-  - uid: 25491
-    components:
-    - type: Transform
-      parent: 1
-      pos: -66.5,-43.5
-  - uid: 25492
-    components:
-    - type: Transform
-      parent: 1
-      pos: -67.5,-43.5
-  - uid: 25493
-    components:
-    - type: Transform
-      parent: 1
-      pos: -68.5,-43.5
-  - uid: 25494
-    components:
-    - type: Transform
-      parent: 1
-      pos: -69.5,-43.5
-  - uid: 25495
-    components:
-    - type: Transform
-      parent: 1
-      pos: -70.5,-43.5
   - uid: 25496
     components:
     - type: Transform
@@ -145656,6 +145500,106 @@ entities:
     - type: Transform
       parent: 1
       pos: -110.5,-77.5
+  - uid: 26439
+    components:
+    - type: Transform
+      pos: -71.5,-44.5
+      parent: 1
+  - uid: 26440
+    components:
+    - type: Transform
+      pos: -71.5,-43.5
+      parent: 1
+  - uid: 26441
+    components:
+    - type: Transform
+      pos: -70.5,-43.5
+      parent: 1
+  - uid: 26442
+    components:
+    - type: Transform
+      pos: -69.5,-43.5
+      parent: 1
+  - uid: 26443
+    components:
+    - type: Transform
+      pos: -68.5,-43.5
+      parent: 1
+  - uid: 26444
+    components:
+    - type: Transform
+      pos: -67.5,-43.5
+      parent: 1
+  - uid: 26445
+    components:
+    - type: Transform
+      pos: -66.5,-43.5
+      parent: 1
+  - uid: 26446
+    components:
+    - type: Transform
+      pos: -66.5,-44.5
+      parent: 1
+  - uid: 26447
+    components:
+    - type: Transform
+      pos: -66.5,-45.5
+      parent: 1
+  - uid: 26448
+    components:
+    - type: Transform
+      pos: -66.5,-46.5
+      parent: 1
+  - uid: 26449
+    components:
+    - type: Transform
+      pos: -66.5,-47.5
+      parent: 1
+  - uid: 26450
+    components:
+    - type: Transform
+      pos: -67.5,-47.5
+      parent: 1
+  - uid: 26451
+    components:
+    - type: Transform
+      pos: -67.5,-48.5
+      parent: 1
+  - uid: 26452
+    components:
+    - type: Transform
+      pos: -68.5,-48.5
+      parent: 1
+  - uid: 26453
+    components:
+    - type: Transform
+      pos: -69.5,-48.5
+      parent: 1
+  - uid: 26454
+    components:
+    - type: Transform
+      pos: -70.5,-48.5
+      parent: 1
+  - uid: 26455
+    components:
+    - type: Transform
+      pos: -70.5,-47.5
+      parent: 1
+  - uid: 26456
+    components:
+    - type: Transform
+      pos: -71.5,-47.5
+      parent: 1
+  - uid: 26457
+    components:
+    - type: Transform
+      pos: -71.5,-46.5
+      parent: 1
+  - uid: 26458
+    components:
+    - type: Transform
+      pos: -71.5,-45.5
+      parent: 1
 - proto: RMCWallPropGraffiti
   entities:
   - uid: 21059
@@ -198266,4 +198210,224 @@ entities:
     - type: Transform
       parent: 1
       pos: -40.5,-39.5
+- proto: RMCFloraTreeChristmas
+  entities:
+  - uid: 26412
+    components:
+    - type: Transform
+      pos: -75.5,-77.5
+      parent: 1
+  - uid: 26438
+    components:
+    - type: Transform
+      pos: -134.5,-53.5
+      parent: 1
+- proto: ToolboxMechanicalFilled
+  entities:
+  - uid: 26413
+    components:
+    - type: Transform
+      pos: -176.5542194163064,-126.08202056180019
+      parent: 1
+- proto: RMCBoards2
+  entities:
+  - uid: 26414
+    components:
+    - type: Transform
+      pos: -35.5,-140.5
+      parent: 1
+- proto: RMCBoards1
+  entities:
+  - uid: 26415
+    components:
+    - type: Transform
+      pos: -34.941996162116,-140.48528852531584
+      parent: 1
+- proto: RMCArmorSantaSuit
+  entities:
+  - uid: 26417
+    components:
+    - type: Transform
+      pos: -81.98929090607822,-66.35123208042181
+      parent: 1
+- proto: RMCSantaHat
+  entities:
+  - uid: 26418
+    components:
+    - type: Transform
+      pos: -81.60187828923097,-66.53868979825113
+      parent: 1
+- proto: RMCMarinePresent
+  entities:
+  - uid: 26420
+    components:
+    - type: Transform
+      pos: -65.93185099454142,-107.27204362469557
+      parent: 1
+  - uid: 26421
+    components:
+    - type: Transform
+      pos: -65.8206529011255,-107.61953766662032
+      parent: 1
+  - uid: 26423
+    components:
+    - type: Transform
+      pos: -65.22296314901493,-107.31374290972654
+      parent: 1
+  - uid: 26424
+    components:
+    - type: Transform
+      pos: -111.66483159081456,-99.63359246548637
+      parent: 1
+  - uid: 26425
+    components:
+    - type: Transform
+      pos: -131.2491930422255,-49.500723173409746
+      parent: 1
+  - uid: 26426
+    components:
+    - type: Transform
+      pos: -133.32195469063439,-47.40945472456863
+      parent: 1
+  - uid: 26427
+    components:
+    - type: Transform
+      pos: -133.4329954932277,-45.44773387875308
+      parent: 1
+  - uid: 26428
+    components:
+    - type: Transform
+      pos: -135.5797843433655,-49.4637095725453
+      parent: 1
+  - uid: 26429
+    components:
+    - type: Transform
+      pos: -135.46874354077215,-47.42796152500085
+      parent: 1
+  - uid: 26430
+    components:
+    - type: Transform
+      pos: -137.37494398529105,-47.40945472456863
+      parent: 1
+  - uid: 26431
+    components:
+    - type: Transform
+      pos: -137.3379303844266,-45.44773387875308
+      parent: 1
+  - uid: 26432
+    components:
+    - type: Transform
+      pos: -125.5,-54.5
+      parent: 1
+  - uid: 26433
+    components:
+    - type: Transform
+      pos: -143.5,-51.5
+      parent: 1
+- proto: MRSheetSnowball3
+  entities:
+  - uid: 26459
+    components:
+    - type: Transform
+      pos: -67.5,-92.5
+      parent: 1
+- proto: MRSheetSnowball2
+  entities:
+  - uid: 26460
+    components:
+    - type: Transform
+      pos: -67.5,-93.5
+      parent: 1
+- proto: MRSheetSnowball1
+  entities:
+  - uid: 26461
+    components:
+    - type: Transform
+      pos: -67.24930696933828,-92.9988063460269
+      parent: 1
+- proto: PresentTrash
+  entities:
+  - uid: 26462
+    components:
+    - type: Transform
+      pos: -73.5,-80.5
+      parent: 1
+  - uid: 26467
+    components:
+    - type: Transform
+      pos: -89.22538162523693,-72.72498928117082
+      parent: 1
+- proto: RMCVanWheel
+  entities:
+  - uid: 26463
+    components:
+    - type: Transform
+      parent: 1
+      pos: -141.5,-82.5
+    - type: HardpointIntegrity
+      integrity: 250
+- proto: FoodCakeChristmas
+  entities:
+  - uid: 26464
+    components:
+    - type: Transform
+      pos: -138.50197510624167,-52.80208284459895
+      parent: 1
+- proto: ToySkeleton
+  entities:
+  - uid: 26465
+    components:
+    - type: Transform
+      pos: -118.58913878814269,-23.242936980328846
+      parent: 1
+- proto: ToyFigurineThief
+  entities:
+  - uid: 26466
+    components:
+    - type: Transform
+      pos: -88.5038636108359,-71.8751308280484
+      parent: 1
+- proto: MRCassetteTapeChristmas
+  entities:
+  - uid: 26468
+    components:
+    - type: Transform
+      pos: -77.6948430423364,-78.25755738866344
+      parent: 1
+  - uid: 26469
+    components:
+    - type: Transform
+      pos: -77.41350623006119,-78.53889420093866
+      parent: 1
+  - uid: 26473
+    components:
+    - type: Transform
+      pos: -131.5524195428702,-46.23038693379976
+      parent: 1
+  - uid: 26474
+    components:
+    - type: Transform
+      pos: -138.3489747852802,-53.47134053867877
+      parent: 1
+- proto: RMCMarinePreparedMealCookies
+  entities:
+  - uid: 26470
+    components:
+    - type: Transform
+      pos: -75.60894269504064,-87.24171182062075
+      parent: 1
+- proto: RMCMarinePreparedMealGingerbread
+  entities:
+  - uid: 26471
+    components:
+    - type: Transform
+      pos: -78.53364136357975,-90.519391362949
+      parent: 1
+- proto: RMCCrateSuppliesGifts
+  entities:
+  - uid: 26472
+    components:
+    - type: Transform
+      pos: -59.5,-58.5
+      parent: 1
 ...

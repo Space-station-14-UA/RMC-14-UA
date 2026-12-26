@@ -61,6 +61,7 @@ public sealed partial class MriyaZombieSpawnerComponent : Component
         new() { Gear = "RMCGearCorpseColonist", Weight = 60f },
         new() { Gear = "RMCGearCorpseEngineer", Weight = 20f },
         new() { Gear = "RMCGearCorpseDoctor", Weight = 20f },
+        new() { Gear = "MRGearCorpseSanta", Weight = 10f },
     };
 
     [DataField]
