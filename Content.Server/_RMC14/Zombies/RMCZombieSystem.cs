@@ -1,6 +1,8 @@
 using Content.Server.Zombies;
 using Content.Server.Speech.Components;
 using Content.Server.Ghost.Roles.Components;
+using Content.Shared.Emoting; // Mriya. Для EmoteAttemptEvent
+using Content.Shared.Speech; // Mriya. Для SpeakAttemptEvent
 using Content.Shared.Zombies;
 using Content.Shared.NPC.Systems;
 using Content.Shared._RMC14.NightVision;
@@ -18,7 +20,23 @@ public sealed partial class RMCZombieSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<ZombifyOnDeathComponent, EntityZombifiedEvent>(OnZombified);
         SubscribeLocalEvent<ZombieComponent, ComponentInit>(OnZombieInit);
+        // Mriya start. Заборона чату та емодзі для зомбі
+        SubscribeLocalEvent<ZombieComponent, SpeakAttemptEvent>(OnSpeakAttempt);
+        SubscribeLocalEvent<ZombieComponent, EmoteAttemptEvent>(OnEmoteAttempt);
+        // Mriya end
     }
+
+    // Mriya start. Заборона чату та емодзі для зомбі
+    private void OnSpeakAttempt(Entity<ZombieComponent> ent, ref SpeakAttemptEvent args)
+    {
+        args.Cancel();
+    }
+
+    private void OnEmoteAttempt(Entity<ZombieComponent> ent, ref EmoteAttemptEvent args)
+    {
+        args.Cancel();
+    }
+    // Mriya end
 
     private void OnZombified(Entity<ZombifyOnDeathComponent> ent, ref EntityZombifiedEvent args)
     {

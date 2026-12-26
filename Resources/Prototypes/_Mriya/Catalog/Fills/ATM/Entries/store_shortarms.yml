@@ -19,12 +19,6 @@
   price: 150
 
 - type: atmStoreEntry
-  id: ATMType64
-  proto: RMCWeaponSMGType64
-  category: ATMShortArms
-  price: 100
-
-- type: atmStoreEntry
   id: ATMHandcannonCustom
   proto: RMCWeaponPistolHandcannonCustom
   category: ATMShortArms
@@ -71,12 +65,6 @@
 - type: atmStoreEntry
   id: ATMNailgun
   proto: WeaponNailgun
-  category: ATMShortArms
-  price: 50
-
-- type: atmStoreEntry
-  id: ATMType19
-  proto: RMCWeaponSMGType19
   category: ATMShortArms
   price: 50
 

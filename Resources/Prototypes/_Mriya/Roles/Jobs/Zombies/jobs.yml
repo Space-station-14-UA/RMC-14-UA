@@ -80,6 +80,62 @@
 
 - type: job
   parent: CMSurvivor
+  id: MRZombieSpecialForcesLeader
+  name: Капітан спеціальних сил
+  description: Капітан підрозділу спеціальних сил. Командуйте залишками штурмової групи та утримуйте оборону.
+  playTimeTracker: MRJobZombieSpecialForcesLeader
+  startingGear: MRGearZombieSpecialForcesLeader
+  icon: "RMCJobIconGenericColonistMP"
+  joinNotifyCrew: false
+  requirements: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Skills
+      skills:
+        RMCSkillCqc: 3
+        RMCSkillEndurance: 2
+        RMCSkillFirearms: 3
+        RMCSkillFireman: 2
+        RMCSkillVehicles: 2
+        RMCSkillMedical: 2
+        RMCSkillPolice: 2
+    - type: NpcFactionMember
+      factions:
+      - UNMC
+    - type: RMCSurvivor
+    - type: RMCAllowSuitStorage
+
+- type: job
+  parent: CMSurvivor
+  id: MRZombieSpecialForcesMedic
+  name: Бойовий медик спеціальних сил
+  description: Бойовий медик підрозділу спеціальних сил. Підтримуйте поранених і рятуйте команду.
+  playTimeTracker: MRJobZombieSpecialForcesMedic
+  startingGear: MRGearZombieSpecialForcesMedic
+  icon: "CMJobIconHospitalCorpsman"
+  joinNotifyCrew: false
+  requirements: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Skills
+      skills:
+        RMCSkillCqc: 1
+        RMCSkillEndurance: 2
+        RMCSkillFirearms: 2
+        RMCSkillFireman: 2
+        RMCSkillVehicles: 1
+        RMCSkillMedical: 2
+        RMCSkillSurgery: 1
+    - type: NpcFactionMember
+      factions:
+      - UNMC
+    - type: RMCSurvivor
+    - type: RMCAllowSuitStorage
+
+- type: job
+  parent: CMSurvivor
   id: MRZombieChef
   name: Кухар
   description: Кухар колонії. Сьогодні схоже в меню ви.
@@ -302,6 +358,48 @@
 
 # Спорядження
 - type: startingGear
+  id: MRGearZombieSpecialForcesLeader
+  equipment:
+    head: RMCHeadBeretTSE
+    jumpsuit: RMCSwatCMBUniform
+    shoes: CMBootsBlackFilled
+    gloves: RMCHandsCombat
+    mask: RMCGlassesTriMaxBlack
+    eyes: CMGlassesM42ScoutSight
+    ears: CMHeadsetColony
+    outerClothing: RMCArmourM4TSEPA
+    belt: RMCBeltHolsterPistolTSEFilledL54
+    id: MMCIDCardTSEPACommander
+    pocket2: MMCPouchMagazineLargePMCMAR40Filled
+    back: RMCSatchelTSEPA
+  inhand:
+  - WeaponRifleMAR40
+  storage:
+    back:
+    - RMCPatchTSE
+
+- type: startingGear
+  id: MRGearZombieSpecialForcesMedic
+  equipment:
+    head: RMCHeadBeretTSEPA
+    jumpsuit: RMCJumpsuitTSEPA
+    shoes: CMBootsBlackFilled
+    gloves: RMCHandsCombat
+    eyes: CMGlassesM42ScoutSight
+    ears: CMHeadsetColony
+    outerClothing: RMCArmorVestTSEPA
+    belt: RMCBeltMedicalDefibAnalyzerFilled
+    id: MMCIDCardTSEPAMedic
+    pocket1: RMCPouchFirstResponderFill
+    pocket2: MMCPouchMagazineLargePMCMAR40Filled
+    back: RMCSatchelTSEPA
+  inhand:
+  - WeaponRifleMAR40
+  storage:
+    back:
+    - RMCPatchTSE
+
+- type: startingGear
   id: MRGearZombieRifleman
   equipment:
     jumpsuit: JumpsuitMarine
@@ -413,7 +511,10 @@
     id: MMCIDGSpecialAgentPVE
     pocket1: CMCigarettePackLuckySlothsMini
     pocket2: MMCPouchMagazineLargePMCMAR40Filled
-    back: CMSatchel
+    back: RMCSatchelTSEPA
+  storage:
+    back:
+    - RMCLighter
   inhand:
   - WeaponRifleMAR40
 
@@ -434,6 +535,9 @@
   storage:
     back:
     - RMCStethoscope
+    belt:
+    - CMSynthGraft
+    - CMSurgicalLine
 
 - type: startingGear
   id: MRGearZombiePoliceOfficer
@@ -503,6 +607,12 @@
     - RMCBible
 
 # Трекери часу
+
+- type: playTimeTracker
+  id: MRJobZombieSpecialForcesLeader
+
+- type: playTimeTracker
+  id: MRJobZombieSpecialForcesMedic
 
 - type: playTimeTracker
   id: MRJobZombieChef

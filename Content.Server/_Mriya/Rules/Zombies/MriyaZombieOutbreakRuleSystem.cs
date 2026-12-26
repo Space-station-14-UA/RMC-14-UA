@@ -15,6 +15,7 @@ using Content.Shared._Mriya.Zombies;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.TacticalMap;
+using Content.Shared._RMC14.Weather;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Mobs;
@@ -43,12 +44,14 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly RMCPvsSystem _rmcPvs = default!;
+    [Dependency] private readonly RMCWeatherSystem _weather = default!;
 
     private static readonly TimeSpan HudUpdateInterval = TimeSpan.FromSeconds(1);
 
     private float _humansCheckAcc;
 
     private const string ToriiPrototypeId = "RMCTorii";
+    private const string AssaultWeatherEventKey = "0";
 
     public override void Initialize()
     {
@@ -170,6 +173,9 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
         component.Phase = (MriyaZombieOutbreakPhase) (index + 1);
         component.PhaseEndsAt = now + component.PhaseDurations[index];
 
+        if (component.Phase == MriyaZombieOutbreakPhase.Assault)
+            StartAssaultWeather(component);
+
         if (component.Phase == MriyaZombieOutbreakPhase.Evacuation)
         {
             SelectEvacuationTarget(component);
@@ -182,6 +188,16 @@ public sealed class MriyaZombieOutbreakRuleSystem : GameRuleSystem<MriyaZombieOu
         }
 
         BroadcastHud(component);
+    }
+
+    private void StartAssaultWeather(MriyaZombieOutbreakRuleComponent component)
+    {
+        if (component.PlanetGrid is not { } planetGrid)
+            return;
+
+        var mapId = _transform.GetMapId(planetGrid);
+        if (!_weather.TryStartWeatherEvent(mapId, AssaultWeatherEventKey, skipWarning: true, adminForced: false, out var message))
+            Log.Warning($"Failed to start assault weather on Bosenmori: {message}");
     }
 
     private void RemoveEvacuatedPlayers(EntityUid? evacuationTarget, float radius)

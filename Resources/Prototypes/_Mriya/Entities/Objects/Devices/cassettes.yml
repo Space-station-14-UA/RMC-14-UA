@@ -41,6 +41,18 @@
 
 - type: entity
   parent: MRCassetteTapeBase
+  id: MRCassetteTapeChristmas
+  name: різдвяна касета
+  description: "Касета з рідною та дещо оновленою композицією — Щедрик!"
+  components:
+  - type: Sprite
+    state: cassette_christmas
+  - type: CassetteTape
+    songs:
+    - /Audio/_Mriya/Jukebox/shchedryk.ogg
+
+- type: entity
+  parent: MRCassetteTapeBase
   id: MRCassetteTapeUa
   name: українська касета
   description: Касета з збірником українських композицій. Спеціально для роти "Січові Стрільці" КМПОН!

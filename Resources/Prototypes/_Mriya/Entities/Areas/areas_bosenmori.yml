@@ -59,3 +59,21 @@
   components:
   - type: Sprite
     state: conference
+
+- type: entity
+  parent: RMCAreaBosenmoriBasho
+  id: MMCAreaBosenmoriBashoForest
+  name: Лісові околиці
+  components:
+  - type: Sprite
+    state: green
+  - type: Area
+    CAS: true
+    fulton: true
+    mortarPlacement: true
+    mortarFire: true
+    lasing: true
+    medevac: true
+    paradropping: true
+    OB: true
+    supplyDrop: true

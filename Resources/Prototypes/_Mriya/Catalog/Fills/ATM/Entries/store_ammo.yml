@@ -123,6 +123,12 @@
 
 # RMCWeaponRifleM54CFilled
 - type: atmStoreEntry
+  id: ATMCMMagazineRifleM54C
+  proto: CMMagazineRifleM54C
+  category: ATMAmmo
+  price: 8
+
+- type: atmStoreEntry
   id: ATMCMMagazineRifleM54CAP
   proto: CMMagazineRifleM54CAP
   category: ATMAmmo
@@ -310,6 +316,12 @@
 
 # RMCWeaponRifleM54CMK1AP
 - type: atmStoreEntry
+  id: ATMMagazineRifleM54CMK1
+  proto: CMMagazineRifleM54CMK1
+  category: ATMAmmo
+  price: 8
+
+- type: atmStoreEntry
   id: ATMMagazineRifleM54CMK1AP
   proto: CMMagazineRifleM54CMK1AP
   category: ATMAmmo
@@ -371,31 +383,25 @@
   category: ATMAmmo
   price: 10
 
-# RMCWeaponRifleType77
+# RMCWeaponRifleMAR30
 - type: atmStoreEntry
-  id: ATMMagazineRifleType77AP
-  proto: RMCMagazineRifleType77AP
-  category: ATMAmmo
-  price: 6
-
-- type: atmStoreEntry
-  id: ATMMagazineRifleType77HEAP
-  proto: RMCMagazineRifleType77HEAP
-  category: ATMAmmo
-  price: 10
-
-- type: atmStoreEntry
-  id: ATMMagazineRifleType77Incendiary
-  proto: RMCMagazineRifleType77Incendiary
+  id: ATMMagazineRifleMAR40
+  proto: RMCMagazineRifleMAR40
   category: ATMAmmo
   price: 8
 
-# RMCWeaponRifleMAR30
 - type: atmStoreEntry
   id: ATMMagazineRifleMAR40Ext
   proto: RMCMagazineRifleMAR40Ext
   category: ATMAmmo
   price: 6
+
+# RMCWeaponMar50LMG
+- type: atmStoreEntry
+  id: ATMMagazineMar50LMG
+  proto: RMCMagazineMar50LMG
+  category: ATMAmmo
+  price: 10
 
 # RMCWeaponSMGM63ExtendedFilled
 - type: atmStoreEntry
@@ -416,13 +422,6 @@
   category: ATMAmmo
   price: 6
 
-# RMCWeaponSMGType64
-- type: atmStoreEntry
-  id: ATMMagazineSMGType64
-  proto: RMCMagazineSMGType64
-  category: ATMAmmo
-  price: 4
-
 # WeaponSMGMAC15
 - type: atmStoreEntry
   id: ATMMagazineSMGMAC15Ext
@@ -437,13 +436,6 @@
   category: ATMAmmo
   price: 3
 
-# RMCWeaponSMGType19
-- type: atmStoreEntry
-  id: ATMMagazineSMGType19Drum
-  proto: RMCMagazineSMGType19Drum
-  category: ATMAmmo
-  price: 4
-
 # RMCWeaponSMGUZI
 - type: atmStoreEntry
   id: ATMMagazineSMGUZIExt
@@ -453,10 +445,68 @@
 
 # RMCWeaponSMGPDW90TSE
 - type: atmStoreEntry
+  id: ATMMagazineSMGPDW90
+  proto: RMCMagazineSMGPDW90
+  category: ATMAmmo
+  price: 4
+
+- type: atmStoreEntry
   id: ATMMagazineSMGPDW90AP
   proto: RMCMagazineSMGPDW90AP
   category: ATMAmmo
   price: 3
+
+# RMCWeaponSMGPCAC5SD
+- type: atmStoreEntry
+  id: ATMMagazineSMGPCAC5
+  proto: RMCMagazineSMGPCAC5
+  category: ATMAmmo
+  price: 4
+
+- type: atmStoreEntry
+  id: ATMMagazineSMGPCAC5AP
+  proto: RMCMagazineSMGPCAC5AP
+  category: ATMAmmo
+  price: 3
+
+- type: atmStoreEntry
+  id: ATMMagazineSMGPCAC5Rubber
+  proto: RMCMagazineSMGPCAC5Rubber
+  category: ATMAmmo
+  price: 4
+
+# WeaponNailgun
+- type: atmStoreEntry
+  id: ATMMagazineSMGNailgun
+  proto: RMCMagazineSMGNailgun
+  category: ATMAmmo
+  price: 4
+
+# RMCWeaponRifleCR16
+- type: atmStoreEntry
+  id: ATMMagazineRifleCR16
+  proto: RMCMagazineRifleCR16
+  category: ATMAmmo
+  price: 8
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleCR16Ext
+  proto: RMCMagazineRifleCR16Ext
+  category: ATMAmmo
+  price: 6
+
+- type: atmStoreEntry
+  id: ATMMagazineRifleCR16AP
+  proto: RMCMagazineRifleCR16AP
+  category: ATMAmmo
+  price: 6
+
+# RMCWeaponSMGFP9000PMC
+- type: atmStoreEntry
+  id: ATMMagazineSMGFP9000
+  proto: RMCMagazineSMGFP9000
+  category: ATMAmmo
+  price: 4
 
 # mk80
 - type: atmStoreEntry
@@ -464,6 +514,20 @@
   proto: CMMagazinePistolMK80
   category: ATMAmmo
   price: 3
+
+# RMCWeaponPistolMK45
+- type: atmStoreEntry
+  id: ATMMagazinePistolMK45
+  proto: RMCMagazinePistolMK45
+  category: ATMAmmo
+  price: 3
+
+# RMCWeaponRevolverM44Custom
+- type: atmStoreEntry
+  id: ATMSpeedLoaderM44
+  proto: RMCSpeedLoaderM44
+  category: ATMAmmo
+  price: 4
 
 # pegergrine
 - type: atmStoreEntry
@@ -504,20 +568,6 @@
   proto: RMCMagazineRifleM4SPRA19Incendiary
   category: ATMAmmo
   price: 10
-
-# smartgun
-
-- type: atmStoreEntry
-  id: ATMMagazineSmartGun
-  proto: RMCMagazineSmartGun
-  category: ATMAmmo
-  price: 10
-
-- type: atmStoreEntry
-  id: ATMMagazineSmartGunirradiated
-  proto: RMCMagazineSmartGunirradiated
-  category: ATMAmmo
-  price: 15
 
 # m42c
 

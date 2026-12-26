@@ -1,0 +1,6 @@
+- type: startingGear
+  id: MRGearCorpseSanta
+  parent: RMCGearCorpseColonist
+  equipment:
+    head: RMCSantaHat
+    outerClothing: RMCArmorSantaSuit

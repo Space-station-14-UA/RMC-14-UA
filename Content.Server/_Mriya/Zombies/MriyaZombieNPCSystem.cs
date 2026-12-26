@@ -19,6 +19,7 @@ using Content.Shared.CombatMode;
 using Content.Shared.Damage;
 using Content.Shared.Destructible;
 using Content.Shared.Doors.Components;
+using Content.Shared.Emoting;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
@@ -27,14 +28,13 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Projectiles;
+using Content.Shared.Speech;
 using Content.Shared.Throwing;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Standing;
 using Content.Shared.Traits.Assorted;
 using Content.Shared.Weapons.Melee;
-using Robust.Shared.Audio;
-using Robust.Shared.Audio.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
@@ -56,9 +56,6 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
     [Dependency] private readonly ClimbSystem _climb = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly AutoEmoteSystem _autoEmote = default!;
-    [Dependency] private readonly EmoteOnDamageSystem _emoteOnDamage = default!;
     [Dependency] private readonly MriyaZombieSpawnerSystem _spawner = default!;
     [Dependency] private readonly MriyaZombieEconomySystem _economy = default!;
     [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
@@ -79,9 +76,8 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
     private const float VehiclePursuitRange = 20f;
     private const float VehicleForceEnterRange = 2f;
 
-    private static readonly ProtoId<SoundCollectionPrototype> ZombieSounds = "ZombieScreams";
-
     private readonly Dictionary<EntityUid, (Vector2 LeadPos, float BestDist, TimeSpan Since)> _stuck = new();
+    private readonly Dictionary<EntityUid, TimeSpan> _barricadeSince = new();
     private readonly HashSet<Entity<DoorComponent>> _nearbyDoors = new();
     private readonly List<VehicleCandidate> _vehicleCandidates = new();
     private readonly record struct VehicleCandidate(EntityUid Vehicle, MapId MapId, Vector2 Position);
@@ -101,6 +97,8 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
         SubscribeLocalEvent<MriyaZombieNPCComponent, DamageChangedEvent>(OnDamaged, after: [typeof(MobStateSystem)]);
         SubscribeLocalEvent<MriyaZombieNPCComponent, StandAttemptEvent>(OnStandAttempt);
         SubscribeLocalEvent<MriyaZombieNPCComponent, EmoteEvent>(OnEmote);
+        SubscribeLocalEvent<MriyaZombieNPCComponent, SpeakAttemptEvent>(OnSpeakAttempt);
+        SubscribeLocalEvent<MriyaZombieNPCComponent, EmoteAttemptEvent>(OnEmoteAttempt);
         SubscribeLocalEvent<MriyaZombieNPCComponent, MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<MriyaZombieNPCComponent, StartCollideEvent>(OnCollide);
     }
@@ -133,28 +131,27 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
 
         RemComp<PullerComponent>(uid);
         EnsureComp<UnrevivableComponent>(uid);
-        _autoEmote.AddEmote(uid, "ZombieGroan");
-        _emoteOnDamage.AddEmote(uid, "Scream");
+    }
+
+    private void OnSpeakAttempt(Entity<MriyaZombieNPCComponent> ent, ref SpeakAttemptEvent args)
+    {
+        args.Cancel();
+    }
+
+    private void OnEmoteAttempt(Entity<MriyaZombieNPCComponent> ent, ref EmoteAttemptEvent args)
+    {
+        args.Cancel();
     }
 
     private void OnEmote(EntityUid uid, MriyaZombieNPCComponent comp, ref EmoteEvent args)
     {
-        if (args.Handled)
-            return;
-
         args.Handled = true;
-        _audio.PlayPvs(new SoundCollectionSpecifier(ZombieSounds), uid);
     }
 
     private void OnMobStateChanged(Entity<MriyaZombieNPCComponent> ent, ref MobStateChangedEvent args)
     {
         if (args.NewMobState != MobState.Dead)
             return;
-
-        _autoEmote.RemoveEmote(ent, "ZombieGroan");
-        _emoteOnDamage.RemoveEmote(ent, "Scream");
-        RemComp<AutoEmoteComponent>(ent);
-        RemComp<EmoteOnDamageComponent>(ent);
 
         EnsureComp<TimedDespawnComponent>(ent).Lifetime = 2 * 60f;
 
@@ -239,6 +236,22 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
 
             if (HasLiveTarget(htn) || HasFreshNoise(htn, hearing, now))
             {
+                if (IsNearBarricade((uid, xform)))
+                {
+                    if (!_barricadeSince.TryGetValue(uid, out var barricadeStarted))
+                    {
+                        barricadeStarted = now;
+                        _barricadeSince[uid] = barricadeStarted;
+                    }
+
+                    if (now - barricadeStarted >= ChewAfter)
+                        SmashAhead((uid, xform), doorQuery, airlockQuery);
+                }
+                else
+                {
+                    _barricadeSince.Remove(uid);
+                }
+
                 if (held >= ChewAfter && dist > 1.6f)
                     SmashAhead((uid, xform), doorQuery, airlockQuery);
                 continue;
@@ -470,6 +483,20 @@ public sealed class MriyaZombieNPCSystem : EntitySystem
             && htn.Blackboard.ContainsKey(MriyaZombieHearingSystem.InvestigateCoordsKey)
             && hearing.HeardEntity != null
             && now < hearing.HearUntil;
+    }
+
+    private bool IsNearBarricade(Entity<TransformComponent> ent)
+    {
+        var nearby = new HashSet<EntityUid>();
+        _lookup.GetEntitiesInRange(ent.Owner, 2f, nearby);
+
+        foreach (var other in nearby)
+        {
+            if (HasComp<BarricadeComponent>(other))
+                return true;
+        }
+
+        return false;
     }
 
     private void TryBumpDoors(Entity<TransformComponent> ent)

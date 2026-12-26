@@ -64,3 +64,8 @@
   license: "CC0-1.0"
   copyright: "Пирятин - Арта."
   source: "https://www.youtube.com/watch?v=0YCmjyRtNEc"
+
+- files: ["shchedryk.ogg"]
+  license: "CC0-1.0"
+  copyright: "Микола Леонтович – Щедрик."
+  source: "https://uk.wikipedia.org/wiki/Щедрик"

@@ -1,0 +1,64 @@
+- type: entity
+  id: MMCSpawnParadropUNMCRifleman
+  name: КМПОН — стрілець
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MriyaParadropSpawn
+    roles:
+    - MMCRandomHumanoidParadropUNMCRifleman
+
+- type: entity
+  id: MMCSpawnParadropUNMCMedic
+  name: КМПОН — бойовий медик
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MriyaParadropSpawn
+    roles:
+    - MMCRandomHumanoidParadropUNMCMedic
+
+- type: entity
+  id: MMCSpawnParadropUNMCMachineGunner
+  name: КМПОН — кулеметник
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MriyaParadropSpawn
+    roles:
+    - MMCRandomHumanoidParadropUNMCMachineGunner
+
+- type: entity
+  id: MMCSpawnParadropITSCommander
+  name: ІТС — командир
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MriyaParadropSpawn
+    roles:
+    - MMCRandomHumanoidParadropITSCommander
+
+- type: entity
+  id: MMCSpawnParadropITSMedic
+  name: ІТС — бойовий медик
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MriyaParadropSpawn
+    roles:
+    - MMCRandomHumanoidParadropITSMedic
+
+- type: entity
+  id: MMCSpawnParadropITSAgent
+  name: ІТС — агент
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MriyaParadropSpawn
+    roles:
+    - MMCRandomHumanoidParadropITSAgent
+
+- type: entity
+  id: MMCParadropOffer
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
