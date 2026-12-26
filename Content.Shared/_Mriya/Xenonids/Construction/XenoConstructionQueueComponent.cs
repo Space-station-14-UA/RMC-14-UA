@@ -14,13 +14,11 @@ public sealed partial class XenoConstructionQueueComponent : Component
     [DataField]
     public int MaxQueued = 50;
 
-    // Mriya start. Заморожування черги, коли королеві не вистачає плазми.
     [DataField, AutoNetworkedField]
     public bool WaitingForPlasma;
 
     [DataField, AutoNetworkedField]
     public TimeSpan NextPlasmaCheck;
-    // Mriya end
 }
 
 [DataDefinition, Serializable, NetSerializable]
