@@ -1,0 +1,131 @@
+- type: randomHumanoidSettings
+  parent: RMCRandomHumanoidBase
+  id: MriyaParadropUNMCRifleman
+  components:
+  - type: GhostRole
+    name: mriya-ghost-role-paradrop-unmc-rifleman
+    description: mriya-ghost-role-paradrop-description
+    rules: mriya-ghost-role-paradrop-rules
+    reregister: false
+    job: MRZombieRifleman
+
+- type: randomHumanoidSettings
+  parent: RMCRandomHumanoidBase
+  id: MriyaParadropUNMCMedic
+  components:
+  - type: GhostRole
+    name: mriya-ghost-role-paradrop-unmc-medic
+    description: mriya-ghost-role-paradrop-description
+    rules: mriya-ghost-role-paradrop-rules
+    reregister: false
+    job: MRZombieMedic
+
+- type: randomHumanoidSettings
+  parent: RMCRandomHumanoidBase
+  id: MriyaParadropUNMCMachineGunner
+  components:
+  - type: GhostRole
+    name: mriya-ghost-role-paradrop-unmc-machine-gunner
+    description: mriya-ghost-role-paradrop-description
+    rules: mriya-ghost-role-paradrop-rules
+    reregister: false
+    job: MRZombieHeavyGunner
+
+- type: randomHumanoidSettings
+  parent: RMCRandomHumanoidBase
+  id: MriyaParadropITSCommander
+  components:
+  - type: GhostRole
+    name: mriya-ghost-role-paradrop-its-commander
+    description: mriya-ghost-role-paradrop-description
+    rules: mriya-ghost-role-paradrop-rules
+    reregister: false
+    job: MRZombieSpecialForcesLeader
+
+- type: randomHumanoidSettings
+  parent: RMCRandomHumanoidBase
+  id: MriyaParadropITSMedic
+  components:
+  - type: GhostRole
+    name: mriya-ghost-role-paradrop-its-medic
+    description: mriya-ghost-role-paradrop-description
+    rules: mriya-ghost-role-paradrop-rules
+    reregister: false
+    job: MRZombieSpecialForcesMedic
+
+- type: randomHumanoidSettings
+  parent: RMCRandomHumanoidBase
+  id: MriyaParadropITSAgent
+  components:
+  - type: GhostRole
+    name: mriya-ghost-role-paradrop-its-agent
+    description: mriya-ghost-role-paradrop-description
+    rules: mriya-ghost-role-paradrop-rules
+    reregister: false
+    job: MRZombieSpecialAgent
+
+- type: entity
+  id: MMCRandomHumanoidParadropUNMCRifleman
+  name: КМПОН - стрілець
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/thief_beacon.rsi
+    state: extraction_point
+  - type: RandomHumanoidSpawner
+    settings: MriyaParadropUNMCRifleman
+
+- type: entity
+  id: MMCRandomHumanoidParadropUNMCMedic
+  name: КМПОН - бойовий медик
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/thief_beacon.rsi
+    state: extraction_point
+  - type: RandomHumanoidSpawner
+    settings: MriyaParadropUNMCMedic
+
+- type: entity
+  id: MMCRandomHumanoidParadropUNMCMachineGunner
+  name: КМПОН - кулеметник
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/thief_beacon.rsi
+    state: extraction_point
+  - type: RandomHumanoidSpawner
+    settings: MriyaParadropUNMCMachineGunner
+
+- type: entity
+  id: MMCRandomHumanoidParadropITSCommander
+  name: ІТС - командир
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/thief_beacon.rsi
+    state: extraction_point
+  - type: RandomHumanoidSpawner
+    settings: MriyaParadropITSCommander
+
+- type: entity
+  id: MMCRandomHumanoidParadropITSMedic
+  name: ІТС - бойовий медик
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/thief_beacon.rsi
+    state: extraction_point
+  - type: RandomHumanoidSpawner
+    settings: MriyaParadropITSMedic
+
+- type: entity
+  id: MMCRandomHumanoidParadropITSAgent
+  name: ІТС - агент
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/thief_beacon.rsi
+    state: extraction_point
+  - type: RandomHumanoidSpawner
+    settings: MriyaParadropITSAgent

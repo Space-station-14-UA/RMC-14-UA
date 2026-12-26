@@ -108,20 +108,8 @@
   price: 75
 
 - type: atmStoreEntry
-  id: ATMKP71F
-  proto: RMCWeaponRifleKP71Flamer
-  category: ATMLongArms
-  price: 75
-
-- type: atmStoreEntry
   id: ATMKP71K
   proto: RMCWeaponRifleKP71K
-  category: ATMLongArms
-  price: 75
-
-- type: atmStoreEntry
-  id: ATMType77
-  proto: RMCWeaponRifleType77
   category: ATMLongArms
   price: 75
 
@@ -196,12 +184,6 @@
   price: 150
 
 - type: atmStoreEntry
-  id: ATMKP71M
-  proto: RMCWeaponRifleKP71M
-  category: ATMLongArms
-  price: 150
-
-- type: atmStoreEntry
   id: ATMXM88
   proto: WeaponRifleXM88
   category: ATMLongArms
@@ -230,18 +212,6 @@
 - type: atmStoreEntry
   id: ATMMOU53
   proto: WeaponShotgunMOU53
-  category: ATMLongArms
-  price: 200
-
-- type: atmStoreEntry
-  id: ATMType23
-  proto: RMCWeaponShotgunType23
-  category: ATMLongArms
-  price: 200
-
-- type: atmStoreEntry
-  id: ATMType88
-  proto: RMCType88SniperRifle
   category: ATMLongArms
   price: 200
 

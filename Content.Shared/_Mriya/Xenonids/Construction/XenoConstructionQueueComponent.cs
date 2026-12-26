@@ -12,7 +12,13 @@ public sealed partial class XenoConstructionQueueComponent : Component
     public List<QueuedXenoConstruction> Queue = new();
 
     [DataField]
-    public int MaxQueued = 150; // Королеву обмежує лише її плазма
+    public int MaxQueued = 200; // Королеву обмежує лише її плазма
+
+    [DataField, AutoNetworkedField]
+    public bool WaitingForPlasma;
+
+    [DataField, AutoNetworkedField]
+    public TimeSpan NextPlasmaCheck;
 }
 
 [DataDefinition, Serializable, NetSerializable]

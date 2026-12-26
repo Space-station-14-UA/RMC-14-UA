@@ -1,0 +1,43 @@
+# words: цілі слова або фрази, регістр не важливий. "слово*" - будь-яке закінчення, "*слово*" - будь-де у слові
+# regexes: звичайні регулярні вирази
+# exceptions: нормальні слова, які випадково ловить зірочка
+# minPunishment / maxPunishment / bypassMinPunishment: Notice, Mute, BanShort, BanMedium, BanLong
+# bypassMinPunishment - мінімум, якщо слово замаскували ("с.л.о.в.о", "сл0во", латинські літери)
+# blockMessage: false - повідомлення все одно надсилається
+# ic / ooc: false - не перевіряти ці чати
+
+- type: mriyaAutomodRule
+  id: MRAutomodSlurs
+  reason: mriya-automod-reason-slurs
+  bypassMinPunishment: BanLong # Банить на 30 днів якщо гравець пробує обійти
+  words:
+  - підор*
+  - пидор*
+  - інвалід*
+  - шлюх*
+  - рахіт*
+  - негр*
+  - неґр*
+  - нєгр*
+  - нєґр*
+  - ніггер*
+  - ніґґер*
+  - ниггер*
+  - нига
+  #- нігер
+  #- ніґер назва країни тому невпевнений
+  - нігг*
+  - ніга
+  - хохол
+  - хохлуш*
+  - хохл*
+  - жид*
+  exceptions:
+  - інвалідн*
+
+- type: mriyaAutomodRule
+  id: MRAutomodAds
+  reason: mriya-automod-reason-ads
+  maxPunishment: Mute
+  regexes:
+  - (discord\.gg|discord(app)?\.com/invite)/\w+

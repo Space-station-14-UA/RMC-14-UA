@@ -189,6 +189,10 @@ public sealed partial class RMCWeatherEvent
 
     [DataField]
     public SoundSpecifier? WarningSound;
+    // Mriya start. Сезонна погода на Бошенморі
+    [DataField]
+    public SoundSpecifier? StartSound;
+    // Mriya end
 
     /// <summary>
     ///     CM fullscreen obstruction severity for local overlay, examine range, and click-through checks.

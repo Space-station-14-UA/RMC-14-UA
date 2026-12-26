@@ -106,12 +106,6 @@
   price: 20
 
 - type: atmStoreEntry
-  id: ATMPamphletAdminMedical1
-  proto: RMCPamphletAdminMedical2
-  category: ATMMedicine
-  price: 100
-
-- type: atmStoreEntry
   id: ATMGauze10
   proto: CMGauze10
   category: ATMMedicine

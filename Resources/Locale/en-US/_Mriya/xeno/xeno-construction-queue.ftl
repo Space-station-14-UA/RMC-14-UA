@@ -3,3 +3,4 @@ mriya-xeno-construction-queue-next = Ми будуємо наступну зап
 mriya-xeno-construction-queue-full = Ми не можемо планувати більше.
 mriya-xeno-construction-queue-failed = Заплановану структуру більше неможливо створити.
 mriya-xeno-construction-queue-cleared = Наші плани будівництва скасовано.
+mriya-xeno-construction-queue-waiting-plasma = Недостатньо плазми. Будівництво з черги призупинено до відновлення плазми.

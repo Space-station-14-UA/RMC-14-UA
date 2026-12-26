@@ -37,15 +37,15 @@ public sealed partial record MriyaZombieWave
         new() { Minute = 25.5f, Count = 4 },
         new() { Minute = 27f, Count = 5 },
         new() { Minute = 28.5f, Count = 5 },
-        new() { Minute = 30.05f, Count = 8 },
-        new() { Minute = 31.2f, Count = 8 },
-        new() { Minute = 32.4f, Count = 10 },
-        new() { Minute = 33.6f, Count = 10 },
-        new() { Minute = 34.8f, Count = 12 },
-        new() { Minute = 36f, Count = 12 },
-        new() { Minute = 37.2f, Count = 12 },
-        new() { Minute = 38.4f, Count = 14 },
-        new() { Minute = 39.3f, Count = 14 },
+        new() { Minute = 30.05f, Count = 5 },
+        new() { Minute = 31.2f, Count = 5 },
+        new() { Minute = 32.4f, Count = 6 },
+        new() { Minute = 33.6f, Count = 6 },
+        new() { Minute = 34.8f, Count = 7 },
+        new() { Minute = 36f, Count = 7 },
+        new() { Minute = 37.2f, Count = 7 },
+        new() { Minute = 38.4f, Count = 8 },
+        new() { Minute = 39.3f, Count = 8 },
     };
 }
 
@@ -61,10 +61,14 @@ public sealed partial class MriyaZombieSpawnerComponent : Component
         new() { Gear = "RMCGearCorpseColonist", Weight = 60f },
         new() { Gear = "RMCGearCorpseEngineer", Weight = 20f },
         new() { Gear = "RMCGearCorpseDoctor", Weight = 20f },
+        new() { Gear = "MRGearCorpseSanta", Weight = 10f },
     };
 
     [DataField]
     public List<MriyaZombieWave> Schedule = MriyaZombieWave.DefaultSchedule();
+
+    [DataField]
+    public float ScheduleJitter = 0.4f;
 
     [DataField, AutoNetworkedField]
     public int FiredWaves;
@@ -76,10 +80,13 @@ public sealed partial class MriyaZombieSpawnerComponent : Component
     public float SpawnRadius = 2f;
 
     [DataField, AutoNetworkedField]
-    public int MaxAlive = 40;
+    public int MaxAlive = 30;
 
     [DataField]
     public TimeSpan BonusDelay = TimeSpan.FromSeconds(15);
+
+    [DataField]
+    public TimeSpan BonusDelayVariance = TimeSpan.FromSeconds(5);
 
     [DataField]
     public float VisibilityRange = 20f;

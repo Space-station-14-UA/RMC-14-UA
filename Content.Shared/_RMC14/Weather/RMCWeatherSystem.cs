@@ -484,7 +484,10 @@ public sealed partial class RMCWeatherSystem : EntitySystem
         ent.Comp.EventSequence++;
         _weather.SetWeather(mapId, weatherProto, endTime);
         Dirty(ent);
-
+        // Mriya start. Сезонна музика при погоді на Бошенморі
+        if (weatherEvent.StartSound is { } startSound)
+            _audio.PlayGlobal(_audio.ResolveSound(startSound), Filter.BroadcastMap(mapId), true);
+        // Mriya end
         var ev = new RMCWeatherStartedEvent(
             mapId,
             GetEventDisplayName(weatherEvent),

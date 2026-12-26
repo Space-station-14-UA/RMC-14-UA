@@ -223,13 +223,6 @@
   maxPerPurchase: 1
  
 - type: atmStoreEntry
-  id: ATMPouchFuelTank
-  proto: RMCPouchFuelTank
-  category: ATMClothing
-  price: 16
-  maxPerPurchase: 1
- 
-- type: atmStoreEntry
   id: ATMPouchGeneralLarge
   proto: RMCPouchGeneralLarge
   category: ATMClothing

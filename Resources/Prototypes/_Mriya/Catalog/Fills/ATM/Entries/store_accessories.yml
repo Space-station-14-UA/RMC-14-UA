@@ -383,13 +383,6 @@
   maxPerPurchase: 1
 
 - type: atmStoreEntry
-  id: ATMModM203
-  proto: RMCAttachmentM203GrenadeLauncher
-  category: ATMAccessories
-  price: 25
-  maxPerPurchase: 1
-
-- type: atmStoreEntry
   id: ATMModU7Shotgun
   proto: RMCAttachmentU7UnderbarrelShotgun
   category: ATMAccessories
@@ -403,37 +396,4 @@
   price: 35
   maxPerPurchase: 1
 
-- type: atmStoreEntry
-  id: ATMModMiniFlamethrower
-  proto: RMCAttachmentMiniFlamethrower
-  category: ATMAccessories
-  price: 40
-  maxPerPurchase: 1
 
-- type: atmStoreEntry
-  id: ATMModL90UBF
-  proto: RMCAttachmentL90UBF
-  category: ATMAccessories
-  price: 40
-  maxPerPurchase: 1
-
-- type: atmStoreEntry
-  id: ATMModU1GrenadeLauncher
-  proto: RMCAttachmentU1GrenadeLauncher
-  category: ATMAccessories
-  price: 40
-  maxPerPurchase: 1
-
-- type: atmStoreEntry
-  id: ATMModL90GL
-  proto: RMCAttachmentL90GL
-  category: ATMAccessories
-  price: 40
-  maxPerPurchase: 1
-
-- type: atmStoreEntry
-  id: ATMModMK1GrenadeLauncher
-  proto: RMCAttachmentMK1GrenadeLauncher
-  category: ATMAccessories
-  price: 45
-  maxPerPurchase: 1

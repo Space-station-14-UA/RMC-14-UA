@@ -4,7 +4,6 @@
   id: JobMRZombieRifleman
   points: 15
   groups:
-  - MarineLeatherBackpack
   - HeadwearRMC
   - EyewearRMC
   - MasksRMC
@@ -156,6 +155,56 @@
   - SmokablesRMC
   - MiscellaneousRMC
   - CivilianOnlyRMC
+  - MeleeWeaponsRMC
+
+- type: roleLoadout
+  id: JobMRZombieSpecialForcesLeader
+  points: 15
+  groups:
+  - MarineLeatherBackpack
+  - HeadwearRMC
+  - EyewearRMC
+  - MasksRMC
+  - HelmetGarbsRMC
+  - AccessoriesRMC
+  - WatchesBasicRMC
+  - PaperworkRMC
+  - RecreationalRMC
+  - PlushiesRMC
+  - WeaponsRMC
+  - CannedDrinksRMC
+  - FlasksRMC
+  - FoodSweetsRMC
+  - FoodPackagedRMC
+  - FoodHealthyRMC
+  - RMCLoadoutGroupPins
+  - SmokablesRMC
+  - MiscellaneousRMC
+  - MeleeWeaponsRMC
+
+- type: roleLoadout
+  id: JobMRZombieSpecialForcesMedic
+  points: 15
+  groups:
+  - MarineLeatherBackpack
+  - HeadwearRMC
+  - EyewearRMC
+  - MasksRMC
+  - HelmetGarbsRMC
+  - AccessoriesRMC
+  - WatchesBasicRMC
+  - PaperworkRMC
+  - RecreationalRMC
+  - PlushiesRMC
+  - WeaponsRMC
+  - CannedDrinksRMC
+  - FlasksRMC
+  - FoodSweetsRMC
+  - FoodPackagedRMC
+  - FoodHealthyRMC
+  - RMCLoadoutGroupPins
+  - SmokablesRMC
+  - MiscellaneousRMC
   - MeleeWeaponsRMC
 
 - type: roleLoadout

@@ -38,10 +38,9 @@ namespace Content.Server.Zombies
         [Dependency] private IRobustRandom _random = default!;
         [Dependency] private BloodstreamSystem _bloodstream = default!;
         [Dependency] private DamageableSystem _damageable = default!;
-        [Dependency] private ChatSystem _chat = default!;
+        // Mriya. Прибрано _chat
         [Dependency] private ActionsSystem _actions = default!;
-        [Dependency] private AutoEmoteSystem _autoEmote = default!;
-        [Dependency] private EmoteOnDamageSystem _emoteOnDamage = default!;
+        // Mriya. Прибрано _autoEmote, _emoteOnDamage
         [Dependency] private MobStateSystem _mobState = default!;
         [Dependency] private SharedPopupSystem _popup = default!;
         [Dependency] private SharedRoleSystem _role = default!;
@@ -68,7 +67,7 @@ namespace Content.Server.Zombies
                 new[] { typeof(VocalSystem), typeof(BodyEmotesSystem) });
 
             SubscribeLocalEvent<ZombieComponent, MeleeHitEvent>(OnMeleeHit);
-            SubscribeLocalEvent<ZombieComponent, MobStateChangedEvent>(OnMobState);
+            // Mriya. Прибрано підписку на MobStateChangedEvent
             SubscribeLocalEvent<ZombieComponent, CloningEvent>(OnZombieCloning);
             SubscribeLocalEvent<ZombieComponent, TryingToSleepEvent>(OnSleepAttempt);
             SubscribeLocalEvent<ZombieComponent, GetCharactedDeadIcEvent>(OnGetCharacterDeadIC);
@@ -194,33 +193,31 @@ namespace Content.Server.Zombies
 
         private void OnEmote(EntityUid uid, ZombieComponent component, ref EmoteEvent args)
         {
-            // always play zombie emote sounds and ignore others
-            if (args.Handled)
-                return;
-            args.Handled = _chat.TryPlayEmoteSound(uid, component.EmoteSounds, args.Emote);
+            // Mriya start. Звуки зомбі відтворюються напряму, а не через емодзі
+            args.Handled = true;
+            // Mriya end
         }
-
-        private void OnMobState(EntityUid uid, ZombieComponent component, MobStateChangedEvent args)
-        {
-            if (args.NewMobState == MobState.Alive)
-            {
-                // Groaning when damaged
-                EnsureComp<EmoteOnDamageComponent>(uid);
-                _emoteOnDamage.AddEmote(uid, "Scream");
-
-                // Random groaning
-                EnsureComp<AutoEmoteComponent>(uid);
-                _autoEmote.AddEmote(uid, "ZombieGroan");
-            }
-            else
-            {
-                // Stop groaning when damaged
-                _emoteOnDamage.RemoveEmote(uid, "Scream");
-
-                // Stop random groaning
-                _autoEmote.RemoveEmote(uid, "ZombieGroan");
-            }
-        }
+//        private void OnMobState(EntityUid uid, ZombieComponent component, MobStateChangedEvent args)
+//        {
+//            if (args.NewMobState == MobState.Alive)
+//            {
+//                // Groaning when damaged
+//                EnsureComp<EmoteOnDamageComponent>(uid);
+//                _emoteOnDamage.AddEmote(uid, "Scream");
+//
+//                // Random groaning
+//                EnsureComp<AutoEmoteComponent>(uid);
+//                _autoEmote.AddEmote(uid, "ZombieGroan");
+//            }
+//            else
+//            {
+//                // Stop groaning when damaged
+//                _emoteOnDamage.RemoveEmote(uid, "Scream");
+//
+//                // Stop random groaning
+//                _autoEmote.RemoveEmote(uid, "ZombieGroan");
+//            }
+//        }
 
         private float GetZombieInfectionChance(EntityUid uid, ZombieComponent zombieComponent)
         {

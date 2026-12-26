@@ -69,8 +69,24 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
 
         ent.Comp.BornAt = _timing.CurTime;
         ent.Comp.FiredWaves = 0;
+        RandomizeSchedule(ent.Comp);
         _retryAt.Remove(ent);
         Dirty(ent);
+    }
+
+    private void RandomizeSchedule(MriyaZombieSpawnerComponent spawner)
+    {
+        if (spawner.Schedule.Count == 0)
+            return;
+
+        var jitter = Math.Max(0f, spawner.ScheduleJitter);
+        var previous = 0f;
+        foreach (var wave in spawner.Schedule)
+        {
+            var offset = jitter > 0f ? _random.NextFloat(-jitter, jitter) : 0f;
+            wave.Minute = Math.Max(previous, Math.Max(0f, wave.Minute + offset));
+            previous = wave.Minute;
+        }
     }
 
     public override void Update(float frameTime)
@@ -341,7 +357,21 @@ public sealed class MriyaZombieSpawnerSystem : EntitySystem
         if (_pendingBonus.TryGetValue(spawner, out var pending))
             _pendingBonus[spawner] = (pending.At, pending.Packs + 1);
         else
-            _pendingBonus[spawner] = (_timing.CurTime + comp.BonusDelay, 1);
+            _pendingBonus[spawner] = (_timing.CurTime + RollBonusDelay(comp), 1);
+    }
+
+    private TimeSpan RollBonusDelay(MriyaZombieSpawnerComponent spawner)
+    {
+        var variance = spawner.BonusDelayVariance;
+        if (variance <= TimeSpan.Zero)
+            return spawner.BonusDelay;
+
+        var minTicks = Math.Max(0L, (spawner.BonusDelay - variance).Ticks);
+        var maxTicks = Math.Max(minTicks, (spawner.BonusDelay + variance).Ticks);
+        if (maxTicks <= minTicks)
+            return TimeSpan.FromTicks(minTicks);
+
+        return TimeSpan.FromTicks(_random.NextLong(minTicks, maxTicks));
     }
 
 

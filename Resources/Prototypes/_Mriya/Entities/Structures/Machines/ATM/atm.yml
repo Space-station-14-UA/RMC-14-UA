@@ -49,17 +49,6 @@
 
 - type: entity
   parent: MRGunCase
-  id: MRATMCaseFlamer
-  name: кейс з вогнеметом
-  description: Кейс із замовленим вогнеметом.
-  suffix: Мрія. Банкомат
-  components:
-  - type: StorageFill
-    contents:
-    - id: RMCWeaponFlamer
-
-- type: entity
-  parent: MRGunCase
   id: MRATMCaseM63
   name: кейс ПК М63
   description: Кейс із пістолетом-кулеметом М63 та трьома магазинами.
