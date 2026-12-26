@@ -110,6 +110,7 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
 
     private const string XenoStructuresAnimation = "RMCEffect";
     private static readonly EntProtoId QueueMarkPrototype = "XenoConstructionQueuedMark";     // Mriya. Прототип маркера запланованої будівлі з черги
+    private static readonly TimeSpan QueuePlasmaCheckInterval = TimeSpan.FromSeconds(2);      // Mriya. Інтервал перевірки наявності плазми
     private const string XenoHiveCoreNodeId = "HiveCoreXenoConstructionNode";
     private const float VehicleConstructionBlockRange = 3f;
 
@@ -673,25 +674,29 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
         while (queue.Queue.Count > 0)
         {
             var next = queue.Queue[0];
-            queue.Queue.RemoveAt(0);
-            Dirty(xeno.Owner, queue);
-
             var coords = GetCoordinates(next.Coordinates);
+
             if (!coords.IsValid(EntityManager))
             {
+                queue.Queue.RemoveAt(0); // Mriya. Оновлення черги
                 DeleteQueueMark(next.Marker);
+                Dirty(xeno.Owner, queue); // Mriya. Оновлення черги
                 continue;
             }
 
             if (!xeno.Comp.CanBuild.Contains(next.StructureId))
             {
+                queue.Queue.RemoveAt(0); // Mriya. Оновлення черги
                 DeleteQueueMark(next.Marker);
+                Dirty(xeno.Owner, queue); // Mriya. Оновлення черги
                 continue;
             }
 
-            if (!CanSecreteOnTilePopup(xeno, next.StructureId, coords, true, true, popup: false))
+            if (!CanSecreteOnTilePopup(xeno, next.StructureId, coords, true, true, popup: false, checkPlasma: false)) // Mriya. Перевірка на плазму
             {
+                queue.Queue.RemoveAt(0); // Mriya. Оновлення черги
                 DeleteQueueMark(next.Marker);
+                Dirty(xeno.Owner, queue); // Mriya. Оновлення черги
                 _popup.PopupClient(
                     Loc.GetString("mriya-xeno-construction-queue-failed"),
                     coords,
@@ -699,17 +704,36 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
                 continue;
             }
 
+            // Mriya start. Якщо не вистачає плазми, заморожуємо чергу.
+            if (GetSecreteStructurePlasmaCost(xeno, next.StructureId, coords) is { } plasmaCost &&
+                !_xenoPlasma.HasPlasmaPopup(xeno.Owner, plasmaCost, doPopup: false))
+            {
+                FreezeQueueForPlasma(xeno.Owner, queue, coords);
+                return;
+            }
+            // Mriya end
+
             var attempt = new XenoSecreteStructureAttemptEvent(coords);
             RaiseLocalEvent(xeno, ref attempt);
             if (attempt.Cancelled)
             {
+                queue.Queue.RemoveAt(0); // Mriya. Оновлення черги
                 DeleteQueueMark(next.Marker);
+                Dirty(xeno.Owner, queue); // Mriya. Оновлення черги
                 continue;
             }
-
+            // Mriya start. Оновлення черги
+            queue.Queue.RemoveAt(0);
+            Dirty(xeno.Owner, queue);
+            // Mriya end
             if (StartSecreteDoAfter(xeno, coords, next.StructureId))
             {
+                // Mriya start. Оновлення черги
                 DeleteQueueMark(next.Marker);
+                queue.WaitingForPlasma = false;
+                queue.NextPlasmaCheck = default;
+                Dirty(xeno.Owner, queue);
+                // Mriya end
                 _popup.PopupClient(
                     Loc.GetString("mriya-xeno-construction-queue-next", ("remaining", queue.Queue.Count)),
                     coords,
@@ -725,6 +749,61 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
         if (queue.Queue.Count == 0 && _net.IsServer)
             RemCompDeferred<XenoConstructionQueueComponent>(xeno.Owner);
     }
+
+    // Mriya start. Заморожування черги будівництва до появи плазми.
+    private void FreezeQueueForPlasma(EntityUid xeno, XenoConstructionQueueComponent queue, EntityCoordinates? popupCoordinates = null)
+    {
+        var showPopup = !queue.WaitingForPlasma && popupCoordinates.HasValue;
+        queue.WaitingForPlasma = true;
+        queue.NextPlasmaCheck = _timing.CurTime + QueuePlasmaCheckInterval;
+        Dirty(xeno, queue);
+
+        if (showPopup && popupCoordinates is { } coords)
+        {
+            _popup.PopupClient(
+                Loc.GetString("mriya-xeno-construction-queue-waiting-plasma"),
+                coords,
+                xeno);
+        }
+    }
+
+    private void RequeueFrozenAfterPlasmaFailure(Entity<XenoConstructionComponent> xeno, EntProtoId structureId, EntityCoordinates coordinates)
+    {
+        if (!HasComp<XenoAttachedOvipositorComponent>(xeno.Owner))
+            return;
+
+        var queue = EnsureComp<XenoConstructionQueueComponent>(xeno.Owner);
+
+        NetEntity? mark = null;
+        if (_net.IsServer && _prototype.HasIndex(QueueMarkPrototype))
+        {
+            var markUid = Spawn(QueueMarkPrototype, coordinates.SnapToGrid(EntityManager));
+            _hive.SetSameHive(xeno.Owner, markUid);
+            mark = GetNetEntity(markUid);
+        }
+
+        queue.Queue.Insert(0, new QueuedXenoConstruction(GetNetCoordinates(coordinates), structureId, mark));
+        FreezeQueueForPlasma(xeno.Owner, queue);
+    }
+
+    private void UpdateFrozenConstructionQueues(TimeSpan time)
+    {
+        var query = EntityQueryEnumerator<XenoConstructionQueueComponent>();
+        while (query.MoveNext(out var uid, out var queue))
+        {
+            if (!queue.WaitingForPlasma || time < queue.NextPlasmaCheck)
+                continue;
+
+            if (!TryComp(uid, out XenoConstructionComponent? construction))
+                continue;
+
+            queue.NextPlasmaCheck = time + QueuePlasmaCheckInterval;
+            Dirty(uid, queue);
+
+            TryStartNextQueued((uid, construction));
+        }
+    }
+    // Mriya end
 
     private void DeleteQueueMark(NetEntity? marker)
     {
@@ -798,34 +877,20 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
         var coordinates = GetCoordinates(args.Coordinates);
         if (!coordinates.IsValid(EntityManager) ||
             !xeno.Comp.CanBuild.Contains(args.StructureId) ||
-            !CanSecreteOnTilePopup(xeno, args.StructureId, GetCoordinates(args.Coordinates), true, true))
+            !CanSecreteOnTilePopup(xeno, args.StructureId, coordinates, true, true, checkPlasma: false)) // Mriya. Перевірка на плазму
         {
             TryStartNextQueued(xeno);    // Mriya. Додано запуск наступної запланованої будівлі
             return;
         }
 
         var hasBoost = _queenBoostQuery.HasComp(xeno.Owner);
-        if (!hasBoost &&
-            _area.TryGetArea(GetCoordinates(args.Coordinates), out var area, out _) &&
-            GetStructurePlasmaCost(args.StructureId) is { } baseCost)
+        // Mriya start. Перевірка на плазму
+        if (GetSecreteStructurePlasmaCost(xeno, args.StructureId, coordinates) is { } cost &&
+            !_xenoPlasma.TryRemovePlasmaPopup(xeno.Owner, cost))
         {
-            var cost = baseCost;
-            if (area.Value.Comp.ResinConstructCount != 0 &&
-                !area.Value.Comp.Unweedable &&
-                _prototype.TryIndex(args.StructureId, out var structure) &&
-                structure.TryComp(out XenoConstructionPlasmaCostComponent? plasmaCost, _compFactory) &&
-                plasmaCost.ScalingCost)
-            {
-                cost = GetDensityCost(area.Value, xeno, cost);
-            }
-
-            var plasmaMult = GetDesignNodePlasmaCostMultiplier(xeno.Owner, coordinates, args.StructureId);
-            if (plasmaMult > 0f && plasmaMult != 1f)
-                cost = Math.Ceiling(cost.Float() * plasmaMult);
-
-            var deleteDesignNodePlasmaCost = GetDeleteDesignNodePlasmaCost(xeno);
-            if (!_xenoPlasma.TryRemovePlasmaPopup(xeno.Owner, cost + deleteDesignNodePlasmaCost))
-                return;
+            RequeueFrozenAfterPlasmaFailure(xeno, args.StructureId, coordinates);
+            return;
+        // Mriya end
         }
 
         args.Handled = true;
@@ -1507,6 +1572,36 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
         return null;
     }
 
+    // Mriya start. Єдиний розрахунок вартості плазми для будівництва.
+    private FixedPoint2? GetSecreteStructurePlasmaCost(Entity<XenoConstructionComponent> xeno, EntProtoId structureId, EntityCoordinates coordinates)
+    {
+        if (_queenBoostQuery.HasComp(xeno.Owner))
+            return null;
+
+        if (!_area.TryGetArea(coordinates, out var area, out _) ||
+            GetStructurePlasmaCost(structureId) is not { } baseCost)
+        {
+            return null;
+        }
+
+        var cost = baseCost;
+        if (area.Value.Comp.ResinConstructCount != 0 &&
+            !area.Value.Comp.Unweedable &&
+            _prototype.TryIndex(structureId, out var structure) &&
+            structure.TryComp(out XenoConstructionPlasmaCostComponent? plasmaCost, _compFactory) &&
+            plasmaCost.ScalingCost)
+        {
+            cost = GetDensityCost(area.Value, xeno, cost);
+        }
+
+        var plasmaMult = GetDesignNodePlasmaCostMultiplier(xeno.Owner, coordinates, structureId);
+        if (plasmaMult > 0f && plasmaMult != 1f)
+            cost = Math.Ceiling(cost.Float() * plasmaMult);
+
+        return cost + GetDeleteDesignNodePlasmaCost(xeno);
+    }
+    // Mriya end
+
     private FixedPoint2 GetStructureMinRange(EntProtoId prototype)
     {
         XenoConstructionMinRangeComponent? minRangeComp = null;
@@ -1582,7 +1677,7 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
         return true;
     }
 
-    public bool CanSecreteOnTilePopup(Entity<XenoConstructionComponent> xeno, EntProtoId? buildChoice, EntityCoordinates target, bool checkStructureSelected, bool checkWeeds, bool popup = true)
+    public bool CanSecreteOnTilePopup(Entity<XenoConstructionComponent> xeno, EntProtoId? buildChoice, EntityCoordinates target, bool checkStructureSelected, bool checkWeeds, bool popup = true, bool checkPlasma = true) // Mriya. Перевірка на плазму
     {
         if (HasComp<VehicleInteriorOccupantComponent>(xeno.Owner))
         {
@@ -1715,6 +1810,7 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
         }
 
         if (checkStructureSelected &&
+            checkPlasma && // Mriya. Перевірка на плазму
             GetStructurePlasmaCost(buildChoice) is { } cost &&
             !hasBoost &&
             !_xenoPlasma.HasPlasmaPopup(xeno.Owner, cost, doPopup: popup))
@@ -2160,6 +2256,8 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
     public override void Update(float frameTime)
     {
         var time = _timing.CurTime;
+        UpdateFrozenConstructionQueues(time); // Mriya. Перевірка заморожених черг раз на 2 секунди
+
         var query = EntityQueryEnumerator<XenoRecentlyConstructedComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
