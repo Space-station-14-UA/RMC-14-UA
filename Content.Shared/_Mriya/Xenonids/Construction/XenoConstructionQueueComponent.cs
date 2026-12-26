@@ -13,6 +13,12 @@ public sealed partial class XenoConstructionQueueComponent : Component
 
     [DataField]
     public int MaxQueued = 50;
+
+    [DataField, AutoNetworkedField]
+    public bool WaitingForPlasma;
+
+    [DataField, AutoNetworkedField]
+    public TimeSpan NextPlasmaCheck;
 }
 
 [DataDefinition, Serializable, NetSerializable]
