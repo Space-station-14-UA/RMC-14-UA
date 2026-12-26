@@ -1,0 +1,29 @@
+# Капча: будь-яке правило автомода може мати поле captcha.
+# Тоді замість покарання гравець мусить відповісти на запитання, а до того не може писати в чат.
+# questions: перше запитання ставиться одразу, на інші можна перемкнутися кнопкою
+# answers: регістр, пробіли та розділові знаки не важливі
+# attempts: стільки неправильних відповідей = одне порушення правила (minPunishment / maxPunishment)
+# repeatAfter: через скільки питати знову (наприклад 24h), без цього поля - лише один раз
+
+- type: mriyaAutomodCaptcha
+  id: MRCaptchaUkrainian
+  attempts: 2
+  timeLimit: 20s
+  repeatAfter: 10s
+  questions:
+  - text: mriya-automod-captcha-ukrainian-ukraine
+    answers:
+    - Героям слава
+  - text: mriya-automod-captcha-ukrainian-enemies
+    answers:
+    - Смерть ворогам
+
+- type: mriyaAutomodRule
+  id: MRAutomodRussianLetters
+  reason: mriya-automod-reason-russian-letters
+  captcha: MRCaptchaUkrainian
+  minPunishment: BanLong
+  regexes:
+  - "[ыэъё]" # літери, яких немає в українській абетці
+  words:
+  - привет
