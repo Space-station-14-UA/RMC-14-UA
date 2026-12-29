@@ -1,0 +1,315 @@
+- type: construction
+  parent: RMC
+  name: блакитно-жовтий дощик
+  id: MRWallmountTinselUABlue
+  graph: MRWallmountTinsels
+  startNode: tinsels
+  targetNode: MRWallmountTinselUABlue
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  placementMode: SnapgridCenter
+  objectType: Structure
+  canRotate: true
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition {}
+
+- type: construction
+  parent: RMC
+  name: жовто-блакитний дощик
+  id: MRWallmountTinselUAYellow
+  graph: MRWallmountTinsels
+  startNode: tinsels
+  targetNode: MRWallmountTinselUAYellow
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  placementMode: SnapgridCenter
+  objectType: Structure
+  canRotate: true
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition {}
+
+- type: construction
+  parent: RMC
+  name: червоно-чорний дощик
+  id: MRWallmountTinselUPARed
+  graph: MRWallmountTinsels
+  startNode: tinsels
+  targetNode: MRWallmountTinselUPARed
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  placementMode: SnapgridCenter
+  objectType: Structure
+  canRotate: true
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition {}
+
+- type: construction
+  parent: RMC
+  name: чорно-червоний дощик
+  id: MRWallmountTinselUPABlack
+  graph: MRWallmountTinsels
+  startNode: tinsels
+  targetNode: MRWallmountTinselUPABlack
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  placementMode: SnapgridCenter
+  objectType: Structure
+  canRotate: true
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition {}
+
+- type: construction
+  parent: RMC
+  name: синьо-білий дощик
+  id: MRWallmountTinselUN
+  graph: MRWallmountTinsels
+  startNode: tinsels
+  targetNode: MRWallmountTinselUN
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  placementMode: SnapgridCenter
+  objectType: Structure
+  canRotate: true
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition {}
+
+- type: construction
+  parent: RMC
+  name: зелено-червоно-білий дощик
+  id: MRWallmountTinselUNMC
+  graph: MRWallmountTinsels
+  startNode: tinsels
+  targetNode: MRWallmountTinselUNMC
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  placementMode: SnapgridCenter
+  objectType: Structure
+  canRotate: true
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition {}
+
+- type: construction
+  parent: RMC
+  name: помаранчево-синьо-червоно-зелений дощик
+  id: MRWallmountTinselTSE
+  graph: MRWallmountTinsels
+  startNode: tinsels
+  targetNode: MRWallmountTinselTSE
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  placementMode: SnapgridCenter
+  objectType: Structure
+  canRotate: true
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition {}
+
+- type: construction
+  parent: RMC
+  name: чорно-жовтий дощик
+  id: MRWallmountTinselWeYa
+  graph: MRWallmountTinsels
+  startNode: tinsels
+  targetNode: MRWallmountTinselWeYa
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  placementMode: SnapgridCenter
+  objectType: Structure
+  canRotate: true
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition {}
+
+- type: constructionGraph
+  parent: RMC
+  id: MRWallmountTinsels
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+  - node: tinsels
+    edges:
+    - to: MRWallmountTinselUABlue
+      steps:
+      - tag: MRTinselUABlue
+        name: блакитно-жовтий дощик
+        icon:
+          sprite: _Mriya/Objects/Fun/tinsels.rsi
+          state: ua-blue
+        doAfter: 0.5
+    - to: MRWallmountTinselUAYellow
+      steps:
+      - tag: MRTinselUAYellow
+        name: жовто-блакитний дощик
+        icon:
+          sprite: _Mriya/Objects/Fun/tinsels.rsi
+          state: ua-yellow
+        doAfter: 0.5
+    - to: MRWallmountTinselUPARed
+      steps:
+      - tag: MRTinselUPARed
+        name: червоно-чорний дощик
+        icon:
+          sprite: _Mriya/Objects/Fun/tinsels.rsi
+          state: upa-red
+        doAfter: 0.5
+    - to: MRWallmountTinselUPABlack
+      steps:
+      - tag: MRTinselUPABlack
+        name: чорно-червоний дощик
+        icon:
+          sprite: _Mriya/Objects/Fun/tinsels.rsi
+          state: upa-black
+        doAfter: 0.5
+    - to: MRWallmountTinselUN
+      steps:
+      - tag: MRTinselUN
+        name: синьо-білий дощик
+        icon:
+          sprite: _Mriya/Objects/Fun/tinsels.rsi
+          state: un
+        doAfter: 0.5
+    - to: MRWallmountTinselUNMC
+      steps:
+      - tag: MRTinselUNMC
+        name: зелено-червоно-білий дощик
+        icon:
+          sprite: _Mriya/Objects/Fun/tinsels.rsi
+          state: unmc
+        doAfter: 0.5
+    - to: MRWallmountTinselTSE
+      steps:
+      - tag: MRTinselTSE
+        name: помаранчево-синьо-червоно-зелений дощик
+        icon:
+          sprite: _Mriya/Objects/Fun/tinsels.rsi
+          state: tse
+        doAfter: 0.5
+    - to: MRWallmountTinselWeYa
+      steps:
+      - tag: MRTinselWeYa
+        name: чорно-жовтий дощик
+        icon:
+          sprite: _Mriya/Objects/Fun/tinsels.rsi
+          state: weya
+        doAfter: 0.5
+
+  - node: MRWallmountTinselUABlue
+    entity: MRWallmountTinselUABlue
+  - node: MRWallmountTinselUAYellow
+    entity: MRWallmountTinselUAYellow
+  - node: MRWallmountTinselUPARed
+    entity: MRWallmountTinselUPARed
+  - node: MRWallmountTinselUPABlack
+    entity: MRWallmountTinselUPABlack
+  - node: MRWallmountTinselUN
+    entity: MRWallmountTinselUN
+  - node: MRWallmountTinselUNMC
+    entity: MRWallmountTinselUNMC
+  - node: MRWallmountTinselTSE
+    entity: MRWallmountTinselTSE
+  - node: MRWallmountTinselWeYa
+    entity: MRWallmountTinselWeYa
+
+  - node: MRWallmountTinselUABlue
+    entity: MRWallmountTinselUABlue
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MRTinselUABlue
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+  - node: MRWallmountTinselUAYellow
+    entity: MRWallmountTinselUAYellow
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MRTinselUAYellow
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+  - node: MRWallmountTinselUPARed
+    entity: MRWallmountTinselUPARed
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MRTinselUPARed
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+  - node: MRWallmountTinselUPABlack
+    entity: MRWallmountTinselUPABlack
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MRTinselUPABlack
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+  - node: MRWallmountTinselUN
+    entity: MRWallmountTinselUN
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MRTinselUN
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+  - node: MRWallmountTinselUNMC
+    entity: MRWallmountTinselUNMC
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MRTinselUNMC
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+  - node: MRWallmountTinselTSE
+    entity: MRWallmountTinselTSE
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MRTinselTSE
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+  - node: MRWallmountTinselWeYa
+    entity: MRWallmountTinselWeYa
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MRTinselWeYa
+      steps:
+      - tool: Cutting
+        doAfter: 2

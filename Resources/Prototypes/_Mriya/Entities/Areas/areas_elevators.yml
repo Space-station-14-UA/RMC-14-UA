@@ -1,0 +1,13 @@
+- type: entity
+  parent: RMCAreaShuttleNS
+  id: MMCAreaElevator
+  name: Ліфт
+  suffix: Мрія
+  components:
+  - type: Sprite
+    state: shuttle
+
+- type: entity
+  parent: MMCAreaElevator
+  id: MMCAreaElevatorAres
+  name: Ліфт АРЕСу

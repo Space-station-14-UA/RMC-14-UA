@@ -1,0 +1,177 @@
+- type: entity
+  parent: Clothing
+  id: MRTinselBase
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Mriya/Objects/Fun/tinsels.rsi
+  - type: Clothing
+    quickEquip: true
+    sprite: _Mriya/Objects/Fun/tinsels.rsi
+    slots:
+    - NECK
+  - type: Item
+    size: Small
+  - type: Food
+    requiresSpecialDigestion: true
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: Iron
+          Quantity: 5
+  - type: Construction
+    graph: MRTinsels
+
+- type: entity
+  parent: MRTinselBase
+  id: MRTinselUABlue
+  name: блакитно-жовтий дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та патріотизму за свої культуру й народ. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: ua-blue
+  - type: Clothing
+    equippedPrefix: ua-blue
+  - type: Construction
+    node: MRTinselUABlue
+  - type: Tag
+    tags:
+    - MRTinselUABlue
+
+- type: entity
+  parent: MRTinselBase
+  id: MRTinselUAYellow
+  name: жовто-блакитний дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та патріотизму за свої народ й культуру. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: ua-yellow
+  - type: Clothing
+    equippedPrefix: ua-yellow
+  - type: Construction
+    node: MRTinselUAYellow
+  - type: Tag
+    tags:
+    - MRTinselUAYellow
+
+- type: entity
+  parent: MRTinselBase
+  id: MRTinselUPARed
+  name: червоно-чорний дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та націоналізму за свої націю та народ. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: upa-red
+  - type: Clothing
+    equippedPrefix: upa-red
+  - type: Construction
+    node: MRTinselUPARed
+  - type: Tag
+    tags:
+    - MRTinselUPARed
+
+- type: entity
+  parent: MRTinselBase
+  id: MRTinselUPABlack
+  name: чорно-червоний дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та націоналізму за свої народ та націю. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: upa-black
+  - type: Clothing
+    equippedPrefix: upa-black
+  - type: Construction
+    node: MRTinselUPABlack
+  - type: Tag
+    tags:
+    - MRTinselUPABlack
+
+- type: entity
+  parent: MRTinselBase
+  id: MRTinselUN
+  name: синьо-білий дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та патріотизму за прапор під яким ви живете. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: un
+  - type: Clothing
+    equippedPrefix: un
+  - type: Construction
+    node: MRTinselUN
+  - type: Tag
+    tags:
+    - MRTinselUN
+
+- type: entity
+  parent: MRTinselBase
+  id: MRTinselUNMC
+  name: зелено-червоно-білий дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та патріотизму за прапор під яким ви воюєте або який вас захищає. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: unmc
+  - type: Clothing
+    equippedPrefix: unmc
+  - type: Construction
+    node: MRTinselUNMC
+  - type: Tag
+    tags:
+    - MRTinselUNMC
+
+- type: entity
+  parent: MRTinselBase
+  id: MRTinselTSE
+  name: помаранчево-синьо-червоно-зелений дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та чогось особливого й далекого. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: tse
+  - type: Clothing
+    equippedPrefix: tse
+  - type: Construction
+    node: MRTinselTSE
+  - type: Tag
+    tags:
+    - MRTinselTSE
+
+- type: entity
+  parent: MRTinselBase
+  id: MRTinselWeYa
+  name: чорно-жовтий дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та віру в краще майбутнє й капіталізм. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: weya
+  - type: Clothing
+    equippedPrefix: weya
+  - type: Construction
+    node: MRTinselWeYa
+  - type: Tag
+    tags:
+    - MRTinselWeYa
+
+- type: Tag
+  id: MRTinselUABlue
+
+- type: Tag
+  id: MRTinselUAYellow
+
+- type: Tag
+  id: MRTinselUPARed
+
+- type: Tag
+  id: MRTinselUPABlack
+
+- type: Tag
+  id: MRTinselUN
+
+- type: Tag
+  id: MRTinselUNMC
+
+- type: Tag
+  id: MRTinselTSE
+
+- type: Tag
+  id: MRTinselWeYa

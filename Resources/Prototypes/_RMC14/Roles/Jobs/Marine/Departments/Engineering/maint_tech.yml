@@ -25,7 +25,7 @@
     RMCRankPrivate: []
   accessGroups:
   - MaintTech
-  roleWeight: 0.25
+  roleWeight: 0.75 # Mriya. 0.25 в оригіналі
   special:
   - !type:AddComponentSpecial
     components:

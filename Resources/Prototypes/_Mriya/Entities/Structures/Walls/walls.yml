@@ -1,0 +1,12 @@
+# Ліфт магічним чином знищує всі тайли навколо себе при прибутті, тому це такий собі тимчасовий фікс
+- type: entity
+  parent: CMWallReinforcedHeavyAlmayer
+  id: MMCWallReinforcedHeavyAlmayerSmashImmune
+  components:
+  - type: FTLSmashImmune
+
+- type: entity
+  parent: CMWallReinforcedHeavyAlmayerAINoLights
+  id: MMCWallReinforcedHeavyAlmayerAINoLightsSmashImmune
+  components:
+  - type: FTLSmashImmune

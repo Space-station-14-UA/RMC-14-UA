@@ -25,7 +25,7 @@
   supervisors: cm-job-supervisors-co
   accessGroups:
   - MarineMain
-  roleWeight: 0.25
+  roleWeight: 1.5 # Mriya. 0.25 в оригіналі
   special:
   - !type:AddComponentSpecial
     components:

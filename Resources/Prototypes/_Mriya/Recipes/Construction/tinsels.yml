@@ -1,0 +1,160 @@
+- type: construction
+  parent: RMC
+  name: блакитно-жовтий дощик
+  id: MRTinselUABlue
+  graph: MRTinsels
+  startNode: start
+  targetNode: MRTinselUABlue
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  objectType: Item
+
+- type: construction
+  parent: RMC
+  name: жовто-блакитний дощик
+  id: MRTinselUAYellow
+  graph: MRTinsels
+  startNode: start
+  targetNode: MRTinselUAYellow
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  objectType: Item
+
+- type: construction
+  parent: RMC
+  name: червоно-чорний дощик
+  id: MRTinselUPARed
+  graph: MRTinsels
+  startNode: start
+  targetNode: MRTinselUPARed
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  objectType: Item
+
+- type: construction
+  parent: RMC
+  name: чорно-червоний дощик
+  id: MRTinselUPABlack
+  graph: MRTinsels
+  startNode: start
+  targetNode: MRTinselUPABlack
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  objectType: Item
+
+- type: construction
+  parent: RMC
+  name: синьо-білий дощик
+  id: MRTinselUN
+  graph: MRTinsels
+  startNode: start
+  targetNode: MRTinselUN
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  objectType: Item
+
+- type: construction
+  parent: RMC
+  name: зелено-червоно-білий дощик
+  id: MRTinselUNMC
+  graph: MRTinsels
+  startNode: start
+  targetNode: MRTinselUNMC
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  objectType: Item
+
+- type: construction
+  parent: RMC
+  name: помаранчево-синьо-червоно-зелений дощик
+  id: MRTinselTSE
+  graph: MRTinsels
+  startNode: start
+  targetNode: MRTinselTSE
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  objectType: Item
+
+- type: construction
+  parent: RMC
+  name: чорно-жовтий дощик
+  id: MRTinselWeYa
+  graph: MRTinsels
+  startNode: start
+  targetNode: MRTinselWeYa
+  category: construction-category-cm-furniture
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва.
+  iconColor: "#7b8246"
+  objectType: Item
+
+- type: constructionGraph
+  parent: RMC
+  id: MRTinsels
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: MRTinselUABlue
+      steps:
+      - material: BarbedWire
+        amount: 1
+        doAfter: 5
+    - to: MRTinselUAYellow
+      steps:
+      - material: BarbedWire
+        amount: 1
+        doAfter: 5
+    - to: MRTinselUPARed
+      steps:
+      - material: BarbedWire
+        amount: 1
+        doAfter: 5
+    - to: MRTinselUPABlack
+      steps:
+      - material: BarbedWire
+        amount: 1
+        doAfter: 5
+    - to: MRTinselUN
+      steps:
+      - material: BarbedWire
+        amount: 1
+        doAfter: 5
+    - to: MRTinselUNMC
+      steps:
+      - material: BarbedWire
+        amount: 1
+        doAfter: 5
+    - to: MRTinselTSE
+      steps:
+      - material: BarbedWire
+        amount: 1
+        doAfter: 5
+    - to: MRTinselWeYa
+      steps:
+      - material: BarbedWire
+        amount: 1
+        doAfter: 5
+
+  - node: MRTinselUABlue
+    entity: MRTinselUABlue
+  - node: MRTinselUAYellow
+    entity: MRTinselUAYellow
+  - node: MRTinselUPARed
+    entity: MRTinselUPARed
+  - node: MRTinselUPABlack
+    entity: MRTinselUPABlack
+  - node: MRTinselUN
+    entity: MRTinselUN
+  - node: MRTinselUNMC
+    entity: MRTinselUNMC
+  - node: MRTinselTSE
+    entity: MRTinselTSE
+  - node: MRTinselWeYa
+    entity: MRTinselWeYa

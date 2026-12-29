@@ -1,0 +1,112 @@
+- type: entity
+  parent: BaseSign
+  id: MRBaseWallmountTinsel
+  abstract: true
+  name: дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та надії в майбутнє. Не підпускайте котів до цього!
+  suffix: Мрія. Різдвяне
+  components:
+  - type: Sprite
+    snapCardinals: false
+    sprite: _Mriya/Structures/Wallmounts/tinsels.rsi
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/poster_broken.ogg
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Construction
+    graph: MRWallmountTinsels
+
+- type: entity
+  parent: MRBaseWallmountTinsel
+  id: MRWallmountTinselUABlue
+  name: блакитно-жовтий дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та патріотизму за свої культуру й народ. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: ua-blue
+  - type: Construction
+    node: MRWallmountTinselUABlue
+
+- type: entity
+  parent: MRBaseWallmountTinsel
+  id: MRWallmountTinselUAYellow
+  name: жовто-блакитний дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та патріотизму за свої народ й культуру. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: ua-yellow
+  - type: Construction
+    node: MRWallmountTinselUAYellow
+
+- type: entity
+  parent: MRBaseWallmountTinsel
+  id: MRWallmountTinselUPARed
+  name: червоно-чорний дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та націоналізму за свої націю та народ. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: upa-red
+  - type: Construction
+    node: MRWallmountTinselUPARed
+
+- type: entity
+  parent: MRBaseWallmountTinsel
+  id: MRWallmountTinselUPABlack
+  name: чорно-червоний дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та націоналізму за свої народ та націю. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: upa-black
+  - type: Construction
+    node: MRWallmountTinselUPABlack
+
+- type: entity
+  parent: MRBaseWallmountTinsel
+  id: MRWallmountTinselUN
+  name: синьо-білий дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та патріотизму за прапор під яким ви живете. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: un
+  - type: Construction
+    node: MRWallmountTinselUN
+
+- type: entity
+  parent: MRBaseWallmountTinsel
+  id: MRWallmountTinselUNMC
+  name: зелено-червоно-білий дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та патріотизму за прапор під яким ви воюєте або який вас захищає. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: unmc
+  - type: Construction
+    node: MRWallmountTinselUNMC
+
+- type: entity
+  parent: MRBaseWallmountTinsel
+  id: MRWallmountTinselTSE
+  name: помаранчево-синьо-червоно-зелений дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та чогось особливого й далекого. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: tse
+  - type: Construction
+    node: MRWallmountTinselTSE
+
+- type: entity
+  parent: MRBaseWallmountTinsel
+  id: MRWallmountTinselWeYa
+  name: чорно-жовтий дощик
+  description: Класична новорічна прикраса з тонких смужок чогось блискучого, що створює ефект сяйва. Дає вам краплю новорічного настрою та віру в краще майбутнє й капіталізм. Не підпускайте котів до цього!
+  components:
+  - type: Sprite
+    state: weya
+  - type: Construction
+    node: MRWallmountTinselWeYa

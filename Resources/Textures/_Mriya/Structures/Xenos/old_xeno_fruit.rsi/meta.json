@@ -8,9 +8,6 @@
   },
   "states": [
     {
-      "name": "fruit_spent"
-    },
-    {
       "name": "fruit_lesser_immature",
       "delays": [
         [
@@ -73,9 +70,6 @@
           0.4
         ]
       ]
-    },
-    {
-      "name": "fruit_spent_2"
     },
     {
       "name": "fruit_spore",
@@ -182,6 +176,24 @@
           0.5
         ]
       ]
+    },
+    {
+      "name": "fruit_lesser_spent"
+    },
+    {
+      "name": "fruit_greater_spent"
+    },
+    {
+      "name": "fruit_spore_spent"
+    },
+    {
+      "name": "fruit_unstable_spent"
+    },
+    {
+      "name": "fruit_speed_spent"
+    },
+    {
+      "name": "fruit_plasma_spent"
     }
   ]
 }

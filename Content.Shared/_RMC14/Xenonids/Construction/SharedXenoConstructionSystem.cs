@@ -502,7 +502,7 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
             if (_area.TryGetArea(snapped, out var area, out _))
                 cost = GetDensityCost(area.Value, xeno, cost);
 
-            if (!hasBoost && !_xenoPlasma.TryRemovePlasmaPopup(xeno.Owner, cost))
+            if (!_xenoPlasma.TryRemovePlasmaPopup(xeno.Owner, cost)) // Mriya. `!hasBoost` прибрано. Тепер будівництво квіни не безкоштовне
             {
                 TryStartNextQueued(xeno); // Mriya. Додано запуск наступної запланованої будівлі
                 return;
@@ -897,9 +897,7 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
 
         if (_net.IsServer)
         {
-            var structureToSpawn = args.StructureId;
-            structureToSpawn = ResolveDesignerDesignNodeChoice(xeno.Owner, structureToSpawn);
-
+            var structureToSpawn = ResolveDesignerDesignNodeChoice(xeno.Owner, args.StructureId);
             if (hasBoost)
             {
                 var queenVariant = GetQueenVariant(args.StructureId);
@@ -1575,11 +1573,27 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
     // Mriya start. Єдиний розрахунок вартості плазми для будівництва.
     private FixedPoint2? GetSecreteStructurePlasmaCost(Entity<XenoConstructionComponent> xeno, EntProtoId structureId, EntityCoordinates coordinates)
     {
+        var costStructureId = structureId;
+
         if (_queenBoostQuery.HasComp(xeno.Owner))
-            return null;
+        {
+            var queenVariant = GetQueenVariant(structureId);
+
+            // Queen-варіанти оплачуються лише якщо для них задано вартість.
+            if (_prototype.HasIndex(queenVariant) &&
+                GetStructurePlasmaCost(queenVariant) is not null)
+            {
+                costStructureId = queenVariant;
+            }
+            else
+            {
+                // Для інших будівель зберігаємо попередню поведінку: вони безкоштовні.
+                return null;
+            }
+        }
 
         if (!_area.TryGetArea(coordinates, out var area, out _) ||
-            GetStructurePlasmaCost(structureId) is not { } baseCost)
+            GetStructurePlasmaCost(costStructureId) is not { } baseCost)
         {
             return null;
         }
@@ -1587,14 +1601,14 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
         var cost = baseCost;
         if (area.Value.Comp.ResinConstructCount != 0 &&
             !area.Value.Comp.Unweedable &&
-            _prototype.TryIndex(structureId, out var structure) &&
+            _prototype.TryIndex(costStructureId, out var structure) &&
             structure.TryComp(out XenoConstructionPlasmaCostComponent? plasmaCost, _compFactory) &&
             plasmaCost.ScalingCost)
         {
             cost = GetDensityCost(area.Value, xeno, cost);
         }
 
-        var plasmaMult = GetDesignNodePlasmaCostMultiplier(xeno.Owner, coordinates, structureId);
+        var plasmaMult = GetDesignNodePlasmaCostMultiplier(xeno.Owner, coordinates, costStructureId);
         if (plasmaMult > 0f && plasmaMult != 1f)
             cost = Math.Ceiling(cost.Float() * plasmaMult);
 

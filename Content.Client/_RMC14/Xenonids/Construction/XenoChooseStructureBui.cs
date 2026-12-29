@@ -49,6 +49,7 @@ public sealed partial class XenoChooseStructureBui : BoundUserInterface
 
                 var displayId = structureId;
                 var displayName = structure.Name;
+                var costId = structureId; // Mriya. Лагодимо відображення вартості
 
                 if (hasBoost)
                 {
@@ -57,13 +58,18 @@ public sealed partial class XenoChooseStructureBui : BoundUserInterface
                     {
                         displayId = queenVariant;
                         displayName = queenStructure.Name;
+                        costId = queenVariant; // Mriya
                     }
-                    displayName += " (0 plasma)";
+                    // Mriya start. Повернення вартості
+                    //displayName += " (0 plasma)";
+                    if (_xenoConstruction.GetStructurePlasmaCost(costId) is { } cost) // Mriya. `structureId` замість `costId` в оригіналі
+                        displayName += $" ({cost} плазми)"; // Mriya. Переклад
+                    // Mriya end
                 }
                 else
                 {
                     if (_xenoConstruction.GetStructurePlasmaCost(structureId) is { } cost)
-                        displayName += $" ({cost} plasma)";
+                        displayName += $" ({cost} плазми)"; // Mriya. Переклад
                 }
 
                 control.Set(displayName, _sprite.Frame0(_prototype.Index(displayId)));

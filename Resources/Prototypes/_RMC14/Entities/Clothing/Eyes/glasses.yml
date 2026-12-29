@@ -269,10 +269,10 @@
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/medicalhud/medicalhud.rsi
   - type: ItemToggleRequiresSkill
     skills:
-      RMCSkillMedical: 1
+      RMCSkillMedical: 2 # Mriya. 1 в оригіналі. У нас першу мають майже всі
   - type: ItemToggleDeactivateUnskilled
     skills:
-      RMCSkillMedical: 1
+      RMCSkillMedical: 2 # Mriya. 1 в оригіналі
     popup: rmc-skills-hud-toggle
 
 - type: entity
@@ -348,10 +348,16 @@
   - type: Appearance
   - type: ItemToggleRequiresSkill
     skills:
-      RMCSkillResearch: 1
+      # Mriya start. До додавання лаб, лікарі також можуть використовувати
+      #RMCSkillResearch: 1
+      RMCSkillMedical: 3
+      # Mriya end
   - type: ItemToggleDeactivateUnskilled
     skills:
-      RMCSkillResearch: 1
+      # Mriya start. До додавання лаб, лікарі також можуть використовувати
+      #RMCSkillResearch: 1
+      RMCSkillMedical: 3
+      # Mriya end
     popup: rmc-skills-hud-toggle
 
 - type: entity

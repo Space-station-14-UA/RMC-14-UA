@@ -34,6 +34,7 @@ public sealed partial class RecoveryNodeSystem : EntitySystem
     private EntityQuery<XenoPlasmaComponent> _plasmaQuery;
     private EntityQuery<XenoRestingComponent> _restingQuery;
     private EntityQuery<XenoComponent> _xenoQuery;
+    private EntityQuery<QueenBuildingBoostComponent> _hasBoostQuery; // Mriya
 
     private readonly HashSet<EntityUid> _nearbyEntities = [];
     private readonly List<EntityUid> _possibleTargets = [];
@@ -47,6 +48,7 @@ public sealed partial class RecoveryNodeSystem : EntitySystem
         _plasmaQuery = GetEntityQuery<XenoPlasmaComponent>();
         _restingQuery = GetEntityQuery<XenoRestingComponent>();
         _xenoQuery = GetEntityQuery<XenoComponent>();
+        _hasBoostQuery = GetEntityQuery<QueenBuildingBoostComponent>(); // Mriya
 
         SubscribeLocalEvent<RecoveryNodeComponent, RecoveryNodeRecoverDoAfterEvent>(OnRecoveryDoAfter);
         SubscribeLocalEvent<RecoveryNodeComponent, ExaminedEvent>(OnExamined);
@@ -87,7 +89,7 @@ public sealed partial class RecoveryNodeSystem : EntitySystem
         foreach (var nearbyEntity in _nearbyEntities)
         {
             if (!_xenoQuery.HasComp(nearbyEntity) ||
-                !(_restingQuery.HasComp(nearbyEntity) || _attachedOviQuery.HasComp(nearbyEntity)) ||
+                !(_restingQuery.HasComp(nearbyEntity) || _attachedOviQuery.HasComp(nearbyEntity) && !_hasBoostQuery.HasComp(nearbyEntity)) || // Mriya. Додано `&& !_hasBoostQuery.HasComp(nearbyEntity)`. Королева не може використовувати дерева під час посиленого будівництва
                 _mob.IsDead(nearbyEntity) ||
                 !_hive.FromSameHive(recoveryNode.Owner, nearbyEntity))
             {
