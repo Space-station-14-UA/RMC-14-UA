@@ -96,8 +96,6 @@ public sealed partial class CMGunSystem : EntitySystem
 
     private const string AccuracyExamineColour = "yellow";
 
-    private const float RestingAccuracyBonus = 0.15f; // Mriya. Бонус до точності лежачи
-
     public override void Initialize()
     {
         _physicsQuery = GetEntityQuery<PhysicsComponent>();
@@ -340,18 +338,13 @@ public sealed partial class CMGunSystem : EntitySystem
             orderAccuracy = orderComponent.Received[0].Multiplier * orderComponent.AccuracyModifier;
             orderAccuracyPerTile = orderComponent.Received[0].Multiplier * orderComponent.AccuracyPerTileModifier;
         }
-        // Mriya start. Модифікатор
-        var accuracyMultiplier = weapon.Comp.ModifiedAccuracyMultiplier;
 
-        if (TryGetGunUser(weapon.Owner, out var gunUser) && _standing.IsDown(gunUser.Owner))
-            accuracyMultiplier += RestingAccuracyBonus;
-        // Mriya end
         for (var t = 0; t < args.FiredProjectiles.Count; ++t)
         {
             if (!TryComp(args.FiredProjectiles[t], out RMCProjectileAccuracyComponent? accuracyComponent))
                 continue;
 
-            // var accuracyMultiplier = weapon.Comp.ModifiedAccuracyMultiplier; – Mriya. Нам треба раніше
+            var accuracyMultiplier = weapon.Comp.ModifiedAccuracyMultiplier;
             if (TryComp(weapon.Owner, out GunDualWieldingComponent? dualWielding) &&
                 IsDualWieldPenalized((weapon.Owner, dualWielding)))
             {
@@ -361,7 +354,7 @@ public sealed partial class CMGunSystem : EntitySystem
                 accuracyMultiplier = FixedPoint2.Max(0.1f, accuracyMultiplier - penalty);
             }
 
-            accuracyComponent.Accuracy *= accuracyMultiplier; // Mriya. Модифікатор
+            accuracyComponent.Accuracy *= weapon.Comp.ModifiedAccuracyMultiplier;
             accuracyComponent.Accuracy += orderAccuracy;
 
             var count = 0;
