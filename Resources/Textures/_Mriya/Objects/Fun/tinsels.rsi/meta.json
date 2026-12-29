@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "All Rights Reserved. Do not use this without Miyugi (Discord) permission. Зроблено Miyugi для білду РМС Мрії",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "un"
+    },
+    {
+      "name": "unmc"
+    },
+    {
+      "name": "tse"
+    },
+    {
+      "name": "weya"
+    },
+    {
+      "name": "ua-blue"
+    },
+    {
+      "name": "ua-yellow"
+    },
+    {
+      "name": "upa-red"
+    },
+    {
+      "name": "upa-black"
+    },
+    {
+      "name": "un-equipped-NECK",
+      "directions": 4
+    },
+    {
+      "name": "unmc-equipped-NECK",
+      "directions": 4
+    },
+    {
+      "name": "tse-equipped-NECK",
+      "directions": 4
+    },
+    {
+      "name": "weya-equipped-NECK",
+      "directions": 4
+    },
+    {
+      "name": "ua-blue-equipped-NECK",
+      "directions": 4
+    },
+    {
+      "name": "ua-yellow-equipped-NECK",
+      "directions": 4
+    },
+    {
+      "name": "upa-red-equipped-NECK",
+      "directions": 4
+    },
+    {
+      "name": "upa-black-equipped-NECK",
+      "directions": 4
+    }
+  ]
+}

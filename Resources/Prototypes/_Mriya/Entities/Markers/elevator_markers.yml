@@ -1,0 +1,20 @@
+# Копії таких самих маркерів РМСу
+## Ліфт АРЕСу
+- type: entity
+  parent: RMCElevatorDestinationMarkerSpawner
+  id: MMCAresElevatorDestinationMarkerSpawner
+  suffix: Мрія. АРЕС
+  components:
+  - type: GridSpawner
+    spawn: "/Maps/_Mriya/Elevators/ares_elevator.yml"
+    offset: "-2.5, 1.5"
+
+- type: entity
+  parent: RMCElevatorDestinationVisibleSpawner
+  id: MMCAresElevatorDestinationVisibleSpawner
+  suffix: Мрія. АРЕС, Видимий та працює в Дебаг
+  components:
+  - type: GridSpawner
+    spawn: "/Maps/_Mriya/Elevators/ares_elevator.yml"
+    ignoreGridFill: true
+    offset: "-2.5, 1.5"
