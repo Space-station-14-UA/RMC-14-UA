@@ -25,6 +25,9 @@ rmc-boon-pylon-destroyed-announcement-marine = [color=#CECECE][font size=16][bol
 
     Накопичення енергії навколо телекомунікаційної вежі поряд з {$area} зупинено.[/font][/color]
 
+rmc-boon-king-vote-title = Оберіть ксестру
+rmc-boon-king-vote-message = Дві ксестри, яким вулик найбільше віддає перевагу, мають рівні шанси стати Королем.
+
 rmc-boon-king-announcement-marine = [color=#CECECE][font size=16][bold]АРЕС v3.2 Статус Біоскану[/bold][/font][/color][color=red][font size=16]
 
     УВАГА.

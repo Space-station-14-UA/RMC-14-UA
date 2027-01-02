@@ -11,6 +11,7 @@
     - CMXenoCarrier
     - CMXenoCrusher
     - CMXenoDefender
+    - RMCXenoDespoiler
     - CMXenoDrone
     - CMXenoHivelord
     - RMCXenoKing # Mriya. Багфікс, сподіваюся офіційні це помітять теж
@@ -51,5 +52,6 @@
     jobs:
     - CMXenoBoiler
     - CMXenoCrusher
+    - RMCXenoDespoiler
     - CMXenoPraetorian
     - CMXenoRavager
