@@ -50,6 +50,7 @@
   marineAuthorityLevel: 0 # Mriya. 5 в оригіналі, ніяких інструкторів-командирів
   supervisors: rmc-job-supervisors-commander
   whitelisted: true
+  allowLowestRank: true
   accessGroups:
   - MarineMain
   roleWeight: 0.25

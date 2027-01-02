@@ -218,7 +218,7 @@ rmc-job-name-survivor-pizza-galaxy = Кур'єр Галактики Піци
 rmc-job-name-survivor-fire-protection-specialist-hybrisa = Цивільний - Спеціаліст Пожежної Безпеки
 rmc-job-prefix-fire-protection-specialist-hybrisa = СПБ
 
-rmc-job-name-survivor-medical-doctor = Лікар
+rmc-job-name-survivor-medical-doctor = Лікар Нова Медіка
 rmc-job-name-survivor-emt-paramedic = Парамедик
 
 rmc-job-name-survivor-xenoarchaeologist = Ксеноархеолог

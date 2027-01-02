@@ -1,7 +1,7 @@
 cm-ui-rmc14 = РМС
 
 rmc-ui-options-cassettes-volume = Гучність касет:
-rmc-ui-options-hijack-song-volume = Гучність музики хайджеку:
+rmc-ui-options-hijack-song-volume = Гучність музики хайджеку/короля:
 rmc-ui-options-xeno-ability-previews = Показувати попередній перегляд здібностей ксено
 rmc-ui-options-marine-equipment-previews = Показувати попередній перегляд спорядження морпіхів
 rmc-ui-options-post-death-chat-mute = Mute chat briefly after death

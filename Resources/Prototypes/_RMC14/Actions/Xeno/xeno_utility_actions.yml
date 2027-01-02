@@ -369,7 +369,7 @@
   parent: ActionXenoBase
   id: ActionXenoTailFountain
   name: Хвостовий Вогнегасник
-  description: Гасить вогонь на цілі. Вважається за використання хвоста, тому він також отримує затримку на використання.
+  description: Гасить вогонь на цілі на відстані до 2.5 метрів. Вважається за використання хвоста, тому він також отримує затримку на використання.
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -378,7 +378,7 @@
       state: prae_tail_fountain
     useDelay: 10
   - type: TargetAction
-    range: 2
+    range: 2.5
   - type: EntityTargetAction
     event: !type:XenoTailFountainActionEvent
     priorityWhitelist:
